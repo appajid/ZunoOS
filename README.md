@@ -4,8 +4,8 @@ Desktop-first platform on minimal Debian, with C++ and Rust first-party code,
 x86-64 and ARM64 native targets, optional Windows compatibility, and a future
 mobile device profile.
 
-This repository begins M0 and M1. It is **not a desktop OS release**.
-See `docs/milestones.md` for verified status and `evidence/` for results.
+M0 and M1 now pass for the QEMU console prototype. This is **not a desktop OS release**.
+See `docs/milestones.md`, `docs/M0-M1-report.md` and `evidence/` for results.
 
 ## Host tools
 
@@ -27,11 +27,16 @@ inside a disposable Linux VM. Do not install build dependencies on the user's
 host OS. The pinned development VM is recorded in `config/builder.lock`.
 
 Inside the Debian builder, install `mmdebstrap`, `ca-certificates`, `e2fsprogs`,
-`qemu-user-static` and `binfmt-support`. Confirm foreign architecture execution
+`qemu-user-static`, `binfmt-support` and `arch-test`. Confirm foreign architecture execution
 before attempting amd64 on the ARM64 builder. Package inputs resolve through
 the fixed Debian snapshot in `config/build.env`, with normal archive signature
 and package hash verification enabled. Only the snapshot freshness expiry is
 disabled, as required for a historical archive.
+
+Use `docs/builder.md` for the verified QEMU fallback procedure and
+`scripts/setup-builder.sh` for snapshot-based provisioning. The source archive
+excludes multi-gigabyte raw images and compiler output; local boot artifacts
+remain under the ignored `build/` directory.
 
 ```sh
 sh scripts/build-rootfs.sh arm64 /var/tmp/nova-arm64-run1

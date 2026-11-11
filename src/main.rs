@@ -201,6 +201,19 @@ fn boot(arch: Architecture, dir: &Path, log: &Path) -> Result<(), String> {
 }
 
 fn validate_boot_log(arch: Architecture, text: &str) -> Result<(), String> {
+    // journal+console adds a kernel timestamp and process prefix to each line.
+    // Preserve the payload; otherwise the prefix on the end marker looks like a failed unit.
+    if text.contains("Kernel panic") {
+        return Err("kernel panic in serial log".into());
+    }
+    let journal_stream = text.lines().any(|line| line.contains("boot-evidence["));
+    let normalized = text
+        .lines()
+        .filter(|line| !journal_stream || line.contains("boot-evidence["))
+        .map(|line| line.split_once("]: ").map_or(line, |(_, payload)| payload))
+        .collect::<Vec<_>>()
+        .join("\n");
+    let text = normalized.as_str();
     let machine = match arch {
         Architecture::X86_64 => "x86_64",
         Architecture::Arm64 => "aarch64",
@@ -241,6 +254,9 @@ fn run(args: &[String]) -> Result<(), String> {
                 ("rustc", "--version"),
                 ("cargo", "--version"),
                 ("cmake", "--version"),
+                ("clang++", "--version"),
+                ("shasum", "--version"),
+                ("qemu-img", "--version"),
                 ("qemu-system-x86_64", "--version"),
                 ("qemu-system-aarch64", "--version"),
             ] {
@@ -398,6 +414,19 @@ mod tests {
     fn boot_log_rejects_wrong_architecture_and_failed_units() {
         let good = "NOVAOS_BOOT_OK arch=aarch64\nID=novaos\nMemTotal: 1000 kB\nMemAvailable: 900 kB\nNOVAOS_SERVICES\nNOVAOS_BOOT_EVIDENCE_END\n";
         assert!(validate_boot_log(Architecture::Arm64, good).is_ok());
+        let prefixed = good
+            .lines()
+            .map(|line| format!("[   14.900] boot-evidence[314]: {line}"))
+            .collect::<Vec<_>>()
+            .join("\n");
+        assert!(validate_boot_log(Architecture::Arm64, &prefixed).is_ok());
+        let interleaved = prefixed.replace(
+            "NOVAOS_SERVICES\n",
+            "NOVAOS_SERVICES\n[  OK  ] Started systemd-logind.service\n",
+        );
+        assert!(validate_boot_log(Architecture::Arm64, &interleaved).is_ok());
+        let failed_prefixed = prefixed.replace("NOVAOS_SERVICES\n", "NOVAOS_SERVICES\n[   14.901] boot-evidence[320]: broken.service loaded failed failed\n");
+        assert!(validate_boot_log(Architecture::Arm64, &failed_prefixed).is_err());
         assert!(validate_boot_log(Architecture::X86_64, good).is_err());
         assert!(validate_boot_log(
             Architecture::Arm64,

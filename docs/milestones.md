@@ -6,8 +6,8 @@ verification, testing, bug fixes and regression checks.
 
 | Milestone | State | Acceptance evidence still required |
 |---|---|---|
-| M0 Build contract | In progress | Clean checkout validation; resolve snapshot inputs for both architectures; record environment and limitations |
-| M1 Minimal boot | Proposed | Two clean image builds and console boots for each architecture; image hashes and serial logs |
+| M0 Build contract | Accepted for console prototype | Locked inputs, working Linux builder, both architecture plans, clean checkout tests and recorded limitations; see M0-M1 report |
+| M1 Minimal boot | Accepted in QEMU | Two fresh rootfs builds and passing console boot checks per architecture; hashes, package inventories and serial logs saved |
 | M2 Baseline report | Proposed | Repeated measurements with fixed virtual configurations |
 | M3 Graphics session | Proposed | Input, surface and logout on both targets |
 | M4 Native app and IPC | Proposed | C++ client and Rust service, positive and negative checks |
@@ -15,4 +15,9 @@ verification, testing, bug fixes and regression checks.
 The remaining M5–M15 milestones are defined in the approved NovaOS architecture
 document. No desktop release date is committed. Hardware-specific checks stay
 unverified until actually run on identified hardware.
+
+Acceptance is limited to the documented console prototype. M2 is next; the
+boot-time memory snapshots are not steady-state desktop benchmarks. See
+`M0-M1-report.md` for reproducibility limits and resolved failures.
+
 
