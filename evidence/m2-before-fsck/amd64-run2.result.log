@@ -1,0 +1,6 @@
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+BOOT_VERIFIED arch=amd64 ready_host_seconds=13.235 measurement_wall_seconds=84.312 log=/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/evidence/m2/amd64-run2.serial.log

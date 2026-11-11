@@ -1,0 +1,20 @@
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+debugfs 1.47.2 (1-Jan-2025)
+debugfs: rm /usr/lib/zunoos/boot-evidence
+
+debugfs: write /mnt/zuno/scripts/boot-evidence.sh /usr/lib/zunoos/boot-evidence
+Allocated inode: 7967
+debugfs: set_inode_field /usr/lib/zunoos/boot-evidence mode 0100755
+debugfs 1.47.2 (1-Jan-2025)
+e2fsck 1.47.2 (1-Jan-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+zunoos-root: 13145/98304 files (0.1% non-contiguous), 101087/393216 blocks
+PROBE_UPDATE_VERIFIED=/var/tmp/zuno-m2-amd64

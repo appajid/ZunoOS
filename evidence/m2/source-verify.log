@@ -1,0 +1,8 @@
+src/main.rs: OK
+scripts/boot-evidence.sh: OK
+scripts/build-rootfs.sh: OK
+scripts/measure.py: OK
+config/initramfs-root.conf: OK
+config/zunoos-boot-evidence.service: OK
+config/zunoos-boot-evidence.timer: OK
+assets/branding/manifest.json: OK

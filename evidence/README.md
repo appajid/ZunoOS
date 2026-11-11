@@ -20,3 +20,14 @@ Initial failed ARM64 verifier logs are retained and are not counted as accepted
 boots. `amd64-build-run1.log` records the missing prerequisite and run 2 records
 the cancelled terminal-dependent attempt. Runs 3 and 4 are the accepted x86 builds.
 
+
+## ZunoOS M2
+
+`m2/` contains the accepted separated-phase measurements, source provenance,
+image checks, test results, environment description and raw/derived records.
+`m2-attempt1/` preserves the rejected pilot and mixed-phase attempt, including
+the final run that failed the preset RAM stability gate. Use only `m2/` for
+headline results. Both architecture images are verified against their payload manifests.
+`m2-before-fsck/` preserves the earlier pre-fix cohort and contributes no final
+headline figures. `m2/audit.json` records the accepted final audit, including
+positive boot-time filesystem checks and original SVG hashes.

@@ -1,0 +1,95 @@
+{
+  "arch": "amd64",
+  "console_target_seconds": 10.710101,
+  "startup_finish_seconds": 10.73798,
+  "userspace_start_seconds": 6.048122,
+  "ready_guest_seconds": 11.31,
+  "idle_memory_mib": 147.2265625,
+  "process_pss_mib": 22.2900390625,
+  "guest_idle_percent": 91.78617992177314,
+  "samples": [
+    {
+      "sample": 1,
+      "uptime_seconds": 71.72,
+      "used_estimate_mib": 147.2265625,
+      "total_mib": 965.109375,
+      "available_mib": 817.8828125,
+      "cache_proxy_mib": 38.8203125,
+      "selected_kernel_mib": 17.76171875,
+      "slab_mib": 20.8125,
+      "pss_mib": 21.955078125,
+      "mapped_processes": 8,
+      "skipped_processes": 90,
+      "cpu_ticks": [
+        498,
+        0,
+        1385,
+        12273,
+        54,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sample": 2,
+      "uptime_seconds": 77.44,
+      "used_estimate_mib": 147.00390625,
+      "total_mib": 965.109375,
+      "available_mib": 818.10546875,
+      "cache_proxy_mib": 39.2734375,
+      "selected_kernel_mib": 17.57421875,
+      "slab_mib": 20.67578125,
+      "pss_mib": 22.2900390625,
+      "mapped_processes": 8,
+      "skipped_processes": 90,
+      "cpu_ticks": [
+        515,
+        0,
+        1478,
+        13332,
+        55,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sample": 3,
+      "uptime_seconds": 83.35,
+      "used_estimate_mib": 147.484375,
+      "total_mib": 965.109375,
+      "available_mib": 817.625,
+      "cache_proxy_mib": 39.28125,
+      "selected_kernel_mib": 17.5859375,
+      "slab_mib": 20.6953125,
+      "pss_mib": 22.30859375,
+      "mapped_processes": 8,
+      "skipped_processes": 90,
+      "cpu_ticks": [
+        525,
+        0,
+        1547,
+        14384,
+        55,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "label": "run2",
+  "ready_host_seconds": 12.975,
+  "measurement_wall_seconds": 85.553,
+  "host_loadavg_before": [
+    5.1826171875,
+    5.21533203125,
+    5.017578125
+  ],
+  "host_loadavg_after": [
+    5.65234375,
+    5.32080078125,
+    5.0732421875
+  ],
+  "log_sha256": "99f3adf17651f2667a8b8c823ddc23b76d5160476feb8d22864b75c6fba328b4"
+}

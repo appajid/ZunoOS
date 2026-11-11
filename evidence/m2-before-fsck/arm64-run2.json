@@ -1,0 +1,88 @@
+{
+  "arch": "arm64",
+  "console_target_seconds": 13.65947,
+  "startup_finish_seconds": 13.709916,
+  "userspace_start_seconds": 6.003364,
+  "ready_guest_seconds": 14.31,
+  "idle_memory_mib": 100.16796875,
+  "process_pss_mib": 21.1591796875,
+  "mapped_processes": 8,
+  "skipped_processes": 69,
+  "guest_idle_percent": 98.5126425384234,
+  "samples": [
+    {
+      "sample": 1,
+      "uptime_seconds": 74.88,
+      "used_estimate_mib": 100.171875,
+      "total_mib": 968.19140625,
+      "available_mib": 868.01953125,
+      "cache_proxy_mib": 38.4296875,
+      "selected_kernel_mib": 14.2734375,
+      "slab_mib": 17.59765625,
+      "cpu_ticks": [
+        973,
+        0,
+        1663,
+        12211,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sample": 2,
+      "uptime_seconds": 79.94,
+      "used_estimate_mib": 100.16796875,
+      "total_mib": 968.19140625,
+      "available_mib": 868.0234375,
+      "cache_proxy_mib": 38.4296875,
+      "selected_kernel_mib": 14.2578125,
+      "slab_mib": 17.59765625,
+      "cpu_ticks": [
+        976,
+        0,
+        1675,
+        13206,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sample": 3,
+      "uptime_seconds": 85.0,
+      "used_estimate_mib": 100.1640625,
+      "total_mib": 968.19140625,
+      "available_mib": 868.02734375,
+      "cache_proxy_mib": 38.4296875,
+      "selected_kernel_mib": 14.3125,
+      "slab_mib": 17.59765625,
+      "cpu_ticks": [
+        978,
+        0,
+        1688,
+        14198,
+        1,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "label": "run2",
+  "ready_host_seconds": 15.407,
+  "measurement_wall_seconds": 86.527,
+  "host_loadavg_before": [
+    6.74365234375,
+    6.22314453125,
+    5.8388671875
+  ],
+  "host_loadavg_after": [
+    4.95263671875,
+    5.68701171875,
+    5.66357421875
+  ],
+  "log_sha256": "63796512a3eac5c866587f03686b0931edf62edcd2298cabe2ec3e1e18f89713"
+}

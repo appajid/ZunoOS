@@ -69,7 +69,7 @@ The accepted console results do not justify speculative kernel or service remova
 
 5. **Mixed-phase sampling exceeded the RAM stability limit.** The initial full attempt failed its preset 5 MiB stability gate on the last x86-64 boot: estimated RAM rose by 6.4 MiB after the first PSS scrape. RAM and PSS phases are now separated. All three RAM snapshots precede one PSS scrape, and the entire cohort was rerun on both architectures. The initial attempt remains in `evidence/m2-attempt1/` and contributes no headline results.
 
-6. **Boot-time filesystem checking was missing.** A final log audit found a skipped-fsck warning. The image now includes e2fsprogs, regenerates its initramfs after fstab configuration and checks that both the dispatcher and ext4 checker are present. Both architectures were rebuilt and the entire benchmark cohort rerun. The parser rejects the missing-fsck warning. Pre-fix measurements remain in `evidence/m2-before-fsck/` and are excluded from headline results.
+6. **Boot-time filesystem checking was missing.** A final log audit found a skipped-fsck warning. The image now includes e2fsprogs, explicitly declares the target root format as ext4, regenerates its initramfs after fstab configuration and checks that both the dispatcher and ext4 checker are present. Both architectures were rebuilt and the entire benchmark cohort rerun. The parser rejects the missing-fsck warning. Pre-fix measurements remain in `evidence/m2-before-fsck/` and are excluded from headline results.
 
 ## Individual measured boots
 

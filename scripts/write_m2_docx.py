@@ -104,10 +104,10 @@ p('The M1 checkpoint ran before full console startup and its elapsed figure comb
 p('The development pilot exposed split key/value lines in journald. Single printf calls now emit complete records. Both corrected image filesystems passed read-only checks, and exported payload hashes were verified.')
 p('A shared-folder export stalled. A localhost-only transfer replaced the incomplete copy and passed checksum verification. The exact shared-folder stall cause remains unestablished; the verified workaround closes the transfer and stops the builder before testing.')
 p('The initial full attempt failed the 5 MiB RAM stability gate on its final x86-64 boot: the estimate rose 6.4 MiB after a PSS scrape. PSS collection was moved after all RAM snapshots, and the entire cohort was rerun. The rejected attempt is preserved under evidence/m2-attempt1.')
-p('The final audit also found missing boot-time fsck support. The images now include e2fsprogs and regenerate initramfs after fstab is written. Build gates check the dispatcher and ext4 checker, and the measurement parser rejects the skipped-fsck warning. Both architectures were rebuilt and the entire cohort rerun; pre-fix data is preserved under evidence/m2-before-fsck.')
+p('The final audit also found missing boot-time fsck support. The images now include e2fsprogs, explicitly declare the target root as ext4, and regenerate initramfs after fstab is written. Build gates check the dispatcher and ext4 checker, and the measurement parser rejects the skipped-fsck warning. Both architectures were rebuilt and the entire cohort rerun; pre-fix data is preserved under evidence/m2-before-fsck.')
 h('Measured runs')
 table(['Target','Run','Console s','Host ready s','RAM MiB','PSS MiB'],[(('x86-64' if r['arch']=='amd64' else 'ARM64'),r['label'],f"{r['console_target_seconds']:.3f}",f"{r['ready_host_seconds']:.3f}",f"{r['idle_memory_mib']:.3f}",f"{r['process_pss_mib']:.3f}") for r in rows],[1.05,.65,1.15,1.25,1.3,1.3])
-p('Every accepted run had an empty failed-unit report at the final checkpoint. No kernel parameters, OS packages or system services were removed to obtain the new baseline; the correction concerns measurement order.')
+p('Every accepted run had an empty failed-unit report at the final checkpoint. No kernel parameters, OS packages or system services were removed to reduce the figures. Filesystem checking and the supplied branding are included in the final images.')
 
 page('4 Evidence and reproduction')
 h('Verification record')

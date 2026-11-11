@@ -1,0 +1,74 @@
+PASS arm64 warmup: target 14.215s, idle 103.68 MiB
+PASS amd64 warmup: target 10.747s, idle 150.90 MiB
+PASS arm64 run1: target 14.431s, idle 99.86 MiB
+PASS amd64 run1: target 10.526s, idle 152.46 MiB
+PASS arm64 run2: target 13.659s, idle 100.17 MiB
+PASS amd64 run2: target 11.147s, idle 147.06 MiB
+PASS arm64 run3: target 14.364s, idle 104.00 MiB
+PASS amd64 run3: target 10.663s, idle 137.88 MiB
+{
+  "amd64": {
+    "console_target_seconds": {
+      "min": 10.526336,
+      "median": 10.663426,
+      "max": 11.147139
+    },
+    "startup_finish_seconds": {
+      "min": 10.545756,
+      "median": 10.694803,
+      "max": 11.173289
+    },
+    "ready_host_seconds": {
+      "min": 12.672,
+      "median": 12.879,
+      "max": 13.235
+    },
+    "idle_memory_mib": {
+      "min": 137.87890625,
+      "median": 147.0625,
+      "max": 152.46484375
+    },
+    "process_pss_mib": {
+      "min": 22.3017578125,
+      "median": 22.361328125,
+      "max": 22.4423828125
+    },
+    "guest_idle_percent": {
+      "min": 97.48644652538196,
+      "median": 98.25436408977556,
+      "max": 98.61042183622828
+    }
+  },
+  "arm64": {
+    "console_target_seconds": {
+      "min": 13.65947,
+      "median": 14.364118,
+      "max": 14.431134
+    },
+    "startup_finish_seconds": {
+      "min": 13.709916,
+      "median": 14.399606,
+      "max": 14.46624
+    },
+    "ready_host_seconds": {
+      "min": 15.407,
+      "median": 16.074,
+      "max": 16.538
+    },
+    "idle_memory_mib": {
+      "min": 99.859375,
+      "median": 100.16796875,
+      "max": 104.0
+    },
+    "process_pss_mib": {
+      "min": 21.1298828125,
+      "median": 21.1591796875,
+      "max": 21.205078125
+    },
+    "guest_idle_percent": {
+      "min": 98.46534653465346,
+      "median": 98.5126425384234,
+      "max": 98.56222112047595
+    }
+  }
+}

@@ -1,0 +1,6 @@
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+BOOT_VERIFIED arch=arm64 ready_host_seconds=17.794 measurement_wall_seconds=89.162 log=/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/evidence/m2/arm64-warmup.serial.log

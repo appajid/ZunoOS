@@ -1,0 +1,9 @@
+update-initramfs: Generating /boot/initrd.img-6.12.107+deb13-amd64
+e2fsck 1.47.2 (1-Jan-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+zunoos-root: 13275/98304 files (0.1% non-contiguous), 101802/393216 blocks
+INITRAMFS_REPAIR_VERIFIED=/var/tmp/zuno-m2fsck-amd64

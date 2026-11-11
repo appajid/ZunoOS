@@ -1,0 +1,341 @@
+Loading, please wait...
+Starting systemd-udevd version 257.13-1~deb13u1
+Begin: Loading essential drivers ... done.
+Begin: Running /scripts/init-premount ... done.
+Begin: Mounting root file system ... Begin: Running /scripts/local-top ... done.
+Begin: Running /scripts/local-premount ... done.
+Begin: Will now check root file system ... fsck from util-linux 2.41.5
+[/sbin/fsck.ext4 (1) -- /dev/vda] fsck.ext4 -a -C0 /dev/vda 
+zunoos-root: clean, 14507/98304 files, 117685/393216 blocks
+done.
+done.
+Begin: Running /scripts/local-bottom ... done.
+Begin: Running /scripts/init-bottom ... done.
+[!p]104[?7h
+[0;1;39mWelcome to [0m[1mZunoOS console prototype[0m[0;1;39m![0m
+
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-getty.slice[0m - Slice /system/getty.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-modprobe.slice[0m - Slice /system/modprobe.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
+[[0;32m  OK  [0m] Created slice [0;1;39muser.slice[0m - User and Session Slice.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-conso…[0mequests to Console Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Set up automount [0;1;39mproc-sys-fs-binfm…[0mormats File System Automount Point.
+         Expecting device [0;1;39mdev-ttyAMA0.device[0m - /dev/ttyAMA0...
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-creds.socket[0m - Credential Encryption/Decryption.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-initctl.socke…[0m- initctl Compatibility Named Pipe.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-dev-…socket[0m - Journal Socket (/dev/log).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald.socket[0m - Journal Sockets.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-control.socket[0m - udev Control Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-kernel.socket[0m - udev Kernel Socket.
+         Mounting [0;1;39mdev-hugepages.mount[0m - Huge Pages File System...
+         Mounting [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System...
+         Mounting [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock...
+         Mounting [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System...
+         Mounting [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System...
+         Mounting [0;1;39mtmp.mount[0m - Temporary Directory /tmp...
+         Starting [0;1;39mkmod-static-nodes.service[0m…eate List of Static Device Nodes...
+         Starting [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs...
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+         Starting [0;1;39mmodprobe@efi_pstore.servi…[0m - Load Kernel Module efi_pstore...
+         Starting [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse...
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+         Starting [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules...
+         Starting [0;1;39msystemd-remount-fs.servic…[0munt Root and Kernel File Systems...
+         Starting [0;1;39msystemd-udev-load-credent…[0mLoad udev Rules from Credentials...
+         Starting [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices...
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-hugepages.mount[0m - Huge Pages File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mtmp.mount[0m - Temporary Directory /tmp.
+[[0;32m  OK  [0m] Finished [0;1;39mkmod-static-nodes.service[0m…Create List of Static Device Nodes.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@efi_pstore.service[0m - Load Kernel Module efi_pstore.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-load-credent…[0m- Load udev Rules from Credentials.
+         Mounting [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System...
+         Mounting [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System...
+         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0m Device Nodes in /dev gracefully...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-fs.servic…[0mmount Root and Kernel File Systems.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+         Starting [0;1;39msystemd-journal-flush.ser…[0msh Journal to Persistent Storage...
+         Starting [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mic Device Nodes in /dev gracefully.
+         Starting [0;1;39msystemd-sysusers.service[0m - Create System Users...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysusers.service[0m - Create System Users.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-flush.ser…[0mlush Journal to Persistent Storage.
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0meate Static Device Nodes in /dev...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mCreate Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysext.socket[0m… System Extension Image Management.
+         Starting [0;1;39msystemd-tmpfiles-setup.se…[0mate System Files and Directories...
+         Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mreate System Files and Directories.
+         Starting [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache...
+         Starting [0;1;39msystemd-journal-catalog-u…ervice[0m - Rebuild Journal Catalog...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
+[[0;32m  OK  [0m] Finished [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-catalog-u….service[0m - Rebuild Journal Catalog.
+         Starting [0;1;39msystemd-update-done.service[0m - Update is Completed...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-done.service[0m - Update is Completed.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily.timer[0m - Daily apt download activities.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily-upgrade.timer[0m - …y apt upgrade and clean activities.
+[[0;32m  OK  [0m] Started [0;1;39mdpkg-db-backup.timer[0m - Daily dpkg database backup timer.
+[[0;32m  OK  [0m] Started [0;1;39me2scrub_all.timer[0m - Period…Metadata Check for All Filesystems.
+[[0;32m  OK  [0m] Started [0;1;39mfstrim.timer[0m - Discard unused filesystem blocks once a week.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-clean.tim…[0my Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Started [0;1;39mzunoos-boot-evidence.timer[0m…asurement after the console target.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-hostnamed.socket[0m - Hostname Service Socket.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+         Starting [0;1;39me2scrub_reap.service[0m - Re…ne ext4 Metadata Check Snapshots...
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+         Starting [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Started [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-ttyAMA0.device[0m - /dev/ttyAMA0.
+[[0;32m  OK  [0m] Finished [0;1;39me2scrub_reap.service[0m - Re…line ext4 Metadata Check Snapshots.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+[[0;32m  OK  [0m] Started [0;1;39mgetty@tty1.service[0m - Getty on tty1.
+[[0;32m  OK  [0m] Started [0;1;39mserial-getty@ttyAMA0.service[0m - Serial Getty on ttyAMA0.
+[[0;32m  OK  [0m] Reached target [0;1;39mgetty.target[0m - Login Prompts.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+[[0;32m  OK  [0m] Reached target [0;1;39mmulti-user.target[0m - Multi-User System.
+[[0;32m  OK  [0m] Started [0;1;39mzunoos-boot-evidence.servi…[0m ZunoOS console benchmark evidence.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n[   16.686495] boot-evidence[325]: ZUNOOS_BOOT_OK arch=aarch64
+[   16.692615] boot-evidence[325]: kernel=6.12.107+deb13-arm64
+[   16.715362] boot-evidence[330]: NAME=ZunoOS
+[   16.716490] boot-evidence[330]: ID=zunoos
+[   16.718756] boot-evidence[330]: ID_LIKE=debian
+[   16.719587] boot-evidence[330]: VERSION_ID=0.1.0
+[   16.720398] boot-evidence[330]: PRETTY_NAME="ZunoOS console prototype"
+[   16.736609] boot-evidence[325]: READY_UPTIME_SECONDS=16.72
+[   16.981538] boot-evidence[332]: ActiveEnterTimestampMonotonic=16031499
+[   17.047825] boot-evidence[334]: UserspaceTimestampMonotonic=6113611
+[   17.055613] boot-evidence[334]: FinishTimestampMonotonic=16081211
+[   17.139913] boot-evidence[335]: Startup finished in 6.113s (kernel) + 9.967s (userspace) = 16.081s
+[   17.146850] boot-evidence[335]: multi-user.target reached after 9.917s in userspace.
+[   17.147923] boot-evidence[325]: ZUNOOS_READY
+
+ZunoOS console prototype zunoos ttyAMA0
+zunoos login: [   77.208604] boot-evidence[325]: SAMPLE_BEGIN=1
+[   77.216614] boot-evidence[325]: SAMPLE_UPTIME_SECONDS=77.19
+[   77.226801] boot-evidence[362]: MemTotal:         991428 kB
+[   77.228637] boot-evidence[362]: MemFree:          894772 kB
+[   77.230304] boot-evidence[362]: MemAvailable:     883592 kB
+[   77.231479] boot-evidence[362]: Buffers:            3880 kB
+[   77.232739] boot-evidence[362]: Cached:            36348 kB
+[   77.234071] boot-evidence[362]: SwapCached:            0 kB
+[   77.235158] boot-evidence[362]: Active:            41412 kB
+[   77.236071] boot-evidence[362]: Inactive:           6936 kB
+[   77.236972] boot-evidence[362]: Active(anon):       8376 kB
+[   77.238160] boot-evidence[362]: Inactive(anon):        0 kB
+[   77.239100] boot-evidence[362]: Active(file):      33036 kB
+[   77.240001] boot-evidence[362]: Inactive(file):     6936 kB
+[   77.241183] boot-evidence[362]: Unevictable:           0 kB
+[   77.241956] boot-evidence[362]: Mlocked:               0 kB
+[   77.242818] boot-evidence[362]: SwapTotal:             0 kB
+[   77.243641] boot-evidence[362]: SwapFree:              0 kB
+[   77.244475] boot-evidence[362]: Zswap:                 0 kB
+[   77.245303] boot-evidence[362]: Zswapped:              0 kB
+[   77.246364] boot-evidence[362]: Dirty:                 0 kB
+[   77.247377] boot-evidence[362]: Writeback:             0 kB
+[   77.248162] boot-evidence[362]: AnonPages:          8124 kB
+[   77.249146] boot-evidence[362]: Mapped:            13740 kB
+[   77.249986] boot-evidence[362]: Shmem:               276 kB
+[   77.250833] boot-evidence[362]: KReclaimable:       5244 kB
+[   77.251678] boot-evidence[362]: Slab:              18160 kB
+[   77.252564] boot-evidence[362]: SReclaimable:       5244 kB
+[   77.253393] boot-evidence[362]: SUnreclaim:        12916 kB
+[   77.254684] boot-evidence[362]: KernelStack:        1264 kB
+[   77.255535] boot-evidence[362]: PageTables:          588 kB
+[   77.256261] boot-evidence[362]: SecPageTables:         0 kB
+[   77.257134] boot-evidence[362]: NFS_Unstable:          0 kB
+[   77.258178] boot-evidence[362]: Bounce:                0 kB
+[   77.259036] boot-evidence[362]: WritebackTmp:          0 kB
+[   77.259846] boot-evidence[362]: CommitLimit:      495712 kB
+[   77.260644] boot-evidence[362]: Committed_AS:      21312 kB
+[   77.261468] boot-evidence[362]: VmallocTotal:   135288315904 kB
+[   77.262482] boot-evidence[362]: VmallocUsed:        6268 kB
+[   77.263242] boot-evidence[362]: VmallocChunk:          0 kB
+[   77.264135] boot-evidence[362]: Percpu:              440 kB
+[   77.264915] boot-evidence[362]: HardwareCorrupted:     0 kB
+[   77.265771] boot-evidence[362]: AnonHugePages:         0 kB
+[   77.266615] boot-evidence[362]: ShmemHugePages:        0 kB
+[   77.267403] boot-evidence[362]: ShmemPmdMapped:        0 kB
+[   77.268194] boot-evidence[362]: FileHugePages:         0 kB
+[   77.269001] boot-evidence[362]: FilePmdMapped:         0 kB
+[   77.269948] boot-evidence[362]: CmaTotal:          65536 kB
+[   77.270730] boot-evidence[362]: CmaFree:           65152 kB
+[   77.271482] boot-evidence[362]: HugePages_Total:       0
+[   77.272224] boot-evidence[362]: HugePages_Free:        0
+[   77.273073] boot-evidence[362]: HugePages_Rsvd:        0
+[   77.273735] boot-evidence[362]: HugePages_Surp:        0
+[   77.274386] boot-evidence[362]: Hugepagesize:       2048 kB
+[   77.275098] boot-evidence[362]: Hugetlb:               0 kB
+[   77.277666] boot-evidence[363]: cpu  1130 0 1912 12223 1 0 4 0 0 0
+[   77.278683] boot-evidence[363]: cpu0 583 0 1065 5972 0 0 3 0 0 0
+[   77.279599] boot-evidence[363]: cpu1 547 0 846 6250 0 0 1 0 0 0
+[   77.280314] boot-evidence[363]: intr 14385 0 266 3209 0 0 0 0 0 0 0 0 9691 0 0 0 0 0 0 0 804 415 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[   77.281644] boot-evidence[363]: ctxt 18774
+[   77.282297] boot-evidence[363]: btime 1794427795
+[   77.283169] boot-evidence[363]: processes 364
+[   77.283955] boot-evidence[363]: procs_running 2
+[   77.284765] boot-evidence[363]: procs_blocked 0
+[   77.285768] boot-evidence[363]: softirq 15812 0 2979 1 0 0 0 1 2890 0 9941
+[   77.286853] boot-evidence[325]: SAMPLE_END=1
+[   82.276995] boot-evidence[325]: SAMPLE_BEGIN=2
+[   82.278908] boot-evidence[325]: SAMPLE_UPTIME_SECONDS=82.26
+[   82.285238] boot-evidence[366]: MemTotal:         991428 kB
+[   82.287195] boot-evidence[366]: MemFree:          894820 kB
+[   82.288581] boot-evidence[366]: MemAvailable:     883640 kB
+[   82.290253] boot-evidence[366]: Buffers:            3880 kB
+[   82.291399] boot-evidence[366]: Cached:            36348 kB
+[   82.292348] boot-evidence[366]: SwapCached:            0 kB
+[   82.293548] boot-evidence[366]: Active:            41432 kB
+[   82.294509] boot-evidence[366]: Inactive:           6936 kB
+[   82.295547] boot-evidence[366]: Active(anon):       8396 kB
+[   82.296749] boot-evidence[366]: Inactive(anon):        0 kB
+[   82.298043] boot-evidence[366]: Active(file):      33036 kB
+[   82.299147] boot-evidence[366]: Inactive(file):     6936 kB
+[   82.300210] boot-evidence[366]: Unevictable:           0 kB
+[   82.301156] boot-evidence[366]: Mlocked:               0 kB
+[   82.302173] boot-evidence[366]: SwapTotal:             0 kB
+[   82.303114] boot-evidence[366]: SwapFree:              0 kB
+[   82.303997] boot-evidence[366]: Zswap:                 0 kB
+[   82.304987] boot-evidence[366]: Zswapped:              0 kB
+[   82.305902] boot-evidence[366]: Dirty:               300 kB
+[   82.307043] boot-evidence[366]: Writeback:             0 kB
+[   82.307922] boot-evidence[366]: AnonPages:          8144 kB
+[   82.308773] boot-evidence[366]: Mapped:            13760 kB
+[   82.309709] boot-evidence[366]: Shmem:               276 kB
+[   82.310568] boot-evidence[366]: KReclaimable:       5244 kB
+[   82.311552] boot-evidence[366]: Slab:              18160 kB
+[   82.312341] boot-evidence[366]: SReclaimable:       5244 kB
+[   82.313112] boot-evidence[366]: SUnreclaim:        12916 kB
+[   82.314079] boot-evidence[366]: KernelStack:        1264 kB
+[   82.314893] boot-evidence[366]: PageTables:          584 kB
+[   82.315784] boot-evidence[366]: SecPageTables:         0 kB
+[   82.316566] boot-evidence[366]: NFS_Unstable:          0 kB
+[   82.317433] boot-evidence[366]: Bounce:                0 kB
+[   82.318246] boot-evidence[366]: WritebackTmp:          0 kB
+[   82.319004] boot-evidence[366]: CommitLimit:      495712 kB
+[   82.319864] boot-evidence[366]: Committed_AS:      21312 kB
+[   82.320670] boot-evidence[366]: VmallocTotal:   135288315904 kB
+[   82.321714] boot-evidence[366]: VmallocUsed:        6268 kB
+[   82.322524] boot-evidence[366]: VmallocChunk:          0 kB
+[   82.323270] boot-evidence[366]: Percpu:              440 kB
+[   82.323990] boot-evidence[366]: HardwareCorrupted:     0 kB
+[   82.324725] boot-evidence[366]: AnonHugePages:         0 kB
+[   82.325678] boot-evidence[366]: ShmemHugePages:        0 kB
+[   82.326583] boot-evidence[366]: ShmemPmdMapped:        0 kB
+[   82.327399] boot-evidence[366]: FileHugePages:         0 kB
+[   82.328164] boot-evidence[366]: FilePmdMapped:         0 kB
+[   82.328918] boot-evidence[366]: CmaTotal:          65536 kB
+[   82.329822] boot-evidence[366]: CmaFree:           65152 kB
+[   82.330615] boot-evidence[366]: HugePages_Total:       0
+[   82.331376] boot-evidence[366]: HugePages_Free:        0
+[   82.332110] boot-evidence[366]: HugePages_Rsvd:        0
+[   82.332839] boot-evidence[366]: HugePages_Surp:        0
+[   82.333588] boot-evidence[366]: Hugepagesize:       2048 kB
+[   82.334655] boot-evidence[366]: Hugetlb:               0 kB
+[   82.337819] boot-evidence[367]: cpu  1135 0 1922 13217 1 0 4 0 0 0
+[   82.338651] boot-evidence[367]: cpu0 584 0 1068 6472 0 0 3 0 0 0
+[   82.339555] boot-evidence[367]: cpu1 550 0 854 6744 0 0 1 0 0 0
+[   82.340414] boot-evidence[367]: intr 14537 0 267 3230 0 0 0 0 0 0 0 0 9817 0 0 0 0 0 0 0 808 415 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[   82.341534] boot-evidence[367]: ctxt 18907
+[   82.342333] boot-evidence[367]: btime 1794427795
+[   82.343101] boot-evidence[367]: processes 368
+[   82.343772] boot-evidence[367]: procs_running 2
+[   82.344429] boot-evidence[367]: procs_blocked 0
+[   82.345220] boot-evidence[367]: softirq 15985 0 3024 1 0 0 0 1 2974 0 9985
+[   82.346356] boot-evidence[325]: SAMPLE_END=2
+[   87.339649] boot-evidence[325]: SAMPLE_BEGIN=3
+[   87.344290] boot-evidence[325]: SAMPLE_UPTIME_SECONDS=87.32
+[   87.352225] boot-evidence[370]: MemTotal:         991428 kB
+[   87.353464] boot-evidence[370]: MemFree:          894820 kB
+[   87.354702] boot-evidence[370]: MemAvailable:     883644 kB
+[   87.355959] boot-evidence[370]: Buffers:            3888 kB
+[   87.357521] boot-evidence[370]: Cached:            36348 kB
+[   87.358806] boot-evidence[370]: SwapCached:            0 kB
+[   87.360210] boot-evidence[370]: Active:            41428 kB
+[   87.361462] boot-evidence[370]: Inactive:           6944 kB
+[   87.362922] boot-evidence[370]: Active(anon):       8392 kB
+[   87.364490] boot-evidence[370]: Inactive(anon):        0 kB
+[   87.367446] boot-evidence[370]: Active(file):      33036 kB
+[   87.369417] boot-evidence[370]: Inactive(file):     6944 kB
+[   87.371855] boot-evidence[370]: Unevictable:           0 kB
+[   87.373688] boot-evidence[370]: Mlocked:               0 kB
+[   87.377044] boot-evidence[370]: SwapTotal:             0 kB
+[   87.380168] boot-evidence[370]: SwapFree:              0 kB
+[   87.381378] boot-evidence[370]: Zswap:                 0 kB
+[   87.382300] boot-evidence[370]: Zswapped:              0 kB
+[   87.383109] boot-evidence[370]: Dirty:               364 kB
+[   87.384021] boot-evidence[370]: Writeback:             0 kB
+[   87.385064] boot-evidence[370]: AnonPages:          8140 kB
+[   87.386013] boot-evidence[370]: Mapped:            13780 kB
+[   87.387037] boot-evidence[370]: Shmem:               276 kB
+[   87.387850] boot-evidence[370]: KReclaimable:       5244 kB
+[   87.388638] boot-evidence[370]: Slab:              18160 kB
+[   87.389821] boot-evidence[370]: SReclaimable:       5244 kB
+[   87.390755] boot-evidence[370]: SUnreclaim:        12916 kB
+[   87.391608] boot-evidence[370]: KernelStack:        1264 kB
+[   87.392621] boot-evidence[370]: PageTables:          588 kB
+[   87.395077] boot-evidence[370]: SecPageTables:         0 kB
+[   87.397368] boot-evidence[370]: NFS_Unstable:          0 kB
+[   87.399863] boot-evidence[370]: Bounce:                0 kB
+[   87.402103] boot-evidence[370]: WritebackTmp:          0 kB
+[   87.403822] boot-evidence[370]: CommitLimit:      495712 kB
+[   87.404811] boot-evidence[370]: Committed_AS:      21312 kB
+[   87.405897] boot-evidence[370]: VmallocTotal:   135288315904 kB
+[   87.406838] boot-evidence[370]: VmallocUsed:        6268 kB
+[   87.407725] boot-evidence[370]: VmallocChunk:          0 kB
+[   87.408591] boot-evidence[370]: Percpu:              440 kB
+[   87.409517] boot-evidence[370]: HardwareCorrupted:     0 kB
+[   87.410333] boot-evidence[370]: AnonHugePages:         0 kB
+[   87.411353] boot-evidence[370]: ShmemHugePages:        0 kB
+[   87.414278] boot-evidence[370]: ShmemPmdMapped:        0 kB
+[   87.415154] boot-evidence[370]: FileHugePages:         0 kB
+[   87.415969] boot-evidence[370]: FilePmdMapped:         0 kB
+[   87.416912] boot-evidence[370]: CmaTotal:          65536 kB
+[   87.417860] boot-evidence[370]: CmaFree:           65152 kB
+[   87.418779] boot-evidence[370]: HugePages_Total:       0
+[   87.419586] boot-evidence[370]: HugePages_Free:        0
+[   87.420573] boot-evidence[370]: HugePages_Rsvd:        0
+[   87.421663] boot-evidence[370]: HugePages_Surp:        0
+[   87.422614] boot-evidence[370]: Hugepagesize:       2048 kB
+[   87.423381] boot-evidence[370]: Hugetlb:               0 kB
+[   87.426078] boot-evidence[371]: cpu  1138 0 1934 14211 1 0 4 0 0 0
+[   87.427264] boot-evidence[371]: cpu0 584 0 1073 6972 0 0 3 0 0 0
+[   87.428325] boot-evidence[371]: cpu1 554 0 860 7239 0 0 1 0 0 0
+[   87.429378] boot-evidence[371]: intr 14683 0 268 3244 0 0 0 0 0 0 0 0 9944 0 0 0 0 0 0 0 812 415 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[   87.434341] boot-evidence[371]: ctxt 19027
+[   87.435375] boot-evidence[371]: btime 1794427795
+[   87.436232] boot-evidence[371]: processes 372
+[   87.437303] boot-evidence[371]: procs_running 2
+[   87.438218] boot-evidence[371]: procs_blocked 0
+[   87.438965] boot-evidence[371]: softirq 16158 0 3073 1 0 0 0 1 3060 0 10023
+[   87.440600] boot-evidence[325]: SAMPLE_END=3
+[   88.391637] boot-evidence[325]: PSS_KIB=21687
+[   88.393362] boot-evidence[325]: PSS_MAPPED_PROCESSES=8
+[   88.394384] boot-evidence[325]: PSS_SKIPPED_PROCESSES=69
+[   88.395735] boot-evidence[325]: ZUNOOS_SERVICES
+[   88.464728] boot-evidence[325]: ZUNOOS_BOOT_EVIDENCE_END

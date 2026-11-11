@@ -1,0 +1,11 @@
+Protocol revision after rejected initial attempt
+
+The first attempt mixed per-process PSS scraping between RAM snapshots. Its
+last amd64 run had a 6.4 MiB RAM estimate range and failed the pre-existing
+5 MiB stability gate. It was not accepted or included in headline statistics.
+All initial logs remain in ../m2-attempt1/.
+
+The corrected probe collects three RAM and CPU-counter snapshots after the
+60-second settle, then performs one PSS scrape. A full new warmup plus three
+measured boots per architecture is required. The 5 MiB stability gate remains.
+No OS packages, kernel parameters, or services were removed for this change.
