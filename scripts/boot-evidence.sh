@@ -21,6 +21,11 @@ sample=1
 while [ "$sample" -le 3 ]; do
     printf 'SAMPLE_BEGIN=%s\nSAMPLE_UPTIME_SECONDS=%s\n' "$sample" "$(cut -d ' ' -f 1 /proc/uptime)"
     cat /proc/meminfo
+    cat /proc/stat
+    printf 'SAMPLE_END=%s\n' "$sample"
+    sample=$((sample + 1))
+    [ "$sample" -gt 3 ] || sleep 5
+done
     pss=0; mapped=0; skipped=0
     for file in /proc/[0-9]*/smaps_rollup; do
         if value=$(awk '$1 == "Pss:" {print $2}' "$file" 2>/dev/null) && [ -n "$value" ]; then
@@ -30,11 +35,6 @@ while [ "$sample" -le 3 ]; do
         fi
     done
     printf 'PSS_KIB=%s\nPSS_MAPPED_PROCESSES=%s\nPSS_SKIPPED_PROCESSES=%s\n' "$pss" "$mapped" "$skipped"
-    cat /proc/stat
-    printf 'SAMPLE_END=%s\n' "$sample"
-    sample=$((sample + 1))
-    [ "$sample" -gt 3 ] || sleep 5
-done
 printf 'ZUNOOS_SERVICES\n'
 systemctl --failed --no-legend --no-pager
 printf 'ZUNOOS_BOOT_EVIDENCE_END\n'

@@ -25,6 +25,7 @@ def parse_log(log, arch):
     tail = text.split('ZUNOOS_SERVICES\n', 1)[1].split('ZUNOOS_BOOT_EVIDENCE_END', 1)[0]
     if tail.strip():
         raise ValueError('failed systemd units: ' + tail)
+    if text.index('PSS_KIB=') < text.index('SAMPLE_END=3'): raise ValueError('PSS scan must follow the RAM window')
     ready = scalar(text, 'READY_UPTIME_SECONDS')
     target = scalar(text, 'ActiveEnterTimestampMonotonic') / 1e6
     finish = scalar(text, 'FinishTimestampMonotonic') / 1e6
@@ -50,10 +51,7 @@ def parse_log(log, arch):
             total_mib=mem['MemTotal']/1024, available_mib=mem['MemAvailable']/1024,
             cache_proxy_mib=(mem['Cached']+mem['SReclaimable']-mem['Shmem'])/1024,
             selected_kernel_mib=(mem['SUnreclaim']+mem['KernelStack']+mem['PageTables'])/1024,
-            slab_mib=mem['Slab']/1024, pss_mib=scalar(block,'PSS_KIB')/1024,
-            mapped_processes=int(scalar(block,'PSS_MAPPED_PROCESSES')),
-            skipped_processes=int(scalar(block,'PSS_SKIPPED_PROCESSES')),
-            cpu_ticks=cpu))
+            slab_mib=mem['Slab']/1024, cpu_ticks=cpu))
     for a,b in zip(samples, samples[1:]):
         if b['uptime_seconds']-a['uptime_seconds'] < 4.9: raise ValueError('sample interval too short')
     used = [s['used_estimate_mib'] for s in samples]
@@ -64,7 +62,9 @@ def parse_log(log, arch):
     return dict(arch=arch, console_target_seconds=target, startup_finish_seconds=finish,
         userspace_start_seconds=userspace, ready_guest_seconds=ready,
         idle_memory_mib=statistics.median(used),
-        process_pss_mib=statistics.median(s['pss_mib'] for s in samples),
+        process_pss_mib=scalar(text,'PSS_KIB')/1024,
+        mapped_processes=int(scalar(text,'PSS_MAPPED_PROCESSES')),
+        skipped_processes=int(scalar(text,'PSS_SKIPPED_PROCESSES')),
         guest_idle_percent=100*idle/total, samples=samples)
 
 def run_one(binary, evidence, arch, label):
@@ -90,6 +90,15 @@ def run_one(binary, evidence, arch, label):
 def summarize(evidence):
     rows=[json.loads(p.read_text()) for p in sorted(evidence.glob('*.json')) if re.match(r'(arm64|amd64)-run[123]\.json$',p.name)]
     if len(rows)!=6: raise ValueError(f'need six measured runs, got {len(rows)}')
+    for row in rows:
+        stem=evidence/f"{row['arch']}-{row['label']}"
+        raw=stem.with_suffix('.serial.log').read_bytes()
+        if hashlib.sha256(raw).hexdigest()!=row['log_sha256']: raise ValueError('serial evidence hash mismatch')
+        checked=parse_log(raw.decode(),row['arch'])
+        if any(row[key]!=value for key,value in checked.items()): raise ValueError('record does not match serial evidence')
+        result=stem.with_suffix('.result.log').read_text()
+        host=re.search(r'ready_host_seconds=([\d.]+) measurement_wall_seconds=([\d.]+)',result)
+        if not host or row['ready_host_seconds']!=float(host[1]) or row['measurement_wall_seconds']!=float(host[2]): raise ValueError('host timing record mismatch')
     summary={}
     for arch in ['amd64','arm64']:
         subset=[r for r in rows if r['arch']==arch]
@@ -102,8 +111,8 @@ def summarize(evidence):
     return summary
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('action',choices=['run','summarize']);args=parser.parse_args()
-    evidence=REPO/'evidence'/'m2';evidence.mkdir(exist_ok=True)
+    parser=argparse.ArgumentParser();parser.add_argument('action',choices=['run','summarize']);parser.add_argument('--output',type=Path);args=parser.parse_args()
+    evidence=args.output.resolve() if args.output else REPO/'evidence'/'m2';evidence.mkdir(parents=True,exist_ok=True)
     if args.action=='run':
         binary=REPO/'target'/'release'/'zuno'
         for label in ['warmup','run1','run2','run3']:

@@ -5,7 +5,7 @@ x86-64 and ARM64 native targets, optional Windows compatibility, and a future
 mobile device profile.
 
 M0 and M1 now pass for the QEMU console prototype. This is **not a desktop OS release**.
-See `docs/milestones.md`, `docs/M0-M1-report.md` and `evidence/` for results.
+See `docs/milestones.md` and `evidence/` for results. Historical M0–M1 records use the former working name NovaOS; current OS metadata and tooling use ZunoOS.
 
 ## Host tools
 
@@ -63,3 +63,17 @@ and other upstream components retain their original languages and licences.
 Licensing for first-party code is undecided; no third-party licence is replaced.
 No release dates or general Windows/Mac compatibility guarantees are assigned.
 
+
+## M2 measurement procedure
+
+Build the release `zuno` tool, then run `python3 scripts/measure.py run --output
+evidence/m2-repeat` with the two fixture directories `build/m2-arm64` and
+`build/m2-amd64` available. Use a fresh evidence directory. The suite performs
+one excluded warm-up and three measured boots per architecture, alternating
+architectures sequentially. Each boot waits 60 seconds after readiness and
+collects three memory samples. Raw disks and compiler output are excluded from
+the source archive.
+
+`scripts/update-probe.sh` supports an offline, verified probe-only update inside
+the disposable Linux builder. Its allowed paths are deliberately restricted to
+the two M2 build directories. All exported images must pass `zuno verify`.

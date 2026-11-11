@@ -7,8 +7,8 @@ class MeasurementTests(unittest.TestCase):
         for i in range(1,4):
             body+=f'SAMPLE_BEGIN={i}\nSAMPLE_UPTIME_SECONDS={67+i*5}\n'
             for key,value in dict(MemTotal=1000000,MemAvailable=900000,Cached=20000,SReclaimable=1000,Shmem=500,SUnreclaim=4000,KernelStack=100,PageTables=200,Slab=5000).items(): body+=f'{key}: {value} kB\n'
-            body+=f'PSS_KIB=10000\nPSS_MAPPED_PROCESSES=15\nPSS_SKIPPED_PROCESSES=100\ncpu  1 0 1 {i*100} 0 0 0 0 0 0\nSAMPLE_END={i}\n'
-        body+='ZUNOOS_SERVICES\nZUNOOS_BOOT_EVIDENCE_END\n'
+            body+=f'cpu  1 0 1 {i*100} 0 0 0 0 0 0\nSAMPLE_END={i}\n'
+        body+='PSS_KIB=10000\nPSS_MAPPED_PROCESSES=15\nPSS_SKIPPED_PROCESSES=100\nZUNOOS_SERVICES\nZUNOOS_BOOT_EVIDENCE_END\n'
         return '\n'.join('[ 12.0] boot-evidence[123]: '+line for line in body.splitlines())
     def test_valid_units_and_conversion(self):
         result=parse_log(self.fixture(),'arm64')
@@ -17,6 +17,10 @@ class MeasurementTests(unittest.TestCase):
         self.assertEqual(result['guest_idle_percent'],100)
     def test_reject_identity(self):
         with self.assertRaises(ValueError): parse_log(self.fixture(),'amd64')
+    def test_reject_split_key_value(self):
+        with self.assertRaises(ValueError): parse_log(self.fixture().replace('READY_UPTIME_SECONDS=12','READY_UPTIME_SECONDS=\n[ 12.0] boot-evidence[124]: 12'),'arm64')
+    def test_reject_pss_inside_ram_window(self):
+        with self.assertRaises(ValueError): parse_log(self.fixture().replace('SAMPLE_END=1','PSS_KIB=10000\n[ 12.0] boot-evidence[124]: SAMPLE_END=1'),'arm64')
     def test_reject_early_sample(self):
         with self.assertRaises(ValueError): parse_log(self.fixture().replace('SAMPLE_UPTIME_SECONDS=72','SAMPLE_UPTIME_SECONDS=20'),'arm64')
     def test_reject_failed_unit(self):
