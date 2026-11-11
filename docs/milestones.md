@@ -19,5 +19,3 @@ unverified until actually run on identified hardware.
 Acceptance is limited to the documented console prototype. M2 is next; the
 boot-time memory snapshots are not steady-state desktop benchmarks. See
 `M0-M1-report.md` for reproducibility limits and resolved failures.
-
-
