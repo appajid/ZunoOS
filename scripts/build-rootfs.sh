@@ -24,11 +24,15 @@ trap 'exit 143' TERM
 mmdebstrap --mode=root --variant=minbase --architectures="$arch" \
   --components="$ZUNO_COMPONENTS" \
   --aptopt='Acquire::Check-Valid-Until "false"' \
-  --include="systemd-sysv,dbus,linux-image-$arch,initramfs-tools,kmod,ca-certificates" \
+  --include="systemd-sysv,dbus,linux-image-$arch,initramfs-tools,kmod,ca-certificates,e2fsprogs" \
   "$ZUNO_SUITE" "$root" "https://snapshot.debian.org/archive/debian/$ZUNO_SNAPSHOT/"
 printf 'zunoos\n' > "$root/etc/hostname"
 printf '127.0.0.1 localhost\n127.0.1.1 zunoos\n' > "$root/etc/hosts"
 printf 'NAME=ZunoOS\nID=zunoos\nID_LIKE=debian\nVERSION_ID=0.1.0\nPRETTY_NAME="ZunoOS console prototype"\n' > "$root/etc/os-release"
+mkdir -p "$root/usr/share/zunoos/branding"
+cp "$repo"/assets/branding/original/*.svg "$root/usr/share/zunoos/branding/"
+printf 'ZunoOS console prototype \\n \\l\n' > "$root/etc/issue"
+cp "$root/etc/issue" "$root/etc/issue.net"
 printf '/dev/vda / ext4 defaults 0 1\n' > "$root/etc/fstab"
 cp "$repo/config/build.env" "$root/etc/zunoos-build.env"
 mkdir -p "$root/usr/lib/zunoos" "$root/etc/systemd/system/timers.target.wants"
@@ -44,6 +48,11 @@ ln -s /dev/null "$root/etc/systemd/system/systemd-firstboot.service"
 chroot "$root" passwd -l root
 truncate -s 0 "$root/etc/machine-id"
 rm -f "$root/var/lib/dbus/machine-id"
+# Regenerate after fstab exists: the initial kernel-install hook runs before
+# image configuration and can omit the root filesystem checker.
+mkdir -p "$root/etc/initramfs-tools/conf.d"
+cp "$repo/config/initramfs-root.conf" "$root/etc/initramfs-tools/conf.d/zuno-root"
+chroot "$root" update-initramfs -u -k all
 chroot "$root" dpkg-query -W '-f=${binary:Package}\t${Version}\t${Architecture}\n' > "$out/packages.tsv"
 cp "$repo/config/build.env" "$out/build.env"
 set -- "$root"/boot/vmlinuz-*
@@ -52,6 +61,10 @@ cp "$1" "$out/vmlinuz"
 set -- "$root"/boot/initrd.img-*
 [ "$#" = 1 ] && [ -f "$1" ] || { echo 'expected one initramfs' >&2; exit 1; }
 cp "$1" "$out/initrd.img"
+chroot "$root" lsinitramfs "/boot/$(basename "$1")" > "$out/initramfs-files.txt"
+grep -Eq '(^|/)logsave$' "$out/initramfs-files.txt" || { echo 'initramfs lacks logsave' >&2; exit 1; }
+grep -Eq '(^|/)fsck$' "$out/initramfs-files.txt" || { echo 'initramfs lacks fsck' >&2; exit 1; }
+grep -Eq '(^|/)(fsck.ext4|e2fsck)$' "$out/initramfs-files.txt" || { echo 'initramfs lacks ext4 checker' >&2; exit 1; }
 find "$root" -xdev -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
 truncate -s "${ZUNO_IMAGE_MIB}M" "$out/rootfs.ext4"
 mkfs.ext4 -q -F -L zunoos-root -d "$root" "$out/rootfs.ext4"

@@ -23,10 +23,11 @@ Only this ZunoOS repository is shared. There are no inbound port forwards.
 7. Run each rootfs build in the foreground with a fresh output directory. For
    unattended jobs, use `setsid` with stdin redirected from `/dev/null`; shell
    background jobs can stop when package tools try to read the controlling TTY.
-8. Copy completed output directories to `/mnt/zuno/build/` with
-   `cp -r --sparse=always --no-preserve=ownership`. Guest root ownership cannot
-   be preserved on the macOS share; filesystem ownership inside the image is
-   unaffected. Verify checksums on the host with `zuno verify`.
+8. Export completed artifacts and verify them on the host with `zuno verify`.
+   Bulk writes through the macOS 9P share stalled during M2. Use the verified
+   localhost HTTP procedure below for raw images; keep the share for source and
+   small evidence files. Guest ownership need not be preserved on host files;
+   ownership inside the ext4 image is unchanged.
 9. Shut down the builder with `poweroff` after exports complete. The original
    pinned base image stays unchanged; the writable overlay is scratch state.
 
@@ -47,3 +48,26 @@ disables networking and boots in snapshot mode. It refuses to overwrite evidence
 checks the serial report and terminates the test VM after a result or timeout.
 The time to evidence is diagnostic and is not a desktop boot benchmark.
 
+
+## Verified localhost export fallback
+
+In QEMU's monitor (Ctrl-A then C), add the forwarding rule:
+
+```text
+hostfwd_add net0 tcp:127.0.0.1:18080-:8080
+```
+
+Return to the guest console with Ctrl-A then C. If a shared-folder write has
+blocked the guest, restart only the disposable builder first. Serve a directory
+containing just the intended artifact directories, for example:
+
+```sh
+python3 -m http.server 8080 --bind 0.0.0.0 --directory /var/tmp/zuno-m2-export
+```
+
+The host forwarding endpoint is restricted to 127.0.0.1. Fetch artifacts to new
+partial filenames using `curl -f --max-time 120`; fetch the matching SHA256SUMS,
+then verify every payload with `zuno verify` before using the image. Replace
+existing fixtures only after a complete transfer. Stop the HTTP server and shut
+down the builder before performance measurement. M2 used this procedure and
+verified both exported filesystems and payload manifests.

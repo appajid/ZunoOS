@@ -1,0 +1,26 @@
+{
+  "source_package": "ZunoOS_Vector_Logo_Package_v2.zip",
+  "source_sha256": "4ff45ec1860a1aa83b661c45a4608d12a0e1b321dbc3a72306058ae86849e5be",
+  "files": {
+    "ZunoOS_Logo_Dark.svg": {
+      "sha256": "5a7bec18827b16be2f2bd92ce537783b0ec5af2e5df107583154050ab3952db1",
+      "bytes": 1578,
+      "viewBox": "0 0 1200 900"
+    },
+    "ZunoOS_Logo_Transparent.svg": {
+      "sha256": "a8180d1098d3c23f33c44a35cecbaf242632c2057927708143ba7e1e1f159204",
+      "bytes": 1530,
+      "viewBox": "0 0 1200 900"
+    },
+    "ZunoOS_Logo_White.svg": {
+      "sha256": "2f3b66175a6c764df945176391241cec234957df59014b46b2373eb3567f6a67",
+      "bytes": 1576,
+      "viewBox": "0 0 1200 900"
+    },
+    "ZunoOS_Symbol_Transparent.svg": {
+      "sha256": "de5cfed090599d7dca75df6eeda4e7cd8b4cefc0078bf85a466aea814bcf2cf7",
+      "bytes": 1302,
+      "viewBox": "200 150 750 570"
+    }
+  }
+}

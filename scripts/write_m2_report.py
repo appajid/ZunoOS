@@ -28,9 +28,17 @@ for a,label in [('amd64','x86-64'),('arm64','ARM64')]:
 text+='''
 There are six measured boots and eighteen settled memory samples in the headline results. With three boots per architecture, the range is descriptive; it does not establish tail latency or a confidence interval. No service failures were present at the final checkpoint of any accepted run.
 
+## RAM budget accounting
+
+The primary Linux RAM estimate uses kernel-reported usable RAM. Guest-reserved or excluded memory is outside MemTotal. The configured-budget view below keeps that difference visible. Configured minus available includes reservations; it is not a claim that every unavailable page is actively allocated.
+
+| Architecture | Kernel reported total MiB | Configured minus kernel total MiB | Configured minus available MiB |
+|---|---:|---:|---:|
+__BUDGET_ROWS__
+
 ## What was measured
 
-- **RAM used estimate:** `(MemTotal - MemAvailable) / 1024` in MiB. This is an estimate of memory unavailable for new work, rather than total RAM minus free pages. Raw `/proc/meminfo` is retained.
+- **RAM used estimate:** `(MemTotal - MemAvailable) / 1024` in MiB. This estimates unavailable memory within kernel-reported usable RAM. Reserved memory excluded from MemTotal is shown separately above. Raw `/proc/meminfo` is retained.
 - **Readable process PSS:** one scan after the RAM window, summing `Pss` from successfully read `/proc/PID/smaps_rollup` files. PSS apportions shared pages, avoiding RSS double counting. It is a separate post-window diagnostic, not an amount to add to the RAM estimate. Skipped kernel or transient process entries are counted; a complete per-process census is not claimed.
 - **Cache proxy:** `Cached + SReclaimable - Shmem`, saved per sample. This is a diagnostic approximation of file cache and reclaimable slab, not a disjoint accounting category.
 - **Selected kernel counters:** `SUnreclaim + KernelStack + PageTables`, saved per sample, plus slab separately. These counters do not account for every kernel allocation and must not be treated as total kernel RAM.
@@ -48,7 +56,7 @@ Boots used direct kernel/initramfs loading, with no firmware or bootloader. Ever
 
 The builder VM was shut down before the controlled suite. Runs alternated ARM64 and x86-64, sequentially. Host load averages were recorded before and after each run; unrelated host workload was not controlled. Different emulated CPU models and translation paths prevent an Intel-versus-ARM hardware performance conclusion.
 
-Each image uses the same fixed Debian archive snapshot and contains 105 packages. Each raw ext4 file has a 1536 MiB logical allocation. Neither that allocation nor host sparse-file size establishes a minimum installation size. Kernel, initramfs, configuration, package inventory and image hashes are included with the evidence.
+Each image uses the same fixed Debian archive snapshot; package inventories record every installed version. Each raw ext4 file has a 1536 MiB logical allocation. Neither that allocation nor host sparse-file size establishes a minimum installation size. Kernel, initramfs, configuration, package inventory and image hashes are included with the evidence.
 
 ## Issues found and resolved
 
@@ -60,6 +68,8 @@ Each image uses the same fixed Debian archive snapshot and contains 105 packages
 The accepted console results do not justify speculative kernel or service removal. Further tuning should use workload profiles and preserve recovery, security and device support. Desktop memory budgets remain to be tested after graphics is added in M3.
 
 5. **Mixed-phase sampling exceeded the RAM stability limit.** The initial full attempt failed its preset 5 MiB stability gate on the last x86-64 boot: estimated RAM rose by 6.4 MiB after the first PSS scrape. RAM and PSS phases are now separated. All three RAM snapshots precede one PSS scrape, and the entire cohort was rerun on both architectures. The initial attempt remains in `evidence/m2-attempt1/` and contributes no headline results.
+
+6. **Boot-time filesystem checking was missing.** A final log audit found a skipped-fsck warning. The image now includes e2fsprogs, regenerates its initramfs after fstab configuration and checks that both the dispatcher and ext4 checker are present. Both architectures were rebuilt and the entire benchmark cohort rerun. The parser rejects the missing-fsck warning. Pre-fix measurements remain in `evidence/m2-before-fsck/` and are excluded from headline results.
 
 ## Individual measured boots
 
@@ -79,6 +89,13 @@ To repeat in a fresh output directory, build the two images as documented in `do
 
 References for metric semantics: [Linux 6.12 proc documentation](https://www.kernel.org/doc/html/v6.12/filesystems/proc.html) and [Debian systemd-analyze documentation](https://manpages.debian.org/trixie/systemd/systemd-analyze.1.en.html).
 '''
+budget=[]
+for arch,label in [('amd64','x86-64'),('arm64','ARM64')]:
+    cohort=[r for r in rows if r['arch']==arch]
+    total=statistics.median(statistics.median(s['total_mib'] for s in r['samples']) for r in cohort)
+    used=statistics.median(statistics.median(1024-s['available_mib'] for s in r['samples']) for r in cohort)
+    budget.append(f'| {label} | {total:.2f} | {1024-total:.2f} | {used:.2f} |')
+text=text.replace('__BUDGET_ROWS__','\n'.join(budget))
 (REPO/'docs/M2-report.md').write_text(text)
 (REPO.parent/'ZunoOS_M2_Verified_Results.md').write_text(text)
 print(text)

@@ -21,6 +21,8 @@ class MeasurementTests(unittest.TestCase):
         with self.assertRaises(ValueError): parse_log(self.fixture().replace('READY_UPTIME_SECONDS=12','READY_UPTIME_SECONDS=\n[ 12.0] boot-evidence[124]: 12'),'arm64')
     def test_reject_pss_inside_ram_window(self):
         with self.assertRaises(ValueError): parse_log(self.fixture().replace('SAMPLE_END=1','PSS_KIB=10000\n[ 12.0] boot-evidence[124]: SAMPLE_END=1'),'arm64')
+    def test_reject_missing_fsck(self):
+        with self.assertRaises(ValueError): parse_log(self.fixture()+'\nWarning: fsck not present, so skipping root file system','arm64')
     def test_reject_early_sample(self):
         with self.assertRaises(ValueError): parse_log(self.fixture().replace('SAMPLE_UPTIME_SECONDS=72','SAMPLE_UPTIME_SECONDS=20'),'arm64')
     def test_reject_failed_unit(self):

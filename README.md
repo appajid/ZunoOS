@@ -4,7 +4,7 @@ Desktop-first platform on minimal Debian, with C++ and Rust first-party code,
 x86-64 and ARM64 native targets, optional Windows compatibility, and a future
 mobile device profile.
 
-M0 and M1 now pass for the QEMU console prototype. This is **not a desktop OS release**.
+M0, M1 and M2 now pass for the QEMU console prototype. This is **not a desktop OS release**.
 See `docs/milestones.md` and `evidence/` for results. Historical M0–M1 records use the former working name NovaOS; current OS metadata and tooling use ZunoOS.
 
 ## Host tools
@@ -77,3 +77,8 @@ the source archive.
 `scripts/update-probe.sh` supports an offline, verified probe-only update inside
 the disposable Linux builder. Its allowed paths are deliberately restricted to
 the two M2 build directories. All exported images must pass `zuno verify`.
+
+Verified M2 results are in `docs/M2-report.md`; raw and derived evidence is in
+`evidence/m2`. The rejected initial attempt remains under `evidence/m2-attempt1`.
+The optional Word generator `scripts/write_m2_docx.py` requires python-docx; the
+measurement and Markdown-analysis tools use only the Python standard library.

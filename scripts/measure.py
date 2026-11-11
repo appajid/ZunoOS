@@ -20,6 +20,7 @@ def parse_log(log, arch):
     machine = {'arm64':'aarch64', 'amd64':'x86_64'}[arch]
     if f'ZUNOOS_BOOT_OK arch={machine}' not in text or '\nID=zunoos\n' not in text:
         raise ValueError('identity mismatch')
+    if 'fsck not present' in log: raise ValueError('boot-time filesystem checker missing')
     if text.count('ZUNOOS_BOOT_EVIDENCE_END') != 1 or 'Kernel panic' in log:
         raise ValueError('incomplete or panicked run')
     tail = text.split('ZUNOOS_SERVICES\n', 1)[1].split('ZUNOOS_BOOT_EVIDENCE_END', 1)[0]
