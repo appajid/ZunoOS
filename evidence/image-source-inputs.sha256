@@ -1,0 +1,4 @@
+567748658030f7dd6dce3b89f694c98193901e5f85dfe159d093132bae4a316c  config/build.env
+f5b32d9f5b25092be0cbc59eb52159b81ed9e30627bee926bc5057a7b5ab619b  config/novaos-boot-evidence.service
+75d9455531acd1fedc87733e4decb16c447bd50f22aad0475692c01c59d08c76  scripts/build-rootfs.sh
+93a18767a9fa72a48a77e5b15082d9e179e97505fd696719159c780791e340be  scripts/boot-evidence.sh

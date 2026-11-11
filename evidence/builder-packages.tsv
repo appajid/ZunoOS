@@ -1,0 +1,6 @@
+arch-test	0.22-1
+ca-certificates	20250419+deb13u1
+e2fsprogs	1.47.2-3+b12
+mmdebstrap	1.5.7-1+deb13u1
+qemu-user	1:10.0.13+ds-0+deb13u1
+qemu-user-binfmt	1:10.0.13+ds-0+deb13u1

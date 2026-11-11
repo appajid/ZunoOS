@@ -1,0 +1,25 @@
+Get:1 https://snapshot.debian.org/archive/debian/20261111T120000Z trixie InRelease [140 kB]
+Get:2 https://snapshot.debian.org/archive/debian/20261111T120000Z trixie-updates InRelease [47.3 kB]
+Get:3 https://snapshot.debian.org/archive/debian-security/20261111T120000Z trixie-security InRelease [43.4 kB]
+Get:4 https://snapshot.debian.org/archive/debian/20261111T120000Z trixie/main arm64 Packages [9614 kB]
+Get:5 https://snapshot.debian.org/archive/debian/20261111T120000Z trixie/main Translation-en [6486 kB]
+Get:6 https://snapshot.debian.org/archive/debian/20261111T120000Z trixie-updates/main arm64 Packages [1108 B]
+Get:7 https://snapshot.debian.org/archive/debian/20261111T120000Z trixie-updates/main Translation-en [1032 B]
+Get:8 https://snapshot.debian.org/archive/debian-security/20261111T120000Z trixie-security/main arm64 Packages [302 kB]
+Get:9 https://snapshot.debian.org/archive/debian-security/20261111T120000Z trixie-security/main Translation-en [182 kB]
+Fetched 16.8 MB in 10s (1733 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+mmdebstrap is already the newest version (1.5.7-1+deb13u1).
+ca-certificates is already the newest version (20250419+deb13u1).
+e2fsprogs is already the newest version (1.47.2-3+b12).
+qemu-user-static is already the newest version (1:10.0.13+ds-0+deb13u1).
+binfmt-support is already the newest version (2.2.2-7+b1).
+arch-test is already the newest version (0.22-1).
+cloud-guest-utils is already the newest version (0.33-1).
+0 upgraded, 0 newly installed, 0 to remove and 9 not upgraded.
+arm64: ok
+amd64: ok
+Builder ready. Expand /dev/vda1 with growpart and resize2fs before building images.

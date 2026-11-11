@@ -1,0 +1,8 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running `target/debug/nova boot arm64 build/arm64-run1 evidence/arm64-boot-run1.log`
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+error: failed systemd units or interleaved diagnostics; inspect serial log

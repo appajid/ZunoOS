@@ -1,0 +1,8 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running `target/debug/nova boot arm64 build/arm64-run2 evidence/arm64-clean-build2-boot.log`
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+BOOT_VERIFIED arch=arm64 elapsed_seconds=15.103 log=evidence/arm64-clean-build2-boot.log

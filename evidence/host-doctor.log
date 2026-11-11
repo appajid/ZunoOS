@@ -1,0 +1,13 @@
+   Compiling nova v0.1.0 (/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/novaos)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.79s
+     Running `target/debug/nova doctor`
+host=macos-aarch64
+rustc: rustc 1.99.0 (b940084d7 2026-09-28)
+cargo: cargo 1.99.0 (5f94df478 2026-08-27)
+cmake: cmake version 4.4.3
+clang++: Apple clang version 21.0.0 (clang-2100.3.34.2)
+shasum: 6.04
+qemu-img: qemu-img version 11.1.2
+qemu-system-x86_64: QEMU emulator version 11.1.2
+qemu-system-aarch64: QEMU emulator version 11.1.2
+Host checks passed. Debian image construction still requires the documented Linux builder.
