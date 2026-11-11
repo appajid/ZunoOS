@@ -1,0 +1,10 @@
+/target/
+/build/
+/cache/
+/evidence/local/
+*.qcow2
+*.raw
+*.img
+*.iso
+__pycache__/
+
