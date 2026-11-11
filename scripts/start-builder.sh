@@ -22,5 +22,5 @@ fi
 exec qemu-system-aarch64 -machine "virt,accel=$accel" -cpu "$cpu" -smp 2 -m 2048 \
   -bios "$firmware" -drive "file=$overlay,format=qcow2,if=virtio" \
   -netdev user,id=net0 -device virtio-net-pci,netdev=net0 \
-  -virtfs "local,path=$repo,mount_tag=nova,security_model=none,id=nova" -nographic
+  -virtfs "local,path=$repo,mount_tag=zuno,security_model=none,id=zuno" -nographic
 

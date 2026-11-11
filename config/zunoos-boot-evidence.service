@@ -1,0 +1,10 @@
+[Unit]
+Description=ZunoOS console benchmark evidence
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/lib/zunoos/boot-evidence
+StandardOutput=journal+console
+StandardError=journal+console
+TimeoutStartSec=150

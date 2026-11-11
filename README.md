@@ -1,4 +1,4 @@
-# NovaOS
+# ZunoOS
 
 Desktop-first platform on minimal Debian, with C++ and Rust first-party code,
 x86-64 and ARM64 native targets, optional Windows compatibility, and a future
@@ -39,8 +39,8 @@ excludes multi-gigabyte raw images and compiler output; local boot artifacts
 remain under the ignored `build/` directory.
 
 ```sh
-sh scripts/build-rootfs.sh arm64 /var/tmp/nova-arm64-run1
-sh scripts/build-rootfs.sh amd64 /var/tmp/nova-amd64-run1
+sh scripts/build-rootfs.sh arm64 /var/tmp/zuno-arm64-run1
+sh scripts/build-rootfs.sh amd64 /var/tmp/zuno-amd64-run1
 cargo run --locked -- verify /path/to/exported/artifacts
 ```
 

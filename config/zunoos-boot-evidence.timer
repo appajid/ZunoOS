@@ -1,0 +1,10 @@
+[Unit]
+Description=Start ZunoOS measurement after the console target
+
+[Timer]
+OnBootSec=1s
+AccuracySec=100ms
+Unit=zunoos-boot-evidence.service
+
+[Install]
+WantedBy=timers.target

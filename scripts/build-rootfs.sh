@@ -15,27 +15,29 @@ out=$2
 [ ! -e "$out" ] || { echo 'output already exists; choose a fresh directory' >&2; exit 1; }
 mkdir -p "$out"
 out=$(CDPATH= cd -- "$out" && pwd)
-root=$(mktemp -d /var/tmp/nova-root.XXXXXX)
+root=$(mktemp -d /var/tmp/zuno-root.XXXXXX)
 cleanup() { sh "$repo/scripts/cleanup-root.sh" "$root"; }
 trap cleanup EXIT
 trap 'exit 129' HUP
 trap 'exit 130' INT
 trap 'exit 143' TERM
 mmdebstrap --mode=root --variant=minbase --architectures="$arch" \
-  --components="$NOVA_COMPONENTS" \
+  --components="$ZUNO_COMPONENTS" \
   --aptopt='Acquire::Check-Valid-Until "false"' \
   --include="systemd-sysv,dbus,linux-image-$arch,initramfs-tools,kmod,ca-certificates" \
-  "$NOVA_SUITE" "$root" "https://snapshot.debian.org/archive/debian/$NOVA_SNAPSHOT/"
-printf 'novaos\n' > "$root/etc/hostname"
-printf '127.0.0.1 localhost\n127.0.1.1 novaos\n' > "$root/etc/hosts"
-printf 'NAME=NovaOS\nID=novaos\nID_LIKE=debian\nVERSION_ID=0.1.0\nPRETTY_NAME="NovaOS console prototype"\n' > "$root/etc/os-release"
+  "$ZUNO_SUITE" "$root" "https://snapshot.debian.org/archive/debian/$ZUNO_SNAPSHOT/"
+printf 'zunoos\n' > "$root/etc/hostname"
+printf '127.0.0.1 localhost\n127.0.1.1 zunoos\n' > "$root/etc/hosts"
+printf 'NAME=ZunoOS\nID=zunoos\nID_LIKE=debian\nVERSION_ID=0.1.0\nPRETTY_NAME="ZunoOS console prototype"\n' > "$root/etc/os-release"
 printf '/dev/vda / ext4 defaults 0 1\n' > "$root/etc/fstab"
-cp "$repo/config/build.env" "$root/etc/novaos-build.env"
-mkdir -p "$root/usr/lib/novaos" "$root/etc/systemd/system/multi-user.target.wants"
-cp "$repo/scripts/boot-evidence.sh" "$root/usr/lib/novaos/boot-evidence"
-chmod 755 "$root/usr/lib/novaos/boot-evidence"
-cp "$repo/config/novaos-boot-evidence.service" "$root/etc/systemd/system/"
-ln -s ../novaos-boot-evidence.service "$root/etc/systemd/system/multi-user.target.wants/novaos-boot-evidence.service"
+cp "$repo/config/build.env" "$root/etc/zunoos-build.env"
+mkdir -p "$root/usr/lib/zunoos" "$root/etc/systemd/system/timers.target.wants"
+cp "$repo/scripts/boot-evidence.sh" "$root/usr/lib/zunoos/boot-evidence"
+chmod 755 "$root/usr/lib/zunoos/boot-evidence"
+cp "$repo/config/zunoos-boot-evidence.service" "$root/etc/systemd/system/"
+cp "$repo/config/zunoos-boot-evidence.timer" "$root/etc/systemd/system/"
+ln -s ../zunoos-boot-evidence.timer "$root/etc/systemd/system/timers.target.wants/zunoos-boot-evidence.timer"
+ln -s /usr/lib/systemd/system/multi-user.target "$root/etc/systemd/system/default.target"
 ln -s /dev/null "$root/etc/systemd/system/systemd-firstboot.service"
 # The first prototype deliberately has no passwordless root login or inbound service.
 # Boot evidence is printed to the serial console. Interactive provisioning is later work.
@@ -51,8 +53,8 @@ set -- "$root"/boot/initrd.img-*
 [ "$#" = 1 ] && [ -f "$1" ] || { echo 'expected one initramfs' >&2; exit 1; }
 cp "$1" "$out/initrd.img"
 find "$root" -xdev -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
-truncate -s "${NOVA_IMAGE_MIB}M" "$out/rootfs.ext4"
-mkfs.ext4 -q -F -L novaos-root -d "$root" "$out/rootfs.ext4"
+truncate -s "${ZUNO_IMAGE_MIB}M" "$out/rootfs.ext4"
+mkfs.ext4 -q -F -L zunoos-root -d "$root" "$out/rootfs.ext4"
 (cd "$out" && sha256sum vmlinuz initrd.img rootfs.ext4 packages.tsv build.env > SHA256SUMS)
 cleanup
 trap - EXIT HUP INT TERM

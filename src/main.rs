@@ -164,15 +164,19 @@ fn boot(arch: Architecture, dir: &Path, log: &Path) -> Result<(), String> {
         .stdin(process::Stdio::null())
         .stdout(output.try_clone().map_err(|e| e.to_string())?)
         .stderr(output);
-    let mut child = command.spawn().map_err(|e| e.to_string())?;
     let start = Instant::now();
+    let mut child = command.spawn().map_err(|e| e.to_string())?;
+    let mut ready_seconds = None;
     let result = loop {
         let bytes = match fs::read(log) {
             Ok(bytes) => bytes,
             Err(e) => break Err(e.to_string()),
         };
         let text = String::from_utf8_lossy(&bytes);
-        if text.contains("NOVAOS_BOOT_EVIDENCE_END") {
+        if ready_seconds.is_none() && text.contains("ZUNOOS_READY") {
+            ready_seconds = Some(start.elapsed().as_secs_f64());
+        }
+        if text.contains("ZUNOOS_BOOT_EVIDENCE_END") {
             break validate_boot_log(arch, &text);
         }
         if text.contains("Kernel panic") {
@@ -186,14 +190,15 @@ fn boot(arch: Architecture, dir: &Path, log: &Path) -> Result<(), String> {
         if start.elapsed() > Duration::from_secs(180) {
             break Err("boot timeout after 180 seconds".into());
         }
-        thread::sleep(Duration::from_millis(200));
+        thread::sleep(Duration::from_millis(50));
     };
     let _ = child.kill();
     let _ = child.wait();
     result?;
     println!(
-        "BOOT_VERIFIED arch={} elapsed_seconds={:.3} log={}",
+        "BOOT_VERIFIED arch={} ready_host_seconds={:.3} measurement_wall_seconds={:.3} log={}",
         arch.debian(),
+        ready_seconds.ok_or("missing readiness marker")?,
         start.elapsed().as_secs_f64(),
         log.display()
     );
@@ -218,18 +223,18 @@ fn validate_boot_log(arch: Architecture, text: &str) -> Result<(), String> {
         Architecture::X86_64 => "x86_64",
         Architecture::Arm64 => "aarch64",
     };
-    if !text.contains(&format!("NOVAOS_BOOT_OK arch={machine}")) || !text.contains("ID=novaos") {
+    if !text.contains(&format!("ZUNOOS_BOOT_OK arch={machine}")) || !text.contains("ID=zunoos") {
         return Err("boot identity or architecture mismatch".into());
     }
     if text.contains("Kernel panic") || text.contains("[FAILED]") || text.contains("[ FAILED ]") {
         return Err("boot log contains a kernel or service failure".into());
     }
     let units = text
-        .split_once("NOVAOS_SERVICES")
+        .split_once("ZUNOOS_SERVICES")
         .ok_or("missing failed-unit evidence")?
         .1;
     let units = units
-        .split_once("NOVAOS_BOOT_EVIDENCE_END")
+        .split_once("ZUNOOS_BOOT_EVIDENCE_END")
         .ok_or("incomplete boot evidence")?
         .0;
     if !units.trim().is_empty() {
@@ -245,7 +250,7 @@ fn run(args: &[String]) -> Result<(), String> {
     match args.first().map(String::as_str) {
         Some("plan") if args.len() == 2 => {
             let arch = Architecture::parse(&args[1])?;
-            println!("NovaOS console prototype\ndebian_arch={}\nrust_target={}\nkernel_package={}\nqemu={}\nconsole={}\nbuild_host=Debian Linux\nrelease_status=development only", arch.debian(), arch.rust_target(), arch.kernel_package(), arch.qemu(), arch.console());
+            println!("ZunoOS console prototype\ndebian_arch={}\nrust_target={}\nkernel_package={}\nqemu={}\nconsole={}\nbuild_host=Debian Linux\nrelease_status=development only", arch.debian(), arch.rust_target(), arch.kernel_package(), arch.qemu(), arch.console());
         }
         Some("doctor") if args.len() == 1 => {
             println!("host={}-{}", env::consts::OS, env::consts::ARCH);
@@ -283,7 +288,7 @@ fn run(args: &[String]) -> Result<(), String> {
         Some("boot") if args.len() == 4 => boot(Architecture::parse(&args[1])?, Path::new(&args[2]), Path::new(&args[3]))?,
         _ => {
             return Err(
-                "usage: nova doctor | nova plan <x86-64|arm64> | nova verify <artifact-directory> | nova boot <architecture> <artifact-directory> <new-log-file>"
+                "usage: zuno doctor | zuno plan <x86-64|arm64> | zuno verify <artifact-directory> | zuno boot <architecture> <artifact-directory> <new-log-file>"
                     .into(),
             )
         }
@@ -308,7 +313,7 @@ mod tests {
     impl Fixture {
         fn new() -> Self {
             let path = env::temp_dir().join(format!(
-                "nova-tests-{}-{}",
+                "zuno-tests-{}-{}",
                 process::id(),
                 NEXT_FIXTURE.fetch_add(1, Ordering::Relaxed)
             ));
@@ -321,7 +326,7 @@ mod tests {
                 "packages.tsv",
                 "build.env",
             ] {
-                fs::write(path.join(name), b"nova fixture\n").unwrap();
+                fs::write(path.join(name), b"zuno fixture\n").unwrap();
             }
             let hashes = Command::new("shasum")
                 .args([
@@ -403,7 +408,7 @@ mod tests {
     }
     #[test]
     fn missing_images_do_not_pass() {
-        assert!(verify_artifacts(Path::new("/does-not-exist/novaos")).is_err());
+        assert!(verify_artifacts(Path::new("/does-not-exist/zunoos")).is_err());
     }
     #[test]
     fn reject_extra_cli_arguments() {
@@ -412,7 +417,7 @@ mod tests {
 
     #[test]
     fn boot_log_rejects_wrong_architecture_and_failed_units() {
-        let good = "NOVAOS_BOOT_OK arch=aarch64\nID=novaos\nMemTotal: 1000 kB\nMemAvailable: 900 kB\nNOVAOS_SERVICES\nNOVAOS_BOOT_EVIDENCE_END\n";
+        let good = "ZUNOOS_BOOT_OK arch=aarch64\nID=zunoos\nMemTotal: 1000 kB\nMemAvailable: 900 kB\nZUNOOS_SERVICES\nZUNOOS_BOOT_EVIDENCE_END\n";
         assert!(validate_boot_log(Architecture::Arm64, good).is_ok());
         let prefixed = good
             .lines()
@@ -421,24 +426,24 @@ mod tests {
             .join("\n");
         assert!(validate_boot_log(Architecture::Arm64, &prefixed).is_ok());
         let interleaved = prefixed.replace(
-            "NOVAOS_SERVICES\n",
-            "NOVAOS_SERVICES\n[  OK  ] Started systemd-logind.service\n",
+            "ZUNOOS_SERVICES\n",
+            "ZUNOOS_SERVICES\n[  OK  ] Started systemd-logind.service\n",
         );
         assert!(validate_boot_log(Architecture::Arm64, &interleaved).is_ok());
-        let failed_prefixed = prefixed.replace("NOVAOS_SERVICES\n", "NOVAOS_SERVICES\n[   14.901] boot-evidence[320]: broken.service loaded failed failed\n");
+        let failed_prefixed = prefixed.replace("ZUNOOS_SERVICES\n", "ZUNOOS_SERVICES\n[   14.901] boot-evidence[320]: broken.service loaded failed failed\n");
         assert!(validate_boot_log(Architecture::Arm64, &failed_prefixed).is_err());
         assert!(validate_boot_log(Architecture::X86_64, good).is_err());
         assert!(validate_boot_log(
             Architecture::Arm64,
             &good.replace(
-                "NOVAOS_SERVICES\n",
-                "NOVAOS_SERVICES\nfailed.service loaded failed\n"
+                "ZUNOOS_SERVICES\n",
+                "ZUNOOS_SERVICES\nfailed.service loaded failed\n"
             )
         )
         .is_err());
         assert!(validate_boot_log(
             Architecture::Arm64,
-            &good.replace("NOVAOS_BOOT_EVIDENCE_END", "")
+            &good.replace("ZUNOOS_BOOT_EVIDENCE_END", "")
         )
         .is_err());
         assert!(validate_boot_log(Architecture::Arm64, &format!("{good}\nKernel panic")).is_err());
