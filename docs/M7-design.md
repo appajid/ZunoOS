@@ -22,6 +22,8 @@ with --no-install-recommends; explicitly include fonts-wine for correct window
 control glyphs. Direct app launch avoids Windows start.exe helpers. The test
 sets the vendor FM Position preference to maximized for repeatable input. Record exact versions and all package additions.
 If a driver fallback is necessary, document the change and measure its cost.
+Winebus and WineUSB services are disabled in this archive-only prefix before
+the initialization server is stopped; no guest USB/HID compatibility is claimed.
 The installed Wine runtime is optional and is not silently counted as free.
 
 ## Isolation and trust
