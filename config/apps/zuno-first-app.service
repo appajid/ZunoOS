@@ -1,0 +1,13 @@
+[Unit]
+Description=ZunoOS sample application contract bootstrap
+After=zuno-session.service zuno-portal.service zuno-platform.service
+Requires=zuno-session.service zuno-portal.service zuno-platform.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/zuno-app-runtime install /usr/share/zuno/sample-bundle
+ExecStart=/usr/bin/zuno-app-runtime launch
+RemainAfterExit=yes
+StandardOutput=journal+console
+StandardError=journal+console
+[Install]
+WantedBy=multi-user.target

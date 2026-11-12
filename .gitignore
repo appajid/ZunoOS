@@ -9,3 +9,5 @@
 *.iso
 __pycache__/
 
+
+/app-runtime/target/

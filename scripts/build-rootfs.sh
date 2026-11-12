@@ -6,7 +6,7 @@ set -eu
 case "${1:-}" in amd64|arm64) arch=$1 ;; *) echo 'usage: build-rootfs.sh <amd64|arm64> <new-output-directory>' >&2; exit 2 ;; esac
 [ "$#" = 2 ] || [ "$#" = 3 ] || exit 2
 profile=${3:-console}
-case "$profile" in console|graphics|native) ;; *) echo 'unknown profile' >&2; exit 2 ;; esac
+case "$profile" in console|graphics|native|application) ;; *) echo 'unknown profile' >&2; exit 2 ;; esac
 for tool in mmdebstrap mkfs.ext4 findmnt arch-test; do
   command -v "$tool" >/dev/null 2>&1 || { echo "missing builder prerequisite: $tool" >&2; exit 1; }
 done
@@ -74,7 +74,7 @@ if [ "$profile" != console ]; then
     cp "$root/etc/issue" "$root/etc/issue.net"
     sed -i 's/ZunoOS console prototype/ZunoOS graphics preview/' "$root/etc/os-release"
 fi
-if [ "$profile" = native ]; then
+if [ "$profile" = native ] || [ "$profile" = application ]; then
     chroot "$root" useradd --system --user-group --no-create-home --shell /usr/sbin/nologin zuno-platform
     chroot "$root" useradd --system --user-group --no-create-home --shell /usr/sbin/nologin zuno-denied
     install -m 755 "$repo/build/m4-$arch/zuno-settings" "$root/usr/bin/zuno-settings"
@@ -89,6 +89,9 @@ if [ "$profile" = native ]; then
     sed -i 's@/usr/bin/zuno-session@/usr/bin/zuno-settings@' "$root/etc/xdg/weston/weston.ini"
     cp "$repo/scripts/native-evidence.sh" "$root/usr/lib/zunoos/boot-evidence"
     sed -i 's/graphics preview/native IPC preview/' "$root/etc/os-release" "$root/etc/issue" "$root/etc/issue.net"
+fi
+if [ "$profile" = application ]; then
+    sh "$repo/scripts/install-m5.sh" "$repo" "$root" "$arch"
 fi
 truncate -s 0 "$root/etc/machine-id"
 rm -f "$root/var/lib/dbus/machine-id"

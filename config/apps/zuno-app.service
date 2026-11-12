@@ -1,0 +1,33 @@
+[Unit]
+Description=ZunoOS installed sample application
+Requires=zuno-session.service zuno-portal.service zuno-platform.service
+After=zuno-session.service zuno-portal.service zuno-platform.service
+[Service]
+Type=exec
+User=zuno-app
+Group=zuno-app
+Environment=XDG_RUNTIME_DIR=/run/zuno
+Environment=WAYLAND_DISPLAY=wayland-0
+CacheDirectory=zuno-app
+CacheDirectoryMode=0700
+Environment=XDG_CACHE_HOME=/var/cache/zuno-app
+StateDirectory=zuno-app
+StateDirectoryMode=0700
+ExecStart=/opt/zuno/apps/org.zunoos.Settings/1/zuno-settings
+Restart=no
+TimeoutStopSec=2
+KillMode=control-group
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectProc=invisible
+ProcSubset=pid
+InaccessiblePaths=/var/lib/zuno-documents
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=64M
+TasksMax=4
+StandardOutput=journal+console
+StandardError=journal+console
