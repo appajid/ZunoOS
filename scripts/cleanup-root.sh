@@ -4,7 +4,7 @@ set -eu
 [ "$(uname -s)" = Linux ] || { echo 'cleanup requires Linux mount inspection' >&2; exit 1; }
 [ "$#" = 1 ] || exit 2
 root=$1
-case "$root" in /var/tmp/zuno-root.*) ;; *) echo 'refusing unexpected cleanup path' >&2; exit 2 ;; esac
+case "$root" in /var/tmp/zuno-root.*|/var/tmp/zuno-compiler.*) ;; *) echo 'refusing unexpected cleanup path' >&2; exit 2 ;; esac
 name=${root#/var/tmp/}
 case "$name" in */*) echo 'refusing nested cleanup path' >&2; exit 2 ;; esac
 [ ! -L "$root" ] || { echo 'refusing symlinked root' >&2; exit 1; }

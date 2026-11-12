@@ -1,0 +1,4 @@
+# Expose the QEMU profile's DRM card to systemd device dependency ordering.
+SUBSYSTEM=="drm", KERNEL=="card0", TAG+="systemd"
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="QEMU QEMU USB Keyboard", SYMLINK+="input/zunokeyboard", TAG+="systemd"
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="QEMU QEMU USB Tablet", SYMLINK+="input/zunopointer", TAG+="systemd"
