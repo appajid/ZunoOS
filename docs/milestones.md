@@ -10,7 +10,7 @@ verification, testing, bug fixes and regression checks.
 | M1 Minimal boot | Accepted in QEMU | Two fresh rootfs builds and passing console boot checks per architecture; hashes, package inventories and serial logs saved |
 | M2 Baseline report | Accepted for final QEMU console images | Six measured boots, eighteen stable RAM snapshots, positive filesystem checks, no boot warnings/errors; report and raw evidence verified |
 | M3 Graphics session | Accepted for QEMU graphics preview | Six measured dual-architecture boots, visible input changes, stable idle/warm RAM, three logout modes and two forced failure cleanups; final image and evidence audits pass |
-| M4 Native app and IPC | Proposed | C++ client and Rust service, positive and negative checks |
+| M4 Native app and IPC | In verification | C++ Settings app, Rust service and typed D-Bus contract; both pilots pass, fresh dual-architecture cohort pending |
 
 The remaining M5–M15 milestones are defined in the approved architecture
 document. No desktop release date is committed. Hardware-specific checks stay

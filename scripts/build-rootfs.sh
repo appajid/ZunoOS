@@ -6,7 +6,7 @@ set -eu
 case "${1:-}" in amd64|arm64) arch=$1 ;; *) echo 'usage: build-rootfs.sh <amd64|arm64> <new-output-directory>' >&2; exit 2 ;; esac
 [ "$#" = 2 ] || [ "$#" = 3 ] || exit 2
 profile=${3:-console}
-case "$profile" in console|graphics) ;; *) echo 'unknown profile' >&2; exit 2 ;; esac
+case "$profile" in console|graphics|native) ;; *) echo 'unknown profile' >&2; exit 2 ;; esac
 for tool in mmdebstrap mkfs.ext4 findmnt arch-test; do
   command -v "$tool" >/dev/null 2>&1 || { echo "missing builder prerequisite: $tool" >&2; exit 1; }
 done
@@ -14,7 +14,7 @@ repo=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 . "$repo/config/build.env"
 export SOURCE_DATE_EPOCH LC_ALL=C TZ=UTC
 extras=
-if [ "$profile" = graphics ]; then
+if [ "$profile" != console ]; then
     [ -f "$repo/build/graphics-$arch/zuno-session" ] || { echo 'build the native graphics binary first' >&2; exit 1; }
     extras=,weston,seatd,libcairo2,fonts-dejavu-core,sysvinit-utils
 fi
@@ -53,7 +53,7 @@ ln -s /dev/null "$root/etc/systemd/system/systemd-firstboot.service"
 # The first prototype deliberately has no passwordless root login or inbound service.
 # Boot evidence is printed to the serial console. Interactive provisioning is later work.
 chroot "$root" passwd -l root
-if [ "$profile" = graphics ]; then
+if [ "$profile" != console ]; then
     chroot "$root" useradd --system --create-home --user-group --groups video --shell /usr/sbin/nologin zuno
     install -m 755 "$repo/build/graphics-$arch/zuno-session" "$root/usr/bin/zuno-session"
     cp "$repo/assets/branding/zunoos-symbol-preview.png" "$root/usr/share/zunoos/branding/symbol.png"
@@ -68,11 +68,27 @@ if [ "$profile" = graphics ]; then
     ln -s ../zuno-session.service "$root/etc/systemd/system/multi-user.target.wants/zuno-session.service"
     # This is an explicit local preview account, not an authenticated desktop login.
     ln -sf /dev/null "$root/etc/systemd/system/getty@tty1.service"
-    chroot "$root" systemctl enable seatd.service
+    ln -sf /usr/lib/systemd/system/seatd.service "$root/etc/systemd/system/multi-user.target.wants/seatd.service"
     cp "$repo/scripts/graphics-evidence.sh" "$root/usr/lib/zunoos/boot-evidence"
     printf 'ZunoOS graphics preview \\n \\l\n' > "$root/etc/issue"
     cp "$root/etc/issue" "$root/etc/issue.net"
     sed -i 's/ZunoOS console prototype/ZunoOS graphics preview/' "$root/etc/os-release"
+fi
+if [ "$profile" = native ]; then
+    chroot "$root" useradd --system --user-group --no-create-home --shell /usr/sbin/nologin zuno-platform
+    chroot "$root" useradd --system --user-group --no-create-home --shell /usr/sbin/nologin zuno-denied
+    install -m 755 "$repo/build/m4-$arch/zuno-settings" "$root/usr/bin/zuno-settings"
+    install -m 755 "$repo/build/m4-$arch/zuno-platform" "$root/usr/bin/zuno-platform"
+    install -m 755 "$repo/build/m4-$arch/ipc-check" "$root/usr/lib/zunoos/ipc-check"
+    rm "$root/usr/bin/zuno-session"
+    mkdir -p "$root/etc/dbus-1/system.d" "$root/etc/systemd/system/zuno-session.service.d"
+    cp "$repo/config/platform/org.zunoos.Platform1.conf" "$root/etc/dbus-1/system.d/"
+    cp "$repo/config/platform/zuno-platform.service" "$root/etc/systemd/system/"
+    ln -s ../zuno-platform.service "$root/etc/systemd/system/multi-user.target.wants/zuno-platform.service"
+    printf '[Unit]\nWants=zuno-platform.service\nAfter=zuno-platform.service\n' > "$root/etc/systemd/system/zuno-session.service.d/platform.conf"
+    sed -i 's@/usr/bin/zuno-session@/usr/bin/zuno-settings@' "$root/etc/xdg/weston/weston.ini"
+    cp "$repo/scripts/native-evidence.sh" "$root/usr/lib/zunoos/boot-evidence"
+    sed -i 's/graphics preview/native IPC preview/' "$root/etc/os-release" "$root/etc/issue" "$root/etc/issue.net"
 fi
 truncate -s 0 "$root/etc/machine-id"
 rm -f "$root/var/lib/dbus/machine-id"

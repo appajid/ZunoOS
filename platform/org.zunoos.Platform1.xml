@@ -1,0 +1,13 @@
+<node name="/org/zunoos/Platform1">
+  <interface name="org.zunoos.Platform1">
+    <method name="Ping"><arg name="version" type="u" direction="out"/></method>
+    <method name="GetState">
+      <arg name="epoch" type="t" direction="out"/><arg name="revision" type="u" direction="out"/><arg name="reduced_motion" type="b" direction="out"/>
+    </method>
+    <method name="SetReducedMotion">
+      <arg name="value" type="b" direction="in"/><arg name="epoch" type="t" direction="in"/><arg name="expected_revision" type="u" direction="in"/>
+      <arg name="epoch" type="t" direction="out"/><arg name="revision" type="u" direction="out"/><arg name="reduced_motion" type="b" direction="out"/>
+    </method>
+  </interface>
+  <interface name="org.freedesktop.DBus.Introspectable"><method name="Introspect"><arg name="xml" type="s" direction="out"/></method></interface>
+</node>
