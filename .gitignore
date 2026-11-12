@@ -11,3 +11,5 @@ __pycache__/
 
 
 /app-runtime/target/
+
+/desktop-runtime/target/
