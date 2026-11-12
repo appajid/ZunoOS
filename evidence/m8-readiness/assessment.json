@@ -10,13 +10,32 @@
   "targets": {
     "x86-64": {
       "identified": false,
-      "access": "not_assigned",
+      "access": "candidate_identified_by_user; endpoint_and_boot_media_pending",
       "graphics": "unverified",
       "input": "unverified",
       "networking": "unverified",
       "audio": "unverified",
       "suspend": "unverified",
-      "memory": "unmeasured"
+      "memory": "unmeasured",
+      "candidate": {
+        "manufacturer": "Lenovo",
+        "reported_model": "3259T2Q",
+        "family": "ThinkPad Edge E530, Type 3259",
+        "family_source": "https://pcsupport.lenovo.com/in/en/products/laptops-and-netbooks/thinkpad-edge-laptops/thinkpad-edge-e530/3259/downloads/",
+        "architecture": "x86-64 (user-reported x64-based system)",
+        "cpu_family": "Intel Core i3 (exact SKU pending)",
+        "ram_gib": 8,
+        "boot_mode": "Legacy BIOS (user-reported)",
+        "current_os": "Windows 10",
+        "network": "Same Wi-Fi as Mac (user-reported)",
+        "usb_available": true,
+        "usb_capacity_gb": null,
+        "graphics_controller": null,
+        "network_controller": null,
+        "audio_controller": null,
+        "access_endpoint": null,
+        "zunoos_boot_verified": false
+      }
     },
     "ARM64": {
       "identified": false,
@@ -79,10 +98,22 @@
   "assessment_date": "2026-11-13",
   "source_commit": "408602303b734287bcbebb366d2dc4aea256ded3",
   "user_device_information": {
-    "candidate": "Laptop not connected to this Mac",
-    "model": null,
-    "architecture": null,
-    "running_os": null,
-    "access": null
+    "manufacturer": "Lenovo",
+    "reported_model": "3259T2Q",
+    "family": "ThinkPad Edge E530, Type 3259",
+    "family_source": "https://pcsupport.lenovo.com/in/en/products/laptops-and-netbooks/thinkpad-edge-laptops/thinkpad-edge-e530/3259/downloads/",
+    "architecture": "x86-64 (user-reported x64-based system)",
+    "cpu_family": "Intel Core i3 (exact SKU pending)",
+    "ram_gib": 8,
+    "boot_mode": "Legacy BIOS (user-reported)",
+    "current_os": "Windows 10",
+    "network": "Same Wi-Fi as Mac (user-reported)",
+    "usb_available": true,
+    "usb_capacity_gb": null,
+    "graphics_controller": null,
+    "network_controller": null,
+    "audio_controller": null,
+    "access_endpoint": null,
+    "zunoos_boot_verified": false
   }
 }

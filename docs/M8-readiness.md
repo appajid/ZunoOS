@@ -10,17 +10,21 @@ or external serial console was found in the project. The existing SSH entry is
 for a different project and was not contacted. No disk was written and no machine
 was rebooted or suspended during this assessment.
 
-The user has a laptop that is not connected to the Mac. Its model, architecture,
-current OS, network reachability and removable boot support are still unknown.
-A direct cable connection is not inherently required; target access can use a
-suitable network/console route after the exact machine is assigned. There is
-not yet an identified ARM64 ZunoOS test target.
+The x86-64 candidate is a user-reported Lenovo 3259T2Q, x64-based system,
+Intel Core i3 family, 8 GiB RAM, Legacy BIOS and Windows 10. Lenovo identifies
+Type 3259 as the ThinkPad Edge E530 family. The laptop is on the same Wi-Fi as
+the Mac, and a spare USB drive is available. Its capacity, exact CPU, graphics,
+network/audio controllers and remote-access endpoint remain uncollected. These
+are inventory facts, not ZunoOS compatibility results. An identified ARM64
+ZunoOS test target remains outstanding.
+
+Reference: [Lenovo Type 3259 support](https://pcsupport.lenovo.com/in/en/products/laptops-and-netbooks/thinkpad-edge-laptops/thinkpad-edge-e530/3259/downloads/).
 
 ## Current verification matrix
 
 | Gate | Physical x86-64 | Physical ARM64 |
 | --- | --- | --- |
-| Assigned model and access | Unassigned; laptop candidate needs identification | Unassigned |
+| Assigned model and access | ThinkPad Edge E530 / 3259T2Q candidate; access pending | Unassigned |
 | Booting ZunoOS | Unverified | Unverified |
 | Graphics and real input | Unverified | Unverified |
 | Network transfer and reconnect | Unverified | Unverified |
@@ -50,7 +54,7 @@ remain unchanged. M7's unmet Wine PSS target remains open separately.
 
 ## Next executable step
 
-Identify the laptop model, current OS, architecture and network/console access.
+Collect the exact laptop CPU and controller IDs plus network/console access.
 Then assign a physical ARM64 target. For each, establish a removable test-media
 identifier and independent recovery/wake path before image writing or suspend.
 See M8-design.md for the boot preparation sequence, five suspend/resume cycles,
