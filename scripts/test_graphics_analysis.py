@@ -73,5 +73,22 @@ class AcceptanceChecks(unittest.TestCase):
         text=text[:pos]+text[pos:].replace('800000','780000')
         with self.assertRaises(ValueError): validate(text,'arm64')
 
+    def fault_fixture(self, error='Wayland disconnected'):
+        return fixture().split('M3_IDLE_END')[0]+'''M3_IDLE_END
+M3_FAULT_INJECT compositor-sigkill
+ZUNO_M3 ERROR mono=100 '''+error+'''
+M3_LOGOUT_CHECK_BEGIN
+ActiveState=failed
+Result=signal
+ExecMainStatus=9
+M3_LOGOUT_CHECK_END
+'''
+
+    def test_injected_disconnect_is_expected(self):
+        self.assertIsNone(validate(self.fault_fixture(),'arm64',True)['warm_samples'])
+
+    def test_fault_does_not_hide_other_errors(self):
+        with self.assertRaises(ValueError): validate(self.fault_fixture('missing globals'),'arm64',True)
+
 
 if __name__=='__main__': unittest.main()

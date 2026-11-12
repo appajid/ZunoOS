@@ -17,6 +17,16 @@ import zlib
 REPO = Path(__file__).resolve().parents[1]
 
 
+def error_text(text, fault):
+    marker='M3_FAULT_INJECT compositor-sigkill'
+    if fault and marker in text:
+        before,after=text.split(marker,1)
+        after=re.sub(r'ZUNO_M3 ERROR mono=[\d.]+ Wayland disconnected',
+                     'EXPECTED_DISCONNECT_AFTER_INJECTED_FAILURE',after)
+        return before+marker+after
+    return text
+
+
 class QMP:
     def __init__(self, path):
         self.sock = socket.socket(socket.AF_UNIX)
@@ -108,7 +118,8 @@ def validate(text, arch, fault=False):
                    for line in text.replace('\r','').splitlines())
     expected='x86_64' if arch=='amd64' else 'aarch64'
     if f'M3_GUEST arch={expected}' not in text: raise ValueError('wrong architecture')
-    if 'M3_ERROR' in text or 'ZUNO_M3 ERROR' in text: raise ValueError('guest reported error')
+    errors=error_text(text,fault)
+    if 'M3_ERROR' in errors or 'ZUNO_M3 ERROR' in errors: raise ValueError('guest reported error')
     if 'Kernel panic' in text or 'Fontconfig error:' in text: raise ValueError('kernel/font cache error')
     if 'fsck not present' in text or 'zunoos-root: clean' not in text: raise ValueError('missing root filesystem check')
     frame=re.search(r'ZUNO_M3 FRAME mono=([\d.]+) width=1024 height=768',text)
@@ -178,7 +189,8 @@ def run(arch, image, out, label, fault=False, logout='pointer'):
             while time.monotonic()<end:
                 text=log.read_text(errors='replace').replace('\r','')
                 if marker in text: return text
-                if 'M3_ERROR' in text or 'ZUNO_M3 ERROR' in text: raise RuntimeError('guest error; see '+str(log))
+                errors=error_text(text,fault)
+                if 'M3_ERROR' in errors or 'ZUNO_M3 ERROR' in errors: raise RuntimeError('guest error; see '+str(log))
                 if 'fatal: failed to create compositor backend' in text: raise RuntimeError('compositor startup failed; see '+str(log))
                 if process.poll() is not None: raise RuntimeError('QEMU exited early')
                 time.sleep(.1)
@@ -211,11 +223,19 @@ def run(arch, image, out, label, fault=False, logout='pointer'):
                     if logout=='pointer': qmp.click(900,60)
                     elif logout=='tab-enter': qmp.key('tab'); qmp.key('ret')
                     else: qmp.key('esc')
-                text=wait_for('M3_LOGOUT_CHECK_END',45)
+                wait_for('M3_LOGOUT_CHECK_END',45)
+                # QEMU may append its termination message. Hash only the closed,
+                # final serial stream, never a still-growing evidence file.
+                process.terminate()
+                try: process.wait(timeout=5)
+                except subprocess.TimeoutExpired: process.kill(); process.wait()
+                text=log.read_text(errors='replace').replace('\r','')
                 record=validate(text,arch,fault)
                 record.update(arch=arch,label=label,fault=fault,logout=logout,host_frame_seconds=host_ready,
                               screenshots=screenshots,command=cmd,serial_sha256=hashlib.sha256(log.read_bytes()).hexdigest(),
-                              host_loadavg_before=load_before,host_loadavg_after=os.getloadavg())
+                              host_loadavg_before=load_before,host_loadavg_after=os.getloadavg(),
+                              runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                              image_manifest_sha256=hashlib.sha256((image/'SHA256SUMS').read_bytes()).hexdigest())
                 result_path.write_text(json.dumps(record,indent=2)+'\n')
                 print(json.dumps({k:record[k] for k in ['arch','label','frame_seconds','idle_memory_mib','guest_idle_percent']}),flush=True)
                 return record
