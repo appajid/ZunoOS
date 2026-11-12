@@ -1,0 +1,61 @@
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+{"arch": "amd64", "label": "warmup", "frame_seconds": 12.550944, "idle_memory_mib": 193.40625, "guest_idle_percent": 98.90164752870695}
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+{"arch": "arm64", "label": "warmup", "frame_seconds": 16.090826, "idle_memory_mib": 141.77734375, "guest_idle_percent": 98.46306395637085}
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+{"arch": "amd64", "label": "run1", "frame_seconds": 12.27286, "idle_memory_mib": 200.1640625, "guest_idle_percent": 98.75435974090682}
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+{"arch": "arm64", "label": "run1", "frame_seconds": 16.14733, "idle_memory_mib": 141.22265625, "guest_idle_percent": 98.55649576903933}
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+{"arch": "amd64", "label": "run2", "frame_seconds": 12.620832, "idle_memory_mib": 190.5859375, "guest_idle_percent": 98.70517928286853}
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+{"arch": "arm64", "label": "run2", "frame_seconds": 17.195039, "idle_memory_mib": 141.89453125, "guest_idle_percent": 98.75745526838966}
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+{"arch": "amd64", "label": "run3", "frame_seconds": 12.623692, "idle_memory_mib": 195.35546875, "guest_idle_percent": 98.90219560878243}
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+{"arch": "arm64", "label": "run3", "frame_seconds": 16.165726, "idle_memory_mib": 134.31640625, "guest_idle_percent": 98.7090367428004}
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+{"arch": "amd64", "label": "fault", "frame_seconds": 12.549403, "idle_memory_mib": 197.625, "guest_idle_percent": 99.00249376558604}
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+{"arch": "arm64", "label": "fault", "frame_seconds": 17.040393, "idle_memory_mib": 141.1484375, "guest_idle_percent": 98.70775347912524}
+M3_SUITE_PASS normal_boots=6 failure_cleanup_boots=2 excluded_warmups=2

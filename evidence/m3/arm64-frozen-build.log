@@ -1,0 +1,22 @@
+/out/zuno-session: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=d464f0a7c86c2c671bc533b6a327373662d09b13, for GNU/Linux 3.7.0, stripped
+7ebd5120e7f9bb4527c93bb235e2ec2e65c64c848941c597e2cb417ac1eab76e  /out/zuno-session
+I: chroot architecture arm64 is equal to the host's architecture
+W: gpg --version failed: cannot infer signed-by value
+I: automatically chosen format: directory
+W: Download is performed unsandboxed as root as file /var/tmp/zuno-root.mMux2v/var/lib/apt/lists/partial couldn't be accessed by user _apt
+I: running apt-get update...
+I: downloading packages with apt...
+I: extracting archives...
+I: installing essential packages...
+I: installing remaining packages inside the chroot...
+I: cleaning package lists and apt cache...
+I: success in 65.7023 seconds
+passwd: password changed.
+/proc/ is not mounted. This is not a supported mode of operation. Please fix
+your invocation environment to mount /proc/ and /sys/ properly. Proceeding anyway.
+Your mileage may vary.
+Synchronizing state of seatd.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable seatd
+update-initramfs: Generating /boot/initrd.img-6.12.107+deb13-arm64
+BUILD_OK arch=arm64 output=/var/tmp/zuno-m3-final-arm64
+FROZEN_BUILD_OK mode=image arch=arm64

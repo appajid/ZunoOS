@@ -1,0 +1,86 @@
+{
+  "amd64": {
+    "frame_seconds": {
+      "median": 12.620832,
+      "min": 12.27286,
+      "max": 12.623692
+    },
+    "host_frame_seconds": {
+      "median": 13.884839250240475,
+      "min": 13.472329458221793,
+      "max": 13.911301583051682
+    },
+    "idle_memory_mib": {
+      "median": 195.35546875,
+      "min": 190.5859375,
+      "max": 200.1640625
+    },
+    "warm_idle_memory_mib": {
+      "median": 200.33984375,
+      "min": 199.91796875,
+      "max": 205.0234375
+    },
+    "configured_minus_available_mib": {
+      "median": 254.25,
+      "min": 249.48046875,
+      "max": 259.05859375
+    },
+    "guest_idle_percent": {
+      "median": 98.75435974090682,
+      "min": 98.70517928286853,
+      "max": 98.90219560878243
+    },
+    "warm_guest_idle_percent": {
+      "median": 99.00199600798403,
+      "min": 98.90329012961116,
+      "max": 99.2503748125937
+    },
+    "pss_mib": {
+      "median": 44.658203125,
+      "min": 44.6435546875,
+      "max": 44.6708984375
+    }
+  },
+  "arm64": {
+    "frame_seconds": {
+      "median": 16.165726,
+      "min": 16.14733,
+      "max": 17.195039
+    },
+    "host_frame_seconds": {
+      "median": 16.767935916315764,
+      "min": 16.73202491737902,
+      "max": 17.779479583259672
+    },
+    "idle_memory_mib": {
+      "median": 141.22265625,
+      "min": 134.31640625,
+      "max": 141.89453125
+    },
+    "warm_idle_memory_mib": {
+      "median": 141.80859375,
+      "min": 137.015625,
+      "max": 145.77734375
+    },
+    "configured_minus_available_mib": {
+      "median": 197.03125,
+      "min": 190.125,
+      "max": 197.703125
+    },
+    "guest_idle_percent": {
+      "median": 98.7090367428004,
+      "min": 98.55649576903933,
+      "max": 98.75745526838966
+    },
+    "warm_guest_idle_percent": {
+      "median": 98.70839542970691,
+      "min": 98.41191066997519,
+      "max": 98.90219560878243
+    },
+    "pss_mib": {
+      "median": 43.5791015625,
+      "min": 43.4150390625,
+      "max": 43.84765625
+    }
+  }
+}

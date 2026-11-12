@@ -1,0 +1,941 @@
+Loading, please wait...
+Starting systemd-udevd version 257.13-1~deb13u1
+Begin: Loading essential drivers ... done.
+Begin: Running /scripts/init-premount ... done.
+Begin: Mounting root file system ... Begin: Running /scripts/local-top ... done.
+Begin: Running /scripts/local-premount ... done.
+Begin: Will now check root file system ... fsck from util-linux 2.41.5
+[/sbin/fsck.ext4 (1) -- /dev/vda] fsck.ext4 -a -C0 /dev/vda 
+zunoos-root: clean, 20467/98304 files, 238014/393216 blocks
+done.
+done.
+Begin: Running /scripts/local-bottom ... done.
+Begin: Running /scripts/init-bottom ... done.
+[!p]104[?7h
+[0;1;39mWelcome to [0m[1mZunoOS graphics preview[0m[0;1;39m![0m
+
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-modprobe.slice[0m - Slice /system/modprobe.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
+[[0;32m  OK  [0m] Created slice [0;1;39muser.slice[0m - User and Session Slice.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-conso…[0mequests to Console Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Set up automount [0;1;39mproc-sys-fs-binfm…[0mormats File System Automount Point.
+         Expecting device [0;1;39mdev-dri-card0.device[0m - /dev/dri/card0...
+         Expecting device [0;1;39mdev-input-zunokey…device[0m - /dev/input/zunokeyboard...
+         Expecting device [0;1;39mdev-input-zunopoi….device[0m - /dev/input/zunopointer...
+         Expecting device [0;1;39mdev-ttyS0.device[0m - /dev/ttyS0...
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-creds.socket[0m - Credential Encryption/Decryption.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-initctl.socke…[0m- initctl Compatibility Named Pipe.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-dev-…socket[0m - Journal Socket (/dev/log).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald.socket[0m - Journal Sockets.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-control.socket[0m - udev Control Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-kernel.socket[0m - udev Kernel Socket.
+         Mounting [0;1;39mdev-hugepages.mount[0m - Huge Pages File System...
+         Mounting [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System...
+         Mounting [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock...
+         Mounting [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System...
+         Mounting [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System...
+         Mounting [0;1;39mtmp.mount[0m - Temporary Directory /tmp...
+         Starting [0;1;39mkmod-static-nodes.service[0m…eate List of Static Device Nodes...
+         Starting [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs...
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+         Starting [0;1;39mmodprobe@efi_pstore.servi…[0m - Load Kernel Module efi_pstore...
+         Starting [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse...
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+         Starting [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules...
+         Starting [0;1;39msystemd-remount-fs.servic…[0munt Root and Kernel File Systems...
+         Starting [0;1;39msystemd-udev-load-credent…[0mLoad udev Rules from Credentials...
+         Starting [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices...
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-hugepages.mount[0m - Huge Pages File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mtmp.mount[0m - Temporary Directory /tmp.
+[[0;32m  OK  [0m] Finished [0;1;39mkmod-static-nodes.service[0m…Create List of Static Device Nodes.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@efi_pstore.service[0m - Load Kernel Module efi_pstore.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-fs.servic…[0mmount Root and Kernel File Systems.
+         Mounting [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System...
+         Mounting [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System...
+         Starting [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0m Device Nodes in /dev gracefully...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-load-credent…[0m- Load udev Rules from Credentials.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mic Device Nodes in /dev gracefully.
+         Starting [0;1;39msystemd-journal-flush.ser…[0msh Journal to Persistent Storage...
+         Starting [0;1;39msystemd-sysusers.service[0m - Create System Users...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysusers.service[0m - Create System Users.
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0meate Static Device Nodes in /dev...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-flush.ser…[0mlush Journal to Persistent Storage.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mCreate Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysext.socket[0m… System Extension Image Management.
+         Starting [0;1;39msystemd-tmpfiles-setup.se…[0mate System Files and Directories...
+         Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mreate System Files and Directories.
+         Starting [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache...
+         Starting [0;1;39msystemd-journal-catalog-u…ervice[0m - Rebuild Journal Catalog...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-catalog-u….service[0m - Rebuild Journal Catalog.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-dri-card0.device[0m - /dev/dri/card0.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-input-zunopointer.device[0m - QEMU_USB_Tablet.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-input-zunokeyboard.device[0m - QEMU_USB_Keyboard.
+[[0;32m  OK  [0m] Finished [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache.
+         Starting [0;1;39msystemd-update-done.service[0m - Update is Completed...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-done.service[0m - Update is Completed.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-ttyS0.device[0m - /dev/ttyS0.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily.timer[0m - Daily apt download activities.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily-upgrade.timer[0m - …y apt upgrade and clean activities.
+[[0;32m  OK  [0m] Started [0;1;39mdpkg-db-backup.timer[0m - Daily dpkg database backup timer.
+[[0;32m  OK  [0m] Started [0;1;39me2scrub_all.timer[0m - Period…Metadata Check for All Filesystems.
+[[0;32m  OK  [0m] Started [0;1;39mfstrim.timer[0m - Discard unused filesystem blocks once a week.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-clean.tim…[0my Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Started [0;1;39mzunoos-boot-evidence.timer[0m…asurement after the console target.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-hostnamed.socket[0m - Hostname Service Socket.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+         Starting [0;1;39me2scrub_reap.service[0m - Re…ne ext4 Metadata Check Snapshots...
+[[0;32m  OK  [0m] Started [0;1;39mseatd.service[0m - Seat management daemon.
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+         Starting [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Started [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Finished [0;1;39me2scrub_reap.service[0m - Re…line ext4 Metadata Check Snapshots.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+[[0;32m  OK  [0m] Started [0;1;39mserial-getty@ttyS0.service[0m - Serial Getty on ttyS0.
+[[0;32m  OK  [0m] Reached target [0;1;39mgetty.target[0m - Login Prompts.
+[[0;32m  OK  [0m] Started [0;1;39mzuno-session.service[0m - ZunoOS minimal graphical session.
+[   11.235603] weston[353]: Date: 2026-11-12 UTC
+[   11.236852] weston[353]: [05:33:20.726] weston 14.0.2
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+[   11.240504] weston[353]:                https://wayland.freedesktop.org
+[   11.242806] weston[353]:                Bug reports to: https://gitlab.freedesktop.org/wayland/weston/issues/
+[[0;32m  OK  [0m] Reached target [0;1;39mmulti-user.target[0m - Multi-User System.
+[   11.247145] weston[353]:                Build: 14.0.2
+[   11.249083] weston[353]: [05:33:20.732] Command line: /usr/bin/weston --config=/etc/xdg/weston/weston.ini --socket=wayland-0
+[   11.252657] weston[353]: [05:33:20.732] OS: Linux, 6.12.107+deb13-amd64, #1 SMP PREEMPT_DYNAMIC Debian 6.12.107-1 (2026-08-29), x86_64
+[   11.255158] weston[353]: [05:33:20.732] Flight recorder: enabled
+[   11.256664] weston[353]: [05:33:20.736] Using config file '/etc/xdg/weston/weston.ini'
+[   11.262653] weston[353]: [05:33:20.746] Output repaint window is 7 ms maximum.
+[   11.270362] weston[353]: [05:33:20.752] Loading module '/usr/lib/x86_64-linux-gnu/libweston-14/drm-backend.so'
+[[0;32m  OK  [0m] Started [0;1;39mzunoos-boot-evidence.servi…[0m ZunoOS console benchmark evidence.
+[   11.275178] weston[353]: [05:33:20.772] initializing drm backend
+[   11.276682] weston[353]: [05:33:20.772] Trying libseat launcher...
+[!p]104[?7h[   11.294140] weston[353]: [05:33:20.788] [libseat/libseat.c:62] Seat opened with backend 'seatd'
+[   11.294572] weston[353]: [05:33:20.788] [libseat/backend/seatd.c:212] Enabling seat
+[   11.294831] weston[353]: [05:33:20.789] libseat: session control granted
+[6n[32766;32766H[6n[   11.318450] weston[353]: [05:33:20.813] using /dev/dri/card0
+[   11.319544] weston[353]: [05:33:20.813] DRM: supports atomic modesetting
+[   11.319983] weston[353]: [05:33:20.813] DRM: does not support GBM modifiers
+[   11.320624] weston[353]: [05:33:20.814] DRM: does not support Atomic async page flip
+[   11.323619] weston[353]: [05:33:20.814] DRM: supports picture aspect ratio
+[   11.323966] weston[353]: [05:33:20.814] Using Pixman renderer
+[   11.481216] weston[353]: [05:33:20.978] event2  - QEMU QEMU USB Keyboard: is tagged by udev as: Keyboard
+[   11.487844] weston[353]: [05:33:20.981] event2  - QEMU QEMU USB Keyboard: device is a keyboard
+[   11.563617] weston[353]: [05:33:21.061] event3  - QEMU QEMU USB Tablet: is tagged by udev as: Mouse
+[   11.579900] weston[353]: [05:33:21.077] event3  - QEMU QEMU USB Tablet: device is a pointer
+[   11.591713] weston[353]: [05:33:21.089] event0  - AT Translated Set 2 keyboard: is tagged by udev as: Keyboard
+[   11.596691] weston[353]: [05:33:21.093] event0  - AT Translated Set 2 keyboard: device is a keyboard
+[   11.617884] weston[353]: [05:33:21.113] event1  - ImExPS/2 Generic Explorer Mouse: is tagged by udev as: Mouse
+[   11.618334] weston[353]: [05:33:21.115] event1  - ImExPS/2 Generic Explorer Mouse: device is a pointer
+[!p]104[?7h[6n[32766;32766H[6n[   11.703155] boot-evidence[358]: M3_GUEST arch=x86_64
+[   11.704008] weston[353]: [05:33:21.199] libinput: configuring device "QEMU QEMU USB Keyboard".
+[   11.704604] weston[353]: [05:33:21.200] libinput: configuring device "QEMU QEMU USB Tablet".
+[   11.705147] weston[353]: [05:33:21.200] input device event3 has no enabled output associated (none named), skipping calibration for now.
+[   11.712238] weston[353]: [05:33:21.200] libinput: configuring device "AT Translated Set 2 keyboard".
+[   11.712995] weston[353]: [05:33:21.201] libinput: configuring device "ImExPS/2 Generic Explorer Mouse".
+[   11.713709] weston[353]: [05:33:21.206] DRM: EDID for the following head fails conformity:
+[   11.716120] weston[353]: Block 1, CTA-861 Extension Block:
+[   11.716597] weston[353]:   Padding: Contains non-zero bytes.
+[   11.719693] weston[353]: [05:33:21.217] DRM: head 'Virtual-1' found, connector 37 is connected, EDID make 'Red Hat, Inc.', model 'QEMU Monitor', serial ''
+[   11.720554] weston[353]:                Supported EOTF modes: SDR
+[   11.721180] weston[353]:                Supported colorimetry modes: default
+[   11.727039] weston[353]: [05:33:21.219] Registered plugin API 'weston_drm_output_api_v1' of size 40
+[   11.727776] weston[353]: [05:33:21.219] Registered plugin API 'weston_drm_virtual_output_api_v2' of size 48
+[   11.734830] weston[353]: [05:33:21.220] Color manager: no-op
+[   11.735600] weston[353]:                  protocol support: no
+[   11.736064] weston[353]: [05:33:21.223] Output 'Virtual-1' attempts EOTF mode SDR and colorimetry mode default.
+[   11.736791] weston[353]: [05:33:21.223] Output 'Virtual-1' using color profile: stock sRGB color profile
+[   11.800592] weston[353]: [05:33:21.298] DRM: output Virtual-1 uses shadow framebuffer.
+[   11.801449] weston[353]: [05:33:21.298] Output Virtual-1 (crtc 36) video modes:
+[   11.802060] weston[353]:                1280x800@75.0, preferred, 107.3 MHz
+[   11.802556] weston[353]:                5120x2160@50.0 64:27, 742.5 MHz
+[   11.803028] weston[353]:                4096x2160@50.0 256:135, 594.0 MHz
+[   11.803490] weston[353]:                3840x2160@60.0 16:9, 594.0 MHz
+[   11.803935] weston[353]:                3840x2160@59.9 16:9, 593.4 MHz
+[   11.804384] weston[353]:                3840x2160@50.0 16:9, 594.0 MHz
+[   11.804832] weston[353]:                1920x1440@60.0, 234.0 MHz
+[   11.805282] weston[353]:                2560x1080@50.0 64:27, 185.6 MHz
+[   11.806059] weston[353]:                1856x1392@60.0, 218.2 MHz
+[   11.812725] weston[353]:                1792x1344@60.0, 204.8 MHz
+[   11.816590] weston[353]:                2048x1152@60.0, 162.0 MHz
+[   11.817181] weston[353]:                1920x1200@59.9, 193.2 MHz
+[   11.822028] weston[353]:                1920x1080@60.0, 148.5 MHz
+[   11.822640] weston[353]:                1920x1080@50.0 16:9, 148.5 MHz
+[   11.823141] weston[353]:                1600x1200@60.0, 162.0 MHz
+[   11.823676] weston[353]:                1680x1050@60.0, 146.2 MHz
+[   11.824141] weston[353]:                1400x1050@60.0, 121.8 MHz
+[   11.824588] weston[353]:                1280x1024@60.0, 108.0 MHz
+[   11.827893] weston[353]:                1440x900@59.9, 106.5 MHz
+[   11.828427] weston[353]:                1280x960@60.0, 108.0 MHz
+[   11.828910] weston[353]:                1360x768@60.0, 85.5 MHz
+[   11.830954] weston[353]:                1280x768@59.9, 79.5 MHz
+[   11.832085] weston[353]:                1024x768@60.0, current, 65.0 MHz
+[   11.836661] weston[353]:                800x600@60.3, 40.0 MHz
+[   11.837379] weston[353]:                640x480@60.0 4:3, 25.2 MHz
+[   11.837913] weston[353]:                640x480@59.9, 25.2 MHz
+[   11.838441] weston[353]: [05:33:21.300] associating input device event2 with output Virtual-1 (none by udev)
+[   11.839125] weston[353]: [05:33:21.300] associating input device event3 with output Virtual-1 (none by udev)
+[   11.839780] weston[353]: [05:33:21.303] associating input device event0 with output Virtual-1 (none by udev)
+[   11.840410] weston[353]: [05:33:21.303] associating input device event1 with output Virtual-1 (none by udev)
+[   11.841042] weston[353]: [05:33:21.303] Output 'Virtual-1' enabled with head(s) Virtual-1
+[   11.841558] weston[353]: [05:33:21.304] Compositor capabilities:
+[   11.845506] weston[353]:                arbitrary surface rotation: yes
+[   11.846022] weston[353]:                screen capture uses y-flip: no
+[   11.846476] weston[353]:                cursor planes: yes
+[   11.846931] weston[353]:                arbitrary resolutions: no
+[   11.847361] weston[353]:                view mask clipping: yes
+[   11.847919] weston[353]:                explicit sync: no
+[   11.848457] weston[353]:                color operations: no
+[   11.848937] weston[353]:                presentation clock: CLOCK_MONOTONIC, id 1
+[   11.849528] weston[353]:                presentation clock resolution: 0.000000001 s
+[   11.850056] weston[353]: [05:33:21.311] Loading module '/usr/lib/x86_64-linux-gnu/weston/kiosk-shell.so'
+[   11.958814] weston[367]: ZUNO_M3 CONNECTED mono=11.956707 uid=996
+[   12.240189] weston[367]: ZUNO_M3 DRAW mono=12.239469 count=1 buffers=1
+[   12.273495] weston[367]: ZUNO_M3 FRAME mono=12.272860 width=1024 height=768
+[   12.719080] weston[353]: [05:33:22.216] event4  - Power Button: is tagged by udev as: Keyboard
+[   12.719569] weston[353]: [05:33:22.216] event4  - Power Button: device is a keyboard
+[   12.721240] weston[353]: [05:33:22.218] libinput: configuring device "Power Button".
+[   12.722199] weston[353]: [05:33:22.218] associating input device event4 with output Virtual-1 (none by udev)
+[   12.726296] weston[353]: [05:33:22.224] event5  - PC Speaker: not tagged as supported input device
+[   12.781565] weston[353]: [05:33:22.275] event5  - not using input device '/dev/input/event5'
+[   12.897843] boot-evidence[358]: M3_READY uptime=12.89
+[   12.986595] boot-evidence[447]: MainPID=353
+[   12.987417] boot-evidence[447]: Result=success
+[   12.987978] boot-evidence[447]: User=zuno
+[   12.988398] boot-evidence[447]: Group=video
+[   12.988700] boot-evidence[447]: ActiveState=active
+
+ZunoOS graphics preview zunoos ttyS0
+zunoos login: [   73.119460] boot-evidence[358]: M3_SAMPLE_BEGIN=1 uptime=73.09
+[   73.140929] boot-evidence[450]: MemTotal:         988268 kB
+[   73.142119] boot-evidence[450]: MemFree:          807528 kB
+[   73.142874] boot-evidence[450]: MemAvailable:     783248 kB
+[   73.143356] boot-evidence[450]: Buffers:            4600 kB
+[   73.143938] boot-evidence[450]: Cached:            95436 kB
+[   73.144526] boot-evidence[450]: SwapCached:            0 kB
+[   73.145810] boot-evidence[450]: Active:           100284 kB
+[   73.146259] boot-evidence[450]: Inactive:           9460 kB
+[   73.146791] boot-evidence[450]: Active(anon):      23416 kB
+[   73.147869] boot-evidence[450]: Inactive(anon):        0 kB
+[   73.148852] boot-evidence[450]: Active(file):      76868 kB
+[   73.149971] boot-evidence[450]: Inactive(file):     9460 kB
+[   73.151646] boot-evidence[450]: Unevictable:       10144 kB
+[   73.152606] boot-evidence[450]: Mlocked:               0 kB
+[   73.153908] boot-evidence[450]: SwapTotal:             0 kB
+[   73.155479] boot-evidence[450]: SwapFree:              0 kB
+[   73.156378] boot-evidence[450]: Zswap:                 0 kB
+[   73.157898] boot-evidence[450]: Zswapped:              0 kB
+[   73.158597] boot-evidence[450]: Dirty:                 4 kB
+[   73.159144] boot-evidence[450]: Writeback:             0 kB
+[   73.159612] boot-evidence[450]: AnonPages:         19852 kB
+[   73.160100] boot-evidence[450]: Mapped:            25756 kB
+[   73.160805] boot-evidence[450]: Shmem:             13736 kB
+[   73.161257] boot-evidence[450]: KReclaimable:       7516 kB
+[   73.161839] boot-evidence[450]: Slab:              24624 kB
+[   73.162367] boot-evidence[450]: SReclaimable:       7516 kB
+[   73.162840] boot-evidence[450]: SUnreclaim:        17108 kB
+[   73.163285] boot-evidence[450]: KernelStack:        1636 kB
+[   73.163735] boot-evidence[450]: PageTables:          788 kB
+[   73.164179] boot-evidence[450]: SecPageTables:         0 kB
+[   73.165587] boot-evidence[450]: NFS_Unstable:          0 kB
+[   73.167072] boot-evidence[450]: Bounce:                0 kB
+[   73.168539] boot-evidence[450]: WritebackTmp:          0 kB
+[   73.169379] boot-evidence[450]: CommitLimit:      494132 kB
+[   73.169831] boot-evidence[450]: Committed_AS:      46988 kB
+[   73.170290] boot-evidence[450]: VmallocTotal:   13743895347199 kB
+[   73.170717] boot-evidence[450]: VmallocUsed:       13948 kB
+[   73.171160] boot-evidence[450]: VmallocChunk:          0 kB
+[   73.171666] boot-evidence[450]: Percpu:              720 kB
+[   73.172088] boot-evidence[450]: HardwareCorrupted:     0 kB
+[   73.172536] boot-evidence[450]: AnonHugePages:      4096 kB
+[   73.173008] boot-evidence[450]: ShmemHugePages:        0 kB
+[   73.173493] boot-evidence[450]: ShmemPmdMapped:        0 kB
+[   73.173930] boot-evidence[450]: FileHugePages:         0 kB
+[   73.174367] boot-evidence[450]: FilePmdMapped:         0 kB
+[   73.175119] boot-evidence[450]: Unaccepted:            0 kB
+[   73.175569] boot-evidence[450]: HugePages_Total:       0
+[   73.175983] boot-evidence[450]: HugePages_Free:        0
+[   73.176421] boot-evidence[450]: HugePages_Rsvd:        0
+[   73.176864] boot-evidence[450]: HugePages_Surp:        0
+[   73.177467] boot-evidence[450]: Hugepagesize:       2048 kB
+[   73.178341] boot-evidence[450]: Hugetlb:               0 kB
+[   73.179432] boot-evidence[450]: DirectMap4k:       85868 kB
+[   73.180361] boot-evidence[450]: DirectMap2M:      962560 kB
+[   73.181916] boot-evidence[450]: DirectMap1G:           0 kB
+[   73.183378] boot-evidence[450]: cpu  532 0 1466 12324 40 0 1 0 0 0
+[   73.184679] boot-evidence[450]: cpu0 258 0 790 6110 26 0 0 0 0 0
+[   73.185884] boot-evidence[450]: cpu1 273 0 676 6214 14 0 1 0 0 0
+[   73.187851] boot-evidence[450]: intr 20186 82 9 0 0 821 0 0 0 1 0 0 0 150 0 0 0 0 0 0 0 0 0 0 0 0 799 1249 69 0 0 112 0 29 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[   73.204651] boot-evidence[450]: ctxt 18535
+[   73.206754] boot-evidence[450]: btime 1794461589
+[   73.207764] boot-evidence[450]: processes 451
+[   73.208589] boot-evidence[450]: procs_running 4
+[   73.209495] boot-evidence[450]: procs_blocked 0
+[   73.210550] boot-evidence[450]: softirq 15064 7 2446 1 0 68 0 120 3045 0 9377
+[   73.212719] boot-evidence[358]: M3_SAMPLE_END=1
+[   78.167263] boot-evidence[358]: M3_SAMPLE_BEGIN=2 uptime=78.15
+[   78.173863] boot-evidence[453]: MemTotal:         988268 kB
+[   78.178363] boot-evidence[453]: MemFree:          807496 kB
+[   78.180373] boot-evidence[453]: MemAvailable:     783300 kB
+[   78.181163] boot-evidence[453]: Buffers:            4608 kB
+[   78.181894] boot-evidence[453]: Cached:            95604 kB
+[   78.182411] boot-evidence[453]: SwapCached:            0 kB
+[   78.182772] boot-evidence[453]: Active:           100440 kB
+[   78.183796] boot-evidence[453]: Inactive:           9476 kB
+[   78.184211] boot-evidence[453]: Active(anon):      23424 kB
+[   78.184897] boot-evidence[453]: Inactive(anon):        0 kB
+[   78.185277] boot-evidence[453]: Active(file):      77016 kB
+[   78.185737] boot-evidence[453]: Inactive(file):     9476 kB
+[   78.186220] boot-evidence[453]: Unevictable:       10144 kB
+[   78.186713] boot-evidence[453]: Mlocked:               0 kB
+[   78.187045] boot-evidence[453]: SwapTotal:             0 kB
+[   78.187352] boot-evidence[453]: SwapFree:              0 kB
+[   78.187782] boot-evidence[453]: Zswap:                 0 kB
+[   78.188073] boot-evidence[453]: Zswapped:              0 kB
+[   78.188477] boot-evidence[453]: Dirty:               348 kB
+[   78.188764] boot-evidence[453]: Writeback:             0 kB
+[   78.189587] boot-evidence[453]: AnonPages:         19880 kB
+[   78.190149] boot-evidence[453]: Mapped:            26060 kB
+[   78.190876] boot-evidence[453]: Shmem:             13736 kB
+[   78.191522] boot-evidence[453]: KReclaimable:       7516 kB
+[   78.191837] boot-evidence[453]: Slab:              24624 kB
+[   78.192131] boot-evidence[453]: SReclaimable:       7516 kB
+[   78.192422] boot-evidence[453]: SUnreclaim:        17108 kB
+[   78.192722] boot-evidence[453]: KernelStack:        1636 kB
+[   78.193110] boot-evidence[453]: PageTables:          788 kB
+[   78.193423] boot-evidence[453]: SecPageTables:         0 kB
+[   78.193804] boot-evidence[453]: NFS_Unstable:          0 kB
+[   78.194159] boot-evidence[453]: Bounce:                0 kB
+[   78.194465] boot-evidence[453]: WritebackTmp:          0 kB
+[   78.194754] boot-evidence[453]: CommitLimit:      494132 kB
+[   78.199341] boot-evidence[453]: Committed_AS:      46988 kB
+[   78.199929] boot-evidence[453]: VmallocTotal:   13743895347199 kB
+[   78.200244] boot-evidence[453]: VmallocUsed:       13932 kB
+[   78.200537] boot-evidence[453]: VmallocChunk:          0 kB
+[   78.200828] boot-evidence[453]: Percpu:              720 kB
+[   78.201101] boot-evidence[453]: HardwareCorrupted:     0 kB
+[   78.201378] boot-evidence[453]: AnonHugePages:      4096 kB
+[   78.201646] boot-evidence[453]: ShmemHugePages:        0 kB
+[   78.201933] boot-evidence[453]: ShmemPmdMapped:        0 kB
+[   78.202545] boot-evidence[453]: FileHugePages:         0 kB
+[   78.202842] boot-evidence[453]: FilePmdMapped:         0 kB
+[   78.203120] boot-evidence[453]: Unaccepted:            0 kB
+[   78.203397] boot-evidence[453]: HugePages_Total:       0
+[   78.203790] boot-evidence[453]: HugePages_Free:        0
+[   78.204066] boot-evidence[453]: HugePages_Rsvd:        0
+[   78.204349] boot-evidence[453]: HugePages_Surp:        0
+[   78.204622] boot-evidence[453]: Hugepagesize:       2048 kB
+[   78.204893] boot-evidence[453]: Hugetlb:               0 kB
+[   78.205580] boot-evidence[453]: DirectMap4k:       85868 kB
+[   78.205876] boot-evidence[453]: DirectMap2M:      962560 kB
+[   78.206162] boot-evidence[453]: DirectMap1G:           0 kB
+[   78.206611] boot-evidence[453]: cpu  536 0 1478 13313 40 0 1 0 0 0
+[   78.207033] boot-evidence[453]: cpu0 260 0 793 6608 26 0 0 0 0 0
+[   78.207491] boot-evidence[453]: cpu1 276 0 685 6705 14 0 1 0 0 0
+[   78.208121] boot-evidence[453]: intr 20642 82 9 0 0 1091 0 0 0 1 0 0 0 150 0 0 0 0 0 0 0 0 0 0 0 0 803 1250 69 0 0 114 0 29 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[   78.210401] boot-evidence[453]: ctxt 18676
+[   78.212891] boot-evidence[453]: btime 1794461589
+[   78.213168] boot-evidence[453]: processes 454
+[   78.213516] boot-evidence[453]: procs_running 2
+[   78.213787] boot-evidence[453]: procs_blocked 0
+[   78.214152] boot-evidence[453]: softirq 15279 7 2504 1 0 70 0 120 3153 0 9424
+[   78.214707] boot-evidence[358]: M3_SAMPLE_END=2
+[   83.224903] boot-evidence[358]: M3_SAMPLE_BEGIN=3 uptime=83.21
+[   83.230886] boot-evidence[456]: MemTotal:         988268 kB
+[   83.231851] boot-evidence[456]: MemFree:          807496 kB
+[   83.232594] boot-evidence[456]: MemAvailable:     783308 kB
+[   83.233625] boot-evidence[456]: Buffers:            4608 kB
+[   83.234380] boot-evidence[456]: Cached:            95612 kB
+[   83.235073] boot-evidence[456]: SwapCached:            0 kB
+[   83.236068] boot-evidence[456]: Active:           100476 kB
+[   83.239319] boot-evidence[456]: Inactive:           9484 kB
+[   83.240148] boot-evidence[456]: Active(anon):      23448 kB
+[   83.240811] boot-evidence[456]: Inactive(anon):        0 kB
+[   83.241706] boot-evidence[456]: Active(file):      77028 kB
+[   83.242372] boot-evidence[456]: Inactive(file):     9484 kB
+[   83.243167] boot-evidence[456]: Unevictable:       10144 kB
+[   83.243810] boot-evidence[456]: Mlocked:               0 kB
+[   83.244405] boot-evidence[456]: SwapTotal:             0 kB
+[   83.245005] boot-evidence[456]: SwapFree:              0 kB
+[   83.245580] boot-evidence[456]: Zswap:                 0 kB
+[   83.246370] boot-evidence[456]: Zswapped:              0 kB
+[   83.247226] boot-evidence[456]: Dirty:               440 kB
+[   83.247952] boot-evidence[456]: Writeback:             0 kB
+[   83.248867] boot-evidence[456]: AnonPages:         19908 kB
+[   83.249511] boot-evidence[456]: Mapped:            26080 kB
+[   83.250206] boot-evidence[456]: Shmem:             13736 kB
+[   83.250830] boot-evidence[456]: KReclaimable:       7516 kB
+[   83.251483] boot-evidence[456]: Slab:              24624 kB
+[   83.252026] boot-evidence[456]: SReclaimable:       7516 kB
+[   83.252537] boot-evidence[456]: SUnreclaim:        17108 kB
+[   83.253036] boot-evidence[456]: KernelStack:        1632 kB
+[   83.253629] boot-evidence[456]: PageTables:          768 kB
+[   83.254338] boot-evidence[456]: SecPageTables:         0 kB
+[   83.255020] boot-evidence[456]: NFS_Unstable:          0 kB
+[   83.255618] boot-evidence[456]: Bounce:                0 kB
+[   83.256175] boot-evidence[456]: WritebackTmp:          0 kB
+[   83.256727] boot-evidence[456]: CommitLimit:      494132 kB
+[   83.257503] boot-evidence[456]: Committed_AS:      46988 kB
+[   83.258058] boot-evidence[456]: VmallocTotal:   13743895347199 kB
+[   83.258637] boot-evidence[456]: VmallocUsed:       13932 kB
+[   83.260331] boot-evidence[456]: VmallocChunk:          0 kB
+[   83.261839] boot-evidence[456]: Percpu:              720 kB
+[   83.263398] boot-evidence[456]: HardwareCorrupted:     0 kB
+[   83.263983] boot-evidence[456]: AnonHugePages:      4096 kB
+[   83.264493] boot-evidence[456]: ShmemHugePages:        0 kB
+[   83.265123] boot-evidence[456]: ShmemPmdMapped:        0 kB
+[   83.265617] boot-evidence[456]: FileHugePages:         0 kB
+[   83.266117] boot-evidence[456]: FilePmdMapped:         0 kB
+[   83.266775] boot-evidence[456]: Unaccepted:            0 kB
+[   83.267387] boot-evidence[456]: HugePages_Total:       0
+[   83.268030] boot-evidence[456]: HugePages_Free:        0
+[   83.268606] boot-evidence[456]: HugePages_Rsvd:        0
+[   83.269100] boot-evidence[456]: HugePages_Surp:        0
+[   83.269693] boot-evidence[456]: Hugepagesize:       2048 kB
+[   83.270282] boot-evidence[456]: Hugetlb:               0 kB
+[   83.270785] boot-evidence[456]: DirectMap4k:       85868 kB
+[   83.271279] boot-evidence[456]: DirectMap2M:      962560 kB
+[   83.276584] boot-evidence[456]: DirectMap1G:           0 kB
+[   83.277284] boot-evidence[456]: cpu  537 0 1486 14306 40 0 1 0 0 0
+[   83.277911] boot-evidence[456]: cpu0 261 0 798 7105 26 0 0 0 0 0
+[   83.278536] boot-evidence[456]: cpu1 276 0 688 7201 14 0 1 0 0 0
+[   83.279194] boot-evidence[456]: intr 20939 82 9 0 0 1225 0 0 0 1 0 0 0 150 0 0 0 0 0 0 0 0 0 0 0 0 803 1251 69 0 0 117 0 29 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[   83.283121] boot-evidence[456]: ctxt 18816
+[   83.283616] boot-evidence[456]: btime 1794461589
+[   83.284088] boot-evidence[456]: processes 457
+[   83.284590] boot-evidence[456]: procs_running 2
+[   83.285034] boot-evidence[456]: procs_blocked 0
+[   83.285594] boot-evidence[456]: softirq 15491 7 2565 1 0 73 0 120 3258 0 9467
+[   83.286524] boot-evidence[358]: M3_SAMPLE_END=3
+[   83.858159] boot-evidence[358]: M3_PSS_KIB=45743
+[   83.892032] boot-evidence[358]: M3_PROCESS name=weston pid=353
+[   83.911402] boot-evidence[559]: Uid:	996	996	996	996
+[   83.912207] boot-evidence[559]: Gid:	44	44	44	44
+[   83.912837] boot-evidence[559]: VmSize:	   29736 kB
+[   83.913439] boot-evidence[559]: VmRSS:	   19036 kB
+[   83.913960] boot-evidence[559]: Threads:	1
+[   83.917036] boot-evidence[560]: 55dfba4ef000-7fff88530000 ---p 00000000 00:00 0                          [rollup]
+[   83.917919] boot-evidence[560]: Rss:               19036 kB
+[   83.918545] boot-evidence[560]: Pss:               15161 kB
+[   83.918998] boot-evidence[560]: Pss_Dirty:         11312 kB
+[   83.919435] boot-evidence[560]: Pss_Anon:           9776 kB
+[   83.919960] boot-evidence[560]: Pss_File:           3849 kB
+[   83.922000] boot-evidence[560]: Pss_Shmem:          1536 kB
+[   83.922635] boot-evidence[560]: Shared_Clean:       2972 kB
+[   83.923101] boot-evidence[560]: Shared_Dirty:       3072 kB
+[   83.923528] boot-evidence[560]: Private_Clean:      3216 kB
+[   83.924419] boot-evidence[560]: Private_Dirty:      9776 kB
+[   83.924917] boot-evidence[560]: Referenced:        19036 kB
+[   83.925387] boot-evidence[560]: Anonymous:          9776 kB
+[   83.925834] boot-evidence[560]: KSM:                   0 kB
+[   83.926261] boot-evidence[560]: LazyFree:              0 kB
+[   83.926712] boot-evidence[560]: AnonHugePages:      4096 kB
+[   83.927460] boot-evidence[560]: ShmemPmdMapped:        0 kB
+[   83.927950] boot-evidence[560]: FilePmdMapped:         0 kB
+[   83.928541] boot-evidence[560]: Shared_Hugetlb:        0 kB
+[   83.929063] boot-evidence[560]: Private_Hugetlb:       0 kB
+[   83.929537] boot-evidence[560]: Swap:                  0 kB
+[   83.930055] boot-evidence[560]: SwapPss:               0 kB
+[   83.930558] boot-evidence[560]: Locked:                0 kB
+[   83.942814] boot-evidence[358]: M3_PROCESS name=zuno-session pid=367
+[   83.949144] boot-evidence[563]: Uid:	996	996	996	996
+[   83.949786] boot-evidence[563]: Gid:	44	44	44	44
+[   83.950297] boot-evidence[563]: VmSize:	   16980 kB
+[   83.950785] boot-evidence[563]: VmRSS:	   11752 kB
+[   83.951226] boot-evidence[563]: Threads:	1
+[   83.954522] boot-evidence[564]: 56422c973000-7fff01632000 ---p 00000000 00:00 0                          [rollup]
+[   83.955348] boot-evidence[564]: Rss:               11752 kB
+[   83.955941] boot-evidence[564]: Pss:                8060 kB
+[   83.956403] boot-evidence[564]: Pss_Dirty:          3148 kB
+[   83.956916] boot-evidence[564]: Pss_Anon:           1608 kB
+[   83.957497] boot-evidence[564]: Pss_File:           4912 kB
+[   83.957978] boot-evidence[564]: Pss_Shmem:          1540 kB
+[   83.958424] boot-evidence[564]: Shared_Clean:       2748 kB
+[   83.959081] boot-evidence[564]: Shared_Dirty:       3072 kB
+[   83.959636] boot-evidence[564]: Private_Clean:      4320 kB
+[   83.960143] boot-evidence[564]: Private_Dirty:      1612 kB
+[   83.960633] boot-evidence[564]: Referenced:        11752 kB
+[   83.961099] boot-evidence[564]: Anonymous:          1608 kB
+[   83.961759] boot-evidence[564]: KSM:                   0 kB
+[   83.962231] boot-evidence[564]: LazyFree:              0 kB
+[   83.962779] boot-evidence[564]: AnonHugePages:         0 kB
+[   83.963256] boot-evidence[564]: ShmemPmdMapped:        0 kB
+[   83.963705] boot-evidence[564]: FilePmdMapped:         0 kB
+[   83.964123] boot-evidence[564]: Shared_Hugetlb:        0 kB
+[   83.964548] boot-evidence[564]: Private_Hugetlb:       0 kB
+[   83.964957] boot-evidence[564]: Swap:                  0 kB
+[   83.965366] boot-evidence[564]: SwapPss:               0 kB
+[   83.965778] boot-evidence[564]: Locked:                0 kB
+[   83.979603] boot-evidence[358]: M3_PROCESS name=seatd pid=337
+[   83.985936] boot-evidence[567]: Uid:	0	0	0	0
+[   83.986554] boot-evidence[567]: Gid:	0	0	0	0
+[   83.987244] boot-evidence[567]: VmSize:	    2584 kB
+[   83.988519] boot-evidence[567]: VmRSS:	    1968 kB
+[   83.989000] boot-evidence[567]: Threads:	1
+[   83.990564] boot-evidence[568]: 55c6f8a99000-7ffec7cd5000 ---p 00000000 00:00 0                          [rollup]
+[   83.991353] boot-evidence[568]: Rss:                1968 kB
+[   83.991819] boot-evidence[568]: Pss:                 367 kB
+[   83.992328] boot-evidence[568]: Pss_Dirty:           112 kB
+[   83.992739] boot-evidence[568]: Pss_Anon:            112 kB
+[   83.993167] boot-evidence[568]: Pss_File:            255 kB
+[   83.993576] boot-evidence[568]: Pss_Shmem:             0 kB
+[   83.994013] boot-evidence[568]: Shared_Clean:       1812 kB
+[   83.994657] boot-evidence[568]: Shared_Dirty:          0 kB
+[   83.995121] boot-evidence[568]: Private_Clean:        44 kB
+[   83.995550] boot-evidence[568]: Private_Dirty:       112 kB
+[   83.996003] boot-evidence[568]: Referenced:         1968 kB
+[   83.996411] boot-evidence[568]: Anonymous:           112 kB
+[   83.996834] boot-evidence[568]: KSM:                   0 kB
+[   83.997454] boot-evidence[568]: LazyFree:              0 kB
+[   83.997942] boot-evidence[568]: AnonHugePages:         0 kB
+[   83.998413] boot-evidence[568]: ShmemPmdMapped:        0 kB
+[   83.998870] boot-evidence[568]: FilePmdMapped:         0 kB
+[   83.999295] boot-evidence[568]: Shared_Hugetlb:        0 kB
+[   83.999732] boot-evidence[568]: Private_Hugetlb:       0 kB
+[   84.000190] boot-evidence[568]: Swap:                  0 kB
+[   84.000654] boot-evidence[568]: SwapPss:               0 kB
+[   84.001151] boot-evidence[568]: Locked:                0 kB
+[   84.001643] boot-evidence[358]: M3_FAILED_UNITS_BEGIN
+[   84.064046] boot-evidence[358]: M3_FAILED_UNITS_END
+[   84.064841] boot-evidence[358]: M3_IDLE_END
+[   84.322457] weston[367]: ZUNO_M3 ACTION mono=84.318163 source=keyboard selected=1 actions=1
+[   84.383526] weston[367]: ZUNO_M3 DRAW mono=84.382816 count=2 buffers=2
+[   84.558216] weston[367]: ZUNO_M3 ACTION mono=84.557383 source=pointer selected=0 actions=2
+[   84.568540] weston[367]: ZUNO_M3 DRAW mono=84.567901 count=3 buffers=2
+[   84.880479] weston[367]: ZUNO_M3 ACTION mono=84.878774 source=keyboard selected=1 actions=3
+[   84.892126] weston[367]: ZUNO_M3 DRAW mono=84.891388 count=4 buffers=2
+[   85.062229] weston[367]: ZUNO_M3 ACTION mono=85.059839 source=keyboard selected=0 actions=4
+[   85.072423] weston[367]: ZUNO_M3 DRAW mono=85.071785 count=5 buffers=2
+[   85.231582] weston[367]: ZUNO_M3 ACTION mono=85.231024 source=keyboard selected=1 actions=5
+[   85.237241] weston[367]: ZUNO_M3 DRAW mono=85.236908 count=6 buffers=2
+[   85.416743] weston[367]: ZUNO_M3 ACTION mono=85.407329 source=keyboard selected=0 actions=6
+[   85.427170] weston[367]: ZUNO_M3 DRAW mono=85.420609 count=7 buffers=2
+[   85.588494] weston[367]: ZUNO_M3 ACTION mono=85.586115 source=keyboard selected=1 actions=7
+[   85.596543] weston[367]: ZUNO_M3 DRAW mono=85.596057 count=8 buffers=2
+[   85.770917] weston[367]: ZUNO_M3 ACTION mono=85.769884 source=keyboard selected=0 actions=8
+[   85.779633] weston[367]: ZUNO_M3 DRAW mono=85.779124 count=9 buffers=2
+[   85.951472] weston[367]: ZUNO_M3 ACTION mono=85.949993 source=keyboard selected=1 actions=9
+[   85.959454] weston[367]: ZUNO_M3 DRAW mono=85.958897 count=10 buffers=2
+[   86.126118] weston[367]: ZUNO_M3 ACTION mono=86.124231 source=keyboard selected=0 actions=10
+[   86.136351] weston[367]: ZUNO_M3 DRAW mono=86.135504 count=11 buffers=2
+[   86.299145] weston[367]: ZUNO_M3 ACTION mono=86.298084 source=keyboard selected=1 actions=11
+[   86.304577] weston[367]: ZUNO_M3 DRAW mono=86.304232 count=12 buffers=2
+[   86.478128] weston[367]: ZUNO_M3 ACTION mono=86.472205 source=keyboard selected=0 actions=12
+[   86.480875] weston[367]: ZUNO_M3 DRAW mono=86.479699 count=13 buffers=2
+[   86.646974] weston[367]: ZUNO_M3 ACTION mono=86.645109 source=keyboard selected=1 actions=13
+[   86.652402] weston[367]: ZUNO_M3 DRAW mono=86.652004 count=14 buffers=2
+[   86.827325] weston[367]: ZUNO_M3 ACTION mono=86.825869 source=keyboard selected=0 actions=14
+[   86.834471] weston[367]: ZUNO_M3 DRAW mono=86.834028 count=15 buffers=2
+[   87.002105] weston[367]: ZUNO_M3 ACTION mono=86.999906 source=keyboard selected=1 actions=15
+[   87.013718] weston[367]: ZUNO_M3 DRAW mono=87.012458 count=16 buffers=2
+[   87.186880] weston[367]: ZUNO_M3 ACTION mono=87.183666 source=keyboard selected=0 actions=16
+[   87.196102] weston[367]: ZUNO_M3 DRAW mono=87.195475 count=17 buffers=2
+[   87.361472] weston[367]: ZUNO_M3 ACTION mono=87.360231 source=keyboard selected=1 actions=17
+[   87.367037] weston[367]: ZUNO_M3 DRAW mono=87.366679 count=18 buffers=2
+[   87.539403] weston[367]: ZUNO_M3 ACTION mono=87.533051 source=keyboard selected=0 actions=18
+[   87.554851] weston[367]: ZUNO_M3 DRAW mono=87.543886 count=19 buffers=2
+[   87.708430] weston[367]: ZUNO_M3 ACTION mono=87.706985 source=keyboard selected=1 actions=19
+[   87.714871] weston[367]: ZUNO_M3 DRAW mono=87.714207 count=20 buffers=2
+[   87.890336] weston[367]: ZUNO_M3 ACTION mono=87.887215 source=keyboard selected=0 actions=20
+[   87.900122] weston[367]: ZUNO_M3 DRAW mono=87.899459 count=21 buffers=2
+[   88.069471] weston[367]: ZUNO_M3 ACTION mono=88.066275 source=keyboard selected=1 actions=21
+[   88.079817] weston[367]: ZUNO_M3 DRAW mono=88.079171 count=22 buffers=2
+[   88.369212] boot-evidence[358]: M3_WARM_READY uptime=88.36
+[   98.428773] boot-evidence[358]: M3_WARM_SAMPLE_BEGIN=1 uptime=98.41
+[   98.432292] boot-evidence[588]: MemTotal:         988268 kB
+[   98.433041] boot-evidence[588]: MemFree:          802224 kB
+[   98.433870] boot-evidence[588]: MemAvailable:     778320 kB
+[   98.434532] boot-evidence[588]: Buffers:            4632 kB
+[   98.435149] boot-evidence[588]: Cached:            99016 kB
+[   98.435730] boot-evidence[588]: SwapCached:            0 kB
+[   98.436280] boot-evidence[588]: Active:           103976 kB
+[   98.436834] boot-evidence[588]: Inactive:           9532 kB
+[   98.437391] boot-evidence[588]: Active(anon):      26648 kB
+[   98.438657] boot-evidence[588]: Inactive(anon):        0 kB
+[   98.439301] boot-evidence[588]: Active(file):      77328 kB
+[   98.439862] boot-evidence[588]: Inactive(file):     9532 kB
+[   98.440666] boot-evidence[588]: Unevictable:       10144 kB
+[   98.441407] boot-evidence[588]: Mlocked:               0 kB
+[   98.441983] boot-evidence[588]: SwapTotal:             0 kB
+[   98.442636] boot-evidence[588]: SwapFree:              0 kB
+[   98.443148] boot-evidence[588]: Zswap:                 0 kB
+[   98.443814] boot-evidence[588]: Zswapped:              0 kB
+[   98.444366] boot-evidence[588]: Dirty:               748 kB
+[   98.445039] boot-evidence[588]: Writeback:             0 kB
+[   98.445715] boot-evidence[588]: AnonPages:         20012 kB
+[   98.446359] boot-evidence[588]: Mapped:            29284 kB
+[   98.447010] boot-evidence[588]: Shmem:             16808 kB
+[   98.447574] boot-evidence[588]: KReclaimable:       7736 kB
+[   98.448085] boot-evidence[588]: Slab:              24744 kB
+[   98.448616] boot-evidence[588]: SReclaimable:       7736 kB
+[   98.449145] boot-evidence[588]: SUnreclaim:        17008 kB
+[   98.449641] boot-evidence[588]: KernelStack:        1632 kB
+[   98.450129] boot-evidence[588]: PageTables:          780 kB
+[   98.450767] boot-evidence[588]: SecPageTables:         0 kB
+[   98.451260] boot-evidence[588]: NFS_Unstable:          0 kB
+[   98.451750] boot-evidence[588]: Bounce:                0 kB
+[   98.452231] boot-evidence[588]: WritebackTmp:          0 kB
+[   98.452723] boot-evidence[588]: CommitLimit:      494132 kB
+[   98.453281] boot-evidence[588]: Committed_AS:      50248 kB
+[   98.453774] boot-evidence[588]: VmallocTotal:   13743895347199 kB
+[   98.454274] boot-evidence[588]: VmallocUsed:       13932 kB
+[   98.454787] boot-evidence[588]: VmallocChunk:          0 kB
+[   98.455272] boot-evidence[588]: Percpu:              720 kB
+[   98.455758] boot-evidence[588]: HardwareCorrupted:     0 kB
+[   98.456213] boot-evidence[588]: AnonHugePages:      4096 kB
+[   98.456674] boot-evidence[588]: ShmemHugePages:        0 kB
+[   98.457132] boot-evidence[588]: ShmemPmdMapped:        0 kB
+[   98.457584] boot-evidence[588]: FileHugePages:         0 kB
+[   98.458229] boot-evidence[588]: FilePmdMapped:         0 kB
+[   98.458692] boot-evidence[588]: Unaccepted:            0 kB
+[   98.459160] boot-evidence[588]: HugePages_Total:       0
+[   98.459607] boot-evidence[588]: HugePages_Free:        0
+[   98.460051] boot-evidence[588]: HugePages_Rsvd:        0
+[   98.460504] boot-evidence[588]: HugePages_Surp:        0
+[   98.460946] boot-evidence[588]: Hugepagesize:       2048 kB
+[   98.461694] boot-evidence[588]: Hugetlb:               0 kB
+[   98.462231] boot-evidence[588]: DirectMap4k:       85868 kB
+[   98.462716] boot-evidence[588]: DirectMap2M:      962560 kB
+[   98.463186] boot-evidence[588]: DirectMap1G:           0 kB
+[   98.463661] boot-evidence[588]: cpu  615 0 1615 17096 40 0 1 0 0 0
+[   98.464171] boot-evidence[588]: cpu0 322 0 877 8460 26 0 0 0 0 0
+[   98.464662] boot-evidence[588]: cpu1 293 0 738 8636 14 0 1 0 0 0
+[   98.465274] boot-evidence[588]: intr 24043 82 9 0 0 2084 0 0 0 1 0 0 0 150 0 0 0 0 0 0 0 0 0 0 0 0 817 1255 128 0 0 125 0 74 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[   98.468771] boot-evidence[588]: ctxt 21417
+[   98.469271] boot-evidence[588]: btime 1794461589
+[   98.469687] boot-evidence[588]: processes 589
+[   98.470084] boot-evidence[588]: procs_running 4
+[   98.470451] boot-evidence[588]: procs_blocked 0
+[   98.470828] boot-evidence[588]: softirq 18460 55 2988 1 0 81 0 178 4308 0 10849
+[   98.471399] boot-evidence[358]: M3_WARM_SAMPLE_END=1
+[  103.464721] boot-evidence[358]: M3_WARM_SAMPLE_BEGIN=2 uptime=103.45
+[  103.469001] boot-evidence[591]: MemTotal:         988268 kB
+[  103.469689] boot-evidence[591]: MemFree:          802224 kB
+[  103.470224] boot-evidence[591]: MemAvailable:     778324 kB
+[  103.470967] boot-evidence[591]: Buffers:            4632 kB
+[  103.471341] boot-evidence[591]: Cached:            99016 kB
+[  103.471739] boot-evidence[591]: SwapCached:            0 kB
+[  103.472092] boot-evidence[591]: Active:           103968 kB
+[  103.472451] boot-evidence[591]: Inactive:           9540 kB
+[  103.473068] boot-evidence[591]: Active(anon):      26640 kB
+[  103.473780] boot-evidence[591]: Inactive(anon):        0 kB
+[  103.474123] boot-evidence[591]: Active(file):      77328 kB
+[  103.474655] boot-evidence[591]: Inactive(file):     9540 kB
+[  103.476821] boot-evidence[591]: Unevictable:       10144 kB
+[  103.477202] boot-evidence[591]: Mlocked:               0 kB
+[  103.477529] boot-evidence[591]: SwapTotal:             0 kB
+[  103.477840] boot-evidence[591]: SwapFree:              0 kB
+[  103.478136] boot-evidence[591]: Zswap:                 0 kB
+[  103.478617] boot-evidence[591]: Zswapped:              0 kB
+[  103.478915] boot-evidence[591]: Dirty:               804 kB
+[  103.479309] boot-evidence[591]: Writeback:             0 kB
+[  103.479609] boot-evidence[591]: AnonPages:         20012 kB
+[  103.479907] boot-evidence[591]: Mapped:            29312 kB
+[  103.480374] boot-evidence[591]: Shmem:             16808 kB
+[  103.480729] boot-evidence[591]: KReclaimable:       7736 kB
+[  103.481061] boot-evidence[591]: Slab:              24744 kB
+[  103.481375] boot-evidence[591]: SReclaimable:       7736 kB
+[  103.481694] boot-evidence[591]: SUnreclaim:        17008 kB
+[  103.481997] boot-evidence[591]: KernelStack:        1632 kB
+[  103.484467] boot-evidence[591]: PageTables:          776 kB
+[  103.485044] boot-evidence[591]: SecPageTables:         0 kB
+[  103.485430] boot-evidence[591]: NFS_Unstable:          0 kB
+[  103.485773] boot-evidence[591]: Bounce:                0 kB
+[  103.486076] boot-evidence[591]: WritebackTmp:          0 kB
+[  103.486367] boot-evidence[591]: CommitLimit:      494132 kB
+[  103.486651] boot-evidence[591]: Committed_AS:      50248 kB
+[  103.486934] boot-evidence[591]: VmallocTotal:   13743895347199 kB
+[  103.487214] boot-evidence[591]: VmallocUsed:       13932 kB
+[  103.489018] boot-evidence[591]: VmallocChunk:          0 kB
+[  103.489363] boot-evidence[591]: Percpu:              720 kB
+[  103.489659] boot-evidence[591]: HardwareCorrupted:     0 kB
+[  103.489955] boot-evidence[591]: AnonHugePages:      4096 kB
+[  103.490663] boot-evidence[591]: ShmemHugePages:        0 kB
+[  103.490957] boot-evidence[591]: ShmemPmdMapped:        0 kB
+[  103.491422] boot-evidence[591]: FileHugePages:         0 kB
+[  103.491727] boot-evidence[591]: FilePmdMapped:         0 kB
+[  103.492001] boot-evidence[591]: Unaccepted:            0 kB
+[  103.492270] boot-evidence[591]: HugePages_Total:       0
+[  103.492541] boot-evidence[591]: HugePages_Free:        0
+[  103.492818] boot-evidence[591]: HugePages_Rsvd:        0
+[  103.493081] boot-evidence[591]: HugePages_Surp:        0
+[  103.493346] boot-evidence[591]: Hugepagesize:       2048 kB
+[  103.494001] boot-evidence[591]: Hugetlb:               0 kB
+[  103.494285] boot-evidence[591]: DirectMap4k:       85868 kB
+[  103.494558] boot-evidence[591]: DirectMap2M:      962560 kB
+[  103.494839] boot-evidence[591]: DirectMap1G:           0 kB
+[  103.495212] boot-evidence[591]: cpu  617 0 1623 18088 40 0 2 0 0 0
+[  103.495499] boot-evidence[591]: cpu0 322 0 880 8957 26 0 0 0 0 0
+[  103.495840] boot-evidence[591]: cpu1 294 0 743 9130 14 0 1 0 0 0
+[  103.496393] boot-evidence[591]: intr 24483 82 9 0 0 2355 0 0 0 1 0 0 0 150 0 0 0 0 0 0 0 0 0 0 0 0 817 1255 128 0 0 127 0 74 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[  103.496941] boot-evidence[591]: ctxt 21544
+[  103.501047] boot-evidence[591]: btime 1794461589
+[  103.501315] boot-evidence[591]: processes 592
+[  103.501574] boot-evidence[591]: procs_running 2
+[  103.501826] boot-evidence[591]: procs_blocked 0
+[  103.502081] boot-evidence[591]: softirq 18642 55 3043 1 0 83 0 178 4400 0 10882
+[  103.502410] boot-evidence[358]: M3_WARM_SAMPLE_END=2
+[  108.519622] boot-evidence[358]: M3_WARM_SAMPLE_BEGIN=3 uptime=108.51
+[  108.528396] boot-evidence[594]: MemTotal:         988268 kB
+[  108.529248] boot-evidence[594]: MemFree:          802224 kB
+[  108.530596] boot-evidence[594]: MemAvailable:     778396 kB
+[  108.532026] boot-evidence[594]: Buffers:            4644 kB
+[  108.532516] boot-evidence[594]: Cached:            99144 kB
+[  108.533071] boot-evidence[594]: SwapCached:            0 kB
+[  108.533547] boot-evidence[594]: Active:           104096 kB
+[  108.534184] boot-evidence[594]: Inactive:           9552 kB
+[  108.537490] boot-evidence[594]: Active(anon):      26652 kB
+[  108.537987] boot-evidence[594]: Inactive(anon):        0 kB
+[  108.538514] boot-evidence[594]: Active(file):      77444 kB
+[  108.538968] boot-evidence[594]: Inactive(file):     9552 kB
+[  108.539471] boot-evidence[594]: Unevictable:       10144 kB
+[  108.539900] boot-evidence[594]: Mlocked:               0 kB
+[  108.540519] boot-evidence[594]: SwapTotal:             0 kB
+[  108.540845] boot-evidence[594]: SwapFree:              0 kB
+[  108.541262] boot-evidence[594]: Zswap:                 0 kB
+[  108.542116] boot-evidence[594]: Zswapped:              0 kB
+[  108.542474] boot-evidence[594]: Dirty:               100 kB
+[  108.543326] boot-evidence[594]: Writeback:             0 kB
+[  108.543793] boot-evidence[594]: AnonPages:         20016 kB
+[  108.544260] boot-evidence[594]: Mapped:            29328 kB
+[  108.544587] boot-evidence[594]: Shmem:             16808 kB
+[  108.545069] boot-evidence[594]: KReclaimable:       7748 kB
+[  108.545382] boot-evidence[594]: Slab:              24756 kB
+[  108.546084] boot-evidence[594]: SReclaimable:       7748 kB
+[  108.546564] boot-evidence[594]: SUnreclaim:        17008 kB
+[  108.547066] boot-evidence[594]: KernelStack:        1632 kB
+[  108.547459] boot-evidence[594]: PageTables:          780 kB
+[  108.547786] boot-evidence[594]: SecPageTables:         0 kB
+[  108.548275] boot-evidence[594]: NFS_Unstable:          0 kB
+[  108.548707] boot-evidence[594]: Bounce:                0 kB
+[  108.549073] boot-evidence[594]: WritebackTmp:          0 kB
+[  108.549375] boot-evidence[594]: CommitLimit:      494132 kB
+[  108.550094] boot-evidence[594]: Committed_AS:      50248 kB
+[  108.550879] boot-evidence[594]: VmallocTotal:   13743895347199 kB
+[  108.551431] boot-evidence[594]: VmallocUsed:       13932 kB
+[  108.551724] boot-evidence[594]: VmallocChunk:          0 kB
+[  108.552086] boot-evidence[594]: Percpu:              720 kB
+[  108.552368] boot-evidence[594]: HardwareCorrupted:     0 kB
+[  108.553081] boot-evidence[594]: AnonHugePages:      4096 kB
+[  108.553483] boot-evidence[594]: ShmemHugePages:        0 kB
+[  108.554146] boot-evidence[594]: ShmemPmdMapped:        0 kB
+[  108.554521] boot-evidence[594]: FileHugePages:         0 kB
+[  108.555240] boot-evidence[594]: FilePmdMapped:         0 kB
+[  108.555707] boot-evidence[594]: Unaccepted:            0 kB
+[  108.556097] boot-evidence[594]: HugePages_Total:       0
+[  108.556381] boot-evidence[594]: HugePages_Free:        0
+[  108.556650] boot-evidence[594]: HugePages_Rsvd:        0
+[  108.557002] boot-evidence[594]: HugePages_Surp:        0
+[  108.557634] boot-evidence[594]: Hugepagesize:       2048 kB
+[  108.558177] boot-evidence[594]: Hugetlb:               0 kB
+[  108.558455] boot-evidence[594]: DirectMap4k:       85868 kB
+[  108.558716] boot-evidence[594]: DirectMap2M:      962560 kB
+[  108.559601] boot-evidence[594]: DirectMap1G:           0 kB
+[  108.562893] boot-evidence[594]: cpu  617 0 1634 19079 41 0 2 0 0 0
+[  108.564143] boot-evidence[594]: cpu0 322 0 885 9453 26 0 0 0 0 0
+[  108.564704] boot-evidence[594]: cpu1 294 0 748 9625 14 0 1 0 0 0
+[  108.565223] boot-evidence[594]: intr 24813 82 9 0 0 2490 0 0 0 1 0 0 0 150 0 0 0 0 0 0 0 0 0 0 0 0 821 1262 128 0 0 130 0 74 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[  108.568993] boot-evidence[594]: ctxt 21693
+[  108.569633] boot-evidence[594]: btime 1794461589
+[  108.569944] boot-evidence[594]: processes 595
+[  108.570346] boot-evidence[594]: procs_running 3
+[  108.570790] boot-evidence[594]: procs_blocked 0
+[  108.571065] boot-evidence[594]: softirq 18857 55 3107 1 0 86 0 178 4507 0 10923
+[  108.571824] boot-evidence[358]: M3_WARM_SAMPLE_END=3
+[  108.572249] boot-evidence[358]: M3_POST_INPUT_END
+[  108.875741] weston[367]: ZUNO_M3 LOGOUT mono=108.870177 source=pointer
+[  108.880820] weston[367]: ZUNO_M3 EXIT mono=108.870828 clean=1
+[  108.902733] weston[353]: [05:34:58.398] event2  - QEMU QEMU USB Keyboard: device removed
+[  108.926300] weston[353]: [05:34:58.424] event3  - QEMU QEMU USB Tablet: device removed
+[  108.965995] weston[353]: [05:34:58.463] event0  - AT Translated Set 2 keyboard: device removed
+[  108.982588] weston[353]: [05:34:58.480] event1  - ImExPS/2 Generic Explorer Mouse: device removed
+[  109.014369] weston[353]: [05:34:58.512] event4  - Power Button: device removed
+[  109.051315] weston[353]: [05:34:58.548] destroying output Virtual-1 (id 0) with a pending flip, but as we are shutting down we can't wait to destroy it when the flip completes... destroying it now
+[  111.701666] boot-evidence[358]: M3_LOGOUT_CHECK_BEGIN
+[  111.792429] boot-evidence[603]: Result=success
+[  111.797751] boot-evidence[603]: ExecMainStatus=0
+[  111.798425] boot-evidence[603]: ActiveState=inactive
+[  111.850167] boot-evidence[605]: Started zuno-session.service - ZunoOS minimal graphical session.
+[  111.850914] boot-evidence[605]: Date: 2026-11-12 UTC
+[  111.851466] boot-evidence[605]: [05:33:20.726] weston 14.0.2
+[  111.852024] boot-evidence[605]:                https://wayland.freedesktop.org
+[  111.852509] boot-evidence[605]:                Bug reports to: https://gitlab.freedesktop.org/wayland/weston/issues/
+[  111.852762] boot-evidence[605]:                Build: 14.0.2
+[  111.853468] boot-evidence[605]: [05:33:20.732] Command line: /usr/bin/weston --config=/etc/xdg/weston/weston.ini --socket=wayland-0
+[  111.853835] boot-evidence[605]: [05:33:20.732] OS: Linux, 6.12.107+deb13-amd64, #1 SMP PREEMPT_DYNAMIC Debian 6.12.107-1 (2026-08-29), x86_64
+[  111.854408] boot-evidence[605]: [05:33:20.732] Flight recorder: enabled
+[  111.854886] boot-evidence[605]: [05:33:20.736] Using config file '/etc/xdg/weston/weston.ini'
+[  111.855536] boot-evidence[605]: [05:33:20.746] Output repaint window is 7 ms maximum.
+[  111.856376] boot-evidence[605]: [05:33:20.752] Loading module '/usr/lib/x86_64-linux-gnu/libweston-14/drm-backend.so'
+[  111.856655] boot-evidence[605]: [05:33:20.772] initializing drm backend
+[  111.857539] boot-evidence[605]: [05:33:20.772] Trying libseat launcher...
+[  111.857964] boot-evidence[605]: [05:33:20.788] [libseat/libseat.c:62] Seat opened with backend 'seatd'
+[  111.858713] boot-evidence[605]: [05:33:20.788] [libseat/backend/seatd.c:212] Enabling seat
+[  111.859231] boot-evidence[605]: [05:33:20.789] libseat: session control granted
+[  111.860631] boot-evidence[605]: [05:33:20.813] using /dev/dri/card0
+[  111.861067] boot-evidence[605]: [05:33:20.813] DRM: supports atomic modesetting
+[  111.863027] boot-evidence[605]: [05:33:20.813] DRM: does not support GBM modifiers
+[  111.863607] boot-evidence[605]: [05:33:20.814] DRM: does not support Atomic async page flip
+[  111.864775] boot-evidence[605]: [05:33:20.814] DRM: supports picture aspect ratio
+[  111.865743] boot-evidence[605]: [05:33:20.814] Using Pixman renderer
+[  111.867680] boot-evidence[605]: [05:33:20.978] event2  - QEMU QEMU USB Keyboard: is tagged by udev as: Keyboard
+[  111.867961] boot-evidence[605]: [05:33:20.981] event2  - QEMU QEMU USB Keyboard: device is a keyboard
+[  111.868805] boot-evidence[605]: [05:33:21.061] event3  - QEMU QEMU USB Tablet: is tagged by udev as: Mouse
+[  111.869212] boot-evidence[605]: [05:33:21.077] event3  - QEMU QEMU USB Tablet: device is a pointer
+[  111.869596] boot-evidence[605]: [05:33:21.089] event0  - AT Translated Set 2 keyboard: is tagged by udev as: Keyboard
+[  111.870641] boot-evidence[605]: [05:33:21.093] event0  - AT Translated Set 2 keyboard: device is a keyboard
+[  111.870929] boot-evidence[605]: [05:33:21.113] event1  - ImExPS/2 Generic Explorer Mouse: is tagged by udev as: Mouse
+[  111.871828] boot-evidence[605]: [05:33:21.115] event1  - ImExPS/2 Generic Explorer Mouse: device is a pointer
+[  111.872142] boot-evidence[605]: [05:33:21.199] libinput: configuring device "QEMU QEMU USB Keyboard".
+[  111.872518] boot-evidence[605]: [05:33:21.200] libinput: configuring device "QEMU QEMU USB Tablet".
+[  111.873416] boot-evidence[605]: [05:33:21.200] input device event3 has no enabled output associated (none named), skipping calibration for now.
+[  111.873970] boot-evidence[605]: [05:33:21.200] libinput: configuring device "AT Translated Set 2 keyboard".
+[  111.874769] boot-evidence[605]: [05:33:21.201] libinput: configuring device "ImExPS/2 Generic Explorer Mouse".
+[  111.875011] boot-evidence[605]: [05:33:21.206] DRM: EDID for the following head fails conformity:
+[  111.875907] boot-evidence[605]: Block 1, CTA-861 Extension Block:
+[  111.876346] boot-evidence[605]:   Padding: Contains non-zero bytes.
+[  111.876577] boot-evidence[605]: [05:33:21.217] DRM: head 'Virtual-1' found, connector 37 is connected, EDID make 'Red Hat, Inc.', model 'QEMU Monitor', serial ''
+[  111.876908] boot-evidence[605]:                Supported EOTF modes: SDR
+[  111.877639] boot-evidence[605]:                Supported colorimetry modes: default
+[  111.878111] boot-evidence[605]: [05:33:21.219] Registered plugin API 'weston_drm_output_api_v1' of size 40
+[  111.878455] boot-evidence[605]: [05:33:21.219] Registered plugin API 'weston_drm_virtual_output_api_v2' of size 48
+[  111.878800] boot-evidence[605]: [05:33:21.220] Color manager: no-op
+[  111.879418] boot-evidence[605]:                  protocol support: no
+[  111.879737] boot-evidence[605]: [05:33:21.223] Output 'Virtual-1' attempts EOTF mode SDR and colorimetry mode default.
+[  111.880006] boot-evidence[605]: [05:33:21.223] Output 'Virtual-1' using color profile: stock sRGB color profile
+[  111.880432] boot-evidence[605]: [05:33:21.298] DRM: output Virtual-1 uses shadow framebuffer.
+[  111.881241] boot-evidence[605]: [05:33:21.298] Output Virtual-1 (crtc 36) video modes:
+[  111.881848] boot-evidence[605]:                1280x800@75.0, preferred, 107.3 MHz
+[  111.882074] boot-evidence[605]:                5120x2160@50.0 64:27, 742.5 MHz
+[  111.882345] boot-evidence[605]:                4096x2160@50.0 256:135, 594.0 MHz
+[  111.882569] boot-evidence[605]:                3840x2160@60.0 16:9, 594.0 MHz
+[  111.882901] boot-evidence[605]:                3840x2160@59.9 16:9, 593.4 MHz
+[  111.883467] boot-evidence[605]:                3840x2160@50.0 16:9, 594.0 MHz
+[  111.883691] boot-evidence[605]:                1920x1440@60.0, 234.0 MHz
+[  111.884271] boot-evidence[605]:                2560x1080@50.0 64:27, 185.6 MHz
+[  111.886075] boot-evidence[605]:                1856x1392@60.0, 218.2 MHz
+[  111.886707] boot-evidence[605]:                1792x1344@60.0, 204.8 MHz
+[  111.887448] boot-evidence[605]:                2048x1152@60.0, 162.0 MHz
+[  111.887950] boot-evidence[605]:                1920x1200@59.9, 193.2 MHz
+[  111.888535] boot-evidence[605]:                1920x1080@60.0, 148.5 MHz
+[  111.888778] boot-evidence[605]:                1920x1080@50.0 16:9, 148.5 MHz
+[  111.889368] boot-evidence[605]:                1600x1200@60.0, 162.0 MHz
+[  111.889602] boot-evidence[605]:                1680x1050@60.0, 146.2 MHz
+[  111.890172] boot-evidence[605]:                1400x1050@60.0, 121.8 MHz
+[  111.890420] boot-evidence[605]:                1280x1024@60.0, 108.0 MHz
+[  111.891250] boot-evidence[605]:                1440x900@59.9, 106.5 MHz
+[  111.891527] boot-evidence[605]:                1280x960@60.0, 108.0 MHz
+[  111.892031] boot-evidence[605]:                1360x768@60.0, 85.5 MHz
+[  111.892383] boot-evidence[605]:                1280x768@59.9, 79.5 MHz
+[  111.892628] boot-evidence[605]:                1024x768@60.0, current, 65.0 MHz
+[  111.892856] boot-evidence[605]:                800x600@60.3, 40.0 MHz
+[  111.893277] boot-evidence[605]:                640x480@60.0 4:3, 25.2 MHz
+[  111.893520] boot-evidence[605]:                640x480@59.9, 25.2 MHz
+[  111.893921] boot-evidence[605]: [05:33:21.300] associating input device event2 with output Virtual-1 (none by udev)
+[  111.894697] boot-evidence[605]: [05:33:21.300] associating input device event3 with output Virtual-1 (none by udev)
+[  111.895461] boot-evidence[605]: [05:33:21.303] associating input device event0 with output Virtual-1 (none by udev)
+[  111.896033] boot-evidence[605]: [05:33:21.303] associating input device event1 with output Virtual-1 (none by udev)
+[  111.896432] boot-evidence[605]: [05:33:21.303] Output 'Virtual-1' enabled with head(s) Virtual-1
+[  111.896755] boot-evidence[605]: [05:33:21.304] Compositor capabilities:
+[  111.897395] boot-evidence[605]:                arbitrary surface rotation: yes
+[  111.897985] boot-evidence[605]:                screen capture uses y-flip: no
+[  111.898391] boot-evidence[605]:                cursor planes: yes
+[  111.898753] boot-evidence[605]:                arbitrary resolutions: no
+[  111.899160] boot-evidence[605]:                view mask clipping: yes
+[  111.899397] boot-evidence[605]:                explicit sync: no
+[  111.899924] boot-evidence[605]:                color operations: no
+[  111.900234] boot-evidence[605]:                presentation clock: CLOCK_MONOTONIC, id 1
+[  111.900466] boot-evidence[605]:                presentation clock resolution: 0.000000001 s
+[  111.900762] boot-evidence[605]: [05:33:21.311] Loading module '/usr/lib/x86_64-linux-gnu/weston/kiosk-shell.so'
+[  111.901637] boot-evidence[605]: ZUNO_M3 CONNECTED mono=11.956707 uid=996
+[  111.901867] boot-evidence[605]: ZUNO_M3 DRAW mono=12.239469 count=1 buffers=1
+[  111.902120] boot-evidence[605]: ZUNO_M3 FRAME mono=12.272860 width=1024 height=768
+[  111.902857] boot-evidence[605]: [05:33:22.216] event4  - Power Button: is tagged by udev as: Keyboard
+[  111.903128] boot-evidence[605]: [05:33:22.216] event4  - Power Button: device is a keyboard
+[  111.903819] boot-evidence[605]: [05:33:22.218] libinput: configuring device "Power Button".
+[  111.904120] boot-evidence[605]: [05:33:22.218] associating input device event4 with output Virtual-1 (none by udev)
+[  111.904351] boot-evidence[605]: [05:33:22.224] event5  - PC Speaker: not tagged as supported input device
+[  111.905165] boot-evidence[605]: [05:33:22.275] event5  - not using input device '/dev/input/event5'
+[  111.905394] boot-evidence[605]: ZUNO_M3 ACTION mono=84.318163 source=keyboard selected=1 actions=1
+[  111.906277] boot-evidence[605]: ZUNO_M3 DRAW mono=84.382816 count=2 buffers=2
+[  111.906889] boot-evidence[605]: ZUNO_M3 ACTION mono=84.557383 source=pointer selected=0 actions=2
+[  111.907213] boot-evidence[605]: ZUNO_M3 DRAW mono=84.567901 count=3 buffers=2
+[  111.907798] boot-evidence[605]: ZUNO_M3 ACTION mono=84.878774 source=keyboard selected=1 actions=3
+[  111.908030] boot-evidence[605]: ZUNO_M3 DRAW mono=84.891388 count=4 buffers=2
+[  111.908643] boot-evidence[605]: ZUNO_M3 ACTION mono=85.059839 source=keyboard selected=0 actions=4
+[  111.908908] boot-evidence[605]: ZUNO_M3 DRAW mono=85.071785 count=5 buffers=2
+[  111.909550] boot-evidence[605]: ZUNO_M3 ACTION mono=85.231024 source=keyboard selected=1 actions=5
+[  111.909951] boot-evidence[605]: ZUNO_M3 DRAW mono=85.236908 count=6 buffers=2
+[  111.910362] boot-evidence[605]: ZUNO_M3 ACTION mono=85.407329 source=keyboard selected=0 actions=6
+[  111.911170] boot-evidence[605]: ZUNO_M3 DRAW mono=85.420609 count=7 buffers=2
+[  111.911762] boot-evidence[605]: ZUNO_M3 ACTION mono=85.586115 source=keyboard selected=1 actions=7
+[  111.911995] boot-evidence[605]: ZUNO_M3 DRAW mono=85.596057 count=8 buffers=2
+[  111.912351] boot-evidence[605]: ZUNO_M3 ACTION mono=85.769884 source=keyboard selected=0 actions=8
+[  111.912617] boot-evidence[605]: ZUNO_M3 DRAW mono=85.779124 count=9 buffers=2
+[  111.913300] boot-evidence[605]: ZUNO_M3 ACTION mono=85.949993 source=keyboard selected=1 actions=9
+[  111.913620] boot-evidence[605]: ZUNO_M3 DRAW mono=85.958897 count=10 buffers=2
+[  111.913853] boot-evidence[605]: ZUNO_M3 ACTION mono=86.124231 source=keyboard selected=0 actions=10
+[  111.914746] boot-evidence[605]: ZUNO_M3 DRAW mono=86.135504 count=11 buffers=2
+[  111.915001] boot-evidence[605]: ZUNO_M3 ACTION mono=86.298084 source=keyboard selected=1 actions=11
+[  111.915682] boot-evidence[605]: ZUNO_M3 DRAW mono=86.304232 count=12 buffers=2
+[  111.916250] boot-evidence[605]: ZUNO_M3 ACTION mono=86.472205 source=keyboard selected=0 actions=12
+[  111.916478] boot-evidence[605]: ZUNO_M3 DRAW mono=86.479699 count=13 buffers=2
+[  111.916920] boot-evidence[605]: ZUNO_M3 ACTION mono=86.645109 source=keyboard selected=1 actions=13
+[  111.917146] boot-evidence[605]: ZUNO_M3 DRAW mono=86.652004 count=14 buffers=2
+[  111.917867] boot-evidence[605]: ZUNO_M3 ACTION mono=86.825869 source=keyboard selected=0 actions=14
+[  111.918122] boot-evidence[605]: ZUNO_M3 DRAW mono=86.834028 count=15 buffers=2
+[  111.918578] boot-evidence[605]: ZUNO_M3 ACTION mono=86.999906 source=keyboard selected=1 actions=15
+[  111.918988] boot-evidence[605]: ZUNO_M3 DRAW mono=87.012458 count=16 buffers=2
+[  111.919706] boot-evidence[605]: ZUNO_M3 ACTION mono=87.183666 source=keyboard selected=0 actions=16
+[  111.920243] boot-evidence[605]: ZUNO_M3 DRAW mono=87.195475 count=17 buffers=2
+[  111.920490] boot-evidence[605]: ZUNO_M3 ACTION mono=87.360231 source=keyboard selected=1 actions=17
+[  111.921171] boot-evidence[605]: ZUNO_M3 DRAW mono=87.366679 count=18 buffers=2
+[  111.921509] boot-evidence[605]: ZUNO_M3 ACTION mono=87.533051 source=keyboard selected=0 actions=18
+[  111.921864] boot-evidence[605]: ZUNO_M3 DRAW mono=87.543886 count=19 buffers=2
+[  111.922178] boot-evidence[605]: ZUNO_M3 ACTION mono=87.706985 source=keyboard selected=1 actions=19
+[  111.922911] boot-evidence[605]: ZUNO_M3 DRAW mono=87.714207 count=20 buffers=2
+[  111.923156] boot-evidence[605]: ZUNO_M3 ACTION mono=87.887215 source=keyboard selected=0 actions=20
+[  111.923832] boot-evidence[605]: ZUNO_M3 DRAW mono=87.899459 count=21 buffers=2
+[  111.924063] boot-evidence[605]: ZUNO_M3 ACTION mono=88.066275 source=keyboard selected=1 actions=21
+[  111.926455] boot-evidence[605]: ZUNO_M3 DRAW mono=88.079171 count=22 buffers=2
+[  111.926736] boot-evidence[605]: ZUNO_M3 LOGOUT mono=108.870177 source=pointer
+[  111.927305] boot-evidence[605]: ZUNO_M3 EXIT mono=108.870828 clean=1
+[  111.927570] boot-evidence[605]: [05:34:58.398] event2  - QEMU QEMU USB Keyboard: device removed
+[  111.928442] boot-evidence[605]: [05:34:58.424] event3  - QEMU QEMU USB Tablet: device removed
+[  111.928774] boot-evidence[605]: [05:34:58.463] event0  - AT Translated Set 2 keyboard: device removed
+[  111.929584] boot-evidence[605]: [05:34:58.480] event1  - ImExPS/2 Generic Explorer Mouse: device removed
+[  111.929960] boot-evidence[605]: [05:34:58.512] event4  - Power Button: device removed
+[  111.930211] boot-evidence[605]: [05:34:58.548] destroying output Virtual-1 (id 0) with a pending flip, but as we are shutting down we can't wait to destroy it when the flip completes... destroying it now
+[  111.930487] boot-evidence[605]: zuno-session.service: Deactivated successfully.
+[  111.931381] boot-evidence[605]: zuno-session.service: Consumed 1.458s CPU time, 32.1M memory peak.
+[  111.932278] boot-evidence[358]: M3_LOGOUT_CHECK_END
+qemu-system-x86_64: terminating on signal 15 from pid 89177 (<unknown process>)

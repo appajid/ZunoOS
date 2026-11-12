@@ -16,7 +16,7 @@ from test_graphics import validate, REPO
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def scanout_hash(path):
+def scanout_pixels(path):
     data=path.read_bytes()
     if data[:8]!=b'\x89PNG\r\n\x1a\n': raise ValueError('invalid PNG')
     position=8; compressed=b''; dimensions=None; ended=False
@@ -33,7 +33,10 @@ def scanout_hash(path):
     rows=zlib.decompress(compressed); stride=1024*3+1
     if len(rows)!=stride*768 or any(rows[i*stride]!=0 for i in range(768)): raise ValueError('unexpected PNG rows')
     pixels=b''.join(rows[i*stride+1:(i+1)*stride] for i in range(768))
-    return hashlib.sha256(pixels).hexdigest()
+    return pixels
+
+
+def scanout_hash(path): return hashlib.sha256(scanout_pixels(path)).hexdigest()
 
 
 def check(evidence):
@@ -59,6 +62,13 @@ def check(evidence):
             for stage,checksum in row['screenshots'].items():
                 if scanout_hash(evidence/f'{stem.name}-{stage}.png')!=checksum: raise ValueError('scanout pixels mismatch')
             if row['screenshots']['before']==row['screenshots']['after']: raise ValueError('no visible change')
+            # This card-background pixel is clear of text and both cursor positions.
+            # A moved cursor alone cannot satisfy visible control-state acceptance.
+            offset=(320*1024+64)*3
+            before=scanout_pixels(evidence/f'{stem.name}-before.png')[offset:offset+3]
+            after=scanout_pixels(evidence/f'{stem.name}-after.png')[offset:offset+3]
+            if not (before[0]-after[0]>=25 and abs(before[1]-after[1])<=2 and abs(before[2]-after[2])<=2):
+                raise ValueError('visible card state did not change')
         elif row['screenshots']: raise ValueError('failure scenario unexpectedly injected UI actions')
         records.append(row)
     normal=[r for r in records if not r['fault']]
@@ -100,7 +110,7 @@ def main():
     with (args.evidence/'runs.csv').open('w') as f:
         writer=csv.DictWriter(f,fieldnames=fields); writer.writeheader(); writer.writerows({k:r[k] for k in fields} for r in normal)
     audit=dict(measured_boots=6,failure_cleanup_boots=2,normal_ram_snapshots=36,
-               failure_boot_ram_snapshots=6,scanouts_verified=12,verified_input_actions=126,
+               failure_boot_ram_snapshots=6,scanouts_verified=12,visible_control_pairs_verified=6,verified_input_actions=126,
                logout_modes_per_architecture=3,tampered_record_rejected=tampered,corrupt_png_rejected=broken_png)
     (args.evidence/'audit.json').write_text(json.dumps(audit,indent=2)+'\n')
     print(json.dumps(dict(audit=audit,summary=summary),indent=2))

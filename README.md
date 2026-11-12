@@ -4,7 +4,7 @@ Desktop-first platform on minimal Debian, with C++ and Rust first-party code,
 x86-64 and ARM64 native targets, optional Windows compatibility, and a future
 mobile device profile.
 
-M0, M1 and M2 now pass for the QEMU console prototype. This is **not a desktop OS release**.
+M0 through M3 pass for the documented QEMU fixtures, including the graphics preview on both architectures. This is **not a desktop OS release**.
 See `docs/milestones.md` and `evidence/` for results. Historical M0–M1 records use the former working name NovaOS; current OS metadata and tooling use ZunoOS.
 
 ## Host tools
@@ -18,7 +18,7 @@ cargo run --locked -- plan arm64
 
 The Rust host tool has no third-party dependencies. It validates architecture
 mapping, rejects unsupported targets, inventories tools, and verifies output
-manifests. Native application and service code is scheduled after boot validation.
+manifests. M3 adds a native C++ Wayland surface; application/service IPC remains M4 work.
 
 ## Linux image build
 
@@ -82,3 +82,32 @@ Verified M2 results are in `docs/M2-report.md`; raw and derived evidence is in
 `evidence/m2`. The rejected initial attempt remains under `evidence/m2-attempt1`.
 The optional Word generator `scripts/write_m2_docx.py` requires python-docx; the
 measurement and Markdown-analysis tools use only the Python standard library.
+
+## M3 graphics preview
+
+The preview uses Weston DRM/KMS with Pixman and a first-party C++20 surface.
+It redraws on changes, supports keyboard/pointer controls and clean logout,
+and runs as a locked non-root user. The supplied symbol and original SVGs are
+included. This is one preview surface, not a multi-application desktop shell.
+
+Use `scripts/run-frozen-build.sh compile ARCH` and then
+`scripts/run-frozen-build.sh image ARCH /var/tmp/zuno-m3-final-ARCH` inside the
+Linux builder. ARCH is arm64 or amd64. Compiler roots stay outside runtime roots.
+See `docs/builder.md` for export and read-only audit instructions.
+
+With final fixtures in `build/m3-verified-arm64` and `build/m3-verified-amd64`,
+stop the builder, prepare the image manifests in a new evidence directory, then:
+
+```sh
+python3 scripts/run-graphics-suite.py evidence/m3-repeat
+python3 scripts/audit_graphics.py evidence/m3-repeat --self-test
+```
+
+M3 verifies six measured boots, 36 normal RAM snapshots, 126 input actions,
+12 scanouts, three logout methods per architecture and two forced compositor
+failure cleanups. Two warm-ups and all development pilots are excluded from the
+headline statistics. `docs/M3-report.md` contains the verified results and limits;
+`evidence/m3` contains raw data. The optional Word export requires python-docx.
+Physical devices, accelerated rendering, authenticated login, Windows apps and
+mobile behavior remain unverified. The QEMU-specific device policy is explicit
+in `config/graphics` and is not a generic hardware-support claim.

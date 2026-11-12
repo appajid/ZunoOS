@@ -1,0 +1,14 @@
+test_reject_early_sample (test_measure.MeasurementTests.test_reject_early_sample) ... ok
+test_reject_failed_unit (test_measure.MeasurementTests.test_reject_failed_unit) ... ok
+test_reject_identity (test_measure.MeasurementTests.test_reject_identity) ... ok
+test_reject_incomplete (test_measure.MeasurementTests.test_reject_incomplete) ... ok
+test_reject_memory_drift (test_measure.MeasurementTests.test_reject_memory_drift) ... ok
+test_reject_missing_fsck (test_measure.MeasurementTests.test_reject_missing_fsck) ... ok
+test_reject_pss_inside_ram_window (test_measure.MeasurementTests.test_reject_pss_inside_ram_window) ... ok
+test_reject_split_key_value (test_measure.MeasurementTests.test_reject_split_key_value) ... ok
+test_valid_units_and_conversion (test_measure.MeasurementTests.test_valid_units_and_conversion) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK

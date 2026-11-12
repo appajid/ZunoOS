@@ -71,3 +71,46 @@ then verify every payload with `zuno verify` before using the image. Replace
 existing fixtures only after a complete transfer. Stop the HTTP server and shut
 down the builder before performance measurement. M2 used this procedure and
 verified both exported filesystems and payload manifests.
+
+## M3 graphics builds
+
+Use the frozen entry point for graphics work. It copies source, configuration,
+assets and the selected native binary into a private staging directory before
+the long build begins; editing a shared shell script during execution is unsafe.
+Compiler roots are separate from runtime roots. Replace ARCH with arm64 or amd64.
+
+```sh
+sh scripts/run-frozen-build.sh compile ARCH
+sh scripts/run-frozen-build.sh image ARCH /var/tmp/zuno-m3-final-ARCH
+sh scripts/audit-graphics-image.sh ARCH
+```
+
+Both image directories must be fresh. For asynchronous builder jobs, use
+`setsid` and redirect stdin from `/dev/null` as well as stdout/stderr to a log.
+The compiler build needs only the existing mmdebstrap and foreign-architecture
+execution prerequisites; it resolves its development packages from the pinned
+snapshot, outside the runtime root.
+
+The read-only audit checks native ELF architecture, source/configuration and
+branding byte comparisons, locked accounts, runtime dependency resolution,
+compiler/desktop package absence and ext4 occupancy. It mounts with `ro,noload`
+and verifies all payload hashes both before and afterward. Do not inspect an
+artifact with a read/write mount and then reuse its old checksum manifest.
+
+Export the five manifest payloads and SHA256SUMS to `build/m3-verified-ARCH`.
+Retain the image audit, filesystem header, source manifests and package inventory
+as evidence. Stop the HTTP server and power off the builder before the cohort.
+
+```sh
+cargo build --release --locked
+python3 scripts/run-graphics-suite.py evidence/m3-repeat
+python3 scripts/audit_graphics.py evidence/m3-repeat --self-test
+```
+
+Use a new evidence directory. Copy each image's SHA256SUMS to
+`ARCH-image-SHA256SUMS` in that directory before analysis; the accepted report's
+directory also includes environment metadata and image audits. The suite uses
+QEMU TCG, direct kernel/initramfs, a virtio GPU, USB keyboard/tablet, no network
+and snapshot-mode disks. Its two warm-ups are excluded, followed by six measured
+boots and two expected compositor-failure boots. This accepts only the QEMU
+hardware profile, not physical display/input support.

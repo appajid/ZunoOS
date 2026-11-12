@@ -31,3 +31,31 @@ headline results. Both architecture images are verified against their payload ma
 `m2-before-fsck/` preserves the earlier pre-fix cohort and contributes no final
 headline figures. `m2/audit.json` records the accepted final audit, including
 positive boot-time filesystem checks and original SVG hashes.
+
+## ZunoOS M3
+
+`m3/` is the accepted graphics cohort: six measured boots with 36 RAM snapshots,
+126 real input actions, 12 scanouts and all three logout methods on each target.
+Two additional fault boots verify compositor/client/socket cleanup after SIGKILL;
+their six RAM snapshots do not contribute to headline normal-boot statistics.
+`m3/warmup/` contains two excluded warm-ups. `m3-development/README.md` classifies
+the rejected pilots and intermediate build failures.
+
+`runs.csv` and `summary.json` are derived from closed serial streams, not authored
+measurements. `audit_graphics.py` re-parses each record, checks final log and pixel
+hashes, and verifies a control-background change clear of cursor positions.
+The self-test rejects a modified RAM record and a corrupt PNG. `audit.json`
+records the final acceptance counts. Expected failure boots have a failed service
+result; normal boots must return successful, inactive sessions after logout.
+
+Image audit JSON/logs establish native ELF targets, locked accounts, original
+branding, source/configuration byte matches, dependency resolution, package
+absence and filesystem occupancy. The post-suite checks verify unchanged base
+images. Staged image source manifests can contain older analysis tooling; the
+executed runner is independently snapshotted and its hash is checked per run.
+`source-verify.log` compares current production inputs and compilation sources.
+
+`docs/M3-report.md` provides the verified interpretation and scope. The source
+archive excludes raw disk images and compiler roots, which remain local under
+the ignored build directory. No physical-hardware or complete-desktop claim is
+established by the virtual graphics cohort.

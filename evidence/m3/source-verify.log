@@ -1,0 +1,6 @@
+arm64: 14 current production inputs match staged image-build fingerprints
+arm64: native compilation source fingerprints match
+arm64: all four original SVG fingerprints match
+amd64: 14 current production inputs match staged image-build fingerprints
+amd64: native compilation source fingerprints match
+amd64: all four original SVG fingerprints match

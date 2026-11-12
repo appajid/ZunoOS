@@ -1,0 +1,12 @@
+{
+  "measured_boots": 6,
+  "failure_cleanup_boots": 2,
+  "normal_ram_snapshots": 36,
+  "failure_boot_ram_snapshots": 6,
+  "scanouts_verified": 12,
+  "visible_control_pairs_verified": 6,
+  "verified_input_actions": 126,
+  "logout_modes_per_architecture": 3,
+  "tampered_record_rejected": true,
+  "corrupt_png_rejected": true
+}
