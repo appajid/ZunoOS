@@ -13,11 +13,6 @@ gate(){ n=0;until [ -f "/run/zuno-windows/$1" ];do n=$((n+1));[ "$n" -lt 1200 ] 
 [ ! -e "$WINEPREFIX" ] || fail prefix-not-fresh
 mark M7_PREFIX_BEGIN
 timeout 180 "$wine" wineboot.exe --init
-# This file-archiver profile does not expose guest USB or HID devices.
-for driver in winebus wineusb;do
- "$wine" reg.exe add 'HKLM\System\CurrentControlSet\Services\'"$driver" /v Start /t REG_DWORD /d 4 /f
-done
-printf 'M7_DEVICE_PROFILE usb_hid=disabled\n'
 # Finish the initialization session before starting the installed application.
 /usr/lib/wine/wineserver64 -k
 /usr/lib/wine/wineserver64 -w

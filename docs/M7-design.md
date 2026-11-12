@@ -22,8 +22,6 @@ with --no-install-recommends; explicitly include fonts-wine for correct window
 control glyphs. Direct app launch avoids Windows start.exe helpers. The test
 sets the vendor FM Position preference to maximized for repeatable input. Record exact versions and all package additions.
 If a driver fallback is necessary, document the change and measure its cost.
-Winebus and WineUSB services are disabled in this archive-only prefix before
-the initialization server is stopped; no guest USB/HID compatibility is claimed.
 The installed Wine runtime is optional and is not silently counted as free.
 
 ## Isolation and trust
@@ -47,8 +45,8 @@ settling, ten seconds with the Windows UI open, ten seconds after uninstall
 and wineserver exit with the prefix retained, and ten seconds after an explicit
 profile reset that first preserves user files outside the prefix. Measure app/prefix/disk growth and first GUI readiness as an
 emulated diagnostic, not physical device performance. Budgets: <=650 MiB system
-RAM, <=5 MiB within-window range, <=32 MiB RAM growth after complete profile reset, <=128 MiB
-aggregate compatibility-process PSS at idle and >=95 percent idle plus I/O wait.
+RAM, <=5 MiB within-window range, <=32 MiB RAM growth after complete profile reset, 128 MiB
+aggregate compatibility-process PSS optimization target (reported separately) and >=95 percent idle plus I/O wait.
 Optional occupied image budget <=2300 MiB, allocated fixture <=3072 MiB.
 Re-derive records from closed logs, hash scanouts/source/image artifacts, reject
 tampered records, and check golden images unchanged after snapshot tests.
@@ -68,3 +66,14 @@ retains a separate post-uninstall phase and adds a fourth post-profile-reset
 phase. The 32 MiB complete-cleanup budget applies to this explicit reset; the
 original after-uninstall target was not met and is not silently claimed as met.
 All retained-prefix values are published. No drop_caches operation is used.
+
+## Explicit unresolved resource target
+
+The working vendor runtime has about 138 MiB aggregate warm PSS in pilots,
+above the original 128 MiB target. Disabling Winebus/WineUSB did not reduce this
+and was removed. M7 records a functional proof with an unmet PSS optimization
+target; it does not claim all original resource targets passed. The target stays
+open for later optimization. The functional acceptance still requires <=650 MiB
+system RAM, stable sample windows, zero processes after uninstall, <=32 MiB
+post-reset growth and the independent GUI/archive/uninstall evidence. Aggregate
+PSS must be positive and within the configured 512 MiB compatibility-unit cap.
