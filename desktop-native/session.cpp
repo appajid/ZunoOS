@@ -271,8 +271,10 @@ static const xdg_toplevel_listener top_listener{
         if(max&&!s.maximized){s.normal_width=s.width;s.normal_height=s.height;}
         if(!max&&s.maximized){if(w==0)w=s.normal_width;if(h==0)h=s.normal_height;}
         int oldw=s.width,oldh=s.height;
-        if(w>0)s.width=w;
-        if(h>0)s.height=h;
+        // Normal configure sizes are suggestions; enforce our content minimum
+        // even when a compositor ignores the advertised min_size hint.
+        if(w>0)s.width=(!max&&w<640)?640:w;
+        if(h>0)s.height=(!max&&h<(s.launcher?420:600))?(s.launcher?420:600):h;
         s.maximized=max;s.activated=active;
         if(s.width!=oldw||s.height!=oldh)s.dirty=true;
         event("CONFIGURE","role="+std::string(s.launcher?"launcher":(s.picker?"picker":"settings"))+" width="+std::to_string(s.width)+" height="+std::to_string(s.height)+" maximized="+(max?"1":"0")+" activated="+(active?"1":"0"));
