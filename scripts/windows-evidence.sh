@@ -27,6 +27,12 @@ pss(){
 printf 'M7_GUEST arch=%s\n' "$(uname -m)"
 wait_seen 'ZUNO_M6 FRAME .* width=720 height=480'
 [ ! -e /var/lib/zuno-windows/prefix ] || fail dirty-prefix
+[ -f /var/lib/zuno-documents/welcome.txt ] || fail missing-native-document
+install -d -o zuno-app -g zuno-app -m700 /var/lib/zuno-app
+printf '0\n' > /var/lib/zuno-app/state
+chown zuno-app:zuno-app /var/lib/zuno-app/state
+chmod 600 /var/lib/zuno-app/state
+printf 'M7_PROTECTED_INPUTS_EXIST document=1 native_state=1\n'
 printf 'M7_READY uptime=%s\n' "$(cut -d ' ' -f 1 /proc/uptime)"
 sleep 30;sample M7
 systemctl start zuno-windows-test.service
