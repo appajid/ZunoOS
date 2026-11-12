@@ -200,10 +200,10 @@ static const wl_pointer_listener pointer_listener{
         }
         if(s.picker){
             if(s.in_logout()){s.portal.choose(false);s.running=false;}
-            else if(s.px>=48 && s.px<898 && s.py>=304 && s.py<416){s.portal.choose(true);s.running=false;}
+            else if(s.px>=48 && s.px<s.width-48 && s.py>=304 && s.py<416){s.portal.choose(true);s.running=false;}
         }
         else if (s.picker && s.in_logout()) s.logout("pointer");
-        else if(s.px>=48 && s.px<900 && s.py>=450 && s.py<560){s.portal.request();s.dirty=true;}
+        else if(s.px>=48 && s.px<s.width-48 && s.py>=450 && s.py<560){s.portal.request();s.dirty=true;}
         else if (s.px >= 48 && s.px < 448 && s.py >= 304 && s.py < 416) s.toggle("pointer");
     },
     [](void*, wl_pointer*, uint32_t, uint32_t, wl_fixed_t) {},
@@ -399,7 +399,7 @@ void Session::render() {
     if(picker)text(48,height-90,16,picker ? "Enter opens the selected file. Escape cancels." : "Tab + Enter or Escape closes this app.",true);
     if(picker)text(48,height-56,14,picker ? "ZUNOOS FILE PICKER" : "NATIVE APPLICATION PREVIEW",true);
     if(picker){
-        box(48,304,850,112,.86,.93,.90);text(72,348,22,"welcome.txt");text(72,382,16,"Enter to open   Escape to cancel",true);
+        box(48,304,width-96,112,.86,.93,.90);text(72,348,22,"welcome.txt");text(72,382,16,"Enter to open   Escape to cancel",true);
     }else if(!launcher){
         box(48,450,width-96,112,.88,.94,.92);text(72,486,20,"Open document   Press O");text(72,530,15,portal.status.c_str(),true);
     }
@@ -408,7 +408,7 @@ void Session::render() {
         box(48,250,width-96,100,focus_logout?.88:.70,.93,.90);text(72,290,24,"Settings");text(72,326,16,"Preferences and document access",true);
         box(48,365,width-96,55,focus_logout?.70:.88,.93,.90);text(72,400,19,"Close Settings");
         text(48,height-25,14,control.status.c_str(),true);
-    }else if(!picker){text(48,height-90,14,"F10 maximize or restore   M minimize   Alt Tab switch",true);text(width-22,height-12,16,"/");}
+    }else if(!picker){text(48,height-18,14,"F10 maximize or restore   M minimize   Alt Tab switch",true);text(width-22,height-12,16,"/");}
     const auto status = cairo_status(c);
     cairo_destroy(c); cairo_surface_flush(image); cairo_surface_destroy(image);
     if (status != CAIRO_STATUS_SUCCESS) throw std::runtime_error("Cairo rendering failed");

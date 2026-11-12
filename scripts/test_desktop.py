@@ -69,7 +69,7 @@ def run(arch,image,out,label,smoke=False):
     before=geometry(shot('normal'));dx=25 if before['x']+825<1024 else -25;dy=20 if before['y']+700<768 else -20
     drag(qmp,before['x']+280,before['y']+55,dx,dy);moved=geometry(shot('moved'))
     if abs(moved['x']-before['x']-dx)>2 or abs(moved['y']-before['y']-dy)>2:raise ValueError('window move failed')
-    offset=len(read());drag(qmp,moved['x']+790,moved['y']+670,-40,-30)
+    offset=len(read());drag(qmp,moved['x']+790,moved['y']+670,-160,-80)
     text=wait(lambda t:bool(re.search(r'CONFIGURE mono=[\d.]+ role=settings width=(\d+) height=(\d+) maximized=0',t[offset:])))
     sizes=re.findall(r'CONFIGURE mono=[\d.]+ role=settings width=(\d+) height=(\d+) maximized=0',text[offset:]);w,h=map(int,sizes[-1]);shot('resized')
     if not 640<=w<790 or not 600<=h<670:raise ValueError('window resize failed')
