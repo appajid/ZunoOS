@@ -1,0 +1,16 @@
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+Traceback (most recent call last):
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_application.py", line 98, in <module>
+    p=argparse.ArgumentParser();p.add_argument('arch',choices=['amd64','arm64']);p.add_argument('image',type=Path);p.add_argument('output',type=Path);p.add_argument('label');a=p.parse_args();run(a.arch,a.image,a.output,a.label)
+                                                                                                                                                                                               ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_application.py", line 83, in run
+    wait('M5_INPUT_BEGIN');shots={'before':shot('before')}
+    ~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_application.py", line 69, in wait
+    if any(s in t for s in ['M5_ERROR','ZUNO_M5 ERROR','Failed to start zuno','Kernel panic','Fontconfig error:']):raise RuntimeError('guest failed '+str(log))
+                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: guest failed evidence/m5-development/arm64-pilot2.serial.log

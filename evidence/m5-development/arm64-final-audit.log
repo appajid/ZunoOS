@@ -1,0 +1,20 @@
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+e2fsck 1.47.2 (1-Jan-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+zunoos-root: 21684/98304 files (0.1% non-contiguous), 242353/393216 blocks
+dumpe2fs 1.47.2 (1-Jan-2025)
+{"arch": "arm64", "binaries": {"zuno-settings": {"bytes": 68904, "sha256": "5c8d336ef1a856617d85065f128b6b073a79b046a3a8d225a8b9291f70a45b8c"}, "zuno-platform": {"bytes": 330000, "sha256": "8bebe9c7d21750b6640f0fef855fe020ab699bcf119dbb49ec468bcede1a091b"}, "zuno-app-runtime": {"bytes": 395544, "sha256": "879e72b278f0823ddb909b1f4e90ae996f0017983149571f1e5efad6cd69f77c"}}, "package_count": 318, "filesystem_bytes": 1610612736, "filesystem_occupied_bytes": 992677888, "locked_accounts": 5, "separate_nonroot_identities": 4, "original_svg_matches": 4, "production_files_match": true, "compiler_packages_absent": true}
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+M5_READ_ONLY_IMAGE_AUDIT_OK arch=arm64

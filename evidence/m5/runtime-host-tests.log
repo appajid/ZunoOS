@@ -1,0 +1,17 @@
+   Compiling zuno-app-runtime v0.1.0 (/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/app-runtime)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.39s
+     Running unittests src/main.rs (app-runtime/target/debug/deps/zuno_app_runtime-86b283d0aa6063f9)
+
+running 9 tests
+test manifest::tests::nonascii ... ok
+test manifest::tests::duplicate ... ok
+test manifest::tests::architecture ... ok
+test manifest::tests::valid ... ok
+test manifest::tests::permission ... ok
+test manifest::tests::digest ... ok
+test manifest::tests::traversal ... ok
+test manifest::tests::size ... ok
+test manifest::tests::unknown ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

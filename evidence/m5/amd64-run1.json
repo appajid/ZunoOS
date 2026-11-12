@@ -1,0 +1,407 @@
+{
+  "frame_seconds": 15.735819,
+  "samples": {
+    "M5": [
+      {
+        "uptime": 78.72,
+        "meminfo_kib": {
+          "MemTotal": 988268,
+          "MemFree": 786564,
+          "MemAvailable": 764212,
+          "Cached": 101808,
+          "Shmem": 16820,
+          "Slab": 25396,
+          "SReclaimable": 7836,
+          "KernelStack": 1648,
+          "PageTables": 908
+        },
+        "ram_mib": 218.8046875,
+        "cpu": [
+          841,
+          0,
+          1905,
+          12647,
+          42,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "uptime": 83.83,
+        "meminfo_kib": {
+          "MemTotal": 988268,
+          "MemFree": 786568,
+          "MemAvailable": 764300,
+          "Cached": 101984,
+          "Shmem": 16820,
+          "Slab": 25400,
+          "SReclaimable": 7844,
+          "KernelStack": 1648,
+          "PageTables": 912
+        },
+        "ram_mib": 218.71875,
+        "cpu": [
+          844,
+          0,
+          1922,
+          13640,
+          42,
+          0,
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "uptime": 88.86,
+        "meminfo_kib": {
+          "MemTotal": 988268,
+          "MemFree": 786568,
+          "MemAvailable": 764312,
+          "Cached": 101976,
+          "Shmem": 16820,
+          "Slab": 25400,
+          "SReclaimable": 7844,
+          "KernelStack": 1648,
+          "PageTables": 908
+        },
+        "ram_mib": 218.70703125,
+        "cpu": [
+          846,
+          0,
+          1928,
+          14633,
+          42,
+          0,
+          3,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "M5_WARM": [
+      {
+        "uptime": 102.27,
+        "meminfo_kib": {
+          "MemTotal": 988268,
+          "MemFree": 784204,
+          "MemAvailable": 762260,
+          "Cached": 102504,
+          "Shmem": 16820,
+          "Slab": 25480,
+          "SReclaimable": 7896,
+          "KernelStack": 1648,
+          "PageTables": 916
+        },
+        "ram_mib": 220.7109375,
+        "cpu": [
+          1004,
+          0,
+          2115,
+          16947,
+          42,
+          0,
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "uptime": 107.31,
+        "meminfo_kib": {
+          "MemTotal": 988268,
+          "MemFree": 784204,
+          "MemAvailable": 762260,
+          "Cached": 102504,
+          "Shmem": 16820,
+          "Slab": 25480,
+          "SReclaimable": 7896,
+          "KernelStack": 1648,
+          "PageTables": 912
+        },
+        "ram_mib": 220.7109375,
+        "cpu": [
+          1006,
+          0,
+          2122,
+          17942,
+          42,
+          0,
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "uptime": 112.37,
+        "meminfo_kib": {
+          "MemTotal": 988268,
+          "MemFree": 784204,
+          "MemAvailable": 762264,
+          "Cached": 102504,
+          "Shmem": 16820,
+          "Slab": 25480,
+          "SReclaimable": 7896,
+          "KernelStack": 1648,
+          "PageTables": 916
+        },
+        "ram_mib": 220.70703125,
+        "cpu": [
+          1007,
+          0,
+          2132,
+          18938,
+          42,
+          0,
+          3,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "M5_RECOVERY": [
+      {
+        "uptime": 130.76,
+        "meminfo_kib": {
+          "MemTotal": 988268,
+          "MemFree": 789732,
+          "MemAvailable": 767848,
+          "Cached": 102536,
+          "Shmem": 16820,
+          "Slab": 25600,
+          "SReclaimable": 7904,
+          "KernelStack": 1648,
+          "PageTables": 908
+        },
+        "ram_mib": 215.25390625,
+        "cpu": [
+          1551,
+          0,
+          2660,
+          21477,
+          42,
+          0,
+          4,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "uptime": 135.79,
+        "meminfo_kib": {
+          "MemTotal": 988268,
+          "MemFree": 789732,
+          "MemAvailable": 767856,
+          "Cached": 102536,
+          "Shmem": 16820,
+          "Slab": 25604,
+          "SReclaimable": 7908,
+          "KernelStack": 1648,
+          "PageTables": 904
+        },
+        "ram_mib": 215.24609375,
+        "cpu": [
+          1552,
+          0,
+          2668,
+          22469,
+          43,
+          0,
+          4,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "uptime": 140.83,
+        "meminfo_kib": {
+          "MemTotal": 988268,
+          "MemFree": 789732,
+          "MemAvailable": 767860,
+          "Cached": 102536,
+          "Shmem": 16820,
+          "Slab": 25604,
+          "SReclaimable": 7908,
+          "KernelStack": 1648,
+          "PageTables": 908
+        },
+        "ram_mib": 215.2421875,
+        "cpu": [
+          1555,
+          0,
+          2673,
+          23463,
+          43,
+          0,
+          4,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "memory_mib": {
+    "M5": 218.71875,
+    "M5_WARM": 220.7109375,
+    "M5_RECOVERY": 215.24609375
+  },
+  "cpu_idle_percent": {
+    "M5": 98.56079404466502,
+    "M5_WARM": 99.00546991546494,
+    "M5_RECOVERY": 99.15169660678643
+  },
+  "processes": {
+    "idle:zuno-app": {
+      "pid": 464,
+      "uid": 993,
+      "threads": 1,
+      "pss_kib": 9796
+    },
+    "idle:zuno-platform": {
+      "pid": 344,
+      "uid": 995,
+      "threads": 1,
+      "pss_kib": 812
+    },
+    "idle:zuno-portal": {
+      "pid": 352,
+      "uid": 0,
+      "threads": 1,
+      "pss_kib": 640
+    },
+    "idle:zuno-session": {
+      "pid": 358,
+      "uid": 996,
+      "threads": 1,
+      "pss_kib": 16713
+    },
+    "warm:zuno-app": {
+      "pid": 464,
+      "uid": 993,
+      "threads": 1,
+      "pss_kib": 9817
+    },
+    "warm:zuno-platform": {
+      "pid": 344,
+      "uid": 995,
+      "threads": 1,
+      "pss_kib": 811
+    },
+    "warm:zuno-portal": {
+      "pid": 352,
+      "uid": 0,
+      "threads": 1,
+      "pss_kib": 648
+    },
+    "warm:zuno-session": {
+      "pid": 358,
+      "uid": 996,
+      "threads": 1,
+      "pss_kib": 16718
+    },
+    "recovery:zuno-app": {
+      "pid": 796,
+      "uid": 993,
+      "threads": 1,
+      "pss_kib": 10034
+    },
+    "recovery:zuno-platform": {
+      "pid": 344,
+      "uid": 995,
+      "threads": 1,
+      "pss_kib": 811
+    },
+    "recovery:zuno-portal": {
+      "pid": 352,
+      "uid": 0,
+      "threads": 1,
+      "pss_kib": 648
+    },
+    "recovery:zuno-session": {
+      "pid": 358,
+      "uid": 996,
+      "threads": 1,
+      "pss_kib": 16737
+    }
+  },
+  "grants": 2,
+  "outside_denials": 6,
+  "authorization_probes": 8,
+  "cleanup_cycles": 3,
+  "arch": "amd64",
+  "label": "run1",
+  "screenshots": {
+    "before": "9aa95d853b7c7c48fc91dd768bc268eb78de753ee8b06af3b96a426214ee5c10",
+    "picker": "9fa227e18f12ef30df118e009e88a3f9ad09956282a57913cb7f7cd79ed35e06",
+    "opened": "c38f4becf004ce484b45b7074419d486709a5718032101a4eaf885dbaea57ec7",
+    "restored": "291a0c2028ea401721b2c5a1bb8f60fe73b14ebe47afff55dc563f0f5de737ee",
+    "recovery": "a187b0ba260c283ed7886cf0520aef03163ba8329ea9a0ac8d53d239922e35dc"
+  },
+  "command": [
+    "qemu-system-x86_64",
+    "-accel",
+    "tcg",
+    "-smp",
+    "2",
+    "-m",
+    "1024",
+    "-display",
+    "none",
+    "-serial",
+    "stdio",
+    "-qmp",
+    "unix:/tmp/zuno-m5-wj25r3cn/qmp.sock,server=on,wait=off",
+    "-nic",
+    "none",
+    "-no-reboot",
+    "-snapshot",
+    "-machine",
+    "q35",
+    "-cpu",
+    "max",
+    "-vga",
+    "none",
+    "-device",
+    "virtio-gpu-pci",
+    "-device",
+    "qemu-xhci,id=xhci",
+    "-device",
+    "usb-kbd",
+    "-device",
+    "usb-tablet",
+    "-drive",
+    "file=/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/build/m5-verified-amd64/rootfs.ext4,format=raw,if=virtio",
+    "-kernel",
+    "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/build/m5-verified-amd64/vmlinuz",
+    "-initrd",
+    "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/build/m5-verified-amd64/initrd.img",
+    "-append",
+    "root=/dev/vda rw console=ttyS0 loglevel=4 zuno.m5=verify"
+  ],
+  "host_frame_seconds": 17.042311207856983,
+  "host_loadavg_before": [
+    8.61181640625,
+    6.83251953125,
+    7.26708984375
+  ],
+  "host_loadavg_after": [
+    5.9296875,
+    6.986328125,
+    7.30322265625
+  ],
+  "serial_sha256": "84d86639b02a23f7cefb3cc3f167ec929b0c3bb5c3a24cfc5ed42e57d056e790",
+  "runner_sha256": "ef8669bc167e48e98ecce93c24fa11ea8eb044a631167568f34291d80aaf3824",
+  "helper_sha256": "dbd622ff74e49c42cde5f6de0db474f2eb64515bdd8f7046450b1a6dbdea71bf",
+  "image_manifest_sha256": "cd49e4d546713d0cd564d36a641ba80f7b524c2a6e4a7c6f8555996a90a0f7ef"
+}

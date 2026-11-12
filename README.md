@@ -136,3 +136,30 @@ verified results; `evidence/m4` contains the acceptance cohort. The verification
 collector requires `zuno.m4=verify` and disables itself on ordinary boots.
 Broker reconnection, durable settings, system-wide preference effects, physical
 devices, mobile behavior and Windows applications remain later work.
+
+## M5 application contract
+
+A strict manifest installs the C++ sample at a fixed versioned path. The Rust
+runtime verifies its digest and manages launch/stop/restore through fixed systemd
+units. A separate trusted picker approves one curated read-only document; the
+broker transfers a descriptor after kernel peer-identity checks. The app cannot
+open the protected document directory by path. Private state preserves an open
+counter, while document approvals and descriptors require fresh user action.
+
+Build with `scripts/build-m5.sh compile ARCH` and
+`scripts/build-m5.sh image ARCH /var/tmp/zuno-m5-final-ARCH` in the disposable
+Linux builder, then run `scripts/audit-m5-image.sh` as documented in
+`docs/builder.md`. Export both fixtures to `build/m5-verified-ARCH` and stop the
+builder before the host suite:
+
+```sh
+python3 scripts/run-application-suite.py evidence/m5-repeat
+python3 scripts/audit_application.py evidence/m5-repeat --self-test
+```
+
+See `docs/M5-design.md` for the schema, budgets, trust boundaries and limits, and
+`docs/M5-report.md` for verified results. The collector requires `zuno.m5=verify`.
+This is one application and one curated file, with a trusted root broker and
+trusted desktop/picker identity. General app packaging, arbitrary file browsing,
+comprehensive sandboxing, Windows apps and physical/mobile devices remain later
+work. The Rust runtime has no external crates and adds no Debian runtime package.

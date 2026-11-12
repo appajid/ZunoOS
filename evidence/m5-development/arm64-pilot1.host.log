@@ -1,0 +1,15 @@
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+Traceback (most recent call last):
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_application.py", line 96, in <module>
+    p=argparse.ArgumentParser();p.add_argument('arch',choices=['amd64','arm64']);p.add_argument('image',type=Path);p.add_argument('output',type=Path);p.add_argument('label');a=p.parse_args();run(a.arch,a.image,a.output,a.label)
+                                                                                                                                                                                               ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_application.py", line 90, in run
+    row=validate(log.read_text(),arch);row.update(arch=arch,label=label,screenshots=shots,command=cmd,host_frame_seconds=host_frame,host_loadavg_before=load,host_loadavg_after=os.getloadavg(),serial_sha256=digest(log),runner_sha256=runner,helper_sha256=helper,image_manifest_sha256=digest(image/'SHA256SUMS'))
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_application.py", line 13, in validate
+    if any(x in t for x in ['M5_ERROR','ZUNO_M5 ERROR','Kernel panic','Fontconfig error:']):raise ValueError('guest error')
+                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: guest error

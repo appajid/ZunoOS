@@ -75,3 +75,20 @@ fingerprints verify production bytes, native ELF targets, locked accounts,
 package inventories and filesystem occupancy. Post-suite checks verify that
 snapshot boots left the golden images unchanged. The source archive excludes
 raw disks and compiler roots. See `docs/M4-report.md` for scope and limitations.
+
+## ZunoOS M5
+
+`m5/` contains the application contract acceptance cohort: six measured boots,
+54 RAM snapshots, 30 scanouts, 12 approved reads, 36 outside-path denials,
+48 authorization probes, six cancellations and six pending-request revocations.
+Each boot includes three extra stop/restore cleanup cycles. `ordinary/` checks
+Tab/Enter picker cancellation and pointer approval without test injection;
+`warmup/` is excluded from statistics. `m5-development/README.md` classifies
+rejected builds/pilots and the passing analysis control fixture.
+
+`audit_application.py` re-derives records from closed raw logs, checks provenance
+and pixel hashes, and confirms visible document and restored-state changes.
+Negative controls reject altered RAM data and a corrupt picker image. Package
+comparisons, native ELF/dependency audits, immutable input fingerprints and
+post-suite golden-image checks accompany the cohort. The source archive excludes
+raw disks and compiler roots. Results are limited to the documented QEMU profile.

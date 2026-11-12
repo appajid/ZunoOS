@@ -1,0 +1,8 @@
+{
+  "arch": "arm64",
+  "collector_disabled": true,
+  "write_read_gui": true,
+  "clean_exit": true,
+  "serial_sha256": "9889041cea314a4f16e8c015a787710035cbb78362c2233625a8b6e8b12dbf18",
+  "scanout_sha256": "a187b0ba260c283ed7886cf0520aef03163ba8329ea9a0ac8d53d239922e35dc"
+}

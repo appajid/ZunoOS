@@ -1,0 +1,25 @@
+{
+  "arch": "amd64",
+  "binaries": {
+    "zuno-settings": {
+      "bytes": 56728,
+      "sha256": "7426da52a88f10ece0dcc12486fbc93d8a28faf42b5f6b984c0ab2da5ee2afb9"
+    },
+    "zuno-platform": {
+      "bytes": 338352,
+      "sha256": "a5563c21b2912a34a75d30ad3b2f4a9bd76d95a8c6f558c80996a812a84465a7"
+    },
+    "zuno-app-runtime": {
+      "bytes": 428472,
+      "sha256": "52498f957f9506c220c62b4641c9d81d8e66015497dcae808bd886398cb84425"
+    }
+  },
+  "package_count": 321,
+  "filesystem_bytes": 1610612736,
+  "filesystem_occupied_bytes": 975847424,
+  "locked_accounts": 5,
+  "separate_nonroot_identities": 4,
+  "original_svg_matches": 4,
+  "production_files_match": true,
+  "compiler_packages_absent": true
+}

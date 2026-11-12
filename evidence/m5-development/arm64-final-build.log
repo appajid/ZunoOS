@@ -1,0 +1,67 @@
+   Compiling zuno-platform v0.1.0 (/src-platform)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.60s
+     Running unittests src/main.rs (src-platform/target/debug/deps/zuno_platform-960af18bde36940e)
+
+running 5 tests
+test model::tests::overflow_is_transactional ... ok
+test model::tests::restarts_invalidate_old_epochs ... ok
+test model::tests::same_value_is_idempotent ... ok
+test model::tests::stale_writes_do_not_mutate ... ok
+test model::tests::state_changes_are_versioned ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+/out-m5/zuno-settings: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=49d0345164e3156c0288814ef3bf23802f2f4f60, for GNU/Linux 3.7.0, stripped
+5c8d336ef1a856617d85065f128b6b073a79b046a3a8d225a8b9291f70a45b8c  /out-m5/zuno-settings
+   Compiling zuno-app-runtime v0.1.0 (/src-app-runtime)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.61s
+     Running unittests src/main.rs (src-app-runtime/target/debug/deps/zuno_app_runtime-c38eee641dabf95f)
+
+running 10 tests
+test linux_tests::nofollow_rejects_symlink ... ok
+test manifest::tests::architecture ... ok
+test manifest::tests::digest ... ok
+test manifest::tests::duplicate ... ok
+test manifest::tests::nonascii ... ok
+test manifest::tests::permission ... ok
+test manifest::tests::size ... ok
+test manifest::tests::traversal ... ok
+test manifest::tests::unknown ... ok
+test manifest::tests::valid ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling zuno-app-runtime v0.1.0 (/src-app-runtime)
+    Finished `release` profile [optimized] target(s) in 5.18s
+/out-m5/zuno-settings:                            ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=49d0345164e3156c0288814ef3bf23802f2f4f60, for GNU/Linux 3.7.0, stripped
+/src-app-runtime/target/release/zuno-app-runtime: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=c2463a60020070063053b804a9c8234a711a3c03, for GNU/Linux 3.7.0, stripped
+M5_FROZEN_BUILD_OK mode=compile arch=arm64
+I: chroot architecture arm64 is equal to the host's architecture
+W: gpg --version failed: cannot infer signed-by value
+I: automatically chosen format: directory
+W: Download is performed unsandboxed as root as file /var/tmp/zuno-root.ZtpTou/var/lib/apt/lists/partial couldn't be accessed by user _apt
+I: running apt-get update...
+I: downloading packages with apt...
+I: extracting archives...
+I: installing essential packages...
+I: installing remaining packages inside the chroot...
+I: cleaning package lists and apt cache...
+I: success in 101.9065 seconds
+passwd: password changed.
+update-initramfs: Generating /boot/initrd.img-6.12.107+deb13-arm64
+BUILD_OK arch=arm64 output=/var/tmp/zuno-m5-final-arm64
+M5_FROZEN_BUILD_OK mode=image arch=arm64
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+e2fsck 1.47.2 (1-Jan-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+zunoos-root: 21684/98304 files (0.1% non-contiguous), 242353/393216 blocks
+dumpe2fs 1.47.2 (1-Jan-2025)
+mount: /var/tmp/zuno-root.m5audit.vLDo3S: failed to setup loop device for /var/tmp/zuno-m5-final-arm64/rootfs.ext4.

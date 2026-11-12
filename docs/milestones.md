@@ -11,13 +11,18 @@ verification, testing, bug fixes and regression checks.
 | M2 Baseline report | Accepted for final QEMU console images | Six measured boots, eighteen stable RAM snapshots, positive filesystem checks, no boot warnings/errors; report and raw evidence verified |
 | M3 Graphics session | Accepted for QEMU graphics preview | Six measured dual-architecture boots, visible input changes, stable idle/warm RAM, three logout modes and two forced failure cleanups; final image and evidence audits pass |
 | M4 Native app and IPC | Accepted for QEMU native app prototype | Six measured boots, typed IPC and denial checks, responsive pause/crash recovery, three logout modes on each target, image and evidence audits pass |
+| M5 Application contract | Accepted for QEMU application contract prototype | Six measured boots, manifest/integrity and authorization checks, picker grants/denials/cancel, state restore and pending revocation, repeated cleanup and independent image/evidence audits pass |
 
-The remaining M5–M15 milestones are defined in the approved architecture
+The remaining M6–M15 milestones are defined in the approved architecture
 document. No desktop release date is committed. Hardware-specific checks stay
 unverified until actually run on identified hardware.
 
 Acceptance is limited to the documented virtual-device profiles. M2 validates a
 settled console baseline and M3 validates one native Wayland surface and session
-lifecycle. M4 validates a C++ app and Rust service with typed IPC and restart recovery; see `M4-report.md` and `M4-design.md`. A complete desktop, physical-device performance, Windows applications
+lifecycle. M4 validates a C++ app and Rust service with typed IPC and restart
+recovery; see `M4-report.md` and `M4-design.md`. M5 validates a single
+manifest-driven application lifecycle and curated read-only file grants; see
+`M5-report.md` and `M5-design.md`. A complete desktop, physical-device performance,
+Windows applications
 and mobile behavior remain unverified. See `M3-report.md` and `M3-design.md` for
 the current graphics scope; historical build limits remain in `M0-M1-report.md`.

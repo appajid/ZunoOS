@@ -1,0 +1,2048 @@
+Loading, please wait...
+Starting systemd-udevd version 257.13-1~deb13u1
+Begin: Loading essential drivers ... done.
+Begin: Running /scripts/init-premount ... done.
+Begin: Mounting root file system ... Begin: Running /scripts/local-top ... done.
+Begin: Running /scripts/local-premount ... done.
+Begin: Will now check root file system ... fsck from util-linux 2.41.5
+[/sbin/fsck.ext4 (1) -- /dev/vda] fsck.ext4 -a -C0 /dev/vda 
+zunoos-root: clean, 21684/98304 files, 242353/393216 blocks
+done.
+done.
+Begin: Running /scripts/local-bottom ... done.
+Begin: Running /scripts/init-bottom ... done.
+[!p]104[?7h
+[0;1;39mWelcome to [0m[1mZunoOS application contract preview[0m[0;1;39m![0m
+
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-modprobe.slice[0m - Slice /system/modprobe.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
+[[0;32m  OK  [0m] Created slice [0;1;39muser.slice[0m - User and Session Slice.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-conso…[0mequests to Console Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Set up automount [0;1;39mproc-sys-fs-binfm…[0mormats File System Automount Point.
+         Expecting device [0;1;39mdev-dri-card0.device[0m - /dev/dri/card0...
+         Expecting device [0;1;39mdev-input-zunokey…device[0m - /dev/input/zunokeyboard...
+         Expecting device [0;1;39mdev-input-zunopoi….device[0m - /dev/input/zunopointer...
+         Expecting device [0;1;39mdev-ttyAMA0.device[0m - /dev/ttyAMA0...
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-creds.socket[0m - Credential Encryption/Decryption.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-initctl.socke…[0m- initctl Compatibility Named Pipe.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-dev-…socket[0m - Journal Socket (/dev/log).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald.socket[0m - Journal Sockets.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-control.socket[0m - udev Control Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-kernel.socket[0m - udev Kernel Socket.
+         Mounting [0;1;39mdev-hugepages.mount[0m - Huge Pages File System...
+         Mounting [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System...
+         Mounting [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock...
+         Mounting [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System...
+         Mounting [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System...
+         Mounting [0;1;39mtmp.mount[0m - Temporary Directory /tmp...
+         Starting [0;1;39mkmod-static-nodes.service[0m…eate List of Static Device Nodes...
+         Starting [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs...
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+         Starting [0;1;39mmodprobe@efi_pstore.servi…[0m - Load Kernel Module efi_pstore...
+         Starting [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse...
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+         Starting [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules...
+         Starting [0;1;39msystemd-remount-fs.servic…[0munt Root and Kernel File Systems...
+         Starting [0;1;39msystemd-udev-load-credent…[0mLoad udev Rules from Credentials...
+         Starting [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices...
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-hugepages.mount[0m - Huge Pages File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mtmp.mount[0m - Temporary Directory /tmp.
+[[0;32m  OK  [0m] Finished [0;1;39mkmod-static-nodes.service[0m…Create List of Static Device Nodes.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@efi_pstore.service[0m - Load Kernel Module efi_pstore.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-fs.servic…[0mmount Root and Kernel File Systems.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-load-credent…[0m- Load udev Rules from Credentials.
+         Mounting [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System...
+         Mounting [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System...
+         Starting [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0m Device Nodes in /dev gracefully...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
+[[0;32m  OK  [0m] Mounted [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mic Device Nodes in /dev gracefully.
+         Starting [0;1;39msystemd-journal-flush.ser…[0msh Journal to Persistent Storage...
+         Starting [0;1;39msystemd-sysusers.service[0m - Create System Users...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysusers.service[0m - Create System Users.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-flush.ser…[0mlush Journal to Persistent Storage.
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0meate Static Device Nodes in /dev...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mCreate Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysext.socket[0m… System Extension Image Management.
+         Starting [0;1;39msystemd-tmpfiles-setup.se…[0mate System Files and Directories...
+         Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mreate System Files and Directories.
+         Starting [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache...
+         Starting [0;1;39msystemd-journal-catalog-u…ervice[0m - Rebuild Journal Catalog...
+[[0;32m  OK  [0m] Found device [0;1;39mdev-dri-card0.device[0m - /dev/dri/card0.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-input-zunokeyboard.device[0m - QEMU_USB_Keyboard.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-catalog-u….service[0m - Rebuild Journal Catalog.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-input-zunopointer.device[0m - QEMU_USB_Tablet.
+[[0;32m  OK  [0m] Finished [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache.
+         Starting [0;1;39msystemd-update-done.service[0m - Update is Completed...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-done.service[0m - Update is Completed.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily.timer[0m - Daily apt download activities.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily-upgrade.timer[0m - …y apt upgrade and clean activities.
+[[0;32m  OK  [0m] Started [0;1;39mdpkg-db-backup.timer[0m - Daily dpkg database backup timer.
+[[0;32m  OK  [0m] Started [0;1;39me2scrub_all.timer[0m - Period…Metadata Check for All Filesystems.
+[[0;32m  OK  [0m] Started [0;1;39mfstrim.timer[0m - Discard unused filesystem blocks once a week.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-clean.tim…[0my Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Started [0;1;39mzunoos-boot-evidence.timer[0m…asurement after the console target.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-hostnamed.socket[0m - Hostname Service Socket.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+         Starting [0;1;39me2scrub_reap.service[0m - Re…ne ext4 Metadata Check Snapshots...
+[[0;32m  OK  [0m] Started [0;1;39mseatd.service[0m - Seat management daemon.
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+         Starting [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Started [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-ttyAMA0.device[0m - /dev/ttyAMA0.
+         Starting [0;1;39mzuno-platform.service[0m - ZunoOS platform preference service...
+         Starting [0;1;39mzuno-portal.service[0m - ZunoOS prototype file grant broker...
+[[0;32m  OK  [0m] Finished [0;1;39me2scrub_reap.service[0m - Re…line ext4 Metadata Check Snapshots.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+[[0;32m  OK  [0m] Started [0;1;39mserial-getty@ttyAMA0.service[0m - Serial Getty on ttyAMA0.
+[[0;32m  OK  [0m] Reached target [0;1;39mgetty.target[0m - Login Prompts.
+[[0;32m  OK  [0m] Started [0;1;39mzuno-platform.service[0m - ZunoOS platform preference service.
+         Starting [0;1;39mzuno-session.service[0m - ZunoOS minimal graphical session...
+[[0;32m  OK  [0m] Started [0;1;39mzuno-portal.service[0m - ZunoOS prototype file grant broker.
+[   16.955922] zuno-app-runtime[336]: M5_PORTAL_READY
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+[   17.710406] weston[344]: Date: 2026-11-12 UTC
+[   17.718262] weston[344]: [11:25:36.348] weston 14.0.2
+[   17.726386] weston[344]:                https://wayland.freedesktop.org
+[   17.742158] weston[344]:                Bug reports to: https://gitlab.freedesktop.org/wayland/weston/issues/
+[   17.743888] weston[344]:                Build: 14.0.2
+[   17.744938] weston[344]: [11:25:36.358] Command line: /usr/bin/weston --config=/etc/xdg/weston/weston.ini --socket=wayland-0
+[   17.755158] weston[344]: [11:25:36.359] OS: Linux, 6.12.107+deb13-arm64, #1 SMP Debian 6.12.107-1 (2026-08-29), aarch64
+[   17.756656] weston[344]: [11:25:36.359] Flight recorder: enabled
+[   17.758078] weston[344]: [11:25:36.359] warning: XDG_RUNTIME_DIR "/run/zuno" is not configured
+[   17.770612] weston[344]: correctly.  Unix access mode must be 0700 (current mode is 0750),
+[   17.778420] weston[344]: and must be owned by the user UID 996 (current owner is UID 996).
+[   17.779920] weston[344]: Refer to your distribution on how to get it, or
+[   17.792438] weston[344]: http://www.freedesktop.org/wiki/Specifications/basedir-spec
+[   17.794814] weston[344]: on how to implement it.
+[   17.798562] weston[344]: [11:25:36.368] Using config file '/etc/xdg/weston/weston.ini'
+[   17.799780] weston[344]: [11:25:36.376] Output repaint window is 7 ms maximum.
+[   17.800934] weston[344]: [11:25:36.390] Loading module '/usr/lib/aarch64-linux-gnu/libweston-14/drm-backend.so'
+[   17.803482] weston[344]: [11:25:36.447] initializing drm backend
+[   17.811828] weston[344]: [11:25:36.447] Trying libseat launcher...
+[   17.827064] weston[344]: [11:25:36.466] [libseat/libseat.c:62] Seat opened with backend 'seatd'
+[   17.838170] weston[344]: [11:25:36.467] [libseat/backend/seatd.c:212] Enabling seat
+[   17.849646] weston[344]: [11:25:36.467] libseat: session control granted
+[   17.877504] weston[344]: [11:25:36.535] using /dev/dri/card0
+[   17.896316] weston[344]: [11:25:36.536] DRM: supports atomic modesetting
+[   17.898266] weston[344]: [11:25:36.536] DRM: does not support GBM modifiers
+[   17.907514] weston[344]: [11:25:36.536] DRM: does not support Atomic async page flip
+[   17.924550] weston[344]: [11:25:36.537] DRM: supports picture aspect ratio
+[   17.940948] weston[344]: [11:25:36.546] Using Pixman renderer
+[   18.202162] weston[344]: [11:25:36.857] event1  - QEMU QEMU USB Keyboard: is tagged by udev as: Keyboard
+[   18.240700] weston[344]: [11:25:36.858] event1  - QEMU QEMU USB Keyboard: device is a keyboard
+[   18.507000] weston[344]: [11:25:37.163] event2  - QEMU QEMU USB Tablet: is tagged by udev as: Mouse
+[   18.527626] weston[344]: [11:25:37.173] event2  - QEMU QEMU USB Tablet: device is a pointer
+[   18.561492] weston[344]: [11:25:37.219] event0  - gpio-keys: is tagged by udev as: Keyboard
+[   18.565210] weston[344]: [11:25:37.220] event0  - gpio-keys: device is a keyboard
+[   18.670054] weston[344]: [11:25:37.329] libinput: configuring device "QEMU QEMU USB Keyboard".
+[   18.686338] weston[344]: [11:25:37.335] libinput: configuring device "QEMU QEMU USB Tablet".
+[   18.687736] weston[344]: [11:25:37.336] input device event2 has no enabled output associated (none named), skipping calibration for now.
+[   18.688954] weston[344]: [11:25:37.336] libinput: configuring device "gpio-keys".
+[   18.694256] weston[344]: [11:25:37.351] DRM: EDID for the following head fails conformity:
+[   18.695388] weston[344]: Block 1, CTA-861 Extension Block:
+[   18.698766] weston[344]:   Padding: Contains non-zero bytes.
+[   18.712776] weston[344]: [11:25:37.356] DRM: head 'Virtual-1' found, connector 37 is connected, EDID make 'Red Hat, Inc.', model 'QEMU Monitor', serial ''
+[   18.721542] weston[344]:                Supported EOTF modes: SDR
+[   18.726454] weston[344]:                Supported colorimetry modes: default
+[   18.727772] weston[344]: [11:25:37.365] Registered plugin API 'weston_drm_output_api_v1' of size 40
+[   18.734770] weston[344]: [11:25:37.365] Registered plugin API 'weston_drm_virtual_output_api_v2' of size 48
+[   18.736018] weston[344]: [11:25:37.365] Color manager: no-op
+[   18.737166] weston[344]:                  protocol support: no
+[   18.738312] weston[344]: [11:25:37.375] Output 'Virtual-1' attempts EOTF mode SDR and colorimetry mode default.
+[   18.739480] weston[344]: [11:25:37.375] Output 'Virtual-1' using color profile: stock sRGB color profile
+[   18.758748] weston[344]: [11:25:37.418] DRM: output Virtual-1 uses shadow framebuffer.
+[   18.761924] weston[344]: [11:25:37.420] Output Virtual-1 (crtc 36) video modes:
+[   18.763038] weston[344]:                1280x800@75.0, preferred, 107.3 MHz
+[   18.765698] weston[344]:                5120x2160@50.0 64:27, 742.5 MHz
+[   18.769514] weston[344]:                4096x2160@50.0 256:135, 594.0 MHz
+[   18.770624] weston[344]:                3840x2160@60.0 16:9, 594.0 MHz
+[   18.774574] weston[344]:                3840x2160@59.9 16:9, 593.4 MHz
+[   18.775970] weston[344]:                3840x2160@50.0 16:9, 594.0 MHz
+[   18.782114] weston[344]:                1920x1440@60.0, 234.0 MHz
+[   18.785958] weston[344]:                2560x1080@50.0 64:27, 185.6 MHz
+[   18.786994] weston[344]:                1856x1392@60.0, 218.2 MHz
+[   18.788004] weston[344]:                1792x1344@60.0, 204.8 MHz
+[   18.789048] weston[344]:                2048x1152@60.0, 162.0 MHz
+[   18.793704] weston[344]:                1920x1200@59.9, 193.2 MHz
+[   18.794688] weston[344]:                1920x1080@60.0, 148.5 MHz
+[   18.795940] weston[344]:                1920x1080@50.0 16:9, 148.5 MHz
+[   18.796904] weston[344]:                1600x1200@60.0, 162.0 MHz
+[   18.810576] weston[344]:                1680x1050@60.0, 146.2 MHz
+[   18.811556] weston[344]:                1400x1050@60.0, 121.8 MHz
+[   18.812650] weston[344]:                1280x1024@60.0, 108.0 MHz
+[   18.819078] weston[344]:                1440x900@59.9, 106.5 MHz
+[   18.820000] weston[344]:                1280x960@60.0, 108.0 MHz
+[   18.821116] weston[344]:                1360x768@60.0, 85.5 MHz
+[   18.822298] weston[344]:                1280x768@59.9, 79.5 MHz
+[   18.826598] weston[344]:                1024x768@60.0, current, 65.0 MHz
+[   18.846160] weston[344]:                800x600@60.3, 40.0 MHz
+[   18.857644] weston[344]:                640x480@60.0 4:3, 25.2 MHz
+[   18.858742] weston[344]:                640x480@59.9, 25.2 MHz
+[   18.859708] weston[344]: [11:25:37.427] associating input device event1 with output Virtual-1 (none by udev)
+[   18.862284] weston[344]: [11:25:37.427] associating input device event2 with output Virtual-1 (none by udev)
+[   18.866332] weston[344]: [11:25:37.445] associating input device event0 with output Virtual-1 (none by udev)
+[   18.867572] weston[344]: [11:25:37.450] Output 'Virtual-1' enabled with head(s) Virtual-1
+[   18.874440] weston[344]: [11:25:37.450] Compositor capabilities:
+[   18.875520] weston[344]:                arbitrary surface rotation: yes
+[   18.876714] weston[344]:                screen capture uses y-flip: no
+[   18.877666] weston[344]:                cursor planes: yes
+[   18.878846] weston[344]:                arbitrary resolutions: no
+[   18.881938] weston[344]:                view mask clipping: yes
+[   18.882950] weston[344]:                explicit sync: no
+[   18.885804] weston[344]:                color operations: no
+[   18.886826] weston[344]:                presentation clock: CLOCK_MONOTONIC, id 1
+[   18.889574] weston[344]:                presentation clock resolution: 0.000000001 s
+[   18.890688] weston[344]: [11:25:37.462] Loading module '/usr/lib/aarch64-linux-gnu/weston/kiosk-shell.so'
+[[0;32m  OK  [0m] Started [0;1;39mzuno-session.service[0m - ZunoOS minimal graphical session.
+         Starting [0;1;39mzuno-first-app.service[0m - …e application contract bootstrap...
+[   19.203392] zuno-app-runtime[376]: M5_INSTALL idempotent=0
+         Starting [0;1;39mzuno-app.service[0m - ZunoOS installed sample application...
+[[0;32m  OK  [0m] Started [0;1;39mzuno-app.service[0m - ZunoOS installed sample application.
+[   19.909840] zuno-app-runtime[379]: M5_LIFECYCLE action=launch
+[[0;32m  OK  [0m] Finished [0;1;39mzuno-first-app.service[0m - …ple application contract bootstrap.
+[[0;32m  OK  [0m] Reached target [0;1;39mmulti-user.target[0m - Multi-User System.
+[   19.973266] zuno-settings[384]: ZUNO_M5 RESTORE opened=0 grant=none
+[[0;32m  OK  [0m] Started [0;1;39mzunoos-boot-evidence.servi…[0m ZunoOS console benchmark evidence.
+[!p]104[?7h[6n[32766;32766H[6n[   20.044724] zuno-settings[384]: ZUNO_M5 CONNECTED mono=20.044272 uid=993
+[   20.046150] zuno-settings[384]: ZUNO_M5 IPC_READY mono=20.045762 epoch=14780692198129468859 revision=0 reduced_motion=0 commits=0
+[   20.354328] zuno-settings[384]: ZUNO_M5 DRAW mono=20.350566 count=1 buffers=1 pending=0
+[!p]104[?7h[6n[32766;32766H[6n[   20.473994] zuno-settings[384]: ZUNO_M5 FRAME mono=20.473565 width=1024 height=768
+[   20.483230] boot-evidence[388]: M5_GUEST arch=aarch64
+[   20.969738] boot-evidence[388]: M5_READY uptime=20.96 app_pid=384
+[   21.040396] boot-evidence[402]: M5_INSTALL idempotent=1
+[   21.141992] boot-evidence[406]: M5_RUNTIME_ERROR root required
+[   21.172208] boot-evidence[388]: M5_LIFECYCLE_DENIED uid=994
+[   21.268470] zuno-app-runtime[336]: M5_PORTAL_DENIED uid=994
+[   21.275306] boot-evidence[409]: M5_PROBE_DENIED uid=994 request=SELECT welcome.txt
+[   21.381610] zuno-app-runtime[336]: M5_PORTAL_DENIED uid=994
+[   21.386390] boot-evidence[411]: M5_PROBE_DENIED uid=994 request=OPEN 2
+[   21.462660] zuno-app-runtime[336]: M5_PORTAL_DENIED uid=994
+[   21.470656] boot-evidence[413]: M5_PROBE_DENIED uid=994 request=OPEN /var/lib/zuno-documents/private.txt
+[   21.545872] zuno-app-runtime[336]: M5_PORTAL_DENIED uid=993
+[   21.555140] boot-evidence[415]: M5_PROBE_DENIED uid=993 request=SELECT welcome.txt
+[   21.622482] zuno-app-runtime[336]: M5_PORTAL_DENIED uid=993
+[   21.625716] boot-evidence[417]: M5_PROBE_DENIED uid=993 request=OPEN 2
+[   21.719174] zuno-app-runtime[336]: M5_PORTAL_DENIED uid=993
+[   21.727734] boot-evidence[419]: M5_PROBE_DENIED uid=993 request=OPEN /var/lib/zuno-documents/private.txt
+
+ZunoOS application contract preview zunoos ttyAMA0
+zunoos login: [   21.801540] zuno-app-runtime[336]: M5_PORTAL_DENIED uid=994
+[   21.804654] boot-evidence[421]: M5_PROBE_DENIED uid=994 request=OPEN 1
+[   21.862130] zuno-app-runtime[336]: M5_PORTAL_DENIED uid=996
+[   21.865062] boot-evidence[423]: M5_PROBE_DENIED uid=996 request=SELECT private.txt
+[   21.958366] boot-evidence[427]: M5_RUNTIME_ERROR unsupported manifest contract
+[   21.968928] boot-evidence[388]: M5_CONTRACT_REJECTED permission
+[   21.986562] boot-evidence[430]: M5_RUNTIME_ERROR Too many levels of symbolic links (os error 40)
+[   21.987912] boot-evidence[388]: M5_CONTRACT_REJECTED symlink
+[   22.095448] boot-evidence[436]: M5_RUNTIME_ERROR installed payload mismatch
+[   22.102218] boot-evidence[388]: M5_CONTRACT_REJECTED digest
+[   24.222084] boot-evidence[450]: M4_CHECK name=version ok=1
+[   24.224374] boot-evidence[450]: M4_CHECK name=introspection ok=1
+[   24.225964] boot-evidence[450]: M4_CHECK name=write-read ok=1
+[   24.227196] boot-evidence[450]: M4_CHECK name=stale-revision ok=1
+[   24.230782] boot-evidence[450]: M4_CHECK name=stale-instance ok=1
+[   24.232110] boot-evidence[450]: M4_CHECK name=idempotent ok=1
+[   24.233574] boot-evidence[450]: M4_CHECK name=wrong-type ok=1
+[   24.235738] boot-evidence[450]: M4_CHECK name=extra-argument ok=1
+[   24.238496] boot-evidence[450]: M4_CHECK name=missing-arguments ok=1
+[   24.239738] boot-evidence[450]: M4_CHECK name=unknown-method ok=1
+[   24.240734] boot-evidence[450]: M4_CHECK name=wrong-interface-version ok=1
+[   24.242384] boot-evidence[450]: M4_CHECK name=wrong-object ok=1
+[   24.243504] boot-evidence[450]: M4_CHECK name=negative-state-integrity ok=1
+[   24.244552] boot-evidence[450]: M4_CHECK name=restore ok=1
+[   24.247102] boot-evidence[450]: M4_CHECK name=name-ownership-denied ok=1
+[   24.248228] boot-evidence[450]: M4_CHECK name=roundtrips ok=1 count=1000 p50_us=1814 p95_us=2156 max_us=10652
+[   24.249606] boot-evidence[450]: M4_LATENCY n=1 us=10652
+[   24.250646] boot-evidence[450]: M4_LATENCY n=2 us=9102
+[   24.251712] boot-evidence[450]: M4_LATENCY n=3 us=3248
+[   24.252590] boot-evidence[450]: M4_LATENCY n=4 us=9090
+[   24.253438] boot-evidence[450]: M4_LATENCY n=5 us=2050
+[   24.254490] boot-evidence[450]: M4_LATENCY n=6 us=8146
+[   24.255504] boot-evidence[450]: M4_LATENCY n=7 us=1888
+[   24.257946] boot-evidence[450]: M4_LATENCY n=8 us=3471
+[   24.258964] boot-evidence[450]: M4_LATENCY n=9 us=3574
+[   24.265576] boot-evidence[450]: M4_LATENCY n=10 us=2800
+[   24.268014] boot-evidence[450]: M4_LATENCY n=11 us=2994
+[   24.269012] boot-evidence[450]: M4_LATENCY n=12 us=2101
+[   24.271664] boot-evidence[450]: M4_LATENCY n=13 us=8369
+[   24.274734] boot-evidence[450]: M4_LATENCY n=14 us=1792
+[   24.277928] boot-evidence[450]: M4_LATENCY n=15 us=2202
+[   24.279552] boot-evidence[450]: M4_LATENCY n=16 us=2644
+[   24.282992] boot-evidence[450]: M4_LATENCY n=17 us=2235
+[   24.286420] boot-evidence[450]: M4_LATENCY n=18 us=4908
+[   24.288452] boot-evidence[450]: M4_LATENCY n=19 us=2200
+[   24.291562] boot-evidence[450]: M4_LATENCY n=20 us=2468
+[   24.294748] boot-evidence[450]: M4_LATENCY n=21 us=2010
+[   24.296808] boot-evidence[450]: M4_LATENCY n=22 us=2012
+[   24.299388] boot-evidence[450]: M4_LATENCY n=23 us=2122
+[   24.302026] boot-evidence[450]: M4_LATENCY n=24 us=2134
+[   24.303516] boot-evidence[450]: M4_LATENCY n=25 us=2454
+[   24.306344] boot-evidence[450]: M4_LATENCY n=26 us=5374
+[   24.308190] boot-evidence[450]: M4_LATENCY n=27 us=2702
+[   24.311030] boot-evidence[450]: M4_LATENCY n=28 us=2176
+[   24.314274] boot-evidence[450]: M4_LATENCY n=29 us=1932
+[   24.317224] boot-evidence[450]: M4_LATENCY n=30 us=2218
+[   24.319204] boot-evidence[450]: M4_LATENCY n=31 us=2372
+[   24.321416] boot-evidence[450]: M4_LATENCY n=32 us=2086
+[   24.323992] boot-evidence[450]: M4_LATENCY n=33 us=2617
+[   24.326318] boot-evidence[450]: M4_LATENCY n=34 us=2080
+[   24.329590] boot-evidence[450]: M4_LATENCY n=35 us=2157
+[   24.332218] boot-evidence[450]: M4_LATENCY n=36 us=2068
+[   24.334896] boot-evidence[450]: M4_LATENCY n=37 us=3321
+[   24.337732] boot-evidence[450]: M4_LATENCY n=38 us=2032
+[   24.341296] boot-evidence[450]: M4_LATENCY n=39 us=3532
+[   24.345376] boot-evidence[450]: M4_LATENCY n=40 us=3245
+[   24.350144] boot-evidence[450]: M4_LATENCY n=41 us=2960
+[   24.354568] boot-evidence[450]: M4_LATENCY n=42 us=2190
+[   24.361858] boot-evidence[450]: M4_LATENCY n=43 us=1827
+[   24.362778] boot-evidence[450]: M4_LATENCY n=44 us=1947
+[   24.363818] boot-evidence[450]: M4_LATENCY n=45 us=2040
+[   24.367798] boot-evidence[450]: M4_LATENCY n=46 us=1660
+[   24.368694] boot-evidence[450]: M4_LATENCY n=47 us=1866
+[   24.369604] boot-evidence[450]: M4_LATENCY n=48 us=1706
+[   24.373164] boot-evidence[450]: M4_LATENCY n=49 us=1756
+[   24.374250] boot-evidence[450]: M4_LATENCY n=50 us=1626
+[   24.375296] boot-evidence[450]: M4_LATENCY n=51 us=1900
+[   24.377760] boot-evidence[450]: M4_LATENCY n=52 us=1620
+[   24.380056] boot-evidence[450]: M4_LATENCY n=53 us=1723
+[   24.381128] boot-evidence[450]: M4_LATENCY n=54 us=1620
+[   24.383148] boot-evidence[450]: M4_LATENCY n=55 us=1605
+[   24.385146] boot-evidence[450]: M4_LATENCY n=56 us=1797
+[   24.388066] boot-evidence[450]: M4_LATENCY n=57 us=1618
+[   24.389466] boot-evidence[450]: M4_LATENCY n=58 us=2022
+[   24.390320] boot-evidence[450]: M4_LATENCY n=59 us=1684
+[   24.392272] boot-evidence[450]: M4_LATENCY n=60 us=1616
+[   24.394736] boot-evidence[450]: M4_LATENCY n=61 us=1768
+[   24.401034] boot-evidence[450]: M4_LATENCY n=62 us=1607
+[   24.402040] boot-evidence[450]: M4_LATENCY n=63 us=1662
+[   24.406100] boot-evidence[450]: M4_LATENCY n=64 us=1598
+[   24.407120] boot-evidence[450]: M4_LATENCY n=65 us=1775
+[   24.410840] boot-evidence[450]: M4_LATENCY n=66 us=1608
+[   24.413022] boot-evidence[450]: M4_LATENCY n=67 us=1595
+[   24.413908] boot-evidence[450]: M4_LATENCY n=68 us=1800
+[   24.415130] boot-evidence[450]: M4_LATENCY n=69 us=1621
+[   24.418994] boot-evidence[450]: M4_LATENCY n=70 us=1714
+[   24.420164] boot-evidence[450]: M4_LATENCY n=71 us=1581
+[   24.421254] boot-evidence[450]: M4_LATENCY n=72 us=1786
+[   24.426028] boot-evidence[450]: M4_LATENCY n=73 us=1702
+[   24.426914] boot-evidence[450]: M4_LATENCY n=74 us=1838
+[   24.427862] boot-evidence[450]: M4_LATENCY n=75 us=2087
+[   24.433036] boot-evidence[450]: M4_LATENCY n=76 us=1833
+[   24.434082] boot-evidence[450]: M4_LATENCY n=77 us=1616
+[   24.435204] boot-evidence[450]: M4_LATENCY n=78 us=1668
+[   24.436088] boot-evidence[450]: M4_LATENCY n=79 us=1770
+[   24.436878] boot-evidence[450]: M4_LATENCY n=80 us=1632
+[   24.441648] boot-evidence[450]: M4_LATENCY n=81 us=1698
+[   24.442628] boot-evidence[450]: M4_LATENCY n=82 us=1739
+[   24.443414] boot-evidence[450]: M4_LATENCY n=83 us=1616
+[   24.444234] boot-evidence[450]: M4_LATENCY n=84 us=1752
+[   24.445416] boot-evidence[450]: M4_LATENCY n=85 us=1702
+[   24.449094] boot-evidence[450]: M4_LATENCY n=86 us=1757
+[   24.450064] boot-evidence[450]: M4_LATENCY n=87 us=1632
+[   24.450876] boot-evidence[450]: M4_LATENCY n=88 us=1739
+[   24.456290] boot-evidence[450]: M4_LATENCY n=89 us=1610
+[   24.457362] boot-evidence[450]: M4_LATENCY n=90 us=1918
+[   24.458226] boot-evidence[450]: M4_LATENCY n=91 us=1632
+[   24.459056] boot-evidence[450]: M4_LATENCY n=92 us=1641
+[   24.459886] boot-evidence[450]: M4_LATENCY n=93 us=1668
+[   24.462260] boot-evidence[450]: M4_LATENCY n=94 us=1592
+[   24.466594] boot-evidence[450]: M4_LATENCY n=95 us=1726
+[   24.467380] boot-evidence[450]: M4_LATENCY n=96 us=1698
+[   24.468198] boot-evidence[450]: M4_LATENCY n=97 us=1603
+[   24.469146] boot-evidence[450]: M4_LATENCY n=98 us=1731
+[   24.474706] boot-evidence[450]: M4_LATENCY n=99 us=1644
+[   24.475464] boot-evidence[450]: M4_LATENCY n=100 us=1656
+[   24.476394] boot-evidence[450]: M4_LATENCY n=101 us=1588
+[   24.477666] boot-evidence[450]: M4_LATENCY n=102 us=1670
+[   24.480582] boot-evidence[450]: M4_LATENCY n=103 us=1744
+[   24.481626] boot-evidence[450]: M4_LATENCY n=104 us=1639
+[   24.482828] boot-evidence[450]: M4_LATENCY n=105 us=1708
+[   24.483698] boot-evidence[450]: M4_LATENCY n=106 us=1624
+[   24.485096] boot-evidence[450]: M4_LATENCY n=107 us=1592
+[   24.489086] boot-evidence[450]: M4_LATENCY n=108 us=1710
+[   24.490644] boot-evidence[450]: M4_LATENCY n=109 us=1644
+[   24.491644] boot-evidence[450]: M4_LATENCY n=110 us=1736
+[   24.496200] boot-evidence[450]: M4_LATENCY n=111 us=1611
+[   24.497320] boot-evidence[450]: M4_LATENCY n=112 us=1580
+[   24.500662] boot-evidence[450]: M4_LATENCY n=113 us=1799
+[   24.501560] boot-evidence[450]: M4_LATENCY n=114 us=1570
+[   24.502546] boot-evidence[450]: M4_LATENCY n=115 us=1714
+[   24.506698] boot-evidence[450]: M4_LATENCY n=116 us=1658
+[   24.507602] boot-evidence[450]: M4_LATENCY n=117 us=1730
+[   24.508684] boot-evidence[450]: M4_LATENCY n=118 us=1584
+[   24.512046] boot-evidence[450]: M4_LATENCY n=119 us=1573
+[   24.512776] boot-evidence[450]: M4_LATENCY n=120 us=1747
+[   24.513522] boot-evidence[450]: M4_LATENCY n=121 us=1606
+[   24.516426] boot-evidence[450]: M4_LATENCY n=122 us=1695
+[   24.517882] boot-evidence[450]: M4_LATENCY n=123 us=1647
+[   24.518594] boot-evidence[450]: M4_LATENCY n=124 us=1704
+[   24.519308] boot-evidence[450]: M4_LATENCY n=125 us=1606
+[   24.522988] boot-evidence[450]: M4_LATENCY n=126 us=1593
+[   24.523740] boot-evidence[450]: M4_LATENCY n=127 us=1804
+[   24.524504] boot-evidence[450]: M4_LATENCY n=128 us=1584
+[   24.525668] boot-evidence[450]: M4_LATENCY n=129 us=1685
+[   24.527968] boot-evidence[450]: M4_LATENCY n=130 us=1627
+[   24.529130] boot-evidence[450]: M4_LATENCY n=131 us=1591
+[   24.529892] boot-evidence[450]: M4_LATENCY n=132 us=1708
+[   24.531316] boot-evidence[450]: M4_LATENCY n=133 us=1554
+[   24.532914] boot-evidence[450]: M4_LATENCY n=134 us=1628
+[   24.536390] boot-evidence[450]: M4_LATENCY n=135 us=1656
+[   24.539428] boot-evidence[450]: M4_LATENCY n=136 us=1714
+[   24.541106] boot-evidence[450]: M4_LATENCY n=137 us=1650
+[   24.542316] boot-evidence[450]: M4_LATENCY n=138 us=1603
+[   24.543710] boot-evidence[450]: M4_LATENCY n=139 us=1669
+[   24.545622] boot-evidence[450]: M4_LATENCY n=140 us=1604
+[   24.549026] boot-evidence[450]: M4_LATENCY n=141 us=1968
+[   24.551256] boot-evidence[450]: M4_LATENCY n=142 us=1759
+[   24.552184] boot-evidence[450]: M4_LATENCY n=143 us=1591
+[   24.552956] boot-evidence[450]: M4_LATENCY n=144 us=1780
+[   24.560828] boot-evidence[450]: M4_LATENCY n=145 us=1631
+[   24.564642] boot-evidence[450]: M4_LATENCY n=146 us=1757
+[   24.565362] boot-evidence[450]: M4_LATENCY n=147 us=1666
+[   24.566060] boot-evidence[450]: M4_LATENCY n=148 us=1734
+[   24.566788] boot-evidence[450]: M4_LATENCY n=149 us=1576
+[   24.568746] boot-evidence[450]: M4_LATENCY n=150 us=1606
+[   24.571166] boot-evidence[450]: M4_LATENCY n=151 us=1784
+[   24.571878] boot-evidence[450]: M4_LATENCY n=152 us=1616
+[   24.572598] boot-evidence[450]: M4_LATENCY n=153 us=1771
+[   24.576888] boot-evidence[450]: M4_LATENCY n=154 us=1622
+[   24.577678] boot-evidence[450]: M4_LATENCY n=155 us=1608
+[   24.578436] boot-evidence[450]: M4_LATENCY n=156 us=1696
+[   24.582342] boot-evidence[450]: M4_LATENCY n=157 us=1592
+[   24.583060] boot-evidence[450]: M4_LATENCY n=158 us=1722
+[   24.583754] boot-evidence[450]: M4_LATENCY n=159 us=1582
+[   24.589664] boot-evidence[450]: M4_LATENCY n=160 us=1700
+[   24.590388] boot-evidence[450]: M4_LATENCY n=161 us=1624
+[   24.591100] boot-evidence[450]: M4_LATENCY n=162 us=1620
+[   24.591824] boot-evidence[450]: M4_LATENCY n=163 us=1752
+[   24.592582] boot-evidence[450]: M4_LATENCY n=164 us=1576
+[   24.600110] boot-evidence[450]: M4_LATENCY n=165 us=1750
+[   24.601152] boot-evidence[450]: M4_LATENCY n=166 us=1606
+[   24.601894] boot-evidence[450]: M4_LATENCY n=167 us=1681
+[   24.604608] boot-evidence[450]: M4_LATENCY n=168 us=1606
+[   24.606674] boot-evidence[450]: M4_LATENCY n=169 us=1610
+[   24.607372] boot-evidence[450]: M4_LATENCY n=170 us=1578
+[   24.610198] boot-evidence[450]: M4_LATENCY n=171 us=1700
+[   24.616490] boot-evidence[450]: M4_LATENCY n=172 us=1666
+[   24.617340] boot-evidence[450]: M4_LATENCY n=173 us=1634
+[   24.629130] boot-evidence[450]: M4_LATENCY n=174 us=1561
+[   24.630028] boot-evidence[450]: M4_LATENCY n=175 us=1688
+[   24.630798] boot-evidence[450]: M4_LATENCY n=176 us=1628
+[   24.633336] boot-evidence[450]: M4_LATENCY n=177 us=1584
+[   24.636246] boot-evidence[450]: M4_LATENCY n=178 us=1668
+[   24.637234] boot-evidence[450]: M4_LATENCY n=179 us=1621
+[   24.644320] boot-evidence[450]: M4_LATENCY n=180 us=1696
+[   24.645268] boot-evidence[450]: M4_LATENCY n=181 us=1582
+[   24.649320] boot-evidence[450]: M4_LATENCY n=182 us=1727
+[   24.650108] boot-evidence[450]: M4_LATENCY n=183 us=1602
+[   24.650856] boot-evidence[450]: M4_LATENCY n=184 us=1606
+[   24.651620] boot-evidence[450]: M4_LATENCY n=185 us=1702
+[   24.654644] boot-evidence[450]: M4_LATENCY n=186 us=1622
+[   24.656188] boot-evidence[450]: M4_LATENCY n=187 us=1708
+[   24.656938] boot-evidence[450]: M4_LATENCY n=188 us=1574
+[   24.657842] boot-evidence[450]: M4_LATENCY n=189 us=1564
+[   24.658660] boot-evidence[450]: M4_LATENCY n=190 us=1660
+[   24.659476] boot-evidence[450]: M4_LATENCY n=191 us=1566
+[   24.660410] boot-evidence[450]: M4_LATENCY n=192 us=1560
+[   24.661202] boot-evidence[450]: M4_LATENCY n=193 us=1726
+[   24.662232] boot-evidence[450]: M4_LATENCY n=194 us=1560
+[   24.662994] boot-evidence[450]: M4_LATENCY n=195 us=1619
+[   24.663726] boot-evidence[450]: M4_LATENCY n=196 us=1548
+[   24.664458] boot-evidence[450]: M4_LATENCY n=197 us=1738
+[   24.665280] boot-evidence[450]: M4_LATENCY n=198 us=1600
+[   24.668970] boot-evidence[450]: M4_LATENCY n=199 us=1572
+[   24.672104] boot-evidence[450]: M4_LATENCY n=200 us=1736
+[   24.672874] boot-evidence[450]: M4_LATENCY n=201 us=1661
+[   24.673610] boot-evidence[450]: M4_LATENCY n=202 us=1886
+[   24.674758] boot-evidence[450]: M4_LATENCY n=203 us=1592
+[   24.680094] boot-evidence[450]: M4_LATENCY n=204 us=1740
+[   24.680932] boot-evidence[450]: M4_LATENCY n=205 us=1624
+[   24.681674] boot-evidence[450]: M4_LATENCY n=206 us=1600
+[   24.683582] boot-evidence[450]: M4_LATENCY n=207 us=1753
+[   24.687672] boot-evidence[450]: M4_LATENCY n=208 us=1582
+[   24.688494] boot-evidence[450]: M4_LATENCY n=209 us=1864
+[   24.689408] boot-evidence[450]: M4_LATENCY n=210 us=1600
+[   24.690180] boot-evidence[450]: M4_LATENCY n=211 us=2063
+[   24.695652] boot-evidence[450]: M4_LATENCY n=212 us=1705
+[   24.696434] boot-evidence[450]: M4_LATENCY n=213 us=1666
+[   24.697208] boot-evidence[450]: M4_LATENCY n=214 us=2052
+[   24.698058] boot-evidence[450]: M4_LATENCY n=215 us=1884
+[   24.698840] boot-evidence[450]: M4_LATENCY n=216 us=1626
+[   24.703668] boot-evidence[450]: M4_LATENCY n=217 us=1638
+[   24.704538] boot-evidence[450]: M4_LATENCY n=218 us=1796
+[   24.705318] boot-evidence[450]: M4_LATENCY n=219 us=1664
+[   24.706040] boot-evidence[450]: M4_LATENCY n=220 us=1756
+[   24.706782] boot-evidence[450]: M4_LATENCY n=221 us=1648
+[   24.709806] boot-evidence[450]: M4_LATENCY n=222 us=1625
+[   24.710608] boot-evidence[450]: M4_LATENCY n=223 us=1725
+[   24.711534] boot-evidence[450]: M4_LATENCY n=224 us=1663
+[   24.712304] boot-evidence[450]: M4_LATENCY n=225 us=1748
+[   24.717630] boot-evidence[450]: M4_LATENCY n=226 us=1589
+[   24.720556] boot-evidence[450]: M4_LATENCY n=227 us=1635
+[   24.721356] boot-evidence[450]: M4_LATENCY n=228 us=1734
+[   24.726784] boot-evidence[450]: M4_LATENCY n=229 us=1574
+[   24.727622] boot-evidence[450]: M4_LATENCY n=230 us=1724
+[   24.728566] boot-evidence[450]: M4_LATENCY n=231 us=1662
+[   24.729378] boot-evidence[450]: M4_LATENCY n=232 us=1680
+[   24.730330] boot-evidence[450]: M4_LATENCY n=233 us=1587
+[   24.733576] boot-evidence[450]: M4_LATENCY n=234 us=1630
+[   24.734546] boot-evidence[450]: M4_LATENCY n=235 us=1700
+[   24.735302] boot-evidence[450]: M4_LATENCY n=236 us=1568
+[   24.739518] boot-evidence[450]: M4_LATENCY n=237 us=1691
+[   24.740324] boot-evidence[450]: M4_LATENCY n=238 us=1646
+[   24.741172] boot-evidence[450]: M4_LATENCY n=239 us=1593
+[   24.742116] boot-evidence[450]: M4_LATENCY n=240 us=1779
+[   24.747618] boot-evidence[450]: M4_LATENCY n=241 us=1630
+[   24.748684] boot-evidence[450]: M4_LATENCY n=242 us=1716
+[   24.749568] boot-evidence[450]: M4_LATENCY n=243 us=1586
+[   24.750312] boot-evidence[450]: M4_LATENCY n=244 us=1692
+[   24.751066] boot-evidence[450]: M4_LATENCY n=245 us=1654
+[   24.755224] boot-evidence[450]: M4_LATENCY n=246 us=1596
+[   24.756102] boot-evidence[450]: M4_LATENCY n=247 us=1830
+[   24.756806] boot-evidence[450]: M4_LATENCY n=248 us=1614
+[   24.757690] boot-evidence[450]: M4_LATENCY n=249 us=1603
+[   24.758412] boot-evidence[450]: M4_LATENCY n=250 us=1700
+[   24.761786] boot-evidence[450]: M4_LATENCY n=251 us=1676
+[   24.762548] boot-evidence[450]: M4_LATENCY n=252 us=1626
+[   24.763276] boot-evidence[450]: M4_LATENCY n=253 us=1588
+[   24.767220] boot-evidence[450]: M4_LATENCY n=254 us=1710
+[   24.768080] boot-evidence[450]: M4_LATENCY n=255 us=1634
+[   24.768888] boot-evidence[450]: M4_LATENCY n=256 us=1571
+[   24.769802] boot-evidence[450]: M4_LATENCY n=257 us=1706
+[   24.770668] boot-evidence[450]: M4_LATENCY n=258 us=1586
+[   24.775326] boot-evidence[450]: M4_LATENCY n=259 us=1738
+[   24.776086] boot-evidence[450]: M4_LATENCY n=260 us=1586
+[   24.776834] boot-evidence[450]: M4_LATENCY n=261 us=1720
+[   24.777702] boot-evidence[450]: M4_LATENCY n=262 us=1696
+[   24.782242] boot-evidence[450]: M4_LATENCY n=263 us=1610
+[   24.783070] boot-evidence[450]: M4_LATENCY n=264 us=1668
+[   24.783902] boot-evidence[450]: M4_LATENCY n=265 us=1633
+[   24.784636] boot-evidence[450]: M4_LATENCY n=266 us=1838
+[   24.789280] boot-evidence[450]: M4_LATENCY n=267 us=1628
+[   24.790184] boot-evidence[450]: M4_LATENCY n=268 us=1718
+[   24.790942] boot-evidence[450]: M4_LATENCY n=269 us=1663
+[   24.791682] boot-evidence[450]: M4_LATENCY n=270 us=1611
+[   24.795168] boot-evidence[450]: M4_LATENCY n=271 us=1708
+[   24.795920] boot-evidence[450]: M4_LATENCY n=272 us=1604
+[   24.796744] boot-evidence[450]: M4_LATENCY n=273 us=1880
+[   24.799710] boot-evidence[450]: M4_LATENCY n=274 us=1606
+[   24.804726] boot-evidence[450]: M4_LATENCY n=275 us=1672
+[   24.805528] boot-evidence[450]: M4_LATENCY n=276 us=1670
+[   24.806328] boot-evidence[450]: M4_LATENCY n=277 us=1617
+[   24.807340] boot-evidence[450]: M4_LATENCY n=278 us=1695
+[   24.810126] boot-evidence[450]: M4_LATENCY n=279 us=1591
+[   24.811094] boot-evidence[450]: M4_LATENCY n=280 us=1765
+[   24.811846] boot-evidence[450]: M4_LATENCY n=281 us=2364
+[   24.812556] boot-evidence[450]: M4_LATENCY n=282 us=1885
+[   24.813490] boot-evidence[450]: M4_LATENCY n=283 us=1725
+[   24.814216] boot-evidence[450]: M4_LATENCY n=284 us=1776
+[   24.814950] boot-evidence[450]: M4_LATENCY n=285 us=1728
+[   24.820668] boot-evidence[450]: M4_LATENCY n=286 us=1808
+[   24.821434] boot-evidence[450]: M4_LATENCY n=287 us=1862
+[   24.822144] boot-evidence[450]: M4_LATENCY n=288 us=1670
+[   24.822908] boot-evidence[450]: M4_LATENCY n=289 us=1758
+[   24.826338] boot-evidence[450]: M4_LATENCY n=290 us=1592
+[   24.827130] boot-evidence[450]: M4_LATENCY n=291 us=1756
+[   24.827888] boot-evidence[450]: M4_LATENCY n=292 us=1618
+[   24.828658] boot-evidence[450]: M4_LATENCY n=293 us=1647
+[   24.829442] boot-evidence[450]: M4_LATENCY n=294 us=1704
+[   24.832642] boot-evidence[450]: M4_LATENCY n=295 us=1572
+[   24.833546] boot-evidence[450]: M4_LATENCY n=296 us=1750
+[   24.834252] boot-evidence[450]: M4_LATENCY n=297 us=1600
+[   24.834998] boot-evidence[450]: M4_LATENCY n=298 us=1580
+[   24.835828] boot-evidence[450]: M4_LATENCY n=299 us=1704
+[   24.839706] boot-evidence[450]: M4_LATENCY n=300 us=1648
+[   24.840810] boot-evidence[450]: M4_LATENCY n=301 us=1686
+[   24.841648] boot-evidence[450]: M4_LATENCY n=302 us=1593
+[   24.842488] boot-evidence[450]: M4_LATENCY n=303 us=1628
+[   24.843258] boot-evidence[450]: M4_LATENCY n=304 us=1716
+[   24.844138] boot-evidence[450]: M4_LATENCY n=305 us=1582
+[   24.849784] boot-evidence[450]: M4_LATENCY n=306 us=1718
+[   24.850566] boot-evidence[450]: M4_LATENCY n=307 us=1644
+[   24.851308] boot-evidence[450]: M4_LATENCY n=308 us=1678
+[   24.857534] boot-evidence[450]: M4_LATENCY n=309 us=1620
+[   24.858788] boot-evidence[450]: M4_LATENCY n=310 us=1619
+[   24.864478] boot-evidence[450]: M4_LATENCY n=311 us=1698
+[   24.865530] boot-evidence[450]: M4_LATENCY n=312 us=1562
+[   24.866400] boot-evidence[450]: M4_LATENCY n=313 us=1558
+[   24.867244] boot-evidence[450]: M4_LATENCY n=314 us=1741
+[   24.871994] boot-evidence[450]: M4_LATENCY n=315 us=1598
+[   24.872996] boot-evidence[450]: M4_LATENCY n=316 us=1684
+[   24.873712] boot-evidence[450]: M4_LATENCY n=317 us=1626
+[   24.874592] boot-evidence[450]: M4_LATENCY n=318 us=1674
+[   24.875392] boot-evidence[450]: M4_LATENCY n=319 us=1577
+[   24.880408] boot-evidence[450]: M4_LATENCY n=320 us=1890
+[   24.881142] boot-evidence[450]: M4_LATENCY n=321 us=1782
+[   24.884398] boot-evidence[450]: M4_LATENCY n=322 us=1627
+[   24.888936] boot-evidence[450]: M4_LATENCY n=323 us=1685
+[   24.889690] boot-evidence[450]: M4_LATENCY n=324 us=1633
+[   24.890394] boot-evidence[450]: M4_LATENCY n=325 us=1721
+[   24.891094] boot-evidence[450]: M4_LATENCY n=326 us=1589
+[   24.891786] boot-evidence[450]: M4_LATENCY n=327 us=1672
+[   24.898700] boot-evidence[450]: M4_LATENCY n=328 us=1671
+[   24.899490] boot-evidence[450]: M4_LATENCY n=329 us=1607
+[   24.900254] boot-evidence[450]: M4_LATENCY n=330 us=1724
+[   24.901006] boot-evidence[450]: M4_LATENCY n=331 us=1653
+[   24.901864] boot-evidence[450]: M4_LATENCY n=332 us=1578
+[   24.902750] boot-evidence[450]: M4_LATENCY n=333 us=1706
+[   24.908336] boot-evidence[450]: M4_LATENCY n=334 us=1768
+[   24.909366] boot-evidence[450]: M4_LATENCY n=335 us=1802
+[   24.910190] boot-evidence[450]: M4_LATENCY n=336 us=1710
+[   24.911194] boot-evidence[450]: M4_LATENCY n=337 us=1870
+[   24.915176] boot-evidence[450]: M4_LATENCY n=338 us=1776
+[   24.915952] boot-evidence[450]: M4_LATENCY n=339 us=1740
+[   24.916694] boot-evidence[450]: M4_LATENCY n=340 us=1634
+[   24.917736] boot-evidence[450]: M4_LATENCY n=341 us=1689
+[   24.923942] boot-evidence[450]: M4_LATENCY n=342 us=1922
+[   24.924934] boot-evidence[450]: M4_LATENCY n=343 us=1668
+[   24.925684] boot-evidence[450]: M4_LATENCY n=344 us=2106
+[   24.926436] boot-evidence[450]: M4_LATENCY n=345 us=1860
+[   24.927242] boot-evidence[450]: M4_LATENCY n=346 us=1975
+[   24.930658] boot-evidence[450]: M4_LATENCY n=347 us=1780
+[   24.931474] boot-evidence[450]: M4_LATENCY n=348 us=1980
+[   24.932216] boot-evidence[450]: M4_LATENCY n=349 us=1766
+[   24.933066] boot-evidence[450]: M4_LATENCY n=350 us=1984
+[   24.933996] boot-evidence[450]: M4_LATENCY n=351 us=2200
+[   24.934884] boot-evidence[450]: M4_LATENCY n=352 us=1968
+[   24.945102] boot-evidence[450]: M4_LATENCY n=353 us=1820
+[   24.945918] boot-evidence[450]: M4_LATENCY n=354 us=2062
+[   24.946680] boot-evidence[450]: M4_LATENCY n=355 us=1902
+[   24.947432] boot-evidence[450]: M4_LATENCY n=356 us=1982
+[   24.952478] boot-evidence[450]: M4_LATENCY n=357 us=1744
+[   24.953634] boot-evidence[450]: M4_LATENCY n=358 us=2030
+[   24.954594] boot-evidence[450]: M4_LATENCY n=359 us=1850
+[   24.955488] boot-evidence[450]: M4_LATENCY n=360 us=1882
+[   24.956308] boot-evidence[450]: M4_LATENCY n=361 us=1862
+[   24.959768] boot-evidence[450]: M4_LATENCY n=362 us=1881
+[   24.960816] boot-evidence[450]: M4_LATENCY n=363 us=1874
+[   24.961780] boot-evidence[450]: M4_LATENCY n=364 us=1984
+[   24.966436] boot-evidence[450]: M4_LATENCY n=365 us=1914
+[   24.969176] boot-evidence[450]: M4_LATENCY n=366 us=1756
+[   24.972116] boot-evidence[450]: M4_LATENCY n=367 us=1928
+[   24.974964] boot-evidence[450]: M4_LATENCY n=368 us=1736
+[   24.976042] boot-evidence[450]: M4_LATENCY n=369 us=2024
+[   24.976846] boot-evidence[450]: M4_LATENCY n=370 us=1888
+[   24.977848] boot-evidence[450]: M4_LATENCY n=371 us=2017
+[   24.978618] boot-evidence[450]: M4_LATENCY n=372 us=1982
+[   24.979400] boot-evidence[450]: M4_LATENCY n=373 us=1918
+[   24.980170] boot-evidence[450]: M4_LATENCY n=374 us=2022
+[   24.981054] boot-evidence[450]: M4_LATENCY n=375 us=2226
+[   24.982006] boot-evidence[450]: M4_LATENCY n=376 us=1912
+[   24.982794] boot-evidence[450]: M4_LATENCY n=377 us=2090
+[   24.986306] boot-evidence[450]: M4_LATENCY n=378 us=1904
+[   24.987170] boot-evidence[450]: M4_LATENCY n=379 us=1964
+[   24.987970] boot-evidence[450]: M4_LATENCY n=380 us=1796
+[   24.988768] boot-evidence[450]: M4_LATENCY n=381 us=2032
+[   24.989842] boot-evidence[450]: M4_LATENCY n=382 us=1740
+[   24.990960] boot-evidence[450]: M4_LATENCY n=383 us=1940
+[   24.991820] boot-evidence[450]: M4_LATENCY n=384 us=1774
+[   24.996218] boot-evidence[450]: M4_LATENCY n=385 us=1682
+[   24.997450] boot-evidence[450]: M4_LATENCY n=386 us=2011
+[   24.998282] boot-evidence[450]: M4_LATENCY n=387 us=1975
+[   24.999354] boot-evidence[450]: M4_LATENCY n=388 us=1886
+[   25.000298] boot-evidence[450]: M4_LATENCY n=389 us=1920
+[   25.001236] boot-evidence[450]: M4_LATENCY n=390 us=1816
+[   25.009510] boot-evidence[450]: M4_LATENCY n=391 us=1748
+[   25.010450] boot-evidence[450]: M4_LATENCY n=392 us=2000
+[   25.011224] boot-evidence[450]: M4_LATENCY n=393 us=1803
+[   25.011980] boot-evidence[450]: M4_LATENCY n=394 us=1968
+[   25.012720] boot-evidence[450]: M4_LATENCY n=395 us=1755
+[   25.013986] boot-evidence[450]: M4_LATENCY n=396 us=2260
+[   25.015046] boot-evidence[450]: M4_LATENCY n=397 us=1990
+[   25.016100] boot-evidence[450]: M4_LATENCY n=398 us=2082
+[   25.016968] boot-evidence[450]: M4_LATENCY n=399 us=1894
+[   25.019892] boot-evidence[450]: M4_LATENCY n=400 us=1856
+[   25.022352] boot-evidence[450]: M4_LATENCY n=401 us=1704
+[   25.023196] boot-evidence[450]: M4_LATENCY n=402 us=1885
+[   25.023994] boot-evidence[450]: M4_LATENCY n=403 us=1775
+[   25.024788] boot-evidence[450]: M4_LATENCY n=404 us=1733
+[   25.025734] boot-evidence[450]: M4_LATENCY n=405 us=2086
+[   25.027004] boot-evidence[450]: M4_LATENCY n=406 us=1988
+[   25.028006] boot-evidence[450]: M4_LATENCY n=407 us=1836
+[   25.028876] boot-evidence[450]: M4_LATENCY n=408 us=2214
+[   25.030178] boot-evidence[450]: M4_LATENCY n=409 us=1966
+[   25.035386] boot-evidence[450]: M4_LATENCY n=410 us=2012
+[   25.036268] boot-evidence[450]: M4_LATENCY n=411 us=2030
+[   25.037092] boot-evidence[450]: M4_LATENCY n=412 us=2091
+[   25.038168] boot-evidence[450]: M4_LATENCY n=413 us=1900
+[   25.038938] boot-evidence[450]: M4_LATENCY n=414 us=2168
+[   25.039668] boot-evidence[450]: M4_LATENCY n=415 us=1823
+[   25.040370] boot-evidence[450]: M4_LATENCY n=416 us=1992
+[   25.041258] boot-evidence[450]: M4_LATENCY n=417 us=1894
+[   25.041976] boot-evidence[450]: M4_LATENCY n=418 us=1926
+[   25.042694] boot-evidence[450]: M4_LATENCY n=419 us=1845
+[   25.043418] boot-evidence[450]: M4_LATENCY n=420 us=1950
+[   25.044136] boot-evidence[450]: M4_LATENCY n=421 us=2026
+[   25.045062] boot-evidence[450]: M4_LATENCY n=422 us=1750
+[   25.046386] boot-evidence[450]: M4_LATENCY n=423 us=1919
+[   25.047284] boot-evidence[450]: M4_LATENCY n=424 us=1739
+[   25.048102] boot-evidence[450]: M4_LATENCY n=425 us=1925
+[   25.048904] boot-evidence[450]: M4_LATENCY n=426 us=1908
+[   25.049704] boot-evidence[450]: M4_LATENCY n=427 us=2040
+[   25.050800] boot-evidence[450]: M4_LATENCY n=428 us=1748
+[   25.051616] boot-evidence[450]: M4_LATENCY n=429 us=1903
+[   25.052394] boot-evidence[450]: M4_LATENCY n=430 us=1794
+[   25.053578] boot-evidence[450]: M4_LATENCY n=431 us=1941
+[   25.054342] boot-evidence[450]: M4_LATENCY n=432 us=1786
+[   25.055128] boot-evidence[450]: M4_LATENCY n=433 us=1868
+[   25.056008] boot-evidence[450]: M4_LATENCY n=434 us=1767
+[   25.056828] boot-evidence[450]: M4_LATENCY n=435 us=2000
+[   25.057746] boot-evidence[450]: M4_LATENCY n=436 us=1866
+[   25.058832] boot-evidence[450]: M4_LATENCY n=437 us=1736
+[   25.059952] boot-evidence[450]: M4_LATENCY n=438 us=1874
+[   25.060764] boot-evidence[450]: M4_LATENCY n=439 us=1766
+[   25.061540] boot-evidence[450]: M4_LATENCY n=440 us=1892
+[   25.062530] boot-evidence[450]: M4_LATENCY n=441 us=1842
+[   25.063372] boot-evidence[450]: M4_LATENCY n=442 us=2122
+[   25.064168] boot-evidence[450]: M4_LATENCY n=443 us=1778
+[   25.064960] boot-evidence[450]: M4_LATENCY n=444 us=1958
+[   25.065688] boot-evidence[450]: M4_LATENCY n=445 us=1870
+[   25.066746] boot-evidence[450]: M4_LATENCY n=446 us=2156
+[   25.067524] boot-evidence[450]: M4_LATENCY n=447 us=1956
+[   25.068294] boot-evidence[450]: M4_LATENCY n=448 us=1885
+[   25.069048] boot-evidence[450]: M4_LATENCY n=449 us=1831
+[   25.070016] boot-evidence[450]: M4_LATENCY n=450 us=1971
+[   25.075812] boot-evidence[450]: M4_LATENCY n=451 us=1843
+[   25.076914] boot-evidence[450]: M4_LATENCY n=452 us=1960
+[   25.077686] boot-evidence[450]: M4_LATENCY n=453 us=1784
+[   25.078566] boot-evidence[450]: M4_LATENCY n=454 us=1952
+[   25.086294] boot-evidence[450]: M4_LATENCY n=455 us=1786
+[   25.087048] boot-evidence[450]: M4_LATENCY n=456 us=1932
+[   25.087826] boot-evidence[450]: M4_LATENCY n=457 us=1915
+[   25.088570] boot-evidence[450]: M4_LATENCY n=458 us=1897
+[   25.089346] boot-evidence[450]: M4_LATENCY n=459 us=1799
+[   25.090538] boot-evidence[450]: M4_LATENCY n=460 us=1886
+[   25.091412] boot-evidence[450]: M4_LATENCY n=461 us=1892
+[   25.092244] boot-evidence[450]: M4_LATENCY n=462 us=1744
+[   25.092986] boot-evidence[450]: M4_LATENCY n=463 us=1913
+[   25.094010] boot-evidence[450]: M4_LATENCY n=464 us=1793
+[   25.094780] boot-evidence[450]: M4_LATENCY n=465 us=2020
+[   25.095548] boot-evidence[450]: M4_LATENCY n=466 us=1804
+[   25.096282] boot-evidence[450]: M4_LATENCY n=467 us=1816
+[   25.097052] boot-evidence[450]: M4_LATENCY n=468 us=1870
+[   25.098028] boot-evidence[450]: M4_LATENCY n=469 us=1982
+[   25.099040] boot-evidence[450]: M4_LATENCY n=470 us=1788
+[   25.099812] boot-evidence[450]: M4_LATENCY n=471 us=1741
+[   25.100544] boot-evidence[450]: M4_LATENCY n=472 us=1959
+[   25.102342] boot-evidence[450]: M4_LATENCY n=473 us=1946
+[   25.103216] boot-evidence[450]: M4_LATENCY n=474 us=1868
+[   25.103978] boot-evidence[450]: M4_LATENCY n=475 us=1954
+[   25.104730] boot-evidence[450]: M4_LATENCY n=476 us=1940
+[   25.105668] boot-evidence[450]: M4_LATENCY n=477 us=1638
+[   25.106430] boot-evidence[450]: M4_LATENCY n=478 us=1818
+[   25.107162] boot-evidence[450]: M4_LATENCY n=479 us=1682
+[   25.107884] boot-evidence[450]: M4_LATENCY n=480 us=1748
+[   25.108598] boot-evidence[450]: M4_LATENCY n=481 us=1894
+[   25.109432] boot-evidence[450]: M4_LATENCY n=482 us=2000
+[   25.110376] boot-evidence[450]: M4_LATENCY n=483 us=1784
+[   25.111130] boot-evidence[450]: M4_LATENCY n=484 us=1822
+[   25.112020] boot-evidence[450]: M4_LATENCY n=485 us=1910
+[   25.112794] boot-evidence[450]: M4_LATENCY n=486 us=1747
+[   25.113596] boot-evidence[450]: M4_LATENCY n=487 us=1883
+[   25.114490] boot-evidence[450]: M4_LATENCY n=488 us=1801
+[   25.115294] boot-evidence[450]: M4_LATENCY n=489 us=1958
+[   25.116038] boot-evidence[450]: M4_LATENCY n=490 us=1992
+[   25.116786] boot-evidence[450]: M4_LATENCY n=491 us=2076
+[   25.117512] boot-evidence[450]: M4_LATENCY n=492 us=1844
+[   25.118448] boot-evidence[450]: M4_LATENCY n=493 us=1832
+[   25.119212] boot-evidence[450]: M4_LATENCY n=494 us=1966
+[   25.119968] boot-evidence[450]: M4_LATENCY n=495 us=2040
+[   25.120762] boot-evidence[450]: M4_LATENCY n=496 us=1768
+[   25.121642] boot-evidence[450]: M4_LATENCY n=497 us=2056
+[   25.122444] boot-evidence[450]: M4_LATENCY n=498 us=1817
+[   25.123240] boot-evidence[450]: M4_LATENCY n=499 us=2083
+[   25.123994] boot-evidence[450]: M4_LATENCY n=500 us=2027
+[   25.124944] boot-evidence[450]: M4_LATENCY n=501 us=2125
+[   25.126044] boot-evidence[450]: M4_LATENCY n=502 us=1886
+[   25.126846] boot-evidence[450]: M4_LATENCY n=503 us=1930
+[   25.127612] boot-evidence[450]: M4_LATENCY n=504 us=1774
+[   25.128340] boot-evidence[450]: M4_LATENCY n=505 us=1989
+[   25.129114] boot-evidence[450]: M4_LATENCY n=506 us=2097
+[   25.130286] boot-evidence[450]: M4_LATENCY n=507 us=1914
+[   25.131058] boot-evidence[450]: M4_LATENCY n=508 us=2062
+[   25.131798] boot-evidence[450]: M4_LATENCY n=509 us=2376
+[   25.132520] boot-evidence[450]: M4_LATENCY n=510 us=1862
+[   25.133442] boot-evidence[450]: M4_LATENCY n=511 us=2038
+[   25.134150] boot-evidence[450]: M4_LATENCY n=512 us=1980
+[   25.135096] boot-evidence[450]: M4_LATENCY n=513 us=2018
+[   25.135974] boot-evidence[450]: M4_LATENCY n=514 us=1803
+[   25.136746] boot-evidence[450]: M4_LATENCY n=515 us=2010
+[   25.137720] boot-evidence[450]: M4_LATENCY n=516 us=1892
+[   25.138588] boot-evidence[450]: M4_LATENCY n=517 us=2128
+[   25.139504] boot-evidence[450]: M4_LATENCY n=518 us=1976
+[   25.140210] boot-evidence[450]: M4_LATENCY n=519 us=2098
+[   25.140906] boot-evidence[450]: M4_LATENCY n=520 us=1997
+[   25.141592] boot-evidence[450]: M4_LATENCY n=521 us=2160
+[   25.143292] boot-evidence[450]: M4_LATENCY n=522 us=1844
+[   25.144598] boot-evidence[450]: M4_LATENCY n=523 us=1880
+[   25.145638] boot-evidence[450]: M4_LATENCY n=524 us=1762
+[   25.146422] boot-evidence[450]: M4_LATENCY n=525 us=1822
+[   25.148516] boot-evidence[450]: M4_LATENCY n=526 us=2020
+[   25.149230] boot-evidence[450]: M4_LATENCY n=527 us=1870
+[   25.150246] boot-evidence[450]: M4_LATENCY n=528 us=2016
+[   25.151180] boot-evidence[450]: M4_LATENCY n=529 us=1974
+[   25.151938] boot-evidence[450]: M4_LATENCY n=530 us=1868
+[   25.152748] boot-evidence[450]: M4_LATENCY n=531 us=1775
+[   25.153466] boot-evidence[450]: M4_LATENCY n=532 us=1906
+[   25.154642] boot-evidence[450]: M4_LATENCY n=533 us=1998
+[   25.155376] boot-evidence[450]: M4_LATENCY n=534 us=1966
+[   25.156074] boot-evidence[450]: M4_LATENCY n=535 us=1852
+[   25.156778] boot-evidence[450]: M4_LATENCY n=536 us=2258
+[   25.157478] boot-evidence[450]: M4_LATENCY n=537 us=2020
+[   25.160024] boot-evidence[450]: M4_LATENCY n=538 us=2040
+[   25.160978] boot-evidence[450]: M4_LATENCY n=539 us=1894
+[   25.161950] boot-evidence[450]: M4_LATENCY n=540 us=2017
+[   25.162750] boot-evidence[450]: M4_LATENCY n=541 us=1922
+[   25.163514] boot-evidence[450]: M4_LATENCY n=542 us=1960
+[   25.164260] boot-evidence[450]: M4_LATENCY n=543 us=1968
+[   25.165356] boot-evidence[450]: M4_LATENCY n=544 us=2108
+[   25.166900] boot-evidence[450]: M4_LATENCY n=545 us=1980
+[   25.167646] boot-evidence[450]: M4_LATENCY n=546 us=2002
+[   25.168366] boot-evidence[450]: M4_LATENCY n=547 us=1884
+[   25.169238] boot-evidence[450]: M4_LATENCY n=548 us=2012
+[   25.170236] boot-evidence[450]: M4_LATENCY n=549 us=1680
+[   25.171010] boot-evidence[450]: M4_LATENCY n=550 us=2057
+[   25.171766] boot-evidence[450]: M4_LATENCY n=551 us=1990
+[   25.173040] boot-evidence[450]: M4_LATENCY n=552 us=2109
+[   25.174186] boot-evidence[450]: M4_LATENCY n=553 us=1920
+[   25.174988] boot-evidence[450]: M4_LATENCY n=554 us=2112
+[   25.176468] boot-evidence[450]: M4_LATENCY n=555 us=2016
+[   25.177434] boot-evidence[450]: M4_LATENCY n=556 us=2230
+[   25.178208] boot-evidence[450]: M4_LATENCY n=557 us=2064
+[   25.178972] boot-evidence[450]: M4_LATENCY n=558 us=2090
+[   25.179726] boot-evidence[450]: M4_LATENCY n=559 us=1890
+[   25.180624] boot-evidence[450]: M4_LATENCY n=560 us=2120
+[   25.181666] boot-evidence[450]: M4_LATENCY n=561 us=2008
+[   25.182492] boot-evidence[450]: M4_LATENCY n=562 us=2118
+[   25.183276] boot-evidence[450]: M4_LATENCY n=563 us=1888
+[   25.185698] boot-evidence[450]: M4_LATENCY n=564 us=2168
+[   25.187306] boot-evidence[450]: M4_LATENCY n=565 us=2100
+[   25.188212] boot-evidence[450]: M4_LATENCY n=566 us=2120
+[   25.189240] boot-evidence[450]: M4_LATENCY n=567 us=1906
+[   25.190230] boot-evidence[450]: M4_LATENCY n=568 us=1988
+[   25.193668] boot-evidence[450]: M4_LATENCY n=569 us=1831
+[   25.194600] boot-evidence[450]: M4_LATENCY n=570 us=2199
+[   25.195466] boot-evidence[450]: M4_LATENCY n=571 us=2127
+[   25.196330] boot-evidence[450]: M4_LATENCY n=572 us=1821
+[   25.197080] boot-evidence[450]: M4_LATENCY n=573 us=1869
+[   25.197790] boot-evidence[450]: M4_LATENCY n=574 us=2106
+[   25.199154] boot-evidence[450]: M4_LATENCY n=575 us=2074
+[   25.199950] boot-evidence[450]: M4_LATENCY n=576 us=2058
+[   25.200702] boot-evidence[450]: M4_LATENCY n=577 us=2080
+[   25.201652] boot-evidence[450]: M4_LATENCY n=578 us=1974
+[   25.202404] boot-evidence[450]: M4_LATENCY n=579 us=2024
+[   25.203088] boot-evidence[450]: M4_LATENCY n=580 us=1894
+[   25.204006] boot-evidence[450]: M4_LATENCY n=581 us=2226
+[   25.204730] boot-evidence[450]: M4_LATENCY n=582 us=1932
+[   25.205920] boot-evidence[450]: M4_LATENCY n=583 us=1960
+[   25.207768] boot-evidence[450]: M4_LATENCY n=584 us=1885
+[   25.208658] boot-evidence[450]: M4_LATENCY n=585 us=1954
+[   25.209558] boot-evidence[450]: M4_LATENCY n=586 us=2116
+[   25.210368] boot-evidence[450]: M4_LATENCY n=587 us=2012
+[   25.211070] boot-evidence[450]: M4_LATENCY n=588 us=2078
+[   25.211802] boot-evidence[450]: M4_LATENCY n=589 us=2182
+[   25.212502] boot-evidence[450]: M4_LATENCY n=590 us=2052
+[   25.213502] boot-evidence[450]: M4_LATENCY n=591 us=1864
+[   25.214250] boot-evidence[450]: M4_LATENCY n=592 us=2068
+[   25.216576] boot-evidence[450]: M4_LATENCY n=593 us=1972
+[   25.217286] boot-evidence[450]: M4_LATENCY n=594 us=2185
+[   25.218118] boot-evidence[450]: M4_LATENCY n=595 us=2196
+[   25.218836] boot-evidence[450]: M4_LATENCY n=596 us=1918
+[   25.219748] boot-evidence[450]: M4_LATENCY n=597 us=1938
+[   25.220446] boot-evidence[450]: M4_LATENCY n=598 us=1882
+[   25.221322] boot-evidence[450]: M4_LATENCY n=599 us=2008
+[   25.222014] boot-evidence[450]: M4_LATENCY n=600 us=1808
+[   25.222690] boot-evidence[450]: M4_LATENCY n=601 us=1638
+[   25.223366] boot-evidence[450]: M4_LATENCY n=602 us=1897
+[   25.224036] boot-evidence[450]: M4_LATENCY n=603 us=1638
+[   25.224744] boot-evidence[450]: M4_LATENCY n=604 us=1736
+[   25.225526] boot-evidence[450]: M4_LATENCY n=605 us=1744
+[   25.226344] boot-evidence[450]: M4_LATENCY n=606 us=1714
+[   25.227044] boot-evidence[450]: M4_LATENCY n=607 us=1622
+[   25.227738] boot-evidence[450]: M4_LATENCY n=608 us=1774
+[   25.228448] boot-evidence[450]: M4_LATENCY n=609 us=1622
+[   25.229146] boot-evidence[450]: M4_LATENCY n=610 us=1590
+[   25.230010] boot-evidence[450]: M4_LATENCY n=611 us=1790
+[   25.230790] boot-evidence[450]: M4_LATENCY n=612 us=1810
+[   25.231630] boot-evidence[450]: M4_LATENCY n=613 us=1912
+[   25.232334] boot-evidence[450]: M4_LATENCY n=614 us=1670
+[   25.233044] boot-evidence[450]: M4_LATENCY n=615 us=1670
+[   25.233878] boot-evidence[450]: M4_LATENCY n=616 us=1694
+[   25.234610] boot-evidence[450]: M4_LATENCY n=617 us=1586
+[   25.235310] boot-evidence[450]: M4_LATENCY n=618 us=1731
+[   25.236056] boot-evidence[450]: M4_LATENCY n=619 us=1709
+[   25.236826] boot-evidence[450]: M4_LATENCY n=620 us=1706
+[   25.237644] boot-evidence[450]: M4_LATENCY n=621 us=1928
+[   25.238342] boot-evidence[450]: M4_LATENCY n=622 us=2086
+[   25.239014] boot-evidence[450]: M4_LATENCY n=623 us=1872
+[   25.239682] boot-evidence[450]: M4_LATENCY n=624 us=2005
+[   25.240366] boot-evidence[450]: M4_LATENCY n=625 us=1832
+[   25.241134] boot-evidence[450]: M4_LATENCY n=626 us=1777
+[   25.241818] boot-evidence[450]: M4_LATENCY n=627 us=1984
+[   25.242630] boot-evidence[450]: M4_LATENCY n=628 us=1848
+[   25.243482] boot-evidence[450]: M4_LATENCY n=629 us=1968
+[   25.244212] boot-evidence[450]: M4_LATENCY n=630 us=1919
+[   25.245196] boot-evidence[450]: M4_LATENCY n=631 us=2174
+[   25.245876] boot-evidence[450]: M4_LATENCY n=632 us=1792
+[   25.246554] boot-evidence[450]: M4_LATENCY n=633 us=1752
+[   25.247268] boot-evidence[450]: M4_LATENCY n=634 us=1689
+[   25.247978] boot-evidence[450]: M4_LATENCY n=635 us=2036
+[   25.248730] boot-evidence[450]: M4_LATENCY n=636 us=1724
+[   25.249824] boot-evidence[450]: M4_LATENCY n=637 us=1778
+[   25.250522] boot-evidence[450]: M4_LATENCY n=638 us=1880
+[   25.251244] boot-evidence[450]: M4_LATENCY n=639 us=1992
+[   25.251934] boot-evidence[450]: M4_LATENCY n=640 us=1921
+[   25.252632] boot-evidence[450]: M4_LATENCY n=641 us=1868
+[   25.253342] boot-evidence[450]: M4_LATENCY n=642 us=1714
+[   25.254236] boot-evidence[450]: M4_LATENCY n=643 us=1995
+[   25.254990] boot-evidence[450]: M4_LATENCY n=644 us=1777
+[   25.255806] boot-evidence[450]: M4_LATENCY n=645 us=1890
+[   25.256528] boot-evidence[450]: M4_LATENCY n=646 us=1701
+[   25.257246] boot-evidence[450]: M4_LATENCY n=647 us=1774
+[   25.258046] boot-evidence[450]: M4_LATENCY n=648 us=1836
+[   25.258870] boot-evidence[450]: M4_LATENCY n=649 us=1747
+[   25.259562] boot-evidence[450]: M4_LATENCY n=650 us=1942
+[   25.260360] boot-evidence[450]: M4_LATENCY n=651 us=1766
+[   25.261070] boot-evidence[450]: M4_LATENCY n=652 us=1672
+[   25.261890] boot-evidence[450]: M4_LATENCY n=653 us=1942
+[   25.262586] boot-evidence[450]: M4_LATENCY n=654 us=1778
+[   25.263282] boot-evidence[450]: M4_LATENCY n=655 us=1738
+[   25.263966] boot-evidence[450]: M4_LATENCY n=656 us=1766
+[   25.264804] boot-evidence[450]: M4_LATENCY n=657 us=1850
+[   25.265566] boot-evidence[450]: M4_LATENCY n=658 us=1646
+[   25.266374] boot-evidence[450]: M4_LATENCY n=659 us=1896
+[   25.267118] boot-evidence[450]: M4_LATENCY n=660 us=1682
+[   25.267958] boot-evidence[450]: M4_LATENCY n=661 us=1686
+[   25.268666] boot-evidence[450]: M4_LATENCY n=662 us=1749
+[   25.269368] boot-evidence[450]: M4_LATENCY n=663 us=1758
+[   25.270218] boot-evidence[450]: M4_LATENCY n=664 us=1758
+[   25.270906] boot-evidence[450]: M4_LATENCY n=665 us=1724
+[   25.271682] boot-evidence[450]: M4_LATENCY n=666 us=1898
+[   25.275236] boot-evidence[450]: M4_LATENCY n=667 us=1620
+[   25.276006] boot-evidence[450]: M4_LATENCY n=668 us=1796
+[   25.276750] boot-evidence[450]: M4_LATENCY n=669 us=1711
+[   25.277760] boot-evidence[450]: M4_LATENCY n=670 us=1729
+[   25.278448] boot-evidence[450]: M4_LATENCY n=671 us=1668
+[   25.279140] boot-evidence[450]: M4_LATENCY n=672 us=1580
+[   25.279834] boot-evidence[450]: M4_LATENCY n=673 us=1808
+[   25.280520] boot-evidence[450]: M4_LATENCY n=674 us=1608
+[   25.281356] boot-evidence[450]: M4_LATENCY n=675 us=1572
+[   25.282078] boot-evidence[450]: M4_LATENCY n=676 us=1815
+[   25.282934] boot-evidence[450]: M4_LATENCY n=677 us=1678
+[   25.283664] boot-evidence[450]: M4_LATENCY n=678 us=1709
+[   25.284382] boot-evidence[450]: M4_LATENCY n=679 us=1617
+[   25.285404] boot-evidence[450]: M4_LATENCY n=680 us=1855
+[   25.286136] boot-evidence[450]: M4_LATENCY n=681 us=1621
+[   25.286842] boot-evidence[450]: M4_LATENCY n=682 us=1595
+[   25.287552] boot-evidence[450]: M4_LATENCY n=683 us=1782
+[   25.288252] boot-evidence[450]: M4_LATENCY n=684 us=1702
+[   25.289046] boot-evidence[450]: M4_LATENCY n=685 us=1637
+[   25.289764] boot-evidence[450]: M4_LATENCY n=686 us=1643
+[   25.290568] boot-evidence[450]: M4_LATENCY n=687 us=1852
+[   25.291252] boot-evidence[450]: M4_LATENCY n=688 us=1902
+[   25.291936] boot-evidence[450]: M4_LATENCY n=689 us=1845
+[   25.292638] boot-evidence[450]: M4_LATENCY n=690 us=1853
+[   25.293356] boot-evidence[450]: M4_LATENCY n=691 us=1772
+[   25.294186] boot-evidence[450]: M4_LATENCY n=692 us=1716
+[   25.295104] boot-evidence[450]: M4_LATENCY n=693 us=1814
+[   25.295866] boot-evidence[450]: M4_LATENCY n=694 us=1752
+[   25.296582] boot-evidence[450]: M4_LATENCY n=695 us=1842
+[   25.297318] boot-evidence[450]: M4_LATENCY n=696 us=1962
+[   25.298136] boot-evidence[450]: M4_LATENCY n=697 us=1652
+[   25.298836] boot-evidence[450]: M4_LATENCY n=698 us=1740
+[   25.299556] boot-evidence[450]: M4_LATENCY n=699 us=1604
+[   25.300252] boot-evidence[450]: M4_LATENCY n=700 us=1649
+[   25.301038] boot-evidence[450]: M4_LATENCY n=701 us=1756
+[   25.301862] boot-evidence[450]: M4_LATENCY n=702 us=1644
+[   25.302586] boot-evidence[450]: M4_LATENCY n=703 us=1852
+[   25.303300] boot-evidence[450]: M4_LATENCY n=704 us=1646
+[   25.304020] boot-evidence[450]: M4_LATENCY n=705 us=1712
+[   25.304724] boot-evidence[450]: M4_LATENCY n=706 us=1700
+[   25.305550] boot-evidence[450]: M4_LATENCY n=707 us=1642
+[   25.306310] boot-evidence[450]: M4_LATENCY n=708 us=1763
+[   25.307142] boot-evidence[450]: M4_LATENCY n=709 us=1689
+[   25.307874] boot-evidence[450]: M4_LATENCY n=710 us=1736
+[   25.308572] boot-evidence[450]: M4_LATENCY n=711 us=1596
+[   25.309524] boot-evidence[450]: M4_LATENCY n=712 us=1740
+[   25.310240] boot-evidence[450]: M4_LATENCY n=713 us=1681
+[   25.310970] boot-evidence[450]: M4_LATENCY n=714 us=1724
+[   25.311762] boot-evidence[450]: M4_LATENCY n=715 us=1672
+[   25.312772] boot-evidence[450]: M4_LATENCY n=716 us=1647
+[   25.313792] boot-evidence[450]: M4_LATENCY n=717 us=1764
+[   25.314508] boot-evidence[450]: M4_LATENCY n=718 us=1650
+[   25.315400] boot-evidence[450]: M4_LATENCY n=719 us=1725
+[   25.316084] boot-evidence[450]: M4_LATENCY n=720 us=1710
+[   25.316766] boot-evidence[450]: M4_LATENCY n=721 us=1653
+[   25.319964] boot-evidence[450]: M4_LATENCY n=722 us=1751
+[   25.320802] boot-evidence[450]: M4_LATENCY n=723 us=1618
+[   25.321516] boot-evidence[450]: M4_LATENCY n=724 us=1760
+[   25.322304] boot-evidence[450]: M4_LATENCY n=725 us=1576
+[   25.322988] boot-evidence[450]: M4_LATENCY n=726 us=1586
+[   25.323810] boot-evidence[450]: M4_LATENCY n=727 us=1746
+[   25.324542] boot-evidence[450]: M4_LATENCY n=728 us=1610
+[   25.325260] boot-evidence[450]: M4_LATENCY n=729 us=1686
+[   25.326126] boot-evidence[450]: M4_LATENCY n=730 us=1608
+[   25.326832] boot-evidence[450]: M4_LATENCY n=731 us=1720
+[   25.327524] boot-evidence[450]: M4_LATENCY n=732 us=1616
+[   25.328210] boot-evidence[450]: M4_LATENCY n=733 us=1606
+[   25.328898] boot-evidence[450]: M4_LATENCY n=734 us=1660
+[   25.329782] boot-evidence[450]: M4_LATENCY n=735 us=1607
+[   25.330510] boot-evidence[450]: M4_LATENCY n=736 us=1752
+[   25.331200] boot-evidence[450]: M4_LATENCY n=737 us=1608
+[   25.331874] boot-evidence[450]: M4_LATENCY n=738 us=1761
+[   25.332602] boot-evidence[450]: M4_LATENCY n=739 us=1703
+[   25.333482] boot-evidence[450]: M4_LATENCY n=740 us=1595
+[   25.334372] boot-evidence[450]: M4_LATENCY n=741 us=1730
+[   25.335086] boot-evidence[450]: M4_LATENCY n=742 us=1568
+[   25.335808] boot-evidence[450]: M4_LATENCY n=743 us=1694
+[   25.336518] boot-evidence[450]: M4_LATENCY n=744 us=1578
+[   25.337334] boot-evidence[450]: M4_LATENCY n=745 us=1658
+[   25.338070] boot-evidence[450]: M4_LATENCY n=746 us=1780
+[   25.338876] boot-evidence[450]: M4_LATENCY n=747 us=1848
+[   25.339614] boot-evidence[450]: M4_LATENCY n=748 us=1988
+[   25.340346] boot-evidence[450]: M4_LATENCY n=749 us=1616
+[   25.342922] boot-evidence[450]: M4_LATENCY n=750 us=1688
+[   25.343650] boot-evidence[450]: M4_LATENCY n=751 us=1682
+[   25.344330] boot-evidence[450]: M4_LATENCY n=752 us=1597
+[   25.345132] boot-evidence[450]: M4_LATENCY n=753 us=1686
+[   25.345824] boot-evidence[450]: M4_LATENCY n=754 us=1592
+[   25.346498] boot-evidence[450]: M4_LATENCY n=755 us=1942
+[   25.347382] boot-evidence[450]: M4_LATENCY n=756 us=1684
+[   25.348076] boot-evidence[450]: M4_LATENCY n=757 us=1700
+[   25.348794] boot-evidence[450]: M4_LATENCY n=758 us=1640
+[   25.349496] boot-evidence[450]: M4_LATENCY n=759 us=1594
+[   25.350342] boot-evidence[450]: M4_LATENCY n=760 us=1817
+[   25.351042] boot-evidence[450]: M4_LATENCY n=761 us=1989
+[   25.351734] boot-evidence[450]: M4_LATENCY n=762 us=2100
+[   25.352424] boot-evidence[450]: M4_LATENCY n=763 us=1856
+[   25.353284] boot-evidence[450]: M4_LATENCY n=764 us=1936
+[   25.353992] boot-evidence[450]: M4_LATENCY n=765 us=1933
+[   25.354690] boot-evidence[450]: M4_LATENCY n=766 us=2086
+[   25.355400] boot-evidence[450]: M4_LATENCY n=767 us=2006
+[   25.356080] boot-evidence[450]: M4_LATENCY n=768 us=2138
+[   25.356766] boot-evidence[450]: M4_LATENCY n=769 us=2154
+[   25.357448] boot-evidence[450]: M4_LATENCY n=770 us=1938
+[   25.358340] boot-evidence[450]: M4_LATENCY n=771 us=1956
+[   25.359234] boot-evidence[450]: M4_LATENCY n=772 us=2046
+[   25.359940] boot-evidence[450]: M4_LATENCY n=773 us=1876
+[   25.360634] boot-evidence[450]: M4_LATENCY n=774 us=1968
+[   25.361320] boot-evidence[450]: M4_LATENCY n=775 us=1976
+[   25.362106] boot-evidence[450]: M4_LATENCY n=776 us=2110
+[   25.362792] boot-evidence[450]: M4_LATENCY n=777 us=1868
+[   25.363498] boot-evidence[450]: M4_LATENCY n=778 us=1942
+[   25.364224] boot-evidence[450]: M4_LATENCY n=779 us=2010
+[   25.364930] boot-evidence[450]: M4_LATENCY n=780 us=2072
+[   25.365770] boot-evidence[450]: M4_LATENCY n=781 us=1850
+[   25.366462] boot-evidence[450]: M4_LATENCY n=782 us=2048
+[   25.367158] boot-evidence[450]: M4_LATENCY n=783 us=1844
+[   25.367832] boot-evidence[450]: M4_LATENCY n=784 us=1943
+[   25.368512] boot-evidence[450]: M4_LATENCY n=785 us=1910
+[   25.369212] boot-evidence[450]: M4_LATENCY n=786 us=2038
+[   25.370016] boot-evidence[450]: M4_LATENCY n=787 us=1840
+[   25.370804] boot-evidence[450]: M4_LATENCY n=788 us=2090
+[   25.371488] boot-evidence[450]: M4_LATENCY n=789 us=1840
+[   25.372166] boot-evidence[450]: M4_LATENCY n=790 us=1972
+[   25.372974] boot-evidence[450]: M4_LATENCY n=791 us=1932
+[   25.373894] boot-evidence[450]: M4_LATENCY n=792 us=2057
+[   25.374688] boot-evidence[450]: M4_LATENCY n=793 us=1965
+[   25.375444] boot-evidence[450]: M4_LATENCY n=794 us=1956
+[   25.376314] boot-evidence[450]: M4_LATENCY n=795 us=1850
+[   25.377126] boot-evidence[450]: M4_LATENCY n=796 us=1980
+[   25.377848] boot-evidence[450]: M4_LATENCY n=797 us=2058
+[   25.378542] boot-evidence[450]: M4_LATENCY n=798 us=2046
+[   25.379228] boot-evidence[450]: M4_LATENCY n=799 us=1880
+[   25.379926] boot-evidence[450]: M4_LATENCY n=800 us=2068
+[   25.380746] boot-evidence[450]: M4_LATENCY n=801 us=1842
+[   25.381412] boot-evidence[450]: M4_LATENCY n=802 us=2078
+[   25.382342] boot-evidence[450]: M4_LATENCY n=803 us=1950
+[   25.383136] boot-evidence[450]: M4_LATENCY n=804 us=2038
+[   25.383844] boot-evidence[450]: M4_LATENCY n=805 us=1980
+[   25.384554] boot-evidence[450]: M4_LATENCY n=806 us=1902
+[   25.385266] boot-evidence[450]: M4_LATENCY n=807 us=1817
+[   25.386092] boot-evidence[450]: M4_LATENCY n=808 us=2045
+[   25.386814] boot-evidence[450]: M4_LATENCY n=809 us=1777
+[   25.387756] boot-evidence[450]: M4_LATENCY n=810 us=1814
+[   25.388452] boot-evidence[450]: M4_LATENCY n=811 us=1975
+[   25.389160] boot-evidence[450]: M4_LATENCY n=812 us=1937
+[   25.390002] boot-evidence[450]: M4_LATENCY n=813 us=2043
+[   25.390684] boot-evidence[450]: M4_LATENCY n=814 us=1856
+[   25.391360] boot-evidence[450]: M4_LATENCY n=815 us=2042
+[   25.392030] boot-evidence[450]: M4_LATENCY n=816 us=1814
+[   25.392696] boot-evidence[450]: M4_LATENCY n=817 us=2002
+[   25.393552] boot-evidence[450]: M4_LATENCY n=818 us=1862
+[   25.394392] boot-evidence[450]: M4_LATENCY n=819 us=2074
+[   25.395114] boot-evidence[450]: M4_LATENCY n=820 us=1802
+[   25.395802] boot-evidence[450]: M4_LATENCY n=821 us=2110
+[   25.396506] boot-evidence[450]: M4_LATENCY n=822 us=1928
+[   25.397356] boot-evidence[450]: M4_LATENCY n=823 us=2150
+[   25.398086] boot-evidence[450]: M4_LATENCY n=824 us=1868
+[   25.398782] boot-evidence[450]: M4_LATENCY n=825 us=1924
+[   25.399520] boot-evidence[450]: M4_LATENCY n=826 us=1885
+[   25.400196] boot-evidence[450]: M4_LATENCY n=827 us=2108
+[   25.400904] boot-evidence[450]: M4_LATENCY n=828 us=1886
+[   25.401604] boot-evidence[450]: M4_LATENCY n=829 us=2077
+[   25.402430] boot-evidence[450]: M4_LATENCY n=830 us=1963
+[   25.403116] boot-evidence[450]: M4_LATENCY n=831 us=2016
+[   25.403832] boot-evidence[450]: M4_LATENCY n=832 us=1872
+[   25.404516] boot-evidence[450]: M4_LATENCY n=833 us=2178
+[   25.405396] boot-evidence[450]: M4_LATENCY n=834 us=1868
+[   25.406186] boot-evidence[450]: M4_LATENCY n=835 us=2002
+[   25.406888] boot-evidence[450]: M4_LATENCY n=836 us=1832
+[   25.407606] boot-evidence[450]: M4_LATENCY n=837 us=2006
+[   25.408300] boot-evidence[450]: M4_LATENCY n=838 us=1794
+[   25.408996] boot-evidence[450]: M4_LATENCY n=839 us=1895
+[   25.409770] boot-evidence[450]: M4_LATENCY n=840 us=1879
+[   25.410450] boot-evidence[450]: M4_LATENCY n=841 us=2026
+[   25.411290] boot-evidence[450]: M4_LATENCY n=842 us=2006
+[   25.411974] boot-evidence[450]: M4_LATENCY n=843 us=1911
+[   25.412666] boot-evidence[450]: M4_LATENCY n=844 us=1964
+[   25.413354] boot-evidence[450]: M4_LATENCY n=845 us=1994
+[   25.414184] boot-evidence[450]: M4_LATENCY n=846 us=1897
+[   25.414882] boot-evidence[450]: M4_LATENCY n=847 us=2063
+[   25.415566] boot-evidence[450]: M4_LATENCY n=848 us=1715
+[   25.416266] boot-evidence[450]: M4_LATENCY n=849 us=1834
+[   25.417012] boot-evidence[450]: M4_LATENCY n=850 us=1708
+[   25.417948] boot-evidence[450]: M4_LATENCY n=851 us=1712
+[   25.418640] boot-evidence[450]: M4_LATENCY n=852 us=1794
+[   25.419318] boot-evidence[450]: M4_LATENCY n=853 us=1646
+[   25.419994] boot-evidence[450]: M4_LATENCY n=854 us=1844
+[   25.420666] boot-evidence[450]: M4_LATENCY n=855 us=1734
+[   25.421520] boot-evidence[450]: M4_LATENCY n=856 us=1640
+[   25.422212] boot-evidence[450]: M4_LATENCY n=857 us=1778
+[   25.422922] boot-evidence[450]: M4_LATENCY n=858 us=1632
+[   25.423598] boot-evidence[450]: M4_LATENCY n=859 us=1698
+[   25.424288] boot-evidence[450]: M4_LATENCY n=860 us=1714
+[   25.425092] boot-evidence[450]: M4_LATENCY n=861 us=1763
+[   25.425790] boot-evidence[450]: M4_LATENCY n=862 us=1599
+[   25.426464] boot-evidence[450]: M4_LATENCY n=863 us=1738
+[   25.427144] boot-evidence[450]: M4_LATENCY n=864 us=1734
+[   25.427818] boot-evidence[450]: M4_LATENCY n=865 us=1600
+[   25.428530] boot-evidence[450]: M4_LATENCY n=866 us=1710
+[   25.429438] boot-evidence[450]: M4_LATENCY n=867 us=1816
+[   25.431784] boot-evidence[450]: M4_LATENCY n=868 us=1888
+[   25.433664] boot-evidence[450]: M4_LATENCY n=869 us=1830
+[   25.434490] boot-evidence[450]: M4_LATENCY n=870 us=1879
+[   25.435188] boot-evidence[450]: M4_LATENCY n=871 us=1695
+[   25.435876] boot-evidence[450]: M4_LATENCY n=872 us=1604
+[   25.436566] boot-evidence[450]: M4_LATENCY n=873 us=1776
+[   25.437256] boot-evidence[450]: M4_LATENCY n=874 us=1755
+[   25.438068] boot-evidence[450]: M4_LATENCY n=875 us=1843
+[   25.438748] boot-evidence[450]: M4_LATENCY n=876 us=1640
+[   25.439426] boot-evidence[450]: M4_LATENCY n=877 us=1854
+[   25.440156] boot-evidence[450]: M4_LATENCY n=878 us=1673
+[   25.440842] boot-evidence[450]: M4_LATENCY n=879 us=1801
+[   25.441624] boot-evidence[450]: M4_LATENCY n=880 us=1723
+[   25.442302] boot-evidence[450]: M4_LATENCY n=881 us=1697
+[   25.442994] boot-evidence[450]: M4_LATENCY n=882 us=1818
+[   25.444272] boot-evidence[450]: M4_LATENCY n=883 us=1650
+[   25.444980] boot-evidence[450]: M4_LATENCY n=884 us=1882
+[   25.445842] boot-evidence[450]: M4_LATENCY n=885 us=1620
+[   25.446528] boot-evidence[450]: M4_LATENCY n=886 us=1598
+[   25.447206] boot-evidence[450]: M4_LATENCY n=887 us=1872
+[   25.447888] boot-evidence[450]: M4_LATENCY n=888 us=1726
+[   25.448588] boot-evidence[450]: M4_LATENCY n=889 us=1887
+[   25.449414] boot-evidence[450]: M4_LATENCY n=890 us=1884
+[   25.451758] boot-evidence[450]: M4_LATENCY n=891 us=2106
+[   25.452618] boot-evidence[450]: M4_LATENCY n=892 us=2020
+[   25.453686] boot-evidence[450]: M4_LATENCY n=893 us=1755
+[   25.454474] boot-evidence[450]: M4_LATENCY n=894 us=1946
+[   25.455156] boot-evidence[450]: M4_LATENCY n=895 us=2055
+[   25.455826] boot-evidence[450]: M4_LATENCY n=896 us=1908
+[   25.456496] boot-evidence[450]: M4_LATENCY n=897 us=2242
+[   25.457450] boot-evidence[450]: M4_LATENCY n=898 us=2014
+[   25.458154] boot-evidence[450]: M4_LATENCY n=899 us=1924
+[   25.458832] boot-evidence[450]: M4_LATENCY n=900 us=1872
+[   25.459512] boot-evidence[450]: M4_LATENCY n=901 us=1971
+[   25.460182] boot-evidence[450]: M4_LATENCY n=902 us=1930
+[   25.460850] boot-evidence[450]: M4_LATENCY n=903 us=2032
+[   25.461546] boot-evidence[450]: M4_LATENCY n=904 us=1856
+[   25.462362] boot-evidence[450]: M4_LATENCY n=905 us=1958
+[   25.463172] boot-evidence[450]: M4_LATENCY n=906 us=1677
+[   25.463864] boot-evidence[450]: M4_LATENCY n=907 us=1775
+[   25.464562] boot-evidence[450]: M4_LATENCY n=908 us=1731
+[   25.465244] boot-evidence[450]: M4_LATENCY n=909 us=1666
+[   25.466024] boot-evidence[450]: M4_LATENCY n=910 us=1695
+[   25.466706] boot-evidence[450]: M4_LATENCY n=911 us=1596
+[   25.467376] boot-evidence[450]: M4_LATENCY n=912 us=2079
+[   25.468432] boot-evidence[450]: M4_LATENCY n=913 us=1892
+[   25.469162] boot-evidence[450]: M4_LATENCY n=914 us=1972
+[   25.469978] boot-evidence[450]: M4_LATENCY n=915 us=1861
+[   25.470756] boot-evidence[450]: M4_LATENCY n=916 us=2016
+[   25.471448] boot-evidence[450]: M4_LATENCY n=917 us=1870
+[   25.472146] boot-evidence[450]: M4_LATENCY n=918 us=2009
+[   25.472838] boot-evidence[450]: M4_LATENCY n=919 us=1892
+[   25.473656] boot-evidence[450]: M4_LATENCY n=920 us=2080
+[   25.474380] boot-evidence[450]: M4_LATENCY n=921 us=2002
+[   25.475162] boot-evidence[450]: M4_LATENCY n=922 us=2090
+[   25.475854] boot-evidence[450]: M4_LATENCY n=923 us=2005
+[   25.476550] boot-evidence[450]: M4_LATENCY n=924 us=1987
+[   25.477364] boot-evidence[450]: M4_LATENCY n=925 us=1949
+[   25.478096] boot-evidence[450]: M4_LATENCY n=926 us=1944
+[   25.478846] boot-evidence[450]: M4_LATENCY n=927 us=1982
+[   25.479540] boot-evidence[450]: M4_LATENCY n=928 us=2078
+[   25.480326] boot-evidence[450]: M4_LATENCY n=929 us=1910
+[   25.481122] boot-evidence[450]: M4_LATENCY n=930 us=2122
+[   25.481796] boot-evidence[450]: M4_LATENCY n=931 us=1764
+[   25.482474] boot-evidence[450]: M4_LATENCY n=932 us=1953
+[   25.483142] boot-evidence[450]: M4_LATENCY n=933 us=1889
+[   25.483830] boot-evidence[450]: M4_LATENCY n=934 us=2073
+[   25.484518] boot-evidence[450]: M4_LATENCY n=935 us=1840
+[   25.485356] boot-evidence[450]: M4_LATENCY n=936 us=1824
+[   25.486078] boot-evidence[450]: M4_LATENCY n=937 us=1984
+[   25.486792] boot-evidence[450]: M4_LATENCY n=938 us=2115
+[   25.487578] boot-evidence[450]: M4_LATENCY n=939 us=1801
+[   25.488258] boot-evidence[450]: M4_LATENCY n=940 us=2126
+[   25.489002] boot-evidence[450]: M4_LATENCY n=941 us=1980
+[   25.489686] boot-evidence[450]: M4_LATENCY n=942 us=2007
+[   25.493078] boot-evidence[450]: M4_LATENCY n=943 us=1892
+[   25.493768] boot-evidence[450]: M4_LATENCY n=944 us=1922
+[   25.494468] boot-evidence[450]: M4_LATENCY n=945 us=1998
+[   25.495196] boot-evidence[450]: M4_LATENCY n=946 us=1769
+[   25.495908] boot-evidence[450]: M4_LATENCY n=947 us=1968
+[   25.496580] boot-evidence[450]: M4_LATENCY n=948 us=2258
+[   25.497266] boot-evidence[450]: M4_LATENCY n=949 us=1954
+[   25.498090] boot-evidence[450]: M4_LATENCY n=950 us=2004
+[   25.498914] boot-evidence[450]: M4_LATENCY n=951 us=1842
+[   25.499644] boot-evidence[450]: M4_LATENCY n=952 us=1938
+[   25.500340] boot-evidence[450]: M4_LATENCY n=953 us=1960
+[   25.501016] boot-evidence[450]: M4_LATENCY n=954 us=1971
+[   25.501840] boot-evidence[450]: M4_LATENCY n=955 us=1884
+[   25.502558] boot-evidence[450]: M4_LATENCY n=956 us=1860
+[   25.503278] boot-evidence[450]: M4_LATENCY n=957 us=1961
+[   25.504046] boot-evidence[450]: M4_LATENCY n=958 us=1781
+[   25.504842] boot-evidence[450]: M4_LATENCY n=959 us=2185
+[   25.505656] boot-evidence[450]: M4_LATENCY n=960 us=1806
+[   25.506342] boot-evidence[450]: M4_LATENCY n=961 us=2078
+[   25.507040] boot-evidence[450]: M4_LATENCY n=962 us=1864
+[   25.507736] boot-evidence[450]: M4_LATENCY n=963 us=2034
+[   25.508416] boot-evidence[450]: M4_LATENCY n=964 us=1864
+[   25.509504] boot-evidence[450]: M4_LATENCY n=965 us=2031
+[   25.510210] boot-evidence[450]: M4_LATENCY n=966 us=1870
+[   25.510880] boot-evidence[450]: M4_LATENCY n=967 us=1830
+[   25.511560] boot-evidence[450]: M4_LATENCY n=968 us=1881
+[   25.512242] boot-evidence[450]: M4_LATENCY n=969 us=2018
+[   25.512950] boot-evidence[450]: M4_LATENCY n=970 us=1786
+[   25.513638] boot-evidence[450]: M4_LATENCY n=971 us=1957
+[   25.514412] boot-evidence[450]: M4_LATENCY n=972 us=2018
+[   25.515116] boot-evidence[450]: M4_LATENCY n=973 us=1990
+[   25.515820] boot-evidence[450]: M4_LATENCY n=974 us=1804
+[   25.516758] boot-evidence[450]: M4_LATENCY n=975 us=1866
+[   25.517468] boot-evidence[450]: M4_LATENCY n=976 us=1873
+[   25.518160] boot-evidence[450]: M4_LATENCY n=977 us=1735
+[   25.518852] boot-evidence[450]: M4_LATENCY n=978 us=1984
+[   25.519548] boot-evidence[450]: M4_LATENCY n=979 us=1902
+[   25.520234] boot-evidence[450]: M4_LATENCY n=980 us=1956
+[   25.520932] boot-evidence[450]: M4_LATENCY n=981 us=1808
+[   25.521734] boot-evidence[450]: M4_LATENCY n=982 us=2102
+[   25.522446] boot-evidence[450]: M4_LATENCY n=983 us=1943
+[   25.523128] boot-evidence[450]: M4_LATENCY n=984 us=1918
+[   25.523822] boot-evidence[450]: M4_LATENCY n=985 us=1918
+[   25.524506] boot-evidence[450]: M4_LATENCY n=986 us=1880
+[   25.525190] boot-evidence[450]: M4_LATENCY n=987 us=1858
+[   25.526002] boot-evidence[450]: M4_LATENCY n=988 us=1944
+[   25.526698] boot-evidence[450]: M4_LATENCY n=989 us=1749
+[   25.527412] boot-evidence[450]: M4_LATENCY n=990 us=1865
+[   25.528176] boot-evidence[450]: M4_LATENCY n=991 us=1797
+[   25.528860] boot-evidence[450]: M4_LATENCY n=992 us=1892
+[   25.529660] boot-evidence[450]: M4_LATENCY n=993 us=1948
+[   25.530342] boot-evidence[450]: M4_LATENCY n=994 us=1922
+[   25.531018] boot-evidence[450]: M4_LATENCY n=995 us=1894
+[   25.531694] boot-evidence[450]: M4_LATENCY n=996 us=1952
+[   25.532374] boot-evidence[450]: M4_LATENCY n=997 us=1798
+[   25.533316] boot-evidence[450]: M4_LATENCY n=998 us=1904
+[   25.533996] boot-evidence[450]: M4_LATENCY n=999 us=1757
+[   25.534778] boot-evidence[450]: M4_LATENCY n=1000 us=1801
+[   25.535558] boot-evidence[450]: M4_CHECKS_PASS mode=basic uid=993
+[   25.538020] boot-evidence[470]: M4_CHECK name=unauthorized-call ok=1
+[   25.538768] boot-evidence[470]: M4_CHECK name=unique-name-bypass-denied ok=1
+[   25.539576] boot-evidence[470]: M4_CHECK name=name-ownership-denied ok=1
+[   25.540262] boot-evidence[470]: M4_CHECKS_PASS mode=denied uid=994
+[   84.570848] boot-evidence[388]: M5_SAMPLE_BEGIN=1 uptime=84.55
+[   84.585308] boot-evidence[473]: MemTotal:         991428 kB
+[   84.587330] boot-evidence[473]: MemFree:          782608 kB
+[   84.588488] boot-evidence[473]: MemAvailable:     823320 kB
+[   84.589542] boot-evidence[473]: Buffers:            4752 kB
+[   84.590968] boot-evidence[473]: Cached:           125672 kB
+[   84.592020] boot-evidence[473]: SwapCached:            0 kB
+[   84.593274] boot-evidence[473]: Active:           114480 kB
+[   84.594198] boot-evidence[473]: Inactive:           9348 kB
+[   84.595090] boot-evidence[473]: Active(anon):      25100 kB
+[   84.595962] boot-evidence[473]: Inactive(anon):        0 kB
+[   84.596862] boot-evidence[473]: Active(file):      89380 kB
+[   84.597748] boot-evidence[473]: Inactive(file):     9348 kB
+[   84.598876] boot-evidence[473]: Unevictable:       28116 kB
+[   84.600046] boot-evidence[473]: Mlocked:               0 kB
+[   84.600982] boot-evidence[473]: SwapTotal:             0 kB
+[   84.601966] boot-evidence[473]: SwapFree:              0 kB
+[   84.602884] boot-evidence[473]: Zswap:                 0 kB
+[   84.603758] boot-evidence[473]: Zswapped:              0 kB
+[   84.604720] boot-evidence[473]: Dirty:                68 kB
+[   84.605800] boot-evidence[473]: Writeback:             0 kB
+[   84.606602] boot-evidence[473]: AnonPages:         21656 kB
+[   84.607484] boot-evidence[473]: Mapped:            31828 kB
+[   84.608414] boot-evidence[473]: Shmem:             13688 kB
+[   84.609374] boot-evidence[473]: KReclaimable:       8128 kB
+[   84.610422] boot-evidence[473]: Slab:              23676 kB
+[   84.611256] boot-evidence[473]: SReclaimable:       8128 kB
+[   84.612020] boot-evidence[473]: SUnreclaim:        15548 kB
+[   84.612956] boot-evidence[473]: KernelStack:        1328 kB
+[   84.614056] boot-evidence[473]: PageTables:          940 kB
+[   84.614910] boot-evidence[473]: SecPageTables:         0 kB
+[   84.615738] boot-evidence[473]: NFS_Unstable:          0 kB
+[   84.616542] boot-evidence[473]: Bounce:                0 kB
+[   84.617606] boot-evidence[473]: WritebackTmp:          0 kB
+[   84.618522] boot-evidence[473]: CommitLimit:      495712 kB
+[   84.619298] boot-evidence[473]: Committed_AS:      49920 kB
+[   84.620162] boot-evidence[473]: VmallocTotal:   135288315904 kB
+[   84.621108] boot-evidence[473]: VmallocUsed:        7828 kB
+[   84.622010] boot-evidence[473]: VmallocChunk:          0 kB
+[   84.622858] boot-evidence[473]: Percpu:              464 kB
+[   84.623624] boot-evidence[473]: HardwareCorrupted:     0 kB
+[   84.624480] boot-evidence[473]: AnonHugePages:      2048 kB
+[   84.625350] boot-evidence[473]: ShmemHugePages:        0 kB
+[   84.626364] boot-evidence[473]: ShmemPmdMapped:        0 kB
+[   84.627124] boot-evidence[473]: FileHugePages:         0 kB
+[   84.627968] boot-evidence[473]: FilePmdMapped:         0 kB
+[   84.628808] boot-evidence[473]: CmaTotal:          65536 kB
+[   84.629630] boot-evidence[473]: CmaFree:           65152 kB
+[   84.630508] boot-evidence[473]: HugePages_Total:       0
+[   84.631424] boot-evidence[473]: HugePages_Free:        0
+[   84.632244] boot-evidence[473]: HugePages_Rsvd:        0
+[   84.633056] boot-evidence[473]: HugePages_Surp:        0
+[   84.634106] boot-evidence[473]: Hugepagesize:       2048 kB
+[   84.635018] boot-evidence[473]: Hugetlb:               0 kB
+[   84.636246] boot-evidence[473]: cpu  1501 0 2592 12596 3 0 0 0 0 0
+[   84.637118] boot-evidence[473]: cpu0 739 0 1347 6278 0 0 0 0 0 0
+[   84.638266] boot-evidence[473]: cpu1 762 0 1246 6318 2 0 0 0 0 0
+[   84.639050] boot-evidence[473]: intr 23664 0 310 8330 0 0 0 0 0 0 0 0 12793 0 0 0 0 0 0 0 0 616 1496 0 0 72 0 0 0 49 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[   84.640346] boot-evidence[473]: ctxt 34862
+[   84.641266] boot-evidence[473]: btime 1794482718
+[   84.642124] boot-evidence[473]: processes 474
+[   84.642924] boot-evidence[473]: procs_running 2
+[   84.643722] boot-evidence[473]: procs_blocked 0
+[   84.644518] boot-evidence[473]: softirq 21252 9 3818 1 0 0 0 131 4011 0 13282
+[   84.645740] boot-evidence[388]: M5_SAMPLE_END=1
+[   89.621046] boot-evidence[388]: M5_SAMPLE_BEGIN=2 uptime=89.61
+[   89.632594] boot-evidence[476]: MemTotal:         991428 kB
+[   89.635924] boot-evidence[476]: MemFree:          782404 kB
+[   89.638960] boot-evidence[476]: MemAvailable:     823184 kB
+[   89.640076] boot-evidence[476]: Buffers:            4752 kB
+[   89.641202] boot-evidence[476]: Cached:           125672 kB
+[   89.642130] boot-evidence[476]: SwapCached:            0 kB
+[   89.643116] boot-evidence[476]: Active:           114592 kB
+[   89.644152] boot-evidence[476]: Inactive:           9364 kB
+[   89.645240] boot-evidence[476]: Active(anon):      25160 kB
+[   89.646300] boot-evidence[476]: Inactive(anon):        0 kB
+[   89.647196] boot-evidence[476]: Active(file):      89432 kB
+[   89.648796] boot-evidence[476]: Inactive(file):     9364 kB
+[   89.649824] boot-evidence[476]: Unevictable:       28116 kB
+[   89.650816] boot-evidence[476]: Mlocked:               0 kB
+[   89.651912] boot-evidence[476]: SwapTotal:             0 kB
+[   89.652852] boot-evidence[476]: SwapFree:              0 kB
+[   89.654146] boot-evidence[476]: Zswap:                 0 kB
+[   89.655094] boot-evidence[476]: Zswapped:              0 kB
+[   89.655976] boot-evidence[476]: Dirty:               368 kB
+[   89.657108] boot-evidence[476]: Writeback:             0 kB
+[   89.658240] boot-evidence[476]: AnonPages:         21660 kB
+[   89.659264] boot-evidence[476]: Mapped:            31852 kB
+[   89.660204] boot-evidence[476]: Shmem:             13688 kB
+[   89.661052] boot-evidence[476]: KReclaimable:       8128 kB
+[   89.662292] boot-evidence[476]: Slab:              23668 kB
+[   89.663170] boot-evidence[476]: SReclaimable:       8128 kB
+[   89.663952] boot-evidence[476]: SUnreclaim:        15540 kB
+[   89.664758] boot-evidence[476]: KernelStack:        1328 kB
+[   89.665780] boot-evidence[476]: PageTables:          944 kB
+[   89.666562] boot-evidence[476]: SecPageTables:         0 kB
+[   89.667342] boot-evidence[476]: NFS_Unstable:          0 kB
+[   89.668338] boot-evidence[476]: Bounce:                0 kB
+[   89.669178] boot-evidence[476]: WritebackTmp:          0 kB
+[   89.669968] boot-evidence[476]: CommitLimit:      495712 kB
+[   89.670838] boot-evidence[476]: Committed_AS:      49920 kB
+[   89.671726] boot-evidence[476]: VmallocTotal:   135288315904 kB
+[   89.672584] boot-evidence[476]: VmallocUsed:        7828 kB
+[   89.673696] boot-evidence[476]: VmallocChunk:          0 kB
+[   89.674514] boot-evidence[476]: Percpu:              464 kB
+[   89.675312] boot-evidence[476]: HardwareCorrupted:     0 kB
+[   89.676118] boot-evidence[476]: AnonHugePages:      2048 kB
+[   89.677070] boot-evidence[476]: ShmemHugePages:        0 kB
+[   89.677878] boot-evidence[476]: ShmemPmdMapped:        0 kB
+[   89.678690] boot-evidence[476]: FileHugePages:         0 kB
+[   89.679472] boot-evidence[476]: FilePmdMapped:         0 kB
+[   89.680240] boot-evidence[476]: CmaTotal:          65536 kB
+[   89.681232] boot-evidence[476]: CmaFree:           65152 kB
+[   89.682110] boot-evidence[476]: HugePages_Total:       0
+[   89.682856] boot-evidence[476]: HugePages_Free:        0
+[   89.683592] boot-evidence[476]: HugePages_Rsvd:        0
+[   89.684360] boot-evidence[476]: HugePages_Surp:        0
+[   89.685140] boot-evidence[476]: Hugepagesize:       2048 kB
+[   89.686024] boot-evidence[476]: Hugetlb:               0 kB
+[   89.687194] boot-evidence[476]: cpu  1505 0 2601 13589 3 0 0 0 0 0
+[   89.688030] boot-evidence[476]: cpu0 742 0 1353 6771 0 0 0 0 0 0
+[   89.688922] boot-evidence[476]: cpu1 762 0 1248 6817 2 0 0 0 0 0
+[   89.689874] boot-evidence[476]: intr 23799 0 311 8344 0 0 0 0 0 0 0 0 12911 0 0 0 0 0 0 0 0 616 1496 0 0 72 0 0 0 49 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[   89.691232] boot-evidence[476]: ctxt 34981
+[   89.692160] boot-evidence[476]: btime 1794482718
+[   89.692904] boot-evidence[476]: processes 477
+[   89.693852] boot-evidence[476]: procs_running 3
+[   89.694622] boot-evidence[476]: procs_blocked 0
+[   89.695372] boot-evidence[476]: softirq 21429 9 3868 1 0 0 0 131 4100 0 13320
+[   89.696496] boot-evidence[388]: M5_SAMPLE_END=2
+[   94.666462] boot-evidence[388]: M5_SAMPLE_BEGIN=3 uptime=94.65
+[   94.677748] boot-evidence[479]: MemTotal:         991428 kB
+[   94.679352] boot-evidence[479]: MemFree:          782356 kB
+[   94.680488] boot-evidence[479]: MemAvailable:     823148 kB
+[   94.682182] boot-evidence[479]: Buffers:            4760 kB
+[   94.683472] boot-evidence[479]: Cached:           125672 kB
+[   94.684808] boot-evidence[479]: SwapCached:            0 kB
+[   94.686238] boot-evidence[479]: Active:           114604 kB
+[   94.687548] boot-evidence[479]: Inactive:           9372 kB
+[   94.688982] boot-evidence[479]: Active(anon):      25172 kB
+[   94.690376] boot-evidence[479]: Inactive(anon):        0 kB
+[   94.691526] boot-evidence[479]: Active(file):      89432 kB
+[   94.692800] boot-evidence[479]: Inactive(file):     9372 kB
+[   94.695150] boot-evidence[479]: Unevictable:       28116 kB
+[   94.696246] boot-evidence[479]: Mlocked:               0 kB
+[   94.697610] boot-evidence[479]: SwapTotal:             0 kB
+[   94.698754] boot-evidence[479]: SwapFree:              0 kB
+[   94.699882] boot-evidence[479]: Zswap:                 0 kB
+[   94.700968] boot-evidence[479]: Zswapped:              0 kB
+[   94.702112] boot-evidence[479]: Dirty:                12 kB
+[   94.703330] boot-evidence[479]: Writeback:             0 kB
+[   94.704402] boot-evidence[479]: AnonPages:         21664 kB
+[   94.705784] boot-evidence[479]: Mapped:            31864 kB
+[   94.706952] boot-evidence[479]: Shmem:             13688 kB
+[   94.707920] boot-evidence[479]: KReclaimable:       8132 kB
+[   94.708956] boot-evidence[479]: Slab:              23704 kB
+[   94.710186] boot-evidence[479]: SReclaimable:       8132 kB
+[   94.711354] boot-evidence[479]: SUnreclaim:        15572 kB
+[   94.712542] boot-evidence[479]: KernelStack:        1328 kB
+[   94.713738] boot-evidence[479]: PageTables:          944 kB
+[   94.714704] boot-evidence[479]: SecPageTables:         0 kB
+[   94.715776] boot-evidence[479]: NFS_Unstable:          0 kB
+[   94.716782] boot-evidence[479]: Bounce:                0 kB
+[   94.717936] boot-evidence[479]: WritebackTmp:          0 kB
+[   94.718812] boot-evidence[479]: CommitLimit:      495712 kB
+[   94.719702] boot-evidence[479]: Committed_AS:      49920 kB
+[   94.720630] boot-evidence[479]: VmallocTotal:   135288315904 kB
+[   94.722136] boot-evidence[479]: VmallocUsed:        7828 kB
+[   94.723190] boot-evidence[479]: VmallocChunk:          0 kB
+[   94.724136] boot-evidence[479]: Percpu:              464 kB
+[   94.725016] boot-evidence[479]: HardwareCorrupted:     0 kB
+[   94.726038] boot-evidence[479]: AnonHugePages:      2048 kB
+[   94.726904] boot-evidence[479]: ShmemHugePages:        0 kB
+[   94.730274] boot-evidence[479]: ShmemPmdMapped:        0 kB
+[   94.731112] boot-evidence[479]: FileHugePages:         0 kB
+[   94.731924] boot-evidence[479]: FilePmdMapped:         0 kB
+[   94.732940] boot-evidence[479]: CmaTotal:          65536 kB
+[   94.734298] boot-evidence[479]: CmaFree:           65152 kB
+[   94.735238] boot-evidence[479]: HugePages_Total:       0
+[   94.736090] boot-evidence[479]: HugePages_Free:        0
+[   94.736910] boot-evidence[479]: HugePages_Rsvd:        0
+[   94.738008] boot-evidence[479]: HugePages_Surp:        0
+[   94.739154] boot-evidence[479]: Hugepagesize:       2048 kB
+[   94.740020] boot-evidence[479]: Hugetlb:               0 kB
+[   94.740946] boot-evidence[479]: cpu  1508 0 2612 14579 3 0 0 0 0 0
+[   94.742292] boot-evidence[479]: cpu0 744 0 1360 7263 0 0 0 0 0 0
+[   94.743444] boot-evidence[479]: cpu1 763 0 1251 7316 2 0 0 0 0 0
+[   94.744470] boot-evidence[479]: intr 23959 0 312 8359 0 0 0 0 0 0 0 0 13043 0 0 0 0 0 0 0 0 628 1496 0 0 72 0 0 0 49 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[   94.746364] boot-evidence[479]: ctxt 35134
+[   94.747258] boot-evidence[479]: btime 1794482718
+[   94.748118] boot-evidence[479]: processes 480
+[   94.750914] boot-evidence[479]: procs_running 3
+[   94.751812] boot-evidence[479]: procs_blocked 0
+[   94.752526] boot-evidence[479]: softirq 21631 9 3928 1 0 0 0 131 4204 0 13358
+[   94.753708] boot-evidence[388]: M5_SAMPLE_END=3
+[   94.817644] boot-evidence[388]: M5_PROCESS phase=idle role=zuno-app pid=384
+[   94.832600] boot-evidence[481]: Uid:	993	993	993	993
+[   94.835056] boot-evidence[481]: Threads:	1
+[   94.849654] boot-evidence[482]: Pss:                8390 kB
+[   94.851380] boot-evidence[388]: M5_PROCESS_END
+[   94.970912] boot-evidence[388]: M5_PROCESS phase=idle role=zuno-platform pid=330
+[   94.983904] boot-evidence[484]: Uid:	995	995	995	995
+[   94.985418] boot-evidence[484]: Threads:	1
+[   94.995016] boot-evidence[485]: Pss:                 747 kB
+[   94.996946] boot-evidence[388]: M5_PROCESS_END
+[   95.117334] boot-evidence[388]: M5_PROCESS phase=idle role=zuno-portal pid=336
+[   95.128634] boot-evidence[487]: Uid:	0	0	0	0
+[   95.129888] boot-evidence[487]: Threads:	1
+[   95.137406] boot-evidence[488]: Pss:                 548 kB
+[   95.138774] boot-evidence[388]: M5_PROCESS_END
+[   95.255274] boot-evidence[388]: M5_PROCESS phase=idle role=zuno-session pid=344
+[   95.265392] boot-evidence[490]: Uid:	996	996	996	996
+[   95.266690] boot-evidence[490]: Threads:	1
+[   95.275098] boot-evidence[491]: Pss:               15061 kB
+[   95.276450] boot-evidence[388]: M5_PROCESS_END
+[   95.277594] boot-evidence[388]: M5_INPUT_BEGIN
+[   95.826368] zuno-settings[384]: ZUNO_M5 OPEN_REQUEST
+[   95.876244] zuno-settings[384]: ZUNO_M5 DRAW mono=95.875544 count=2 buffers=2 pending=0
+[   96.245274] zuno-app-runtime[336]: M5_PICKER_REQUEST
+[   96.287734] zuno-picker[506]: ZUNO_M5 RESTORE opened=0 grant=none
+[   96.300760] zuno-picker[506]: ZUNO_M5 CONNECTED mono=96.299266 uid=996
+[   96.471754] zuno-picker[506]: ZUNO_M5 DRAW mono=96.467257 count=1 buffers=1 pending=0
+[   96.498588] zuno-picker[506]: ZUNO_M5 FRAME mono=96.498097 width=1024 height=768
+[   96.933032] zuno-picker[506]: ZUNO_M5 PICKER_CHOICE accept=1 uid=996
+[   96.934952] zuno-picker[506]: ZUNO_M5 EXIT mono=96.929766 clean=1
+[   97.175516] zuno-app-runtime[336]: M5_PORTAL_GRANTED file=welcome.txt readonly=1
+[   97.204056] zuno-settings[384]: ZUNO_M5 FILE_READ opened=1 bytes=66 readonly=1 fd_closed=1
+[   97.205880] zuno-settings[384]: ZUNO_M5 OUTSIDE_DENIED path=/var/lib/zuno-documents/welcome.txt errno=13
+[   97.207160] zuno-settings[384]: ZUNO_M5 OUTSIDE_DENIED path=/var/lib/zuno-documents/private.txt errno=13
+[   97.208366] zuno-settings[384]: ZUNO_M5 OUTSIDE_DENIED path=/var/lib/zuno-documents/link.txt errno=13
+[   97.209852] zuno-settings[384]: ZUNO_M5 DRAW mono=97.201439 count=3 buffers=2 pending=0
+[   97.601540] zuno-settings[384]: ZUNO_M5 OPEN_REQUEST
+[   97.606376] zuno-settings[384]: ZUNO_M5 DRAW mono=97.605885 count=4 buffers=2 pending=0
+[   97.976792] zuno-app-runtime[336]: M5_PICKER_REQUEST
+[   98.031082] zuno-picker[543]: ZUNO_M5 RESTORE opened=0 grant=none
+[   98.039294] zuno-picker[543]: ZUNO_M5 CONNECTED mono=98.038789 uid=996
+[   98.159922] zuno-picker[543]: ZUNO_M5 DRAW mono=98.159273 count=1 buffers=1 pending=0
+[   98.198120] zuno-picker[543]: ZUNO_M5 FRAME mono=98.197584 width=1024 height=768
+[   98.212822] zuno-picker[543]: ZUNO_M5 PICKER_CHOICE accept=0 uid=996
+[   98.217266] zuno-picker[543]: ZUNO_M5 EXIT mono=98.210120 clean=1
+[   98.457852] zuno-app-runtime[336]: M5_PORTAL_CANCEL
+[   98.471150] zuno-settings[384]: ZUNO_M5 NO_GRANT
+[   98.472658] zuno-settings[384]: ZUNO_M5 DRAW mono=98.462135 count=5 buffers=2 pending=0
+[   98.729454] boot-evidence[565]: total 0
+[   98.732058] boot-evidence[565]: lr-x------ 1 zuno-app zuno-app 64 Nov 12 11:25 0 -> /dev/null
+[   98.734348] boot-evidence[565]: lrwx------ 1 zuno-app zuno-app 64 Nov 12 11:25 1 -> socket:[5397]
+[   98.735692] boot-evidence[565]: lrwx------ 1 zuno-app zuno-app 64 Nov 12 11:25 2 -> socket:[5397]
+[   98.736910] boot-evidence[565]: lrwx------ 1 zuno-app zuno-app 64 Nov 12 11:25 3 -> socket:[5411]
+[   98.738402] boot-evidence[565]: lrwx------ 1 zuno-app zuno-app 64 Nov 12 11:25 4 -> socket:[5412]
+[   98.857438] boot-evidence[388]: M5_DOCUMENT_FDS_CLOSED phase=warm
+[   98.865848] boot-evidence[388]: M5_WARM_READY uptime=98.86
+[  108.932554] boot-evidence[388]: M5_WARM_SAMPLE_BEGIN=1 uptime=108.91
+[  108.941422] boot-evidence[574]: MemTotal:         991428 kB
+[  108.942744] boot-evidence[574]: MemFree:          777244 kB
+[  108.943892] boot-evidence[574]: MemAvailable:     818712 kB
+[  108.944920] boot-evidence[574]: Buffers:            4824 kB
+[  108.946284] boot-evidence[574]: Cached:           129316 kB
+[  108.947300] boot-evidence[574]: SwapCached:            0 kB
+[  108.948212] boot-evidence[574]: Active:           118192 kB
+[  108.949190] boot-evidence[574]: Inactive:           9520 kB
+[  108.950364] boot-evidence[574]: Active(anon):      28272 kB
+[  108.951416] boot-evidence[574]: Inactive(anon):        0 kB
+[  108.952288] boot-evidence[574]: Active(file):      89920 kB
+[  108.953200] boot-evidence[574]: Inactive(file):     9520 kB
+[  108.954394] boot-evidence[574]: Unevictable:       28116 kB
+[  108.955326] boot-evidence[574]: Mlocked:               0 kB
+[  108.956242] boot-evidence[574]: SwapTotal:             0 kB
+[  108.957092] boot-evidence[574]: SwapFree:              0 kB
+[  108.957986] boot-evidence[574]: Zswap:                 0 kB
+[  108.958782] boot-evidence[574]: Zswapped:              0 kB
+[  108.959590] boot-evidence[574]: Dirty:                 0 kB
+[  108.960504] boot-evidence[574]: Writeback:             0 kB
+[  108.961506] boot-evidence[574]: AnonPages:         21688 kB
+[  108.962328] boot-evidence[574]: Mapped:            34984 kB
+[  108.963294] boot-evidence[574]: Shmem:             16760 kB
+[  108.964206] boot-evidence[574]: KReclaimable:       8212 kB
+[  108.965020] boot-evidence[574]: Slab:              23860 kB
+[  108.966010] boot-evidence[574]: SReclaimable:       8212 kB
+[  108.966864] boot-evidence[574]: SUnreclaim:        15648 kB
+[  108.967744] boot-evidence[574]: KernelStack:        1340 kB
+[  108.968612] boot-evidence[574]: PageTables:          884 kB
+[  108.969636] boot-evidence[574]: SecPageTables:         0 kB
+[  108.970500] boot-evidence[574]: NFS_Unstable:          0 kB
+[  108.971330] boot-evidence[574]: Bounce:                0 kB
+[  108.972110] boot-evidence[574]: WritebackTmp:          0 kB
+[  108.972946] boot-evidence[574]: CommitLimit:      495712 kB
+[  108.973718] boot-evidence[574]: Committed_AS:      52992 kB
+[  108.974604] boot-evidence[574]: VmallocTotal:   135288315904 kB
+[  108.975372] boot-evidence[574]: VmallocUsed:        7828 kB
+[  108.976114] boot-evidence[574]: VmallocChunk:          0 kB
+[  108.976850] boot-evidence[574]: Percpu:              488 kB
+[  108.977584] boot-evidence[574]: HardwareCorrupted:     0 kB
+[  108.978470] boot-evidence[574]: AnonHugePages:      2048 kB
+[  108.979314] boot-evidence[574]: ShmemHugePages:        0 kB
+[  108.980116] boot-evidence[574]: ShmemPmdMapped:        0 kB
+[  108.980958] boot-evidence[574]: FileHugePages:         0 kB
+[  108.981696] boot-evidence[574]: FilePmdMapped:         0 kB
+[  108.982424] boot-evidence[574]: CmaTotal:          65536 kB
+[  108.983150] boot-evidence[574]: CmaFree:           65152 kB
+[  108.983886] boot-evidence[574]: HugePages_Total:       0
+[  108.984606] boot-evidence[574]: HugePages_Free:        0
+[  108.985328] boot-evidence[574]: HugePages_Rsvd:        0
+[  108.986232] boot-evidence[574]: HugePages_Surp:        0
+[  108.986948] boot-evidence[574]: Hugepagesize:       2048 kB
+[  108.987668] boot-evidence[574]: Hugetlb:               0 kB
+[  108.988478] boot-evidence[574]: cpu  1709 0 2932 16878 3 0 0 0 0 0
+[  108.989304] boot-evidence[574]: cpu0 826 0 1499 8451 0 0 0 0 0 0
+[  108.990400] boot-evidence[574]: cpu1 882 0 1432 8426 2 0 0 0 0 0
+[  108.991204] boot-evidence[574]: intr 26800 0 369 9020 0 0 0 0 0 0 0 0 15094 0 0 0 0 0 0 0 0 655 1509 0 0 88 0 0 0 65 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[  108.992456] boot-evidence[574]: ctxt 38344
+[  108.993192] boot-evidence[574]: btime 1794482718
+[  108.994004] boot-evidence[574]: processes 575
+[  108.994796] boot-evidence[574]: procs_running 2
+[  108.995472] boot-evidence[574]: procs_blocked 0
+[  108.996134] boot-evidence[574]: softirq 25287 20 4563 1 0 0 0 150 5068 0 15485
+[  108.997306] boot-evidence[388]: M5_WARM_SAMPLE_END=1
+[  113.988712] boot-evidence[388]: M5_WARM_SAMPLE_BEGIN=2 uptime=113.97
+[  113.995966] boot-evidence[577]: MemTotal:         991428 kB
+[  113.998052] boot-evidence[577]: MemFree:          777244 kB
+[  113.999166] boot-evidence[577]: MemAvailable:     818712 kB
+[  114.000104] boot-evidence[577]: Buffers:            4832 kB
+[  114.001086] boot-evidence[577]: Cached:           129316 kB
+[  114.002238] boot-evidence[577]: SwapCached:            0 kB
+[  114.003234] boot-evidence[577]: Active:           118192 kB
+[  114.004176] boot-evidence[577]: Inactive:           9520 kB
+[  114.005142] boot-evidence[577]: Active(anon):      28272 kB
+[  114.006544] boot-evidence[577]: Inactive(anon):        0 kB
+[  114.007638] boot-evidence[577]: Active(file):      89920 kB
+[  114.008604] boot-evidence[577]: Inactive(file):     9520 kB
+[  114.009600] boot-evidence[577]: Unevictable:       28116 kB
+[  114.010708] boot-evidence[577]: Mlocked:               0 kB
+[  114.011722] boot-evidence[577]: SwapTotal:             0 kB
+[  114.012642] boot-evidence[577]: SwapFree:              0 kB
+[  114.013930] boot-evidence[577]: Zswap:                 0 kB
+[  114.014906] boot-evidence[577]: Zswapped:              0 kB
+[  114.015854] boot-evidence[577]: Dirty:               292 kB
+[  114.016908] boot-evidence[577]: Writeback:             0 kB
+[  114.017986] boot-evidence[577]: AnonPages:         21756 kB
+[  114.018936] boot-evidence[577]: Mapped:            35000 kB
+[  114.020042] boot-evidence[577]: Shmem:             16760 kB
+[  114.020876] boot-evidence[577]: KReclaimable:       8212 kB
+[  114.021936] boot-evidence[577]: Slab:              23860 kB
+[  114.022750] boot-evidence[577]: SReclaimable:       8212 kB
+[  114.023582] boot-evidence[577]: SUnreclaim:        15648 kB
+[  114.024402] boot-evidence[577]: KernelStack:        1344 kB
+[  114.025538] boot-evidence[577]: PageTables:          948 kB
+[  114.026574] boot-evidence[577]: SecPageTables:         0 kB
+[  114.027370] boot-evidence[577]: NFS_Unstable:          0 kB
+[  114.028218] boot-evidence[577]: Bounce:                0 kB
+[  114.029070] boot-evidence[577]: WritebackTmp:          0 kB
+[  114.029912] boot-evidence[577]: CommitLimit:      495712 kB
+[  114.030786] boot-evidence[577]: Committed_AS:      52992 kB
+[  114.031682] boot-evidence[577]: VmallocTotal:   135288315904 kB
+[  114.032492] boot-evidence[577]: VmallocUsed:        7828 kB
+[  114.033558] boot-evidence[577]: VmallocChunk:          0 kB
+[  114.034390] boot-evidence[577]: Percpu:              488 kB
+[  114.035202] boot-evidence[577]: HardwareCorrupted:     0 kB
+[  114.036042] boot-evidence[577]: AnonHugePages:      2048 kB
+[  114.036816] boot-evidence[577]: ShmemHugePages:        0 kB
+[  114.037592] boot-evidence[577]: ShmemPmdMapped:        0 kB
+[  114.038492] boot-evidence[577]: FileHugePages:         0 kB
+[  114.039304] boot-evidence[577]: FilePmdMapped:         0 kB
+[  114.040092] boot-evidence[577]: CmaTotal:          65536 kB
+[  114.041046] boot-evidence[577]: CmaFree:           65152 kB
+[  114.042026] boot-evidence[577]: HugePages_Total:       0
+[  114.042784] boot-evidence[577]: HugePages_Free:        0
+[  114.043536] boot-evidence[577]: HugePages_Rsvd:        0
+[  114.044274] boot-evidence[577]: HugePages_Surp:        0
+[  114.045044] boot-evidence[577]: Hugepagesize:       2048 kB
+[  114.046070] boot-evidence[577]: Hugetlb:               0 kB
+[  114.046892] boot-evidence[577]: cpu  1711 0 2944 17869 3 0 0 0 0 0
+[  114.047890] boot-evidence[577]: cpu0 826 0 1502 8950 0 0 0 0 0 0
+[  114.048762] boot-evidence[577]: cpu1 884 0 1441 8919 2 0 0 0 0 0
+[  114.049718] boot-evidence[577]: intr 26950 0 373 9035 0 0 0 0 0 0 0 0 15221 0 0 0 0 0 0 0 0 659 1509 0 0 88 0 0 0 65 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[  114.051072] boot-evidence[577]: ctxt 38479
+[  114.051974] boot-evidence[577]: btime 1794482718
+[  114.052738] boot-evidence[577]: processes 578
+[  114.053692] boot-evidence[577]: procs_running 3
+[  114.054436] boot-evidence[577]: procs_blocked 0
+[  114.055192] boot-evidence[577]: softirq 25478 20 4621 1 0 0 0 150 5162 0 15524
+[  114.056288] boot-evidence[388]: M5_WARM_SAMPLE_END=2
+[  119.049510] boot-evidence[388]: M5_WARM_SAMPLE_BEGIN=3 uptime=119.03
+[  119.057182] boot-evidence[580]: MemTotal:         991428 kB
+[  119.058742] boot-evidence[580]: MemFree:          777244 kB
+[  119.059986] boot-evidence[580]: MemAvailable:     818720 kB
+[  119.061662] boot-evidence[580]: Buffers:            4832 kB
+[  119.063394] boot-evidence[580]: Cached:           129316 kB
+[  119.065044] boot-evidence[580]: SwapCached:            0 kB
+[  119.066294] boot-evidence[580]: Active:           118192 kB
+[  119.067342] boot-evidence[580]: Inactive:           9528 kB
+[  119.068570] boot-evidence[580]: Active(anon):      28272 kB
+[  119.070112] boot-evidence[580]: Inactive(anon):        0 kB
+[  119.071292] boot-evidence[580]: Active(file):      89920 kB
+[  119.080582] boot-evidence[580]: Inactive(file):     9528 kB
+[  119.082104] boot-evidence[580]: Unevictable:       28116 kB
+[  119.083184] boot-evidence[580]: Mlocked:               0 kB
+[  119.084246] boot-evidence[580]: SwapTotal:             0 kB
+[  119.085468] boot-evidence[580]: SwapFree:              0 kB
+[  119.086542] boot-evidence[580]: Zswap:                 0 kB
+[  119.087610] boot-evidence[580]: Zswapped:              0 kB
+[  119.089778] boot-evidence[580]: Dirty:               344 kB
+[  119.092942] boot-evidence[580]: Writeback:             0 kB
+[  119.093974] boot-evidence[580]: AnonPages:         21688 kB
+[  119.095106] boot-evidence[580]: Mapped:            35012 kB
+[  119.096176] boot-evidence[580]: Shmem:             16760 kB
+[  119.097228] boot-evidence[580]: KReclaimable:       8212 kB
+[  119.098546] boot-evidence[580]: Slab:              23860 kB
+[  119.103250] boot-evidence[580]: SReclaimable:       8212 kB
+[  119.104798] boot-evidence[580]: SUnreclaim:        15648 kB
+[  119.105862] boot-evidence[580]: KernelStack:        1344 kB
+[  119.106960] boot-evidence[580]: PageTables:          948 kB
+[  119.109258] boot-evidence[580]: SecPageTables:         0 kB
+[  119.112222] boot-evidence[580]: NFS_Unstable:          0 kB
+[  119.113330] boot-evidence[580]: Bounce:                0 kB
+[  119.114354] boot-evidence[580]: WritebackTmp:          0 kB
+[  119.115388] boot-evidence[580]: CommitLimit:      495712 kB
+[  119.117622] boot-evidence[580]: Committed_AS:      52992 kB
+[  119.119802] boot-evidence[580]: VmallocTotal:   135288315904 kB
+[  119.123972] boot-evidence[580]: VmallocUsed:        7828 kB
+[  119.125900] boot-evidence[580]: VmallocChunk:          0 kB
+[  119.130374] boot-evidence[580]: Percpu:              488 kB
+[  119.131312] boot-evidence[580]: HardwareCorrupted:     0 kB
+[  119.132188] boot-evidence[580]: AnonHugePages:      2048 kB
+[  119.133324] boot-evidence[580]: ShmemHugePages:        0 kB
+[  119.134222] boot-evidence[580]: ShmemPmdMapped:        0 kB
+[  119.135152] boot-evidence[580]: FileHugePages:         0 kB
+[  119.136762] boot-evidence[580]: FilePmdMapped:         0 kB
+[  119.139870] boot-evidence[580]: CmaTotal:          65536 kB
+[  119.141064] boot-evidence[580]: CmaFree:           65152 kB
+[  119.142152] boot-evidence[580]: HugePages_Total:       0
+[  119.143146] boot-evidence[580]: HugePages_Free:        0
+[  119.144088] boot-evidence[580]: HugePages_Rsvd:        0
+[  119.147532] boot-evidence[580]: HugePages_Surp:        0
+[  119.149254] boot-evidence[580]: Hugepagesize:       2048 kB
+[  119.150474] boot-evidence[580]: Hugetlb:               0 kB
+[  119.151488] boot-evidence[580]: cpu  1714 0 2957 18860 3 0 0 0 0 0
+[  119.152948] boot-evidence[580]: cpu0 827 0 1507 9447 0 0 0 0 0 0
+[  119.154102] boot-evidence[580]: cpu1 886 0 1450 9412 2 0 0 0 0 0
+[  119.155162] boot-evidence[580]: intr 27110 0 376 9051 0 0 0 0 0 0 0 0 15361 0 0 0 0 0 0 0 0 660 1509 0 0 88 0 0 0 65 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[  119.156812] boot-evidence[580]: ctxt 38608
+[  119.157898] boot-evidence[580]: btime 1794482718
+[  119.158726] boot-evidence[580]: processes 581
+[  119.159558] boot-evidence[580]: procs_running 2
+[  119.160390] boot-evidence[580]: procs_blocked 0
+[  119.161402] boot-evidence[580]: softirq 25681 20 4681 1 0 0 0 150 5270 0 15559
+[  119.165860] boot-evidence[388]: M5_WARM_SAMPLE_END=3
+[  119.231056] boot-evidence[388]: M5_PROCESS phase=warm role=zuno-app pid=384
+[  119.243608] boot-evidence[582]: Uid:	993	993	993	993
+[  119.247812] boot-evidence[582]: Threads:	1
+[  119.256572] boot-evidence[583]: Pss:                9942 kB
+[  119.258074] boot-evidence[388]: M5_PROCESS_END
+[  119.356890] boot-evidence[388]: M5_PROCESS phase=warm role=zuno-platform pid=330
+[  119.369536] boot-evidence[585]: Uid:	995	995	995	995
+[  119.370712] boot-evidence[585]: Threads:	1
+[  119.378566] boot-evidence[586]: Pss:                 747 kB
+[  119.379712] boot-evidence[388]: M5_PROCESS_END
+[  119.475792] boot-evidence[388]: M5_PROCESS phase=warm role=zuno-portal pid=336
+[  119.485080] boot-evidence[588]: Uid:	0	0	0	0
+[  119.486106] boot-evidence[588]: Threads:	1
+[  119.494368] boot-evidence[589]: Pss:                 561 kB
+[  119.495674] boot-evidence[388]: M5_PROCESS_END
+[  119.592062] boot-evidence[388]: M5_PROCESS phase=warm role=zuno-session pid=344
+[  119.602576] boot-evidence[591]: Uid:	996	996	996	996
+[  119.604874] boot-evidence[591]: Threads:	1
+[  119.615990] boot-evidence[592]: Pss:               16597 kB
+[  119.619198] boot-evidence[388]: M5_PROCESS_END
+[  119.620126] boot-evidence[388]: M5_POST_INPUT_END
+[  119.812872] boot-evidence[593]: M5_LIFECYCLE action=stop
+[  120.539314] boot-evidence[603]: M5_LIFECYCLE action=restore
+[  120.595078] zuno-settings[607]: ZUNO_M5 RESTORE opened=1 grant=none
+[  120.601248] zuno-settings[607]: ZUNO_M5 CONNECTED mono=120.597506 uid=993
+[  120.725342] zuno-settings[607]: ZUNO_M5 DRAW mono=120.724610 count=1 buffers=1 pending=1
+[  120.726798] zuno-settings[607]: ZUNO_M5 IPC_READY mono=120.725591 epoch=14780692198129468859 revision=2 reduced_motion=0 commits=0
+[  120.762522] zuno-settings[607]: ZUNO_M5 FRAME mono=120.762051 width=1024 height=768
+[  120.803694] zuno-settings[607]: ZUNO_M5 DRAW mono=120.803232 count=2 buffers=2 pending=0
+[  121.158208] boot-evidence[388]: M5_RESTORED old=384 new=607 state=1 grant=none
+[  121.687880] zuno-settings[607]: ZUNO_M5 OPEN_REQUEST
+[  121.698672] zuno-settings[607]: ZUNO_M5 DRAW mono=121.692687 count=3 buffers=2 pending=0
+[  122.052508] zuno-app-runtime[336]: M5_PICKER_REQUEST
+[  122.101252] zuno-picker[641]: ZUNO_M5 RESTORE opened=0 grant=none
+[  122.109942] zuno-picker[641]: ZUNO_M5 CONNECTED mono=122.106987 uid=996
+[  122.126432] boot-evidence[388]: M5_PENDING_STOP
+[  122.249470] zuno-picker[641]: ZUNO_M5 DRAW mono=122.248898 count=1 buffers=1 pending=0
+[  122.310612] zuno-picker[641]: ZUNO_M5 FRAME mono=122.305177 width=1024 height=768
+[  122.436806] boot-evidence[650]: M5_LIFECYCLE action=stop
+[  122.617422] zuno-app-runtime[336]: M5_PORTAL_REVOKED client-exit
+[  123.398552] boot-evidence[665]: M5_LIFECYCLE action=restore
+[  123.454052] zuno-settings[669]: ZUNO_M5 RESTORE opened=1 grant=none
+[  123.457244] zuno-settings[669]: ZUNO_M5 CONNECTED mono=123.456010 uid=993
+[  123.460510] zuno-settings[669]: ZUNO_M5 IPC_READY mono=123.458576 epoch=14780692198129468859 revision=2 reduced_motion=0 commits=0
+[  123.578832] zuno-settings[669]: ZUNO_M5 DRAW mono=123.578231 count=1 buffers=1 pending=0
+[  123.609984] zuno-settings[669]: ZUNO_M5 FRAME mono=123.608280 width=1024 height=768
+[  124.167824] boot-evidence[683]: M5_LIFECYCLE action=stop
+[  124.375132] boot-evidence[388]: M5_CYCLE n=1 pid=669 cleaned=1
+[  124.924718] boot-evidence[691]: M5_LIFECYCLE action=restore
+[  124.972864] zuno-settings[695]: ZUNO_M5 RESTORE opened=1 grant=none
+[  124.985668] zuno-settings[695]: ZUNO_M5 CONNECTED mono=124.985277 uid=993
+[  124.990016] zuno-settings[695]: ZUNO_M5 IPC_READY mono=124.986981 epoch=14780692198129468859 revision=2 reduced_motion=0 commits=0
+[  125.124784] zuno-settings[695]: ZUNO_M5 DRAW mono=125.121031 count=1 buffers=1 pending=0
+[  125.148562] zuno-settings[695]: ZUNO_M5 FRAME mono=125.148014 width=1024 height=768
+[  125.748350] boot-evidence[709]: M5_LIFECYCLE action=stop
+[  125.951054] boot-evidence[388]: M5_CYCLE n=2 pid=695 cleaned=1
+[  126.501228] boot-evidence[717]: M5_LIFECYCLE action=restore
+[  126.560140] zuno-settings[721]: ZUNO_M5 RESTORE opened=1 grant=none
+[  126.562776] zuno-settings[721]: ZUNO_M5 CONNECTED mono=126.558805 uid=993
+[  126.706910] zuno-settings[721]: ZUNO_M5 DRAW mono=126.703031 count=1 buffers=1 pending=1
+[  126.708276] zuno-settings[721]: ZUNO_M5 IPC_READY mono=126.703848 epoch=14780692198129468859 revision=2 reduced_motion=0 commits=0
+[  126.733286] zuno-settings[721]: ZUNO_M5 FRAME mono=126.729529 width=1024 height=768
+[  126.770776] zuno-settings[721]: ZUNO_M5 DRAW mono=126.770357 count=2 buffers=2 pending=0
+[  127.236686] boot-evidence[735]: M5_LIFECYCLE action=stop
+[  127.429822] boot-evidence[388]: M5_CYCLE n=3 pid=721 cleaned=1
+[  127.991350] boot-evidence[743]: M5_LIFECYCLE action=restore
+[  128.044200] zuno-settings[747]: ZUNO_M5 RESTORE opened=1 grant=none
+[  128.056676] zuno-settings[747]: ZUNO_M5 CONNECTED mono=128.055831 uid=993
+[  128.061856] zuno-settings[747]: ZUNO_M5 IPC_READY mono=128.056114 epoch=14780692198129468859 revision=2 reduced_motion=0 commits=0
+[  128.181728] zuno-settings[747]: ZUNO_M5 DRAW mono=128.181061 count=1 buffers=1 pending=0
+[  128.213882] zuno-settings[747]: ZUNO_M5 FRAME mono=128.213491 width=1024 height=768
+[  128.589932] boot-evidence[388]: M5_FINAL_RESTORED pid=747 state=1
+[  128.675832] zuno-settings[747]: ZUNO_M5 OPEN_REQUEST
+[  128.724266] zuno-settings[747]: ZUNO_M5 DRAW mono=128.723692 count=2 buffers=2 pending=0
+[  129.179518] zuno-app-runtime[336]: M5_PICKER_REQUEST
+[  129.222470] zuno-picker[770]: ZUNO_M5 RESTORE opened=0 grant=none
+[  129.224150] zuno-picker[770]: ZUNO_M5 CONNECTED mono=129.218592 uid=996
+[  129.343806] zuno-picker[770]: ZUNO_M5 DRAW mono=129.343135 count=1 buffers=1 pending=0
+[  129.388882] zuno-picker[770]: ZUNO_M5 FRAME mono=129.388340 width=1024 height=768
+[  129.577242] zuno-picker[770]: ZUNO_M5 PICKER_CHOICE accept=1 uid=996
+[  129.580788] zuno-picker[770]: ZUNO_M5 EXIT mono=129.569463 clean=1
+[  129.820060] zuno-app-runtime[336]: M5_PORTAL_GRANTED file=welcome.txt readonly=1
+[  129.842322] zuno-settings[747]: ZUNO_M5 FILE_READ opened=2 bytes=66 readonly=1 fd_closed=1
+[  129.843892] zuno-settings[747]: ZUNO_M5 OUTSIDE_DENIED path=/var/lib/zuno-documents/welcome.txt errno=13
+[  129.844856] zuno-settings[747]: ZUNO_M5 OUTSIDE_DENIED path=/var/lib/zuno-documents/private.txt errno=13
+[  129.845780] zuno-settings[747]: ZUNO_M5 OUTSIDE_DENIED path=/var/lib/zuno-documents/link.txt errno=13
+[  129.853818] zuno-settings[747]: ZUNO_M5 DRAW mono=129.850715 count=3 buffers=2 pending=0
+[  129.899584] boot-evidence[388]: M5_RECOVERY_READY uptime=129.89
+[  139.957378] boot-evidence[388]: M5_RECOVERY_SAMPLE_BEGIN=1 uptime=139.94
+[  139.967852] boot-evidence[793]: MemTotal:         991428 kB
+[  139.969562] boot-evidence[793]: MemFree:          777244 kB
+[  139.971044] boot-evidence[793]: MemAvailable:     818816 kB
+[  139.972196] boot-evidence[793]: Buffers:            4916 kB
+[  139.973226] boot-evidence[793]: Cached:           129316 kB
+[  139.974402] boot-evidence[793]: SwapCached:            0 kB
+[  139.975504] boot-evidence[793]: Active:           118460 kB
+[  139.976486] boot-evidence[793]: Inactive:           9604 kB
+[  139.977444] boot-evidence[793]: Active(anon):      28540 kB
+[  139.978780] boot-evidence[793]: Inactive(anon):        0 kB
+[  139.979668] boot-evidence[793]: Active(file):      89920 kB
+[  139.980542] boot-evidence[793]: Inactive(file):     9604 kB
+[  139.981520] boot-evidence[793]: Unevictable:       28116 kB
+[  139.982394] boot-evidence[793]: Mlocked:               0 kB
+[  139.983358] boot-evidence[793]: SwapTotal:             0 kB
+[  139.984188] boot-evidence[793]: SwapFree:              0 kB
+[  139.985022] boot-evidence[793]: Zswap:                 0 kB
+[  139.985984] boot-evidence[793]: Zswapped:              0 kB
+[  139.986818] boot-evidence[793]: Dirty:               220 kB
+[  139.987758] boot-evidence[793]: Writeback:             0 kB
+[  139.988578] boot-evidence[793]: AnonPages:         21956 kB
+[  139.989900] boot-evidence[793]: Mapped:            35160 kB
+[  139.990922] boot-evidence[793]: Shmem:             16760 kB
+[  139.991876] boot-evidence[793]: KReclaimable:       8252 kB
+[  139.992770] boot-evidence[793]: Slab:              23948 kB
+[  139.993866] boot-evidence[793]: SReclaimable:       8252 kB
+[  139.994742] boot-evidence[793]: SUnreclaim:        15696 kB
+[  139.995664] boot-evidence[793]: KernelStack:        1360 kB
+[  139.996554] boot-evidence[793]: PageTables:          952 kB
+[  139.997410] boot-evidence[793]: SecPageTables:         0 kB
+[  139.998506] boot-evidence[793]: NFS_Unstable:          0 kB
+[  139.999444] boot-evidence[793]: Bounce:                0 kB
+[  140.000228] boot-evidence[793]: WritebackTmp:          0 kB
+[  140.001010] boot-evidence[793]: CommitLimit:      495712 kB
+[  140.003604] boot-evidence[793]: Committed_AS:      53492 kB
+[  140.005150] boot-evidence[793]: VmallocTotal:   135288315904 kB
+[  140.006050] boot-evidence[793]: VmallocUsed:        7844 kB
+[  140.006932] boot-evidence[793]: VmallocChunk:          0 kB
+[  140.007716] boot-evidence[793]: Percpu:              488 kB
+[  140.008498] boot-evidence[793]: HardwareCorrupted:     0 kB
+[  140.009252] boot-evidence[793]: AnonHugePages:      2048 kB
+[  140.010154] boot-evidence[793]: ShmemHugePages:        0 kB
+[  140.011010] boot-evidence[793]: ShmemPmdMapped:        0 kB
+[  140.011772] boot-evidence[793]: FileHugePages:         0 kB
+[  140.012526] boot-evidence[793]: FilePmdMapped:         0 kB
+[  140.013352] boot-evidence[793]: CmaTotal:          65536 kB
+[  140.014128] boot-evidence[793]: CmaFree:           65152 kB
+[  140.014976] boot-evidence[793]: HugePages_Total:       0
+[  140.015702] boot-evidence[793]: HugePages_Free:        0
+[  140.016432] boot-evidence[793]: HugePages_Rsvd:        0
+[  140.017310] boot-evidence[793]: HugePages_Surp:        0
+[  140.018048] boot-evidence[793]: Hugepagesize:       2048 kB
+[  140.018788] boot-evidence[793]: Hugetlb:               0 kB
+[  140.019536] boot-evidence[793]: cpu  2339 0 3768 21559 3 0 0 0 0 0
+[  140.020404] boot-evidence[793]: cpu0 1144 0 1909 10795 0 0 0 0 0 0
+[  140.021538] boot-evidence[793]: cpu1 1195 0 1858 10763 2 0 0 0 0 0
+[  140.022614] boot-evidence[793]: intr 34815 0 542 11333 0 0 0 0 0 0 0 0 20512 0 0 0 0 0 0 0 0 674 1530 0 0 119 0 0 0 105 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[  140.023872] boot-evidence[793]: ctxt 47997
+[  140.024618] boot-evidence[793]: btime 1794482718
+[  140.025622] boot-evidence[793]: processes 794
+[  140.026380] boot-evidence[793]: procs_running 2
+[  140.027132] boot-evidence[793]: procs_blocked 0
+[  140.027972] boot-evidence[793]: softirq 34693 35 6133 1 0 0 0 183 7217 0 21124
+[  140.029210] boot-evidence[388]: M5_RECOVERY_SAMPLE_END=1
+[  145.005340] boot-evidence[388]: M5_RECOVERY_SAMPLE_BEGIN=2 uptime=144.99
+[  145.013612] boot-evidence[796]: MemTotal:         991428 kB
+[  145.015112] boot-evidence[796]: MemFree:          777244 kB
+[  145.016234] boot-evidence[796]: MemAvailable:     818824 kB
+[  145.017134] boot-evidence[796]: Buffers:            4916 kB
+[  145.018218] boot-evidence[796]: Cached:           129316 kB
+[  145.018980] boot-evidence[796]: SwapCached:            0 kB
+[  145.019810] boot-evidence[796]: Active:           118472 kB
+[  145.020662] boot-evidence[796]: Inactive:           9612 kB
+[  145.022078] boot-evidence[796]: Active(anon):      28552 kB
+[  145.023200] boot-evidence[796]: Inactive(anon):        0 kB
+[  145.024206] boot-evidence[796]: Active(file):      89920 kB
+[  145.025896] boot-evidence[796]: Inactive(file):     9612 kB
+[  145.026806] boot-evidence[796]: Unevictable:       28116 kB
+[  145.027576] boot-evidence[796]: Mlocked:               0 kB
+[  145.028412] boot-evidence[796]: SwapTotal:             0 kB
+[  145.029402] boot-evidence[796]: SwapFree:              0 kB
+[  145.030230] boot-evidence[796]: Zswap:                 0 kB
+[  145.031014] boot-evidence[796]: Zswapped:              0 kB
+[  145.031782] boot-evidence[796]: Dirty:                 8 kB
+[  145.032654] boot-evidence[796]: Writeback:             0 kB
+[  145.033530] boot-evidence[796]: AnonPages:         21972 kB
+[  145.034924] boot-evidence[796]: Mapped:            35212 kB
+[  145.035956] boot-evidence[796]: Shmem:             16760 kB
+[  145.037246] boot-evidence[796]: KReclaimable:       8252 kB
+[  145.038698] boot-evidence[796]: Slab:              23948 kB
+[  145.039546] boot-evidence[796]: SReclaimable:       8252 kB
+[  145.040396] boot-evidence[796]: SUnreclaim:        15696 kB
+[  145.041220] boot-evidence[796]: KernelStack:        1360 kB
+[  145.042236] boot-evidence[796]: PageTables:          940 kB
+[  145.043268] boot-evidence[796]: SecPageTables:         0 kB
+[  145.044222] boot-evidence[796]: NFS_Unstable:          0 kB
+[  145.045230] boot-evidence[796]: Bounce:                0 kB
+[  145.046412] boot-evidence[796]: WritebackTmp:          0 kB
+[  145.047208] boot-evidence[796]: CommitLimit:      495712 kB
+[  145.047970] boot-evidence[796]: Committed_AS:      53492 kB
+[  145.048854] boot-evidence[796]: VmallocTotal:   135288315904 kB
+[  145.049764] boot-evidence[796]: VmallocUsed:        7844 kB
+[  145.050786] boot-evidence[796]: VmallocChunk:          0 kB
+[  145.051578] boot-evidence[796]: Percpu:              488 kB
+[  145.052352] boot-evidence[796]: HardwareCorrupted:     0 kB
+[  145.053206] boot-evidence[796]: AnonHugePages:      2048 kB
+[  145.054242] boot-evidence[796]: ShmemHugePages:        0 kB
+[  145.055124] boot-evidence[796]: ShmemPmdMapped:        0 kB
+[  145.055896] boot-evidence[796]: FileHugePages:         0 kB
+[  145.056644] boot-evidence[796]: FilePmdMapped:         0 kB
+[  145.057730] boot-evidence[796]: CmaTotal:          65536 kB
+[  145.058604] boot-evidence[796]: CmaFree:           65152 kB
+[  145.062888] boot-evidence[796]: HugePages_Total:       0
+[  145.063896] boot-evidence[796]: HugePages_Free:        0
+[  145.064690] boot-evidence[796]: HugePages_Rsvd:        0
+[  145.065630] boot-evidence[796]: HugePages_Surp:        0
+[  145.066408] boot-evidence[796]: Hugepagesize:       2048 kB
+[  145.067152] boot-evidence[796]: Hugetlb:               0 kB
+[  145.067898] boot-evidence[796]: cpu  2342 0 3780 22547 3 0 0 0 0 0
+[  145.068794] boot-evidence[796]: cpu0 1145 0 1916 11289 0 0 0 0 0 0
+[  145.069646] boot-evidence[796]: cpu1 1196 0 1863 11258 2 0 0 0 0 0
+[  145.070684] boot-evidence[796]: intr 34963 0 544 11352 0 0 0 0 0 0 0 0 20631 0 0 0 0 0 0 0 0 674 1538 0 0 119 0 0 0 105 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[  145.071946] boot-evidence[796]: ctxt 48149
+[  145.073730] boot-evidence[796]: btime 1794482718
+[  145.074674] boot-evidence[796]: processes 797
+[  145.075516] boot-evidence[796]: procs_running 3
+[  145.076394] boot-evidence[796]: procs_blocked 0
+[  145.077180] boot-evidence[796]: softirq 34861 35 6178 1 0 0 0 183 7305 0 21159
+[  145.078290] boot-evidence[388]: M5_RECOVERY_SAMPLE_END=2
+[  150.065438] boot-evidence[388]: M5_RECOVERY_SAMPLE_BEGIN=3 uptime=150.05
+[  150.075102] boot-evidence[799]: MemTotal:         991428 kB
+[  150.077638] boot-evidence[799]: MemFree:          777244 kB
+[  150.079212] boot-evidence[799]: MemAvailable:     818920 kB
+[  150.080776] boot-evidence[799]: Buffers:            4924 kB
+[  150.082218] boot-evidence[799]: Cached:           129444 kB
+[  150.083302] boot-evidence[799]: SwapCached:            0 kB
+[  150.084380] boot-evidence[799]: Active:           118608 kB
+[  150.085752] boot-evidence[799]: Inactive:           9620 kB
+[  150.086964] boot-evidence[799]: Active(anon):      28600 kB
+[  150.088128] boot-evidence[799]: Inactive(anon):        0 kB
+[  150.089156] boot-evidence[799]: Active(file):      90008 kB
+[  150.090518] boot-evidence[799]: Inactive(file):     9620 kB
+[  150.091750] boot-evidence[799]: Unevictable:       28116 kB
+[  150.092746] boot-evidence[799]: Mlocked:               0 kB
+[  150.094136] boot-evidence[799]: SwapTotal:             0 kB
+[  150.095122] boot-evidence[799]: SwapFree:              0 kB
+[  150.096134] boot-evidence[799]: Zswap:                 0 kB
+[  150.097362] boot-evidence[799]: Zswapped:              0 kB
+[  150.098292] boot-evidence[799]: Dirty:               288 kB
+[  150.099288] boot-evidence[799]: Writeback:             0 kB
+[  150.100240] boot-evidence[799]: AnonPages:         22020 kB
+[  150.101244] boot-evidence[799]: Mapped:            35252 kB
+[  150.105862] boot-evidence[799]: Shmem:             16760 kB
+[  150.106854] boot-evidence[799]: KReclaimable:       8252 kB
+[  150.107772] boot-evidence[799]: Slab:              23948 kB
+[  150.108654] boot-evidence[799]: SReclaimable:       8252 kB
+[  150.109750] boot-evidence[799]: SUnreclaim:        15696 kB
+[  150.110586] boot-evidence[799]: KernelStack:        1360 kB
+[  150.111390] boot-evidence[799]: PageTables:          952 kB
+[  150.112338] boot-evidence[799]: SecPageTables:         0 kB
+[  150.113184] boot-evidence[799]: NFS_Unstable:          0 kB
+[  150.114054] boot-evidence[799]: Bounce:                0 kB
+[  150.114974] boot-evidence[799]: WritebackTmp:          0 kB
+[  150.115976] boot-evidence[799]: CommitLimit:      495712 kB
+[  150.118238] boot-evidence[799]: Committed_AS:      53492 kB
+[  150.119216] boot-evidence[799]: VmallocTotal:   135288315904 kB
+[  150.120012] boot-evidence[799]: VmallocUsed:        7844 kB
+[  150.120882] boot-evidence[799]: VmallocChunk:          0 kB
+[  150.121754] boot-evidence[799]: Percpu:              488 kB
+[  150.122546] boot-evidence[799]: HardwareCorrupted:     0 kB
+[  150.123622] boot-evidence[799]: AnonHugePages:      2048 kB
+[  150.124640] boot-evidence[799]: ShmemHugePages:        0 kB
+[  150.125620] boot-evidence[799]: ShmemPmdMapped:        0 kB
+[  150.126500] boot-evidence[799]: FileHugePages:         0 kB
+[  150.127424] boot-evidence[799]: FilePmdMapped:         0 kB
+[  150.128168] boot-evidence[799]: CmaTotal:          65536 kB
+[  150.128958] boot-evidence[799]: CmaFree:           65152 kB
+[  150.133084] boot-evidence[799]: HugePages_Total:       0
+[  150.133972] boot-evidence[799]: HugePages_Free:        0
+[  150.134788] boot-evidence[799]: HugePages_Rsvd:        0
+[  150.135574] boot-evidence[799]: HugePages_Surp:        0
+[  150.136362] boot-evidence[799]: Hugepagesize:       2048 kB
+[  150.137226] boot-evidence[799]: Hugetlb:               0 kB
+[  150.138266] boot-evidence[799]: cpu  2344 0 3790 23540 3 0 0 0 0 0
+[  150.139206] boot-evidence[799]: cpu0 1148 0 1922 11783 0 0 0 0 0 0
+[  150.140102] boot-evidence[799]: cpu1 1196 0 1868 11757 2 0 0 0 0 0
+[  150.141038] boot-evidence[799]: intr 35111 0 547 11362 0 0 0 0 0 0 0 0 20762 0 0 0 0 0 0 0 0 678 1538 0 0 119 0 0 0 105 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[  150.142594] boot-evidence[799]: ctxt 48278
+[  150.143476] boot-evidence[799]: btime 1794482718
+[  150.144250] boot-evidence[799]: processes 800
+[  150.145050] boot-evidence[799]: procs_running 3
+[  150.145736] boot-evidence[799]: procs_blocked 0
+[  150.150414] boot-evidence[799]: softirq 35057 35 6238 1 0 0 0 183 7400 0 21200
+[  150.151320] boot-evidence[388]: M5_RECOVERY_SAMPLE_END=3
+[  150.214798] boot-evidence[388]: M5_PROCESS phase=recovery role=zuno-app pid=747
+[  150.227240] boot-evidence[801]: Uid:	993	993	993	993
+[  150.228344] boot-evidence[801]: Threads:	1
+[  150.238076] boot-evidence[802]: Pss:                9993 kB
+[  150.239486] boot-evidence[388]: M5_PROCESS_END
+[  150.336362] boot-evidence[388]: M5_PROCESS phase=recovery role=zuno-platform pid=330
+[  150.346844] boot-evidence[804]: Uid:	995	995	995	995
+[  150.347692] boot-evidence[804]: Threads:	1
+[  150.355420] boot-evidence[805]: Pss:                 747 kB
+[  150.357588] boot-evidence[388]: M5_PROCESS_END
+[  150.453538] boot-evidence[388]: M5_PROCESS phase=recovery role=zuno-portal pid=336
+[  150.465256] boot-evidence[807]: Uid:	0	0	0	0
+[  150.466464] boot-evidence[807]: Threads:	1
+[  150.473990] boot-evidence[808]: Pss:                 561 kB
+[  150.475584] boot-evidence[388]: M5_PROCESS_END
+[  150.576118] boot-evidence[388]: M5_PROCESS phase=recovery role=zuno-session pid=344
+[  150.586294] boot-evidence[810]: Uid:	996	996	996	996
+[  150.587544] boot-evidence[810]: Threads:	1
+[  150.596008] boot-evidence[811]: Pss:               16602 kB
+[  150.599688] boot-evidence[388]: M5_PROCESS_END
+[  150.728000] boot-evidence[388]: M5_DOCUMENT_FDS_CLOSED phase=recovery
+[  150.738720] boot-evidence[388]: M5_FAILED_UNITS_BEGIN
+[  150.800200] boot-evidence[388]: M5_FAILED_UNITS_END
+[  150.801550] boot-evidence[388]: M5_RECOVERY_END
+[  151.358652] zuno-settings[747]: ZUNO_M5 LOGOUT mono=151.340605 source=escape
+[  151.360638] zuno-settings[747]: ZUNO_M5 EXIT mono=151.340976 clean=1
+[  151.720738] boot-evidence[830]: Result=success
+[  151.722088] boot-evidence[830]: ExecMainStatus=0
+[  151.723312] boot-evidence[830]: ActiveState=inactive
+[  151.726762] boot-evidence[388]: M5_LOGOUT_CHECK_END
+qemu-system-aarch64: terminating on signal 15 from pid 13839 (<unknown process>)

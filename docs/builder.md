@@ -158,3 +158,44 @@ proof; `audit_native.py` adds pixel, image-manifest and source integrity checks.
 The test CLI and collector are development-fixture components included in the
 reported footprint. Runtime service policy and public XML live in
 `config/platform` and `platform/org.zunoos.Platform1.xml`.
+
+## M5 application contract
+
+M5 reuses the pinned M4 compiler roots, adding no runtime packages. The build
+stages app-native and app-runtime plus all inherited production inputs. Both
+Rust runtime/model tests and warning-as-error C++ builds run in each native
+architecture compiler root. Do not edit an active build script; finish the job,
+freeze the source revision and start new jobs for changed inputs.
+
+```sh
+sh scripts/build-m5.sh compile ARCH
+sh scripts/build-m5.sh image ARCH /var/tmp/zuno-m5-final-ARCH
+sh scripts/audit-m5-image.sh ARCH /var/tmp/zuno-m5-final-ARCH
+```
+
+Use fresh image paths. Export vmlinuz, initrd.img, rootfs.ext4, packages.tsv,
+build.env, SHA256SUMS, BINARIES.sha256, source-inputs.sha256, image-audit.json,
+filesystem-header.txt and libraries.txt to build/m5-verified-ARCH. Keep compiler
+package/source manifests as evidence. Stop the transfer server and power off the
+builder before the sequential cohort.
+
+```sh
+cargo build --release --locked
+python3 scripts/run-application-suite.py evidence/m5-repeat
+python3 scripts/audit_application.py evidence/m5-repeat --self-test
+python3 scripts/test_application_analysis.py
+```
+
+The suite uses ordinary boots, full excluded warm-ups and six measured boots.
+The collector requires zuno.m5=verify; ordinary boots disable test injection but
+still install and launch through the contract. Ordinary tests cancel via
+Tab/Enter and approve by pointer. Full boots approve by keyboard and pointer,
+cancel by Escape, check denied access and saved-state restoration, revoke a
+pending request on app stop and verify three extra cleanup cycles. See
+M5-design.md for budgets, trust assumptions and intentionally limited scope.
+
+The application bundle is installed at first boot inside the snapshot, not in
+the golden image. The trusted broker uses a root-owned Unix socket directory
+and kernel peer identities. The app's document boundary is enforced by a systemd
+mount namespace and UID separation; do not interpret the prototype as a full
+hostile-application sandbox or a mobile-ready runtime.

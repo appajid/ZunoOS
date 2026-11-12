@@ -1,0 +1,61 @@
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+M5_ORDINARY_BOOT_PASS amd64
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+{"arch": "amd64", "label": "warmup", "frame_seconds": 14.819792, "memory_mib": {"M5": 202.0625, "M5_WARM": 206.66796875, "M5_RECOVERY": 215.19140625}}
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+M5_ORDINARY_BOOT_PASS arm64
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+{"arch": "arm64", "label": "warmup", "frame_seconds": 21.177109, "memory_mib": {"M5": 138.73046875, "M5_WARM": 145.6796875, "M5_RECOVERY": 150.30859375}}
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+{"arch": "amd64", "label": "run1", "frame_seconds": 15.735819, "memory_mib": {"M5": 218.71875, "M5_WARM": 220.7109375, "M5_RECOVERY": 215.24609375}}
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+{"arch": "arm64", "label": "run1", "frame_seconds": 21.257812, "memory_mib": {"M5": 138.234375, "M5_WARM": 142.44921875, "M5_RECOVERY": 150.70703125}}
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+{"arch": "amd64", "label": "run2", "frame_seconds": 16.376706, "memory_mib": {"M5": 209.33203125, "M5_WARM": 217.58203125, "M5_RECOVERY": 218.109375}}
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+{"arch": "arm64", "label": "run2", "frame_seconds": 20.642703, "memory_mib": {"M5": 142.80859375, "M5_WARM": 150.6171875, "M5_RECOVERY": 144.546875}}
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+{"arch": "amd64", "label": "run3", "frame_seconds": 16.389921, "memory_mib": {"M5": 207.83984375, "M5_WARM": 215.1171875, "M5_RECOVERY": 223.359375}}
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+{"arch": "arm64", "label": "run3", "frame_seconds": 20.473565, "memory_mib": {"M5": 164.30078125, "M5_WARM": 168.66796875, "M5_RECOVERY": 168.55859375}}
+M5_SUITE_PASS measured_boots=6 excluded_warmups=2 ordinary_boots=2
