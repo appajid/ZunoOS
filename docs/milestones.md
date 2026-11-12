@@ -16,7 +16,9 @@ verification, testing, bug fixes and regression checks.
 
 | M7 Windows proof | Functional proof verified in x86-64 QEMU with PSS limitation | Three fresh-prefix vendor install/GUI save/reopen/uninstall workflows, independent ZIP and image audits, native desktop regression and profile cleanup pass; 128 MiB aggregate Wine PSS target remains unmet |
 
-The remaining M8–M15 milestones are defined in the approved architecture
+| M8 Physical hardware | Awaiting identified devices and access | Laptop candidate reported but model/OS/architecture/access unknown; no physical x86-64 or ARM64 ZunoOS boot, peripheral, audio or suspend result verified; see M8-readiness.md |
+
+The remaining M9–M15 milestones are defined in the approved architecture
 document. No desktop release date is committed. Hardware-specific checks stay
 unverified until actually run on identified hardware.
 

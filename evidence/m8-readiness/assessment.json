@@ -1,0 +1,88 @@
+{
+  "status": "not_verified_on_physical_hardware",
+  "host_observation": {
+    "machine": "Mac Studio Mac14,13",
+    "cpu": "Apple M2 Max",
+    "architecture": "arm64",
+    "running_os": "macOS / Darwin",
+    "counts_as_zunoos_hardware_test": false
+  },
+  "targets": {
+    "x86-64": {
+      "identified": false,
+      "access": "not_assigned",
+      "graphics": "unverified",
+      "input": "unverified",
+      "networking": "unverified",
+      "audio": "unverified",
+      "suspend": "unverified",
+      "memory": "unmeasured"
+    },
+    "ARM64": {
+      "identified": false,
+      "access": "not_assigned",
+      "graphics": "unverified",
+      "input": "unverified",
+      "networking": "unverified",
+      "audio": "unverified",
+      "suspend": "unverified",
+      "memory": "unmeasured"
+    }
+  },
+  "static_findings": [
+    "Current boot harness uses direct kernel/initrd and root=/dev/vda; no physical boot-media path is verified",
+    "Session waits for QEMU-specific keyboard/tablet device aliases and DRM card0",
+    "Desktop config selects Virtual-1 at 1024x768; native shell rejects other desktop output sizes",
+    "Reviewed M6 package inventories lack the selected network/audio administration and EFI bootloader packages listed below; package presence/absence is not a functional test",
+    "No physical suspend/resume, audible playback, network transfer or real-input evidence exists"
+  ],
+  "package_presence": {
+    "amd64": {
+      "network-manager": false,
+      "systemd-networkd": false,
+      "iwd": false,
+      "wpasupplicant": false,
+      "alsa-utils": false,
+      "pipewire": false,
+      "wireplumber": false,
+      "grub-efi-amd64": false,
+      "grub-efi-arm64": false,
+      "systemd-boot": false,
+      "efibootmgr": false
+    },
+    "arm64": {
+      "network-manager": false,
+      "systemd-networkd": false,
+      "iwd": false,
+      "wpasupplicant": false,
+      "alsa-utils": false,
+      "pipewire": false,
+      "wireplumber": false,
+      "grub-efi-amd64": false,
+      "grub-efi-arm64": false,
+      "systemd-boot": false,
+      "efibootmgr": false
+    }
+  },
+  "source_sha256": {
+    "config/graphics/zuno-session.service": "91691e8dd6df8a1da96666beab55f5a4d2d715936365c931ca9f7a1f4539b56e",
+    "config/graphics/70-zuno-graphics.rules": "83299b9a7a0ce3198f13f562856c25d14a24f47b8765f0e5011b60ab5f93d7bb",
+    "config/graphics/modules.conf": "84241de234d55cee28b7a5f8159655d2a9baa2761e302019b44330998f4de766",
+    "config/desktop/weston.ini": "cae8e2132b61a0d2069f203208e0ce0bd1141b95b5f6b8237e94743436a89229",
+    "desktop-native/session.cpp": "590f985fe369a766f81d7c13c5063852f46e96a405434fafea9c2ae98bcc8dba",
+    "scripts/build-rootfs.sh": "f467e6e6b517d053b55393c7bcec07382380e783cdf80302ff5d1a7f2dea8fc6",
+    "scripts/test_desktop.py": "5b93cee16443af2627ce444d26f00566f0c134a87e78089107f39fe30a5c8e77",
+    "evidence/m6/amd64-packages.tsv": "e384b59cb95288a52ee4766f4d3334edace97084f771a972fdc16aec63301ea1",
+    "evidence/m6/arm64-packages.tsv": "702e78b26374971fadf88403e62e23e4d13d7a75959dae220f8a3678027f0454"
+  },
+  "private_identifiers_recorded": false,
+  "assessment_date": "2026-11-13",
+  "source_commit": "408602303b734287bcbebb366d2dc4aea256ded3",
+  "user_device_information": {
+    "candidate": "Laptop not connected to this Mac",
+    "model": null,
+    "architecture": null,
+    "running_os": null,
+    "access": null
+  }
+}
