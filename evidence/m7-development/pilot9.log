@@ -1,0 +1,16 @@
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+Traceback (most recent call last):
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_windows.py", line 93, in <module>
+    p=argparse.ArgumentParser();p.add_argument('image',type=Path);p.add_argument('output',type=Path);p.add_argument('label');a=p.parse_args();run(a.image,a.output,a.label)
+                                                                                                                                              ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_windows.py", line 50, in run
+    row.update(validate(log.read_text()));result.write_text(json.dumps(row,indent=2)+'\n');print(json.dumps({k:row[k] for k in ['label','memory_mib','compat_pss_mib']}),flush=True);return row
+               ~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_windows.py", line 66, in validate
+    if len(pss)!=3 or pss[0][0]!='warm' or not 0<int(pss[0][2])<=131072 or pss[1]!=('uninstall','0','0') or pss[2]!=('recovery','0','0'):raise ValueError('process cleanup/PSS')
+                                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: process cleanup/PSS

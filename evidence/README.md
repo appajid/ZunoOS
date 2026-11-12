@@ -121,3 +121,28 @@ The pre-layout functional cohort is retained under m6-before-layout-fix. Visual
 QA rejected its footer/card overlap. The corrected final cohort exercises
 640 by 600 Settings geometry and client-side minimum enforcement; the earlier
 cohort and layout-smoke failure contribute no accepted measurements.
+
+## ZunoOS M7
+
+m7/ contains three x86-64 fresh-prefix Windows app workflows and one ordinary
+native desktop regression boot. The optional Wine64 profile verifies the pinned
+7-Zip 26.06 x64 vendor installer, actual Windows File Manager save/reopen,
+independent ZIP contents/CRC, vendor uninstall, registration/file removal and
+failed launch after uninstall. Four RAM phases distinguish idle, app open,
+retained-prefix uninstall and explicit profile reset: 36 samples, 21 measured
+scanouts and zero Wine processes in both cleanup phases. User files survive
+uninstall and are preserved outside the prefix before explicit reset.
+
+The original 128 MiB aggregate Wine PSS target is unmet (median 139.50 MiB).
+M7 is a verified functional proof with an open footprint limitation, not a claim
+that all original resource targets passed. The earlier after-uninstall growth
+target also was not consistently met; the revised protocol retains that data
+and measures full reset separately. Raw rejected pilots and protocol amendments
+remain under m7-development/ and docs/M7-design.md. Wine startup diagnostics are
+retained, and compatibility is limited to the tested app/version/workflow.
+
+audit_windows.py re-derives records, hashes and GUI scanouts, independently reads
+the exported ZIPs, and rejects altered RAM and a corrupt image. Package/input
+inventories, read-only audits, post-suite golden-image checks, 22 M7 evidence
+cases and existing host/desktop tests accompany the cohort. The source archive
+excludes runtime/compiler disk images and downloaded vendor installers.

@@ -1,0 +1,444 @@
+{
+  "label": "run1",
+  "host_gui_observation_seconds": 116.49636633275077,
+  "host_loadavg_before": [
+    5.42822265625,
+    5.2890625,
+    5.08837890625
+  ],
+  "host_loadavg_after": [
+    6.32177734375,
+    5.5322265625,
+    5.21728515625
+  ],
+  "screenshots": {
+    "launcher": "7196fde1d00f16a592bb440f02afd9fc158f719d2877405f1dca83aed6341d69",
+    "windows": "daa7202366363b75d1d658583595b39c677d7dc8d7a9cf4d8759f2d53a17e691",
+    "add-dialog": "1129e12b39490276faa94d42de326014925aa48c2f5caae76ea7dec0d311ce27",
+    "zip-dialog": "fb8b4b8d58dbfc25b8720e2b686f495aa4fcdee54c7bd7e8480c25e9256db7b8",
+    "saved": "ef6bf49edec4e669c3e899963b6feeca1d68633fb659a1a42edcacc02f5d012e",
+    "reopened": "7722fe1818b07fe1ac7c9bdedb4072a7c485e1a0542ae344043c43808c044ec9",
+    "final": "dd07469c7ba4a0abd0e00686423568de465ac725e8c3b517c3ed7c17c6ea9185"
+  },
+  "command": [
+    "qemu-system-x86_64",
+    "-accel",
+    "tcg",
+    "-smp",
+    "2",
+    "-m",
+    "1024",
+    "-display",
+    "none",
+    "-serial",
+    "stdio",
+    "-qmp",
+    "unix:/tmp/zuno-m7-a4o8nt9g/qmp.sock,server=on,wait=off",
+    "-nic",
+    "none",
+    "-no-reboot",
+    "-snapshot",
+    "-machine",
+    "q35",
+    "-cpu",
+    "max",
+    "-vga",
+    "none",
+    "-device",
+    "virtio-gpu-pci",
+    "-device",
+    "qemu-xhci,id=xhci",
+    "-device",
+    "usb-kbd",
+    "-device",
+    "usb-tablet",
+    "-drive",
+    "file=/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/build/m7-verified-amd64/rootfs.ext4,format=raw,if=virtio",
+    "-kernel",
+    "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/build/m7-verified-amd64/vmlinuz",
+    "-initrd",
+    "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/build/m7-verified-amd64/initrd.img",
+    "-append",
+    "root=/dev/vda rw console=ttyS0 loglevel=4 zuno.m7=verify"
+  ],
+  "runner_sha256": "7a340038dc313b49b0ff08907a20fecc06a3a60dd650f38267bc178d572c7ca2",
+  "helper_sha256": "dbd622ff74e49c42cde5f6de0db474f2eb64515bdd8f7046450b1a6dbdea71bf",
+  "input_helper_sha256": "5b93cee16443af2627ce444d26f00566f0c134a87e78089107f39fe30a5c8e77",
+  "image_manifest_sha256": "c6b3e3a98cbe8a777f9bd3089ee7a70e0d1130fa87671598442015ec4df3932b",
+  "serial_sha256": "d0ffc42c676f476b18429f71b876e08c230c8e8bb8f97673e53d60e36b25abde",
+  "memory_mib": {
+    "M7": 207.17578125,
+    "M7_WARM": 376.703125,
+    "M7_UNINSTALL": 229.8203125,
+    "M7_RECOVERY": 210.08203125
+  },
+  "idle_cpu_percent": {
+    "M7": 98.80239520958084,
+    "M7_WARM": 97.15284715284716,
+    "M7_UNINSTALL": 98.90274314214464,
+    "M7_RECOVERY": 98.80597014925372
+  },
+  "samples": {
+    "M7": [
+      {
+        "uptime": 44.36,
+        "meminfo_kib": {
+          "MemTotal": 988268,
+          "MemFree": 797064,
+          "MemAvailable": 776188,
+          "Cached": 102928,
+          "Shmem": 15096,
+          "Slab": 25212,
+          "SReclaimable": 7808,
+          "KernelStack": 1680,
+          "PageTables": 868
+        },
+        "ram_mib": 207.109375,
+        "cpu": [
+          628,
+          0,
+          1585,
+          6359,
+          41,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "uptime": 49.41,
+        "meminfo_kib": {
+          "MemTotal": 988268,
+          "MemFree": 796860,
+          "MemAvailable": 776120,
+          "Cached": 103224,
+          "Shmem": 15096,
+          "Slab": 25216,
+          "SReclaimable": 7816,
+          "KernelStack": 1680,
+          "PageTables": 860
+        },
+        "ram_mib": 207.17578125,
+        "cpu": [
+          630,
+          0,
+          1596,
+          7347,
+          41,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "uptime": 54.47,
+        "meminfo_kib": {
+          "MemTotal": 988268,
+          "MemFree": 796812,
+          "MemAvailable": 776096,
+          "Cached": 103232,
+          "Shmem": 15096,
+          "Slab": 25216,
+          "SReclaimable": 7816,
+          "KernelStack": 1680,
+          "PageTables": 860
+        },
+        "ram_mib": 207.19921875,
+        "cpu": [
+          631,
+          0,
+          1605,
+          8339,
+          41,
+          0,
+          3,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "M7_WARM": [
+      {
+        "uptime": 102.74,
+        "meminfo_kib": {
+          "MemTotal": 988268,
+          "MemFree": 244764,
+          "MemAvailable": 602508,
+          "Cached": 493332,
+          "Shmem": 24332,
+          "Slab": 40876,
+          "SReclaimable": 20440,
+          "KernelStack": 2480,
+          "PageTables": 3016
+        },
+        "ram_mib": 376.71875,
+        "cpu": [
+          1683,
+          0,
+          4852,
+          12993,
+          71,
+          0,
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "uptime": 107.78,
+        "meminfo_kib": {
+          "MemTotal": 988268,
+          "MemFree": 244764,
+          "MemAvailable": 602524,
+          "Cached": 493328,
+          "Shmem": 24332,
+          "Slab": 40888,
+          "SReclaimable": 20452,
+          "KernelStack": 2480,
+          "PageTables": 3028
+        },
+        "ram_mib": 376.703125,
+        "cpu": [
+          1685,
+          0,
+          4862,
+          13963,
+          71,
+          0,
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "uptime": 113.04,
+        "meminfo_kib": {
+          "MemTotal": 988268,
+          "MemFree": 244764,
+          "MemAvailable": 602524,
+          "Cached": 493324,
+          "Shmem": 24332,
+          "Slab": 40892,
+          "SReclaimable": 20456,
+          "KernelStack": 2480,
+          "PageTables": 3036
+        },
+        "ram_mib": 376.703125,
+        "cpu": [
+          1690,
+          0,
+          4898,
+          14938,
+          71,
+          0,
+          7,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "M7_UNINSTALL": [
+      {
+        "uptime": 146.07,
+        "meminfo_kib": {
+          "MemTotal": 988268,
+          "MemFree": 421572,
+          "MemAvailable": 752932,
+          "Cached": 458060,
+          "Shmem": 15096,
+          "Slab": 38956,
+          "SReclaimable": 19644,
+          "KernelStack": 1696,
+          "PageTables": 868
+        },
+        "ram_mib": 229.8203125,
+        "cpu": [
+          2196,
+          0,
+          5823,
+          19905,
+          72,
+          0,
+          10,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "uptime": 151.14,
+        "meminfo_kib": {
+          "MemTotal": 988268,
+          "MemFree": 421572,
+          "MemAvailable": 752932,
+          "Cached": 458056,
+          "Shmem": 15096,
+          "Slab": 38956,
+          "SReclaimable": 19644,
+          "KernelStack": 1696,
+          "PageTables": 872
+        },
+        "ram_mib": 229.8203125,
+        "cpu": [
+          2198,
+          0,
+          5832,
+          20898,
+          72,
+          0,
+          10,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "uptime": 156.2,
+        "meminfo_kib": {
+          "MemTotal": 988268,
+          "MemFree": 421572,
+          "MemAvailable": 752940,
+          "Cached": 458060,
+          "Shmem": 15096,
+          "Slab": 38956,
+          "SReclaimable": 19644,
+          "KernelStack": 1696,
+          "PageTables": 872
+        },
+        "ram_mib": 229.8125,
+        "cpu": [
+          2198,
+          0,
+          5843,
+          21888,
+          72,
+          0,
+          10,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "M7_RECOVERY": [
+      {
+        "uptime": 167.41,
+        "meminfo_kib": {
+          "MemTotal": 988268,
+          "MemFree": 629992,
+          "MemAvailable": 773144,
+          "Cached": 272404,
+          "Shmem": 15096,
+          "Slab": 33348,
+          "SReclaimable": 14484,
+          "KernelStack": 1696,
+          "PageTables": 868
+        },
+        "ram_mib": 210.08203125,
+        "cpu": [
+          2216,
+          0,
+          5956,
+          23980,
+          73,
+          0,
+          10,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "uptime": 172.47,
+        "meminfo_kib": {
+          "MemTotal": 988268,
+          "MemFree": 629992,
+          "MemAvailable": 773144,
+          "Cached": 272404,
+          "Shmem": 15096,
+          "Slab": 33348,
+          "SReclaimable": 14484,
+          "KernelStack": 1696,
+          "PageTables": 868
+        },
+        "ram_mib": 210.08203125,
+        "cpu": [
+          2219,
+          0,
+          5965,
+          24972,
+          73,
+          0,
+          10,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "uptime": 177.53,
+        "meminfo_kib": {
+          "MemTotal": 988268,
+          "MemFree": 629992,
+          "MemAvailable": 773152,
+          "Cached": 272404,
+          "Shmem": 15096,
+          "Slab": 33348,
+          "SReclaimable": 14484,
+          "KernelStack": 1696,
+          "PageTables": 868
+        },
+        "ram_mib": 210.07421875,
+        "cpu": [
+          2221,
+          0,
+          5975,
+          25966,
+          73,
+          0,
+          10,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "compat_pss_mib": 139.5029296875,
+  "pss_target_met": false,
+  "compat_processes": 10,
+  "sizes_kib": {
+    "APP": 6004,
+    "PREFIX": 797580,
+    "RESIDUAL_PREFIX": 791604
+  },
+  "archive_sha256": "a135235782d88eac45ad7e42b0a78bfd166445cf02465fb956f418d4fda6c300",
+  "document_sha256": "8b2b26f412c803aff9417b4a3ac17bce95e1dd6784024e1dddd721a21fd290e9",
+  "archive_bytes": 206,
+  "wine_diagnostics": [
+    "0050:err:ole:StdMarshalImpl_MarshalInterface Failed to create ifstub, hr 0x80004002",
+    "0050:err:ole:CoMarshalInterface Failed to marshal the interface {6d5140c1-7436-11ce-8034-00aa006009fa}, hr 0x80004002",
+    "0050:err:ole:apartment_get_local_server_stream Failed: 0x80004002",
+    "0050:err:ole:start_rpcss Failed to open RpcSs service",
+    "0054:err:ole:StdMarshalImpl_MarshalInterface Failed to create ifstub, hr 0x80004002",
+    "0054:err:ole:CoMarshalInterface Failed to marshal the interface {6d5140c1-7436-11ce-8034-00aa006009fa}, hr 0x80004002",
+    "0054:err:ole:apartment_get_local_server_stream Failed: 0x80004002",
+    "wine: failed to open L\"C:\\\\windows\\\\syswow64\\\\rundll32.exe\": c0000135",
+    "002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10",
+    "002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10",
+    "011c:err:setupapi:do_file_copyW Unsupported style(s) 0x10",
+    "002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10",
+    "011c:err:setupapi:do_file_copyW Unsupported style(s) 0x10",
+    "014c:err:wineboot:process_run_key Error running cmd L\"C:\\\\windows\\\\system32\\\\winemenubuilder.exe -a -r\" (126).",
+    "002c:err:wineboot:process_run_key Error running cmd L\"C:\\\\windows\\\\system32\\\\winemenubuilder.exe -a -r\" (126).",
+    "wine: failed to open \"C:\\\\7-Zip\\\\7zFM.exe\": c0000135"
+  ]
+}

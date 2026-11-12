@@ -185,3 +185,13 @@ adds no Debian runtime packages or third-party Rust crates. It remains a
 single-app, single-output prototype, with Settings restarted on launcher open.
 General app discovery/activation, taskbar, authenticated login/locking,
 accessibility, mobile/physical hardware and Windows compatibility are later work.
+
+## M7 optional Windows application proof
+
+The separate x86-64 Wine profile verifies 7-Zip 26.06 x64 installation, visible
+Windows File Manager, GUI ZIP save/reopen, independently checked contents and
+vendor uninstall. No Windows app is added to the native launcher yet. It is an
+opt-in test unit, not general Windows compatibility. See docs/M7-report.md,
+docs/M7-design.md and docs/builder.md. The original 128 MiB aggregate Wine PSS
+target is unmet and remains open; the runtime/prefix costs are published rather
+than added silently to the M6 baseline. ARM64 Windows support is not claimed.

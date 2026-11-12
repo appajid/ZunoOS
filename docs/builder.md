@@ -255,3 +255,49 @@ The minimum-size resize check drags below the declared limit and requires a
 suggestions because Weston may suggest dimensions below min_size. Visual QA
 also verifies the footer below the document card. The earlier functional cohort
 under evidence/m6-before-layout-fix is preserved but excluded from final results.
+
+## M7 optional Windows application proof
+
+M7 targets x86-64 only and derives a separate optional image from the verified
+M6 desktop fixture. ARM64 and M6 golden images remain unchanged. In the disposable
+Linux builder, stage the official installer at cache/m7/7z2606-x64.exe and verify
+its SHA256 against config/windows/app.lock.json. Use the exact release URL:
+
+```sh
+mkdir -p cache/m7
+curl -fL https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe -o cache/m7/7z2606-x64.exe
+sh scripts/build-m7.sh VERIFIED_M6_AMD64_DIR FRESH_M7_DIR
+sh scripts/audit-m7-image.sh VERIFIED_M6_AMD64_DIR FRESH_M7_DIR
+```
+
+The script verifies the baseline checksums, copies it to a fresh 3072 MiB
+fixture, installs wine64 and fonts-wine with --no-install-recommends from the
+pinned snapshot, removes downloaded indexes, and installs the test-only unit.
+No Windows code runs as root. The unit is not enabled for ordinary boot. No
+existing package version or first-party C++/Rust payload is changed.
+
+Export vmlinuz, initrd.img, rootfs.ext4, packages.tsv, base-packages.tsv,
+package-sizes.tsv, build.env, SHA256SUMS, base-SHA256SUMS, source-inputs.sha256,
+image-audit.json, account-status.txt, filesystem-header.txt and wine-version.txt
+to build/m7-verified-amd64. Stop the transfer server and power off the builder.
+
+```sh
+python3 scripts/run-windows-suite.py evidence/m7-repeat
+python3 scripts/audit_windows.py evidence/m7-repeat --self-test
+python3 scripts/test_windows_analysis.py
+```
+
+The ordinary native workflow runs without collector injection. Three subsequent
+snapshot boots use zuno.m7=verify and fresh Wine prefixes. Real guest input saves
+and reopens a ZIP; the installed Windows tool extracts it and Linux cmp checks
+the document. The host independently parses the actual exported ZIP bytes.
+Vendor uninstall, registration absence, failed removed-app launch, data retention
+and zero Wine processes are checked. Explicit profile reset preserves the files
+outside the prefix before deletion and is measured separately from uninstall.
+
+The original 128 MiB aggregate Wine PSS target is unmet and remains an open
+optimization item. M7 is a functional proof with that footprint limitation, not
+a claim of passing every original resource target. See M7-design.md for the
+protocol amendments and M7-report.md for all four RAM phases, dependency/prefix
+costs, initialization diagnostics and compatibility limits. Raw VM images,
+compiler roots and downloaded vendor installers are excluded from the source ZIP.

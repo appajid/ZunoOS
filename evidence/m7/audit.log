@@ -1,0 +1,67 @@
+{
+  "audit": {
+    "measured_boots": 3,
+    "ordinary_desktop_boots": 1,
+    "ram_samples": 36,
+    "measured_scanouts": 21,
+    "actual_gui_saves": 3,
+    "actual_gui_reopens": 3,
+    "independent_zip_roundtrips": 3,
+    "vendor_installs": 3,
+    "vendor_uninstalls": 3,
+    "removed_app_launch_denials": 3,
+    "complete_wine_process_cleanups": 3,
+    "user_archives_preserved": 3,
+    "explicit_prefix_resets": 3,
+    "pss_128_mib_target_met": false,
+    "tampered_record_rejected": true,
+    "corrupt_png_rejected": true
+  },
+  "summary": {
+    "idle_mib": {
+      "median": 203.171875,
+      "min": 201.5234375,
+      "max": 207.17578125
+    },
+    "windows_open_mib": {
+      "median": 372.546875,
+      "min": 370.94921875,
+      "max": 376.703125
+    },
+    "after_uninstall_mib": {
+      "median": 229.8203125,
+      "min": 226.359375,
+      "max": 244.95703125
+    },
+    "after_prefix_reset_mib": {
+      "median": 210.74609375,
+      "min": 210.08203125,
+      "max": 218.0
+    },
+    "compat_pss_mib": {
+      "median": 139.5029296875,
+      "min": 136.7666015625,
+      "max": 141.5146484375
+    },
+    "prefix_mib": {
+      "median": 778.88671875,
+      "min": 778.88671875,
+      "max": 778.88671875
+    },
+    "app_mib": {
+      "median": 5.86328125,
+      "min": 5.86328125,
+      "max": 5.86328125
+    },
+    "residual_prefix_mib": {
+      "median": 773.05078125,
+      "min": 773.05078125,
+      "max": 773.05078125
+    },
+    "host_gui_observation_seconds": {
+      "median": 116.70354108279571,
+      "min": 116.49636633275077,
+      "max": 119.29061387479305
+    }
+  }
+}

@@ -1,0 +1,16 @@
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+Traceback (most recent call last):
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_windows.py", line 90, in <module>
+    p=argparse.ArgumentParser();p.add_argument('image',type=Path);p.add_argument('output',type=Path);p.add_argument('label');a=p.parse_args();run(a.image,a.output,a.label)
+                                                                                                                                              ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_windows.py", line 44, in run
+    wait('M7_REOPEN_READY');time.sleep(2);shot('reopened');chord(q,'alt','f4');wait('M7_WORKFLOW_END');shot('final')
+    ~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_windows.py", line 27, in wait
+    if proc.poll() is not None:raise RuntimeError('guest exited')
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: guest exited

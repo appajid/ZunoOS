@@ -1,0 +1,391 @@
+Loading, please wait...
+Starting systemd-udevd version 257.13-1~deb13u1
+Begin: Loading essential drivers ... done.
+Begin: Running /scripts/init-premount ... done.
+Begin: Mounting root file system ... Begin: Running /scripts/local-top ... done.
+Begin: Running /scripts/local-premount ... done.
+Begin: Will now check root file system ... fsck from util-linux 2.41.5
+[/sbin/fsck.ext4 (1) -- /dev/vda] fsck.ext4 -a -C0 /dev/vda 
+zunoos-root: clean, 21909/196608 files, 457869/786432 blocks
+done.
+done.
+Begin: Running /scripts/local-bottom ... done.
+Begin: Running /scripts/init-bottom ... done.
+[!p]104[?7h
+[0;1;39mWelcome to [0m[1mZunoOS desktop shell preview[0m[0;1;39m![0m
+
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-modprobe.slice[0m - Slice /system/modprobe.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
+[[0;32m  OK  [0m] Created slice [0;1;39muser.slice[0m - User and Session Slice.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-conso…[0mequests to Console Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Set up automount [0;1;39mproc-sys-fs-binfm…[0mormats File System Automount Point.
+         Expecting device [0;1;39mdev-dri-card0.device[0m - /dev/dri/card0...
+         Expecting device [0;1;39mdev-input-zunokey…device[0m - /dev/input/zunokeyboard...
+         Expecting device [0;1;39mdev-input-zunopoi….device[0m - /dev/input/zunopointer...
+         Expecting device [0;1;39mdev-ttyS0.device[0m - /dev/ttyS0...
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-creds.socket[0m - Credential Encryption/Decryption.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-initctl.socke…[0m- initctl Compatibility Named Pipe.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-dev-…socket[0m - Journal Socket (/dev/log).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald.socket[0m - Journal Sockets.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-control.socket[0m - udev Control Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-kernel.socket[0m - udev Kernel Socket.
+         Mounting [0;1;39mdev-hugepages.mount[0m - Huge Pages File System...
+         Mounting [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System...
+         Mounting [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock...
+         Mounting [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System...
+         Mounting [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System...
+         Mounting [0;1;39mtmp.mount[0m - Temporary Directory /tmp...
+         Starting [0;1;39mkmod-static-nodes.service[0m…eate List of Static Device Nodes...
+         Starting [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs...
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+         Starting [0;1;39mmodprobe@efi_pstore.servi…[0m - Load Kernel Module efi_pstore...
+         Starting [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse...
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+         Starting [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules...
+         Starting [0;1;39msystemd-remount-fs.servic…[0munt Root and Kernel File Systems...
+         Starting [0;1;39msystemd-udev-load-credent…[0mLoad udev Rules from Credentials...
+         Starting [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices...
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-hugepages.mount[0m - Huge Pages File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mtmp.mount[0m - Temporary Directory /tmp.
+[[0;32m  OK  [0m] Finished [0;1;39mkmod-static-nodes.service[0m…Create List of Static Device Nodes.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@efi_pstore.service[0m - Load Kernel Module efi_pstore.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-fs.servic…[0mmount Root and Kernel File Systems.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-load-credent…[0m- Load udev Rules from Credentials.
+         Mounting [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System...
+         Mounting [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System...
+         Starting [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0m Device Nodes in /dev gracefully...
+[[0;32m  OK  [0m] Mounted [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
+         Starting [0;1;39msystemd-journal-flush.ser…[0msh Journal to Persistent Storage...
+         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mic Device Nodes in /dev gracefully.
+         Starting [0;1;39msystemd-sysusers.service[0m - Create System Users...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-flush.ser…[0mlush Journal to Persistent Storage.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysusers.service[0m - Create System Users.
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0meate Static Device Nodes in /dev...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mCreate Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysext.socket[0m… System Extension Image Management.
+         Starting [0;1;39msystemd-tmpfiles-setup.se…[0mate System Files and Directories...
+         Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mreate System Files and Directories.
+         Starting [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache...
+         Starting [0;1;39msystemd-journal-catalog-u…ervice[0m - Rebuild Journal Catalog...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-catalog-u….service[0m - Rebuild Journal Catalog.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-dri-card0.device[0m - /dev/dri/card0.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-input-zunokeyboard.device[0m - QEMU_USB_Keyboard.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-input-zunopointer.device[0m - QEMU_USB_Tablet.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-ttyS0.device[0m - /dev/ttyS0.
+[[0;32m  OK  [0m] Finished [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache.
+         Starting [0;1;39msystemd-update-done.service[0m - Update is Completed...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-done.service[0m - Update is Completed.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily.timer[0m - Daily apt download activities.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily-upgrade.timer[0m - …y apt upgrade and clean activities.
+[[0;32m  OK  [0m] Started [0;1;39mdpkg-db-backup.timer[0m - Daily dpkg database backup timer.
+[[0;32m  OK  [0m] Started [0;1;39me2scrub_all.timer[0m - Period…Metadata Check for All Filesystems.
+[[0;32m  OK  [0m] Started [0;1;39mfstrim.timer[0m - Discard unused filesystem blocks once a week.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-clean.tim…[0my Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Started [0;1;39mzunoos-boot-evidence.timer[0m…asurement after the console target.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-hostnamed.socket[0m - Hostname Service Socket.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+         Starting [0;1;39me2scrub_reap.service[0m - Re…ne ext4 Metadata Check Snapshots...
+[[0;32m  OK  [0m] Started [0;1;39mseatd.service[0m - Seat management daemon.
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+         Starting [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Started [0;1;39mzuno-windows-pilot.service[0m… M7 disposable compatibility pilot.
+[[0;32m  OK  [0m] Started [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Finished [0;1;39me2scrub_reap.service[0m - Re…line ext4 Metadata Check Snapshots.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+[[0;32m  OK  [0m] Started [0;1;39mserial-getty@ttyS0.service[0m - Serial Getty on ttyS0.
+[[0;32m  OK  [0m] Reached target [0;1;39mgetty.target[0m - Login Prompts.
+         Starting [0;1;39mzuno-platform.service[0m - ZunoOS platform preference service...
+         Starting [0;1;39mzuno-portal.service[0m - ZunoOS prototype file grant broker...
+[   12.440288] windows-pilot[344]: M7_PILOT_INIT uid=992
+[[0;32m  OK  [0m] Started [0;1;39mzuno-platform.service[0m - ZunoOS platform preference service.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+[   12.554444] windows-pilot[366]: wine: created the configuration directory '/var/lib/zuno-windows/prefix'
+         Starting [0;1;39mzuno-session.service[0m - ZunoOS minimal graphical session...
+[   12.686083] zuno-app-runtime[361]: M5_PORTAL_READY
+[[0;32m  OK  [0m] Started [0;1;39mzuno-portal.service[0m - ZunoOS prototype file grant broker.
+[   12.895376] windows-pilot[373]: 002c:fixme:actctx:parse_depend_manifests Could not find dependent assembly L"Microsoft.Windows.Common-Controls" (6.0.0.0)
+[   12.954590] weston[368]: Date: 2026-11-12 UTC
+[   12.958054] weston[368]: [20:01:19.369] weston 14.0.2
+[   12.962476] weston[368]:                https://wayland.freedesktop.org
+[   12.964886] weston[368]:                Bug reports to: https://gitlab.freedesktop.org/wayland/weston/issues/
+[   12.969562] weston[368]:                Build: 14.0.2
+[   12.970458] weston[368]: [20:01:19.373] Command line: /usr/bin/weston --config=/etc/xdg/weston/weston.ini --socket=wayland-0
+[   12.972071] weston[368]: [20:01:19.374] OS: Linux, 6.12.107+deb13-amd64, #1 SMP PREEMPT_DYNAMIC Debian 6.12.107-1 (2026-08-29), x86_64
+[   12.974025] weston[368]: [20:01:19.374] Flight recorder: enabled
+[   12.975762] weston[368]: [20:01:19.374] warning: XDG_RUNTIME_DIR "/run/zuno" is not configured
+[   12.978339] weston[368]: correctly.  Unix access mode must be 0700 (current mode is 0750),
+[   12.979580] weston[368]: and must be owned by the user UID 996 (current owner is UID 996).
+[   12.985170] weston[368]: Refer to your distribution on how to get it, or
+[   12.986769] weston[368]: http://www.freedesktop.org/wiki/Specifications/basedir-spec
+[   12.989498] weston[368]: on how to implement it.
+[   12.993177] weston[368]: [20:01:19.381] Using config file '/etc/xdg/weston/weston.ini'
+[   12.994087] weston[368]: [20:01:19.395] Output repaint window is 7 ms maximum.
+[   12.995188] weston[368]: [20:01:19.398] Loading module '/usr/lib/x86_64-linux-gnu/libweston-14/drm-backend.so'
+[   12.999801] weston[368]: [20:01:19.418] initializing drm backend
+[   13.002168] weston[368]: [20:01:19.419] Trying libseat launcher...
+[   13.014899] weston[368]: [20:01:19.427] [libseat/libseat.c:62] Seat opened with backend 'seatd'
+[   13.026205] weston[368]: [20:01:19.428] [libseat/backend/seatd.c:212] Enabling seat
+[   13.027725] weston[368]: [20:01:19.428] libseat: session control granted
+[   13.061906] weston[368]: [20:01:19.472] using /dev/dri/card0
+[   13.063085] weston[368]: [20:01:19.472] DRM: supports atomic modesetting
+[   13.064171] weston[368]: [20:01:19.472] DRM: does not support GBM modifiers
+[   13.065080] weston[368]: [20:01:19.472] DRM: does not support Atomic async page flip
+[   13.065859] weston[368]: [20:01:19.472] DRM: supports picture aspect ratio
+[   13.070427] weston[368]: [20:01:19.473] Using Pixman renderer
+[   13.197932] weston[368]: [20:01:19.610] event2  - QEMU QEMU USB Keyboard: is tagged by udev as: Keyboard
+[   13.204712] weston[368]: [20:01:19.611] event2  - QEMU QEMU USB Keyboard: device is a keyboard
+[   13.281944] weston[368]: [20:01:19.695] event3  - QEMU QEMU USB Tablet: is tagged by udev as: Mouse
+[   13.288220] weston[368]: [20:01:19.706] event3  - QEMU QEMU USB Tablet: device is a pointer
+[   13.308054] weston[368]: [20:01:19.726] event0  - AT Translated Set 2 keyboard: is tagged by udev as: Keyboard
+[   13.317895] weston[368]: [20:01:19.732] event0  - AT Translated Set 2 keyboard: device is a keyboard
+[   13.337690] weston[368]: [20:01:19.749] event1  - ImExPS/2 Generic Explorer Mouse: is tagged by udev as: Mouse
+[   13.338785] weston[368]: [20:01:19.750] event1  - ImExPS/2 Generic Explorer Mouse: device is a pointer
+[   13.464093] weston[368]: [20:01:19.882] libinput: configuring device "QEMU QEMU USB Keyboard".
+[   13.472145] weston[368]: [20:01:19.884] libinput: configuring device "QEMU QEMU USB Tablet".
+[   13.479740] weston[368]: [20:01:19.884] input device event3 has no enabled output associated (none named), skipping calibration for now.
+[   13.481207] weston[368]: [20:01:19.884] libinput: configuring device "AT Translated Set 2 keyboard".
+[   13.482395] weston[368]: [20:01:19.885] libinput: configuring device "ImExPS/2 Generic Explorer Mouse".
+[   13.486030] weston[368]: [20:01:19.902] DRM: EDID for the following head fails conformity:
+[   13.489982] weston[368]: Block 1, CTA-861 Extension Block:
+[   13.490702] weston[368]:   Padding: Contains non-zero bytes.
+[   13.491452] weston[368]: [20:01:19.905] DRM: head 'Virtual-1' found, connector 37 is connected, EDID make 'Red Hat, Inc.', model 'QEMU Monitor', serial ''
+[   13.492487] weston[368]:                Supported EOTF modes: SDR
+[   13.497591] weston[368]:                Supported colorimetry modes: default
+[   13.498669] weston[368]: [20:01:19.907] Registered plugin API 'weston_drm_output_api_v1' of size 40
+[   13.499559] weston[368]: [20:01:19.907] Registered plugin API 'weston_drm_virtual_output_api_v2' of size 48
+[   13.500524] weston[368]: [20:01:19.908] Color manager: no-op
+[   13.505273] weston[368]:                  protocol support: no
+[   13.506173] weston[368]: [20:01:19.915] Output 'Virtual-1' attempts EOTF mode SDR and colorimetry mode default.
+[   13.507052] weston[368]: [20:01:19.915] Output 'Virtual-1' using color profile: stock sRGB color profile
+[   13.660680] weston[368]: [20:01:20.076] DRM: output Virtual-1 uses shadow framebuffer.
+[   13.665713] weston[368]: [20:01:20.080] Output Virtual-1 (crtc 36) video modes:
+[   13.668627] weston[368]:                1280x800@75.0, preferred, 107.3 MHz
+[   13.669682] weston[368]:                5120x2160@50.0 64:27, 742.5 MHz
+[   13.676420] weston[368]:                4096x2160@50.0 256:135, 594.0 MHz
+[   13.677447] weston[368]:                3840x2160@60.0 16:9, 594.0 MHz
+[   13.678217] weston[368]:                3840x2160@59.9 16:9, 593.4 MHz
+[   13.680910] weston[368]:                3840x2160@50.0 16:9, 594.0 MHz
+[   13.683692] weston[368]:                1920x1440@60.0, 234.0 MHz
+[   13.689459] weston[368]:                2560x1080@50.0 64:27, 185.6 MHz
+[   13.692519] weston[368]:                1856x1392@60.0, 218.2 MHz
+[   13.693308] weston[368]:                1792x1344@60.0, 204.8 MHz
+[   13.697337] weston[368]:                2048x1152@60.0, 162.0 MHz
+[   13.698065] weston[368]:                1920x1200@59.9, 193.2 MHz
+[   13.698757] weston[368]:                1920x1080@60.0, 148.5 MHz
+[   13.699403] weston[368]:                1920x1080@50.0 16:9, 148.5 MHz
+[   13.701621] weston[368]:                1600x1200@60.0, 162.0 MHz
+[   13.705021] weston[368]:                1680x1050@60.0, 146.2 MHz
+[   13.705817] weston[368]:                1400x1050@60.0, 121.8 MHz
+[   13.709366] weston[368]:                1280x1024@60.0, 108.0 MHz
+[   13.712674] weston[368]:                1440x900@59.9, 106.5 MHz
+[   13.718917] weston[368]:                1280x960@60.0, 108.0 MHz
+[   13.726129] weston[368]:                1360x768@60.0, 85.5 MHz
+[   13.727185] weston[368]:                1280x768@59.9, 79.5 MHz
+[   13.732085] weston[368]:                1024x768@60.0, current, 65.0 MHz
+[   13.732867] weston[368]:                800x600@60.3, 40.0 MHz
+[   13.737601] weston[368]:                640x480@60.0 4:3, 25.2 MHz
+[   13.744427] weston[368]:                640x480@59.9, 25.2 MHz
+[   13.745535] weston[368]: [20:01:20.082] associating input device event2 with output Virtual-1 (none by udev)
+[   13.753145] weston[368]: [20:01:20.082] associating input device event3 with output Virtual-1 (none by udev)
+[   13.754654] weston[368]: [20:01:20.090] associating input device event0 with output Virtual-1 (none by udev)
+[   13.758243] weston[368]: [20:01:20.090] associating input device event1 with output Virtual-1 (none by udev)
+[   13.762017] weston[368]: [20:01:20.090] Output 'Virtual-1' enabled with head(s) Virtual-1
+[   13.773700] weston[368]: [20:01:20.090] Compositor capabilities:
+[   13.776785] weston[368]:                arbitrary surface rotation: yes
+[   13.781052] weston[368]:                screen capture uses y-flip: no
+[   13.786173] weston[368]:                cursor planes: yes
+[   13.787228] weston[368]:                arbitrary resolutions: no
+[   13.790340] weston[368]:                view mask clipping: yes
+[   13.794137] weston[368]:                explicit sync: no
+[   13.794847] weston[368]:                color operations: no
+[   13.797961] weston[368]:                presentation clock: CLOCK_MONOTONIC, id 1
+[[0;32m  OK  [0m] Started [0;1;39mzuno-session.service[0m - ZunoOS minimal graphical session.
+[   13.798915] weston[368]:                presentation clock resolution: 0.000000001 s
+[   13.801360] weston[368]: [20:01:20.101] Loading module '/usr/lib/x86_64-linux-gnu/weston/desktop-shell.so'
+[   13.804018] weston[368]: [20:01:20.106] launching '/usr/lib/zunoos/zuno-shell'
+         Starting [0;1;39mzuno-first-app.service[0m - …e application contract bootstrap...
+[   14.045145] windows-pilot[373]: Fontconfig error: No writable cache directories
+[   14.053559] windows-pilot[396]: Fontconfig error: No writable cache directories
+[   14.054961] windows-pilot[396]: Fontconfig error: No writable cache directories
+[   14.055961] windows-pilot[373]: Fontconfig error: No writable cache directories
+[   14.056989] windows-pilot[396]: Fontconfig error: No writable cache directories
+[   14.062865] windows-pilot[373]: Fontconfig error: No writable cache directories
+[   14.136466] windows-pilot[373]: Fontconfig error: No writable cache directories
+[   14.141528] windows-pilot[396]: Fontconfig error: No writable cache directories
+[[0;32m  OK  [0m] Finished [0;1;39mzuno-first-app.service[0m - …ple application contract bootstrap.
+[   14.147250] zuno-app-runtime[403]: M5_INSTALL idempotent=0
+[   14.168544] windows-pilot[373]: Fontconfig error: No writable cache directories
+[   14.173651] windows-pilot[396]: Fontconfig error: No writable cache directories
+[   14.177456] windows-pilot[396]: Fontconfig error: No writable cache directories
+[   14.178467] windows-pilot[396]: Fontconfig error: No writable cache directories
+[   14.179821] windows-pilot[373]: Fontconfig error: No writable cache directories
+[   14.185589] windows-pilot[373]: Fontconfig error: No writable cache directories
+[[0;32m  OK  [0m] Reached target [0;1;39mmulti-user.target[0m - Multi-User System.
+[[0;32m  OK  [0m] Started [0;1;39mzunoos-boot-evidence.servi…[0m ZunoOS console benchmark evidence.
+[   14.252263] weston[399]: ZUNO_M6 CONNECTED mono=14.250644 uid=996
+[   14.256674] windows-pilot[373]: Fontconfig error: No writable cache directories
+[!p]104[?7h[6n[32766;32766H[6n[   14.265474] windows-pilot[396]: Fontconfig error: No writable cache directories
+[   14.289913] weston[399]: ZUNO_M6 CONFIGURE mono=14.286274 role=launcher width=720 height=480 maximized=0 activated=0
+[   14.378044] weston[399]: ZUNO_M6 DESKTOP_READY mono=14.375401
+[   14.385429] weston[399]: ZUNO_M6 DRAW mono=14.381665 count=1 buffers=1 pending=0
+[   14.390438] weston[399]: ZUNO_M6 FOCUS_ENTER mono=14.390092 role=launcher
+[   14.393834] weston[399]: ZUNO_M6 CONFIGURE mono=14.391634 role=launcher width=720 height=480 maximized=0 activated=1
+[   14.411205] weston[399]: ZUNO_M6 FRAME mono=14.410788 width=720 height=480
+[   14.527145] windows-pilot[411]: 0054:fixme:actctx:parse_depend_manifests Could not find dependent assembly L"Microsoft.Windows.Common-Controls" (6.0.0.0)
+[   14.567151] windows-pilot[409]: 004c:fixme:actctx:parse_depend_manifests Could not find dependent assembly L"Microsoft.Windows.Common-Controls" (6.0.0.0)
+[!p]104[?7h[6n[32766;32766H[6n[   14.673754] boot-evidence[406]: M6_COLLECTOR_DISABLED
+[   14.933576] windows-pilot[411]: Fontconfig error: No writable cache directories
+[   14.936032] windows-pilot[411]: Fontconfig error: No writable cache directories
+[   14.969126] windows-pilot[411]: Fontconfig error: No writable cache directories
+[   15.041761] windows-pilot[409]: Fontconfig error: No writable cache directories
+[   15.062389] windows-pilot[409]: Fontconfig error: No writable cache directories
+[   15.062943] windows-pilot[409]: Fontconfig error: No writable cache directories
+[   15.085685] windows-pilot[411]: Fontconfig error: No writable cache directories
+[   15.109745] windows-pilot[411]: Fontconfig error: No writable cache directories
+[   15.110712] windows-pilot[411]: Fontconfig error: No writable cache directories
+[   15.111652] windows-pilot[411]: Fontconfig error: No writable cache directories
+[   15.126609] windows-pilot[409]: Fontconfig error: No writable cache directories
+[   15.155666] windows-pilot[411]: Fontconfig error: No writable cache directories
+[   15.157709] windows-pilot[409]: Fontconfig error: No writable cache directories
+[   15.158573] windows-pilot[409]: Fontconfig error: No writable cache directories
+[   15.159416] windows-pilot[409]: Fontconfig error: No writable cache directories
+[   15.188646] windows-pilot[409]: Fontconfig error: No writable cache directories
+[   15.269860] weston[368]: [20:01:21.686] event4  - Power Button: is tagged by udev as: Keyboard
+[   15.279644] weston[368]: [20:01:21.692] event4  - Power Button: device is a keyboard
+[   15.280298] weston[368]: [20:01:21.697] libinput: configuring device "Power Button".
+[   15.280694] weston[368]: [20:01:21.697] associating input device event4 with output Virtual-1 (none by udev)
+[   15.335076] weston[368]: [20:01:21.752] event5  - PC Speaker: not tagged as supported input device
+[   15.383423] weston[368]: [20:01:21.801] event5  - not using input device '/dev/input/event5'
+[   15.945958] windows-pilot[409]: 004c:err:ole:StdMarshalImpl_MarshalInterface Failed to create ifstub, hr 0x80004002
+[   15.946805] windows-pilot[409]: 004c:err:ole:CoMarshalInterface Failed to marshal the interface {6d5140c1-7436-11ce-8034-00aa006009fa}, hr 0x80004002
+[   15.947264] windows-pilot[409]: 004c:err:ole:apartment_get_local_server_stream Failed: 0x80004002
+[   16.052508] windows-pilot[409]: 004c:err:ole:start_rpcss Failed to open RpcSs service
+
+ZunoOS desktop shell preview zunoos ttyS0
+zunoos login: [   16.115734] windows-pilot[411]: 0054:err:ole:StdMarshalImpl_MarshalInterface Failed to create ifstub, hr 0x80004002
+[   16.116716] windows-pilot[411]: 0054:err:ole:CoMarshalInterface Failed to marshal the interface {6d5140c1-7436-11ce-8034-00aa006009fa}, hr 0x80004002
+[   16.117202] windows-pilot[411]: 0054:err:ole:apartment_get_local_server_stream Failed: 0x80004002
+[   16.682609] weston[399]: ZUNO_M6 FOCUS_LEAVE mono=16.662877 role=launcher
+[   17.444909] windows-pilot[507]: Fontconfig error: No writable cache directories
+[   17.446686] windows-pilot[507]: Fontconfig error: No writable cache directories
+[   17.447455] windows-pilot[507]: Fontconfig error: No writable cache directories
+[   17.474852] windows-pilot[507]: Fontconfig error: No writable cache directories
+[   17.483473] windows-pilot[507]: Fontconfig error: No writable cache directories
+[   17.484269] windows-pilot[507]: Fontconfig error: No writable cache directories
+[   17.487032] windows-pilot[507]: Fontconfig error: No writable cache directories
+[   17.507846] windows-pilot[507]: Fontconfig error: No writable cache directories
+[   38.671615] windows-pilot[510]: Fontconfig error: No writable cache directories
+[   38.679115] windows-pilot[510]: Fontconfig error: No writable cache directories
+[   38.679862] windows-pilot[510]: Fontconfig error: No writable cache directories
+[   38.692665] windows-pilot[510]: Fontconfig error: No writable cache directories
+[   38.700390] windows-pilot[510]: Fontconfig error: No writable cache directories
+[   38.701210] windows-pilot[510]: Fontconfig error: No writable cache directories
+[   38.702043] windows-pilot[510]: Fontconfig error: No writable cache directories
+[   38.723451] windows-pilot[510]: Fontconfig error: No writable cache directories
+[   40.126417] windows-pilot[521]: Fontconfig error: No writable cache directories
+[   40.128772] windows-pilot[521]: Fontconfig error: No writable cache directories
+[   40.129818] windows-pilot[521]: Fontconfig error: No writable cache directories
+[   40.149735] windows-pilot[521]: Fontconfig error: No writable cache directories
+[   40.156919] windows-pilot[521]: Fontconfig error: No writable cache directories
+[   40.157813] windows-pilot[521]: Fontconfig error: No writable cache directories
+[   40.159292] windows-pilot[521]: Fontconfig error: No writable cache directories
+[   40.180974] windows-pilot[521]: Fontconfig error: No writable cache directories
+[   40.486532] windows-pilot[498]: 00f4:err:nsi:poll_netlink netlink socket creation failed, errno 97.
+[   40.568442] windows-pilot[529]: wine: failed to open L"C:\\windows\\syswow64\\rundll32.exe": c0000135
+[   40.603255] weston[399]: ZUNO_M6 FOCUS_ENTER mono=40.595161 role=launcher
+[   40.604872] weston[399]: ZUNO_M6 CONFIGURE mono=40.595980 role=launcher width=720 height=480 maximized=0 activated=1
+[   40.703546] windows-pilot[373]: 002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+[   41.070325] windows-pilot[373]: 002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+[   41.156637] windows-pilot[532]: 0124:err:hid:udev_bus_init UDEV monitor creation failed
+[   41.336661] windows-pilot[532]: Fontconfig error: No writable cache directories
+[   41.337769] windows-pilot[532]: Fontconfig error: No writable cache directories
+[   41.341482] windows-pilot[532]: Fontconfig error: No writable cache directories
+[   41.350870] windows-pilot[373]: 002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+[   41.366683] windows-pilot[532]: Fontconfig error: No writable cache directories
+[   41.380370] windows-pilot[532]: Fontconfig error: No writable cache directories
+[   41.381217] windows-pilot[532]: Fontconfig error: No writable cache directories
+[   41.382910] windows-pilot[532]: Fontconfig error: No writable cache directories
+[   41.414073] windows-pilot[532]: Fontconfig error: No writable cache directories
+[   41.567877] windows-pilot[532]: 012c:err:wineusb:usb_init Failed to initialize libusb: Other error
+[   41.660759] windows-pilot[532]: 0118:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+[   41.926257] windows-pilot[366]: Fontconfig error: No writable cache directories
+[   41.927603] windows-pilot[366]: Fontconfig error: No writable cache directories
+[   41.928174] windows-pilot[366]: Fontconfig error: No writable cache directories
+[   41.948701] windows-pilot[366]: Fontconfig error: No writable cache directories
+[   41.966846] windows-pilot[366]: Fontconfig error: No writable cache directories
+[   41.974467] windows-pilot[366]: Fontconfig error: No writable cache directories
+[   41.976288] windows-pilot[366]: Fontconfig error: No writable cache directories
+[   41.999900] windows-pilot[366]: Fontconfig error: No writable cache directories
+[   42.076752] windows-pilot[532]: 0118:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+[   42.546170] windows-pilot[545]: Fontconfig error: No writable cache directories
+[   42.548379] windows-pilot[545]: Fontconfig error: No writable cache directories
+[   42.550111] windows-pilot[545]: Fontconfig error: No writable cache directories
+[   42.574409] windows-pilot[545]: Fontconfig error: No writable cache directories
+[   42.582262] windows-pilot[545]: Fontconfig error: No writable cache directories
+[   42.583897] windows-pilot[545]: Fontconfig error: No writable cache directories
+[   42.585968] windows-pilot[545]: Fontconfig error: No writable cache directories
+[   42.609086] windows-pilot[545]: Fontconfig error: No writable cache directories
+[   42.828466] windows-pilot[549]: Fontconfig error: No writable cache directories
+[   42.833880] windows-pilot[549]: Fontconfig error: No writable cache directories
+[   42.834519] windows-pilot[549]: Fontconfig error: No writable cache directories
+[   42.857330] windows-pilot[549]: Fontconfig error: No writable cache directories
+[   42.868889] windows-pilot[549]: Fontconfig error: No writable cache directories
+[   42.870676] windows-pilot[549]: Fontconfig error: No writable cache directories
+[   42.877297] windows-pilot[549]: Fontconfig error: No writable cache directories
+[   42.923242] windows-pilot[549]: Fontconfig error: No writable cache directories
+[   43.160110] weston[399]: ZUNO_M6 FOCUS_LEAVE mono=43.157503 role=launcher
+[   43.520647] windows-pilot[554]: Fontconfig error: No writable cache directories
+[   43.521911] windows-pilot[554]: Fontconfig error: No writable cache directories
+[   43.522613] windows-pilot[554]: Fontconfig error: No writable cache directories
+[   43.540546] windows-pilot[554]: Fontconfig error: No writable cache directories
+[   43.547145] windows-pilot[554]: Fontconfig error: No writable cache directories
+[   43.547850] windows-pilot[554]: Fontconfig error: No writable cache directories
+[   43.548455] windows-pilot[554]: Fontconfig error: No writable cache directories
+[   43.568949] windows-pilot[554]: Fontconfig error: No writable cache directories
+[   62.061703] windows-pilot[557]: Fontconfig error: No writable cache directories
+[   62.063627] windows-pilot[557]: Fontconfig error: No writable cache directories
+[   62.064573] windows-pilot[557]: Fontconfig error: No writable cache directories
+[   62.083877] windows-pilot[557]: Fontconfig error: No writable cache directories
+[   62.090708] windows-pilot[557]: Fontconfig error: No writable cache directories
+[   62.091385] windows-pilot[557]: Fontconfig error: No writable cache directories
+[   62.092038] windows-pilot[557]: Fontconfig error: No writable cache directories
+[   62.114263] windows-pilot[557]: Fontconfig error: No writable cache directories
+[   63.230554] weston[399]: ZUNO_M6 FOCUS_ENTER mono=63.227127 role=launcher
+[   63.232566] weston[399]: ZUNO_M6 CONFIGURE mono=63.227772 role=launcher width=720 height=480 maximized=0 activated=1
+[   63.569001] windows-pilot[564]: Fontconfig error: No writable cache directories
+[   63.571146] windows-pilot[564]: Fontconfig error: No writable cache directories
+[   63.571916] windows-pilot[564]: Fontconfig error: No writable cache directories
+[   63.591806] windows-pilot[564]: Fontconfig error: No writable cache directories
+[   63.599186] windows-pilot[564]: Fontconfig error: No writable cache directories
+[   63.599986] windows-pilot[564]: Fontconfig error: No writable cache directories
+[   63.600606] windows-pilot[564]: Fontconfig error: No writable cache directories
+[   63.621738] windows-pilot[564]: Fontconfig error: No writable cache directories

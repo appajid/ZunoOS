@@ -1,6 +1,6 @@
 # ZunoOS milestone status
 
-Status baseline: 12 November 2026. No milestone is accepted solely because a
+Status baseline: 13 November 2026. No milestone is accepted solely because a
 script or document has been written. Codex owns design, implementation,
 verification, testing, bug fixes and regression checks.
 
@@ -14,7 +14,9 @@ verification, testing, bug fixes and regression checks.
 | M5 Application contract | Accepted for QEMU application contract prototype | Six measured boots, manifest/integrity and authorization checks, picker grants/denials/cancel, state restore and pending revocation, repeated cleanup and independent image/evidence audits pass |
 | M6 Shell increment | Accepted for QEMU desktop shell prototype | Six measured boots, ordinary and warm-up workflows, pointer controls on both targets, resource/permission checks, minimum-size resize, read-only image and independent evidence audits pass |
 
-The remaining M7–M15 milestones are defined in the approved architecture
+| M7 Windows proof | Functional proof verified in x86-64 QEMU with PSS limitation | Three fresh-prefix vendor install/GUI save/reopen/uninstall workflows, independent ZIP and image audits, native desktop regression and profile cleanup pass; 128 MiB aggregate Wine PSS target remains unmet |
+
+The remaining M8–M15 milestones are defined in the approved architecture
 document. No desktop release date is committed. Hardware-specific checks stay
 unverified until actually run on identified hardware.
 

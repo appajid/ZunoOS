@@ -1,0 +1,1136 @@
+Loading, please wait...
+Starting systemd-udevd version 257.13-1~deb13u1
+Begin: Loading essential drivers ... done.
+Begin: Running /scripts/init-premount ... done.
+Begin: Mounting root file system ... Begin: Running /scripts/local-top ... done.
+Begin: Running /scripts/local-premount ... done.
+Begin: Will now check root file system ... fsck from util-linux 2.41.5
+[/sbin/fsck.ext4 (1) -- /dev/vda] fsck.ext4 -a -C0 /dev/vda 
+zunoos-root: clean, 21909/196608 files, 457868/786432 blocks
+done.
+done.
+Begin: Running /scripts/local-bottom ... done.
+Begin: Running /scripts/init-bottom ... done.
+[!p]104[?7h
+[0;1;39mWelcome to [0m[1mZunoOS desktop shell preview[0m[0;1;39m![0m
+
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-modprobe.slice[0m - Slice /system/modprobe.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
+[[0;32m  OK  [0m] Created slice [0;1;39muser.slice[0m - User and Session Slice.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-conso…[0mequests to Console Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Set up automount [0;1;39mproc-sys-fs-binfm…[0mormats File System Automount Point.
+         Expecting device [0;1;39mdev-dri-card0.device[0m - /dev/dri/card0...
+         Expecting device [0;1;39mdev-input-zunokey…device[0m - /dev/input/zunokeyboard...
+         Expecting device [0;1;39mdev-input-zunopoi….device[0m - /dev/input/zunopointer...
+         Expecting device [0;1;39mdev-ttyS0.device[0m - /dev/ttyS0...
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-creds.socket[0m - Credential Encryption/Decryption.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-initctl.socke…[0m- initctl Compatibility Named Pipe.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-dev-…socket[0m - Journal Socket (/dev/log).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald.socket[0m - Journal Sockets.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-control.socket[0m - udev Control Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-kernel.socket[0m - udev Kernel Socket.
+         Mounting [0;1;39mdev-hugepages.mount[0m - Huge Pages File System...
+         Mounting [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System...
+         Mounting [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock...
+         Mounting [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System...
+         Mounting [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System...
+         Mounting [0;1;39mtmp.mount[0m - Temporary Directory /tmp...
+         Starting [0;1;39mkmod-static-nodes.service[0m…eate List of Static Device Nodes...
+         Starting [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs...
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+         Starting [0;1;39mmodprobe@efi_pstore.servi…[0m - Load Kernel Module efi_pstore...
+         Starting [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse...
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+         Starting [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules...
+         Starting [0;1;39msystemd-remount-fs.servic…[0munt Root and Kernel File Systems...
+         Starting [0;1;39msystemd-udev-load-credent…[0mLoad udev Rules from Credentials...
+         Starting [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices...
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-hugepages.mount[0m - Huge Pages File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mtmp.mount[0m - Temporary Directory /tmp.
+[[0;32m  OK  [0m] Finished [0;1;39mkmod-static-nodes.service[0m…Create List of Static Device Nodes.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@efi_pstore.service[0m - Load Kernel Module efi_pstore.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-fs.servic…[0mmount Root and Kernel File Systems.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-load-credent…[0m- Load udev Rules from Credentials.
+         Mounting [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System...
+         Mounting [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System...
+         Starting [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0m Device Nodes in /dev gracefully...
+[[0;32m  OK  [0m] Mounted [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mic Device Nodes in /dev gracefully.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+         Starting [0;1;39msystemd-journal-flush.ser…[0msh Journal to Persistent Storage...
+         Starting [0;1;39msystemd-sysusers.service[0m - Create System Users...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-flush.ser…[0mlush Journal to Persistent Storage.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysusers.service[0m - Create System Users.
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0meate Static Device Nodes in /dev...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mCreate Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysext.socket[0m… System Extension Image Management.
+         Starting [0;1;39msystemd-tmpfiles-setup.se…[0mate System Files and Directories...
+         Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mreate System Files and Directories.
+         Starting [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache...
+         Starting [0;1;39msystemd-journal-catalog-u…ervice[0m - Rebuild Journal Catalog...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-catalog-u….service[0m - Rebuild Journal Catalog.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-dri-card0.device[0m - /dev/dri/card0.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-input-zunopointer.device[0m - QEMU_USB_Tablet.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-input-zunokeyboard.device[0m - QEMU_USB_Keyboard.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-ttyS0.device[0m - /dev/ttyS0.
+[[0;32m  OK  [0m] Finished [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache.
+         Starting [0;1;39msystemd-update-done.service[0m - Update is Completed...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-done.service[0m - Update is Completed.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily.timer[0m - Daily apt download activities.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily-upgrade.timer[0m - …y apt upgrade and clean activities.
+[[0;32m  OK  [0m] Started [0;1;39mdpkg-db-backup.timer[0m - Daily dpkg database backup timer.
+[[0;32m  OK  [0m] Started [0;1;39me2scrub_all.timer[0m - Period…Metadata Check for All Filesystems.
+[[0;32m  OK  [0m] Started [0;1;39mfstrim.timer[0m - Discard unused filesystem blocks once a week.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-clean.tim…[0my Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Started [0;1;39mzunoos-boot-evidence.timer[0m…asurement after the console target.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-hostnamed.socket[0m - Hostname Service Socket.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+         Starting [0;1;39me2scrub_reap.service[0m - Re…ne ext4 Metadata Check Snapshots...
+[[0;32m  OK  [0m] Started [0;1;39mseatd.service[0m - Seat management daemon.
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+         Starting [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Started [0;1;39mzuno-windows-pilot.service[0m… M7 disposable compatibility pilot.
+[[0;32m  OK  [0m] Started [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Finished [0;1;39me2scrub_reap.service[0m - Re…line ext4 Metadata Check Snapshots.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+[[0;32m  OK  [0m] Started [0;1;39mserial-getty@ttyS0.service[0m - Serial Getty on ttyS0.
+[[0;32m  OK  [0m] Reached target [0;1;39mgetty.target[0m - Login Prompts.
+         Starting [0;1;39mzuno-platform.service[0m - ZunoOS platform preference service...
+         Starting [0;1;39mzuno-portal.service[0m - ZunoOS prototype file grant broker...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+[   12.271213] windows-pilot[340]: M7_PILOT_INIT uid=992
+[[0;32m  OK  [0m] Started [0;1;39mzuno-platform.service[0m - ZunoOS platform preference service.
+[   12.384224] zuno-app-runtime[359]: M5_PORTAL_READY
+         Starting [0;1;39mzuno-session.service[0m - ZunoOS minimal graphical session...
+[[0;32m  OK  [0m] Started [0;1;39mzuno-portal.service[0m - ZunoOS prototype file grant broker.
+[   12.451688] windows-pilot[365]: wine: created the configuration directory '/var/lib/zuno-windows/prefix'
+[   12.778587] weston[367]: Date: 2026-11-12 UTC
+[   12.784220] weston[367]: [20:08:01.255] weston 14.0.2
+[   12.790496] weston[367]:                https://wayland.freedesktop.org
+[   12.791519] weston[367]:                Bug reports to: https://gitlab.freedesktop.org/wayland/weston/issues/
+[   12.798124] weston[367]:                Build: 14.0.2
+[   12.802461] weston[367]: [20:08:01.256] Command line: /usr/bin/weston --config=/etc/xdg/weston/weston.ini --socket=wayland-0
+[   12.806314] weston[367]: [20:08:01.256] OS: Linux, 6.12.107+deb13-amd64, #1 SMP PREEMPT_DYNAMIC Debian 6.12.107-1 (2026-08-29), x86_64
+[   12.808288] weston[367]: [20:08:01.256] Flight recorder: enabled
+[   12.813787] weston[367]: [20:08:01.256] warning: XDG_RUNTIME_DIR "/run/zuno" is not configured
+[   12.817364] weston[367]: correctly.  Unix access mode must be 0700 (current mode is 0750),
+[   12.818265] weston[367]: and must be owned by the user UID 996 (current owner is UID 996).
+[   12.818962] weston[367]: Refer to your distribution on how to get it, or
+[   12.819590] weston[367]: http://www.freedesktop.org/wiki/Specifications/basedir-spec
+[   12.820532] weston[367]: on how to implement it.
+[   12.826959] weston[367]: [20:08:01.265] Using config file '/etc/xdg/weston/weston.ini'
+[   12.833986] weston[367]: [20:08:01.277] Output repaint window is 7 ms maximum.
+[   12.834910] weston[367]: [20:08:01.279] Loading module '/usr/lib/x86_64-linux-gnu/libweston-14/drm-backend.so'
+[   12.835989] weston[367]: [20:08:01.305] initializing drm backend
+[   12.842344] weston[367]: [20:08:01.305] Trying libseat launcher...
+[   12.847903] windows-pilot[377]: 002c:fixme:actctx:parse_depend_manifests Could not find dependent assembly L"Microsoft.Windows.Common-Controls" (6.0.0.0)
+[   12.852069] weston[367]: [20:08:01.320] [libseat/libseat.c:62] Seat opened with backend 'seatd'
+[   12.862821] weston[367]: [20:08:01.320] [libseat/backend/seatd.c:212] Enabling seat
+[   12.868553] weston[367]: [20:08:01.320] libseat: session control granted
+[   12.869410] weston[367]: [20:08:01.350] using /dev/dri/card0
+[   12.870079] weston[367]: [20:08:01.350] DRM: supports atomic modesetting
+[   12.870763] weston[367]: [20:08:01.351] DRM: does not support GBM modifiers
+[   12.871400] weston[367]: [20:08:01.351] DRM: does not support Atomic async page flip
+[   12.877146] weston[367]: [20:08:01.351] DRM: supports picture aspect ratio
+[   12.878288] weston[367]: [20:08:01.358] Using Pixman renderer
+[   13.077016] weston[367]: [20:08:01.556] event2  - QEMU QEMU USB Keyboard: is tagged by udev as: Keyboard
+[   13.086530] weston[367]: [20:08:01.557] event2  - QEMU QEMU USB Keyboard: device is a keyboard
+[   13.191444] weston[367]: [20:08:01.674] event3  - QEMU QEMU USB Tablet: is tagged by udev as: Mouse
+[   13.197347] weston[367]: [20:08:01.679] event3  - QEMU QEMU USB Tablet: device is a pointer
+[   13.225118] weston[367]: [20:08:01.708] event0  - AT Translated Set 2 keyboard: is tagged by udev as: Keyboard
+[   13.226693] weston[367]: [20:08:01.708] event0  - AT Translated Set 2 keyboard: device is a keyboard
+[   13.260511] weston[367]: [20:08:01.742] event1  - ImExPS/2 Generic Explorer Mouse: is tagged by udev as: Mouse
+[   13.263236] weston[367]: [20:08:01.743] event1  - ImExPS/2 Generic Explorer Mouse: device is a pointer
+[   13.465204] weston[367]: [20:08:01.946] libinput: configuring device "QEMU QEMU USB Keyboard".
+[   13.474592] weston[367]: [20:08:01.953] libinput: configuring device "QEMU QEMU USB Tablet".
+[   13.478188] weston[367]: [20:08:01.953] input device event3 has no enabled output associated (none named), skipping calibration for now.
+[   13.482360] weston[367]: [20:08:01.953] libinput: configuring device "AT Translated Set 2 keyboard".
+[   13.486443] weston[367]: [20:08:01.953] libinput: configuring device "ImExPS/2 Generic Explorer Mouse".
+[   13.491111] weston[367]: [20:08:01.972] DRM: EDID for the following head fails conformity:
+[   13.521790] weston[367]: Block 1, CTA-861 Extension Block:
+[   13.525429] weston[367]:   Padding: Contains non-zero bytes.
+[   13.529058] weston[367]: [20:08:01.988] DRM: head 'Virtual-1' found, connector 37 is connected, EDID make 'Red Hat, Inc.', model 'QEMU Monitor', serial ''
+[   13.538433] weston[367]:                Supported EOTF modes: SDR
+[   13.539332] weston[367]:                Supported colorimetry modes: default
+[   13.540210] weston[367]: [20:08:01.990] Registered plugin API 'weston_drm_output_api_v1' of size 40
+[   13.540889] weston[367]: [20:08:01.990] Registered plugin API 'weston_drm_virtual_output_api_v2' of size 48
+[   13.541635] weston[367]: [20:08:01.991] Color manager: no-op
+[   13.546632] weston[367]:                  protocol support: no
+[   13.553442] weston[367]: [20:08:01.998] Output 'Virtual-1' attempts EOTF mode SDR and colorimetry mode default.
+[   13.554456] weston[367]: [20:08:01.999] Output 'Virtual-1' using color profile: stock sRGB color profile
+[   13.658937] weston[367]: [20:08:02.141] DRM: output Virtual-1 uses shadow framebuffer.
+[   13.665970] weston[367]: [20:08:02.144] Output Virtual-1 (crtc 36) video modes:
+[   13.669400] weston[367]:                1280x800@75.0, preferred, 107.3 MHz
+[   13.670197] weston[367]:                5120x2160@50.0 64:27, 742.5 MHz
+[   13.673301] weston[367]:                4096x2160@50.0 256:135, 594.0 MHz
+[   13.677093] weston[367]:                3840x2160@60.0 16:9, 594.0 MHz
+[   13.688809] weston[367]:                3840x2160@59.9 16:9, 593.4 MHz
+[   13.691619] weston[367]:                3840x2160@50.0 16:9, 594.0 MHz
+[   13.694141] weston[367]:                1920x1440@60.0, 234.0 MHz
+[   13.695111] weston[367]:                2560x1080@50.0 64:27, 185.6 MHz
+[   13.704958] weston[367]:                1856x1392@60.0, 218.2 MHz
+[   13.705998] weston[367]:                1792x1344@60.0, 204.8 MHz
+[   13.706729] weston[367]:                2048x1152@60.0, 162.0 MHz
+[   13.707366] weston[367]:                1920x1200@59.9, 193.2 MHz
+[   13.707948] weston[367]:                1920x1080@60.0, 148.5 MHz
+[   13.716575] weston[367]:                1920x1080@50.0 16:9, 148.5 MHz
+[   13.717629] weston[367]:                1600x1200@60.0, 162.0 MHz
+[   13.721554] weston[367]:                1680x1050@60.0, 146.2 MHz
+[   13.722485] weston[367]:                1400x1050@60.0, 121.8 MHz
+[   13.724960] weston[367]:                1280x1024@60.0, 108.0 MHz
+[   13.727676] weston[367]:                1440x900@59.9, 106.5 MHz
+[   13.730107] weston[367]:                1280x960@60.0, 108.0 MHz
+[   13.737666] weston[367]:                1360x768@60.0, 85.5 MHz
+[   13.739677] weston[367]:                1280x768@59.9, 79.5 MHz
+[   13.740532] weston[367]:                1024x768@60.0, current, 65.0 MHz
+[   13.748125] weston[367]:                800x600@60.3, 40.0 MHz
+[   13.757947] weston[367]:                640x480@60.0 4:3, 25.2 MHz
+[   13.761467] weston[367]:                640x480@59.9, 25.2 MHz
+[   13.762291] weston[367]: [20:08:02.147] associating input device event2 with output Virtual-1 (none by udev)
+[   13.769181] weston[367]: [20:08:02.147] associating input device event3 with output Virtual-1 (none by udev)
+[   13.770524] weston[367]: [20:08:02.158] associating input device event0 with output Virtual-1 (none by udev)
+[   13.779239] weston[367]: [20:08:02.158] associating input device event1 with output Virtual-1 (none by udev)
+[   13.784028] weston[367]: [20:08:02.159] Output 'Virtual-1' enabled with head(s) Virtual-1
+[   13.793205] weston[367]: [20:08:02.159] Compositor capabilities:
+[   13.795365] weston[367]:                arbitrary surface rotation: yes
+[   13.798891] weston[367]:                screen capture uses y-flip: no
+[   13.802782] weston[367]:                cursor planes: yes
+[   13.805183] weston[367]:                arbitrary resolutions: no
+[   13.814824] weston[367]:                view mask clipping: yes
+[   13.815750] weston[367]:                explicit sync: no
+[   13.816738] weston[367]:                color operations: no
+[   13.817660] weston[367]:                presentation clock: CLOCK_MONOTONIC, id 1
+[   13.818321] weston[367]:                presentation clock resolution: 0.000000001 s
+[   13.819034] weston[367]: [20:08:02.176] Loading module '/usr/lib/x86_64-linux-gnu/weston/desktop-shell.so'
+[   13.819968] weston[367]: [20:08:02.183] launching '/usr/lib/zunoos/zuno-shell'
+[[0;32m  OK  [0m] Started [0;1;39mzuno-session.service[0m - ZunoOS minimal graphical session.
+         Starting [0;1;39mzuno-first-app.service[0m - …e application contract bootstrap...
+[   14.153016] zuno-app-runtime[405]: M5_INSTALL idempotent=0
+[[0;32m  OK  [0m] Finished [0;1;39mzuno-first-app.service[0m - …ple application contract bootstrap.
+[[0;32m  OK  [0m] Reached target [0;1;39mmulti-user.target[0m - Multi-User System.
+[[0;32m  OK  [0m] Started [0;1;39mzunoos-boot-evidence.servi…[0m ZunoOS console benchmark evidence.
+[!p]104[?7h[6n[32766;32766H[6n[   14.347831] windows-pilot[412]: 004c:fixme:actctx:parse_depend_manifests Could not find dependent assembly L"Microsoft.Windows.Common-Controls" (6.0.0.0)
+[   14.365003] weston[401]: ZUNO_M6 CONNECTED mono=14.362953 uid=996
+[   14.401825] weston[401]: ZUNO_M6 CONFIGURE mono=14.400776 role=launcher width=720 height=480 maximized=0 activated=0
+[   14.481532] weston[401]: ZUNO_M6 DESKTOP_READY mono=14.480763
+[   14.482640] weston[401]: ZUNO_M6 DRAW mono=14.481030 count=1 buffers=1 pending=0
+[   14.489289] weston[401]: ZUNO_M6 FOCUS_ENTER mono=14.487909 role=launcher
+[   14.490287] weston[401]: ZUNO_M6 CONFIGURE mono=14.488050 role=launcher width=720 height=480 maximized=0 activated=1
+[   14.511060] weston[401]: ZUNO_M6 FRAME mono=14.510447 width=720 height=480
+[   14.561315] windows-pilot[414]: 0054:fixme:actctx:parse_depend_manifests Could not find dependent assembly L"Microsoft.Windows.Common-Controls" (6.0.0.0)
+[!p]104[?7h[6n[32766;32766H[6n[   15.155213] weston[367]: [20:08:03.616] event4  - Power Button: is tagged by udev as: Keyboard
+[   15.166315] weston[367]: [20:08:03.633] event4  - Power Button: device is a keyboard
+[   15.166974] weston[367]: [20:08:03.635] libinput: configuring device "Power Button".
+[   15.167980] weston[367]: [20:08:03.635] associating input device event4 with output Virtual-1 (none by udev)
+[   15.188742] weston[367]: [20:08:03.660] event5  - PC Speaker: not tagged as supported input device
+[   15.233092] weston[367]: [20:08:03.713] event5  - not using input device '/dev/input/event5'
+[   15.721132] windows-pilot[414]: 0054:err:ole:StdMarshalImpl_MarshalInterface Failed to create ifstub, hr 0x80004002
+[   15.727005] windows-pilot[414]: 0054:err:ole:CoMarshalInterface Failed to marshal the interface {6d5140c1-7436-11ce-8034-00aa006009fa}, hr 0x80004002
+[   15.728175] windows-pilot[414]: 0054:err:ole:apartment_get_local_server_stream Failed: 0x80004002
+[   15.782563] windows-pilot[414]: 0054:err:ole:start_rpcss Failed to open RpcSs service
+[   15.886797] windows-pilot[412]: 004c:err:ole:StdMarshalImpl_MarshalInterface Failed to create ifstub, hr 0x80004002
+[   15.887819] windows-pilot[412]: 004c:err:ole:CoMarshalInterface Failed to marshal the interface {6d5140c1-7436-11ce-8034-00aa006009fa}, hr 0x80004002
+[   15.888554] windows-pilot[412]: 004c:err:ole:apartment_get_local_server_stream Failed: 0x80004002
+
+ZunoOS desktop shell preview zunoos ttyS0
+zunoos login: [   16.602713] weston[401]: ZUNO_M6 FOCUS_LEAVE mono=16.558857 role=launcher
+[   42.053706] windows-pilot[530]: wine: failed to open L"C:\\windows\\syswow64\\rundll32.exe": c0000135
+[   42.090486] weston[401]: ZUNO_M6 FOCUS_ENTER mono=42.082049 role=launcher
+[   42.091875] weston[401]: ZUNO_M6 CONFIGURE mono=42.082893 role=launcher width=720 height=480 maximized=0 activated=1
+[   42.194891] windows-pilot[377]: 002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+[   42.768066] windows-pilot[377]: 002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+[   43.229599] windows-pilot[377]: 002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+[   43.282902] windows-pilot[533]: 011c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+[   43.747165] windows-pilot[533]: 011c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+[   44.665721] boot-evidence[410]: M7_PILOT_DIAGNOSTIC sample=1
+[   44.724942] weston[401]: ZUNO_M6 FOCUS_LEAVE mono=44.722805 role=launcher
+[   45.295504] boot-evidence[624]: Name:	windows-pilot
+[   45.300267] boot-evidence[624]: Umask:	0077
+[   45.305387] boot-evidence[624]: State:	S (sleeping)
+[   45.305942] boot-evidence[624]: Tgid:	340
+[   45.307067] boot-evidence[624]: Ngid:	0
+[   45.307639] boot-evidence[624]: Pid:	340
+[   45.308163] boot-evidence[624]: PPid:	1
+[   45.313030] boot-evidence[624]: TracerPid:	0
+[   45.313945] boot-evidence[624]: Uid:	992	992	992	992
+[   45.314686] boot-evidence[624]: Gid:	987	987	987	987
+[   45.318414] boot-evidence[625]: /bin/sh /usr/lib/zunoos/windows-pilot
+[   45.392975] boot-evidence[634]: Name:	timeout
+[   45.397875] boot-evidence[634]: Umask:	0077
+[   45.398844] boot-evidence[634]: State:	S (sleeping)
+[   45.399188] boot-evidence[634]: Tgid:	364
+[   45.399861] boot-evidence[634]: Ngid:	0
+[   45.400272] boot-evidence[634]: Pid:	364
+[   45.400786] boot-evidence[634]: PPid:	340
+[   45.401200] boot-evidence[634]: TracerPid:	0
+[   45.405853] boot-evidence[634]: Uid:	992	992	992	992
+[   45.406560] boot-evidence[634]: Gid:	987	987	987	987
+[   45.408794] boot-evidence[635]: timeout 180 /usr/lib/wine/wine64 wineboot.exe -u
+[   45.435238] boot-evidence[638]: Name:	start.exe
+[   45.436174] boot-evidence[638]: Umask:	0077
+[   45.436938] boot-evidence[638]: State:	S (sleeping)
+[   45.437342] boot-evidence[638]: Tgid:	365
+[   45.444542] boot-evidence[638]: Ngid:	0
+[   45.449769] boot-evidence[638]: Pid:	365
+[   45.450401] boot-evidence[638]: PPid:	364
+[   45.451246] boot-evidence[638]: TracerPid:	0
+[   45.452003] boot-evidence[638]: Uid:	992	992	992	992
+[   45.452660] boot-evidence[638]: Gid:	987	987	987	987
+[   45.459585] boot-evidence[639]: start.exe /exec wineboot.exe
+[   45.502565] boot-evidence[644]: Name:	wineserver64
+[   45.503980] boot-evidence[644]: Umask:	0077
+[   45.504273] boot-evidence[644]: State:	S (sleeping)
+[   45.504527] boot-evidence[644]: Tgid:	370
+[   45.510529] boot-evidence[644]: Ngid:	0
+[   45.511049] boot-evidence[644]: Pid:	370
+[   45.511846] boot-evidence[644]: PPid:	1
+[   45.512246] boot-evidence[644]: TracerPid:	0
+[   45.512791] boot-evidence[644]: Uid:	992	992	992	992
+[   45.513085] boot-evidence[644]: Gid:	987	987	987	987
+[   45.516642] boot-evidence[645]: /usr/lib/wine/wineserver64 -p0
+[   45.554472] boot-evidence[649]: Name:	services.exe
+[   45.555515] boot-evidence[649]: Umask:	0077
+[   45.555834] boot-evidence[649]: State:	S (sleeping)
+[   45.561547] boot-evidence[649]: Tgid:	386
+[   45.562119] boot-evidence[649]: Ngid:	0
+[   45.562800] boot-evidence[649]: Pid:	386
+[   45.563204] boot-evidence[649]: PPid:	1
+[   45.563689] boot-evidence[649]: TracerPid:	0
+[   45.563982] boot-evidence[649]: Uid:	992	992	992	992
+[   45.564625] boot-evidence[649]: Gid:	987	987	987	987
+[   45.573528] boot-evidence[650]: C:\windows\system32\services.exe
+[   45.658422] boot-evidence[660]: Name:	explorer.exe
+[   45.659545] boot-evidence[660]: Umask:	0077
+[   45.665271] boot-evidence[660]: State:	S (sleeping)
+[   45.666149] boot-evidence[660]: Tgid:	412
+[   45.666673] boot-evidence[660]: Ngid:	0
+[   45.666977] boot-evidence[660]: Pid:	412
+[   45.667487] boot-evidence[660]: PPid:	1
+[   45.667930] boot-evidence[660]: TracerPid:	0
+[   45.672584] boot-evidence[660]: Uid:	992	992	992	992
+[   45.673574] boot-evidence[660]: Gid:	987	987	987	987
+[   45.675155] boot-evidence[661]: C:\windows\system32\explorer.exe /desktop
+[   45.772350] boot-evidence[672]: Name:	winedevice.exe
+[   45.782606] boot-evidence[672]: Umask:	0077
+[   45.783139] boot-evidence[672]: State:	S (sleeping)
+[   45.783758] boot-evidence[672]: Tgid:	499
+[   45.784305] boot-evidence[672]: Ngid:	0
+[   45.784712] boot-evidence[672]: Pid:	499
+[   45.785088] boot-evidence[672]: PPid:	1
+[   45.785628] boot-evidence[672]: TracerPid:	0
+[   45.787813] boot-evidence[672]: Uid:	992	992	992	992
+[   45.788480] boot-evidence[672]: Gid:	987	987	987	987
+[   45.793705] boot-evidence[673]: C:\windows\system32\winedevice.exe
+[   45.852260] boot-evidence[679]: Name:	svchost.exe
+[   45.856457] boot-evidence[679]: Umask:	0077
+[   45.857044] boot-evidence[679]: State:	S (sleeping)
+[   45.857662] boot-evidence[679]: Tgid:	516
+[   45.858200] boot-evidence[679]: Ngid:	0
+[   45.858785] boot-evidence[679]: Pid:	516
+[   45.859355] boot-evidence[679]: PPid:	1
+[   45.860228] boot-evidence[679]: TracerPid:	0
+[   45.864579] boot-evidence[679]: Uid:	992	992	992	992
+[   45.868653] boot-evidence[679]: Gid:	987	987	987	987
+[   45.873604] boot-evidence[680]: C:\windows\system32\svchost.exe -k LocalServiceNetworkRestricted
+[   45.908722] boot-evidence[684]: Name:	plugplay.exe
+[   45.912080] boot-evidence[684]: Umask:	0077
+[   45.912463] boot-evidence[684]: State:	S (sleeping)
+[   45.912751] boot-evidence[684]: Tgid:	522
+[   45.915562] boot-evidence[684]: Ngid:	0
+[   45.915993] boot-evidence[684]: Pid:	522
+[   45.916344] boot-evidence[684]: PPid:	1
+[   45.916716] boot-evidence[684]: TracerPid:	0
+[   45.921421] boot-evidence[684]: Uid:	992	992	992	992
+[   45.922083] boot-evidence[684]: Gid:	987	987	987	987
+[   45.924038] boot-evidence[685]: C:\windows\system32\plugplay.exe
+[   45.954501] boot-evidence[688]: Name:	winedevice.exe
+[   45.955332] boot-evidence[688]: Umask:	0077
+[   45.955631] boot-evidence[688]: State:	S (sleeping)
+[   45.956254] boot-evidence[688]: Tgid:	533
+[   45.956759] boot-evidence[688]: Ngid:	0
+[   45.962185] boot-evidence[688]: Pid:	533
+[   45.962537] boot-evidence[688]: PPid:	1
+[   45.963015] boot-evidence[688]: TracerPid:	0
+[   45.963292] boot-evidence[688]: Uid:	992	992	992	992
+[   45.963759] boot-evidence[688]: Gid:	987	987	987	987
+[   45.964797] boot-evidence[689]: C:\windows\system32\winedevice.exe
+[   45.998744] boot-evidence[693]: Name:	wineboot.exe
+[   45.999822] boot-evidence[693]: Umask:	0077
+[   46.000295] boot-evidence[693]: State:	S (sleeping)
+[   46.000750] boot-evidence[693]: Tgid:	551
+[   46.001210] boot-evidence[693]: Ngid:	0
+[   46.001602] boot-evidence[693]: Pid:	551
+[   46.009473] boot-evidence[693]: PPid:	1
+[   46.011693] boot-evidence[693]: TracerPid:	0
+[   46.012183] boot-evidence[693]: Uid:	992	992	992	992
+[   46.012676] boot-evidence[693]: Gid:	987	987	987	987
+[   46.017518] boot-evidence[694]: C:\windows\system32\wineboot.exe -u
+[   46.230782] boot-evidence[705]: Result=success
+[   46.231687] boot-evidence[705]: ExecMainStatus=0
+[   46.232624] boot-evidence[705]: ActiveState=active
+[   66.048524] weston[401]: ZUNO_M6 FOCUS_ENTER mono=66.044913 role=launcher
+[   66.055837] weston[401]: ZUNO_M6 CONFIGURE mono=66.045423 role=launcher width=720 height=480 maximized=0 activated=1
+[   66.128632] windows-pilot[340]: M7_PILOT_PREFIX_READY
+[   67.614390] windows-pilot[340]: M7_PILOT_INSTALLED
+[   67.874768] windows-pilot[724]: 
+[   67.875884] windows-pilot[724]: 7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+[   67.876255] windows-pilot[724]: 
+[   67.905483] windows-pilot[724]: 
+[   67.906095] windows-pilot[724]: Libs:
+[   67.906827] windows-pilot[724]:  0 : 26.06 : C:\7-Zip\7z.dll
+[   67.907264] windows-pilot[724]: 
+[   67.907845] windows-pilot[724]: Formats:
+[   67.908246] windows-pilot[724]:  0 C...F..........c.a.m+.. w...0  7z       7z            7 z BC AF ' 1C
+[   67.908987] windows-pilot[724]:  0  ......................  APFS     apfs img      offset=32 N X S B 00
+[   67.909479] windows-pilot[724]:  0  ......................  APM      apm           E R
+[   67.910196] windows-pilot[724]:  0  ......................  Ar       ar a deb udeb lib ! < a r c h > 0A
+[   67.911015] windows-pilot[724]:  0  ......................  Arj      arj           ` EA
+[   67.911633] windows-pilot[724]:  0  K.....O.....X.........  Base64   b64
+[   67.912936] windows-pilot[724]:  0  ......O...............  COFF     obj
+[   67.913294] windows-pilot[724]:  0  ......................  Cab      cab           M S C F 00 00 00 00
+[   67.913667] windows-pilot[724]:  0  ......................  Chm      chm chi chq chw I T S F 03 00 00 00 ` 00 00 00
+[   67.914748] windows-pilot[724]:  0  ......................  Compound msi msp msm doc xls ppt aaf D0 CF 11 E0 A1 B1 1A E1
+[   67.915643] windows-pilot[724]:  0  ....M.................  Cpio     cpio          0 7 0 7 0  ||  C7 q  ||  q C7
+[   67.915920] windows-pilot[724]:  0  ......................  CramFS   cramfs        offset=16 C o m p r e s s e d 20 R O M F S
+[   67.917039] windows-pilot[724]:  0  .....G..B.............  Dmg      dmg           k o l y 00 00 00 04 00 00 02 00
+[   67.918043] windows-pilot[724]:  0  .........E............  ELF      elf            E L F
+[   67.918346] windows-pilot[724]:  0  ......................  Ext      ext ext2 ext3 ext4 img offset=1080 S EF
+[   67.918763] windows-pilot[724]:  0  ......................  FAT      fat img       offset=510 U AA
+[   67.919234] windows-pilot[724]:  0  ......................  FLV      flv           F L V 01
+[   67.919605] windows-pilot[724]:  0  ......................  GPT      gpt mbr       offset=512 E F I 20 P A R T 00 00 01 00
+[   67.920049] windows-pilot[724]:  0  ....M.................  HFS      hfs hfsx      offset=1024 B D  ||  H + 00 04  ||  H X 00 05
+[   67.920325] windows-pilot[724]:  0  ...F..................  Hxs      hxs hxi hxr hxq hxw lit I T O L I T L S 01 00 00 00 ( 00 00 00
+[   67.920896] windows-pilot[724]:  0  ......O...............  IHex     ihex
+[   67.921338] windows-pilot[724]:  0  ......................  Iso      iso img       offset=32769 C D 0 0 1
+[   67.922268] windows-pilot[724]:  0  ......................  LP       lpimg img     offset=4096 g D l a 4 00 00 00
+[   67.922863] windows-pilot[724]:  0  ......................  Lzh      lzh lha       offset=2 - l h
+[   67.923636] windows-pilot[724]:  0  .......P..............  MBR      mbr
+[   67.924014] windows-pilot[724]:  0  ....M....E............  MachO    macho         CE FA ED FE  ||  CF FA ED FE  ||  FE ED FA CE  ||  FE ED FA CF
+[   67.924949] windows-pilot[724]:  0  ......................  MsLZ     mslz          S Z D D 88 F0 ' 3 A
+[   67.925429] windows-pilot[724]:  0  ....M....E............  Mub      mub           CA FE BA BE 00 00 00  ||  B9 FA F1 0E
+[   67.926438] windows-pilot[724]:  0  ......................  NTFS     ntfs img      offset=3 N T F S 20 20 20 20 00
+[   67.926848] windows-pilot[724]:  0  ...F.G................  Nsis     nsis          offset=4 EF BE AD DE N u l l s o f t I n s t
+[   67.927936] windows-pilot[724]:  0  .........E............  PE       exe dll sys   M Z
+[   67.928282] windows-pilot[724]:  0  ......................  Ppmd     pmd           8F AF AC 84
+[   67.929668] windows-pilot[724]:  0  ......................  QCOW     qcow qcow2 qcow2c Q F I FB 00 00 00
+[   67.930521] windows-pilot[724]:  0  ...F..................  Rar      rar r00       R a r ! 1A 07 00
+[   67.931312] windows-pilot[724]:  0  ...F..................  Rar5     rar r00       R a r ! 1A 07 01 00
+[   67.932014] windows-pilot[724]:  0  ......................  Rpm      rpm           ED AB EE DB
+[   67.932696] windows-pilot[724]:  0  K.....................  SWF      swf           F W S
+[   67.933368] windows-pilot[724]:  0  ....M.................  SWFc     swf (~.swf)   C W S  ||  Z W S
+[   67.934320] windows-pilot[724]:  0  ......................  Sparse   simg img      : FF & ED 01 00
+[   67.934707] windows-pilot[724]:  0  ......................  Split    001
+[   67.935204] windows-pilot[724]:  0  ....M.................  SquashFS squashfs      h s q s  ||  s q s h  ||  s h s q  ||  q s h s
+[   67.936033] windows-pilot[724]:  0  .........E............  TE       te            V Z
+[   67.936562] windows-pilot[724]:  0  ...FM.................  UEFIc    scap          BD 86 f ; v 0D 0 @ B7 0E B5 Q 9E / C5 A0  ||  8B A6 < J # w FB H 80 = W 8C C1 FE C4 M  ||  B9 82 91 S B5 AB 91 C B6 9A E3 A9 C F7 / CC
+[   67.937949] windows-pilot[724]:  0  ...FM.................  UEFIf    uefif         offset=16 D9 T 93 z h 04 J D 81 CE 0B F6 17 D8 90 DF  ||  x E5 8C 8C = 8A 1C O 99 5 89 a 85 C3 - D3
+[   67.938668] windows-pilot[724]:  0  ....M.O...............  Udf      udf iso img   offset=32768 00 B E A 0 1 01 00  ||  01 C D 0 0 1
+[   67.939480] windows-pilot[724]:  0  ......................  VDI      vdi           offset=64  10 DA BE
+[   67.939833] windows-pilot[724]:  0  .....G................  VHD      vhd           c o n e c t i x 00 00 00
+[   67.940220] windows-pilot[724]:  0  ......................  VHDX     vhdx avhdx    v h d x f i l e
+[   67.940573] windows-pilot[724]:  0  ......................  VMDK     vmdk          K D M V
+[   67.940892] windows-pilot[724]:  0  ......................  Xar      xar pkg xip   x a r ! 00
+[   67.941802] windows-pilot[724]:  0  ......................  Z        z taz (.tar)  1F 9D
+[   67.942198] windows-pilot[724]:  0 CK.....................  bzip2    bz2 bzip2 tbz2 (.tar) tbz (.tar) B Z h
+[   67.942556] windows-pilot[724]:  0 CK.................m+.. .u..1  gzip     gz gzip tgz (.tar) tpz (.tar) apk (.tar) 1F 8B 08
+[   67.943128] windows-pilot[724]:  0  K.....O...............  lzma     lzma
+[   67.943519] windows-pilot[724]:  0  K.....................  lzma86   lzma86
+[   67.944015] windows-pilot[724]:  0 C......O...LH......m+.. wu.n1  tar      tar ova       offset=257 u s t a r
+[   67.944306] windows-pilot[724]:  0 C.SN.......LH..c.a.m+.. w...0  wim      wim swm esd ppkg M S W I M 00 00 00
+[   67.945126] windows-pilot[724]:  0 CK.....................  xz       xz txz (.tar) FD 7 z X Z 00
+[   67.946493] windows-pilot[724]:  0 C...FMG........c.a.m+.. wud.0  zip      zip z01 zipx jar xpi odt ods docx xlsx epub ipa apk appx P K 03 04  ||  P K 05 06  ||  P K 06 06  ||  P K 07 08 P K  ||  P K 0 0 P K
+[   67.946837] windows-pilot[724]:  0  K.....................  zstd     zst tzst (.tar) ( B5 / FD
+[   67.948004] windows-pilot[724]:    CK.....O.....XC........  Hash     sha256 sha512 sha384 sha224 sha512-224 sha512-256 sha3-224 sha3-256 sha3-384 sha3-512 sha1 sha2 sha3 sha md5 blake2s blake2b blake2sp xxh64 crc32 crc64 cksum asc
+[   67.949267] windows-pilot[724]: 
+[   67.949718] windows-pilot[724]: Codecs:
+[   67.950265] windows-pilot[724]:  0 4ED   303011B BCJ2
+[   67.950531] windows-pilot[724]:  0  EDF  3030103 BCJ
+[   67.950793] windows-pilot[724]:  0  EDF  3030205 PPC
+[   67.951329] windows-pilot[724]:  0  EDF  3030401 IA64
+[   67.951765] windows-pilot[724]:  0  EDF  3030501 ARM
+[   67.952061] windows-pilot[724]:  0  EDF  3030701 ARMT
+[   67.952442] windows-pilot[724]:  0  EDF  3030805 SPARC
+[   67.952771] windows-pilot[724]:  0  EDF        A ARM64
+[   67.953688] windows-pilot[724]:  0  EDF        B RISCV
+[   67.954085] windows-pilot[724]:  0  EDF    20302 Swap2
+[   67.954608] windows-pilot[724]:  0  EDF    20304 Swap4
+[   67.955058] windows-pilot[724]:  0  ED     40202 BZip2
+[   67.955640] windows-pilot[724]:  0  ED         0 Copy
+[   67.956403] windows-pilot[724]:  0  ED     40109 Deflate64
+[   67.956748] windows-pilot[724]:  0  ED     40108 Deflate
+[   67.957130] windows-pilot[724]:  0  EDF        3 Delta
+[   67.957724] windows-pilot[724]:  0  ED        21 LZMA2
+[   67.958041] windows-pilot[724]:  0  ED     30101 LZMA
+[   67.958595] windows-pilot[724]:  0  ED     30401 PPMD
+[   67.958966] windows-pilot[724]:  0   D     40301 Rar1
+[   67.959482] windows-pilot[724]:  0   D     40302 Rar2
+[   67.959975] windows-pilot[724]:  0   D     40303 Rar3
+[   67.960535] windows-pilot[724]:  0   D     40305 Rar5
+[   67.961068] windows-pilot[724]:  0  EDF  6F10701 7zAES
+[   67.961424] windows-pilot[724]:  0  EDF  6F00181 AES256CBC
+[   67.961954] windows-pilot[724]: 
+[   67.962201] windows-pilot[724]: Hashers:
+[   67.963039] windows-pilot[724]:  0    4        1 CRC32
+[   67.963515] windows-pilot[724]:  0   16      208 MD5
+[   67.964072] windows-pilot[724]:  0   20      201 SHA1
+[   67.964598] windows-pilot[724]:  0   32        A SHA256
+[   67.965086] windows-pilot[724]:  0   32      231 SHA3-256
+[   67.965416] windows-pilot[724]:  0   48      222 SHA384
+[   67.965915] windows-pilot[724]:  0   64      223 SHA512
+[   67.966489] windows-pilot[724]:  0    8      211 XXH64
+[   67.966935] windows-pilot[724]:  0    8        4 CRC64
+[   67.967202] windows-pilot[724]:  0   32      202 BLAKE2sp
+[   67.967879] windows-pilot[340]: M7_PILOT_GUI
+[   68.550356] windows-pilot[725]: 01ac:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+[   68.565969] windows-pilot[725]: 01ac:fixme:advapi:LsaAddAccountRights (000000000000CAFE,00007FFFFEF075F0,00007FFFFE8FF9F0,0x00000001) stub
+[   69.197251] weston[401]: ZUNO_M6 FOCUS_LEAVE mono=69.194521 role=launcher
+[   76.283921] boot-evidence[410]: M7_PILOT_DIAGNOSTIC sample=2
+[   76.818577] boot-evidence[793]: Name:	windows-pilot
+[   76.819801] boot-evidence[793]: Umask:	0077
+[   76.820265] boot-evidence[793]: State:	S (sleeping)
+[   76.820612] boot-evidence[793]: Tgid:	340
+[   76.821304] boot-evidence[793]: Ngid:	0
+[   76.821693] boot-evidence[793]: Pid:	340
+[   76.822213] boot-evidence[793]: PPid:	1
+[   76.822760] boot-evidence[793]: TracerPid:	0
+[   76.823267] boot-evidence[793]: Uid:	992	992	992	992
+[   76.823772] boot-evidence[793]: Gid:	987	987	987	987
+[   76.828942] boot-evidence[794]: /bin/sh /usr/lib/zunoos/windows-pilot
+[   76.907808] boot-evidence[804]: Name:	wineserver64
+[   76.910443] boot-evidence[804]: Umask:	0077
+[   76.910807] boot-evidence[804]: State:	S (sleeping)
+[   76.911300] boot-evidence[804]: Tgid:	370
+[   76.911608] boot-evidence[804]: Ngid:	0
+[   76.912099] boot-evidence[804]: Pid:	370
+[   76.912403] boot-evidence[804]: PPid:	1
+[   76.912882] boot-evidence[804]: TracerPid:	0
+[   76.913393] boot-evidence[804]: Uid:	992	992	992	992
+[   76.914107] boot-evidence[804]: Gid:	987	987	987	987
+[   76.920170] boot-evidence[805]: /usr/lib/wine/wineserver64 -p0
+[   76.947558] boot-evidence[809]: Name:	services.exe
+[   76.948703] boot-evidence[809]: Umask:	0077
+[   76.949027] boot-evidence[809]: State:	S (sleeping)
+[   76.949831] boot-evidence[809]: Tgid:	386
+[   76.950381] boot-evidence[809]: Ngid:	0
+[   76.950633] boot-evidence[809]: Pid:	386
+[   76.951100] boot-evidence[809]: PPid:	1
+[   76.951350] boot-evidence[809]: TracerPid:	0
+[   76.951910] boot-evidence[809]: Uid:	992	992	992	992
+[   76.952506] boot-evidence[809]: Gid:	987	987	987	987
+[   76.958259] boot-evidence[810]: C:\windows\system32\services.exe
+[   77.034427] boot-evidence[820]: Name:	explorer.exe
+[   77.035411] boot-evidence[820]: Umask:	0077
+[   77.035932] boot-evidence[820]: State:	S (sleeping)
+[   77.036436] boot-evidence[820]: Tgid:	412
+[   77.036696] boot-evidence[820]: Ngid:	0
+[   77.037149] boot-evidence[820]: Pid:	412
+[   77.037607] boot-evidence[820]: PPid:	1
+[   77.038187] boot-evidence[820]: TracerPid:	0
+[   77.038567] boot-evidence[820]: Uid:	992	992	992	992
+[   77.039142] boot-evidence[820]: Gid:	987	987	987	987
+[   77.043761] boot-evidence[821]: C:\windows\system32\explorer.exe /desktop
+[   77.127008] boot-evidence[832]: Name:	winedevice.exe
+[   77.128058] boot-evidence[832]: Umask:	0077
+[   77.128369] boot-evidence[832]: State:	S (sleeping)
+[   77.128961] boot-evidence[832]: Tgid:	499
+[   77.129753] boot-evidence[832]: Ngid:	0
+[   77.130144] boot-evidence[832]: Pid:	499
+[   77.130585] boot-evidence[832]: PPid:	1
+[   77.131246] boot-evidence[832]: TracerPid:	0
+[   77.131572] boot-evidence[832]: Uid:	992	992	992	992
+[   77.132108] boot-evidence[832]: Gid:	987	987	987	987
+[   77.136433] boot-evidence[833]: C:\windows\system32\winedevice.exe
+[   77.178193] boot-evidence[839]: Name:	svchost.exe
+[   77.179263] boot-evidence[839]: Umask:	0077
+[   77.179578] boot-evidence[839]: State:	S (sleeping)
+[   77.180285] boot-evidence[839]: Tgid:	516
+[   77.180904] boot-evidence[839]: Ngid:	0
+[   77.181381] boot-evidence[839]: Pid:	516
+[   77.181723] boot-evidence[839]: PPid:	1
+[   77.182415] boot-evidence[839]: TracerPid:	0
+[   77.182947] boot-evidence[839]: Uid:	992	992	992	992
+[   77.183505] boot-evidence[839]: Gid:	987	987	987	987
+[   77.188562] boot-evidence[840]: C:\windows\system32\svchost.exe -k LocalServiceNetworkRestricted
+[   77.214196] boot-evidence[844]: Name:	plugplay.exe
+[   77.215235] boot-evidence[844]: Umask:	0077
+[   77.215527] boot-evidence[844]: State:	S (sleeping)
+[   77.215773] boot-evidence[844]: Tgid:	522
+[   77.216087] boot-evidence[844]: Ngid:	0
+[   77.216317] boot-evidence[844]: Pid:	522
+[   77.216829] boot-evidence[844]: PPid:	1
+[   77.217122] boot-evidence[844]: TracerPid:	0
+[   77.218019] boot-evidence[844]: Uid:	992	992	992	992
+[   77.218733] boot-evidence[844]: Gid:	987	987	987	987
+[   77.223598] boot-evidence[845]: C:\windows\system32\plugplay.exe
+[   77.240418] boot-evidence[848]: Name:	winedevice.exe
+[   77.241143] boot-evidence[848]: Umask:	0077
+[   77.241474] boot-evidence[848]: State:	S (sleeping)
+[   77.248187] boot-evidence[848]: Tgid:	533
+[   77.249808] boot-evidence[848]: Ngid:	0
+[   77.250093] boot-evidence[848]: Pid:	533
+[   77.250848] boot-evidence[848]: PPid:	1
+[   77.251552] boot-evidence[848]: TracerPid:	0
+[   77.252179] boot-evidence[848]: Uid:	992	992	992	992
+[   77.252474] boot-evidence[848]: Gid:	987	987	987	987
+[   77.263445] boot-evidence[849]: C:\windows\system32\winedevice.exe
+[   77.361573] boot-evidence[860]: Name:	7zFM.exe
+[   77.362721] boot-evidence[860]: Umask:	0077
+[   77.363079] boot-evidence[860]: State:	S (sleeping)
+[   77.363800] boot-evidence[860]: Tgid:	725
+[   77.364666] boot-evidence[860]: Ngid:	0
+[   77.365162] boot-evidence[860]: Pid:	725
+[   77.365666] boot-evidence[860]: PPid:	340
+[   77.366061] boot-evidence[860]: TracerPid:	0
+[   77.366423] boot-evidence[860]: Uid:	992	992	992	992
+[   77.366882] boot-evidence[860]: Gid:	987	987	987	987
+[   77.371697] boot-evidence[861]: C:\7-Zip\7zFM.exe C:\work\
+[   77.466107] boot-evidence[865]: Result=success
+[   77.467192] boot-evidence[865]: ExecMainStatus=0
+[   77.467689] boot-evidence[865]: ActiveState=active
+[   77.486759] boot-evidence[866]: total 4864
+[   77.487694] boot-evidence[866]: -rw------- 1 zuno-windows zuno-windows  127444 Nov  6 09:00 7-zip.chm
+[   77.489454] boot-evidence[866]: -rw------- 1 zuno-windows zuno-windows  101888 Nov  6 10:00 7-zip.dll
+[   77.491156] boot-evidence[866]: -rw------- 1 zuno-windows zuno-windows   67584 Nov  6 10:00 7-zip32.dll
+[   77.496908] boot-evidence[866]: -rw------- 1 zuno-windows zuno-windows 1897984 Nov  6 10:00 7z.dll
+[   77.497844] boot-evidence[866]: -rwx------ 1 zuno-windows zuno-windows  574464 Nov  6 10:00 7z.exe
+[   77.498700] boot-evidence[866]: -rw------- 1 zuno-windows zuno-windows  214016 Nov  6 10:00 7z.sfx
+[   77.499317] boot-evidence[866]: -rw------- 1 zuno-windows zuno-windows  193024 Nov  6 10:00 7zCon.sfx
+[   77.500030] boot-evidence[866]: -rwx------ 1 zuno-windows zuno-windows 1001472 Nov  6 10:00 7zFM.exe
+[   77.500631] boot-evidence[866]: -rwx------ 1 zuno-windows zuno-windows  722432 Nov  6 10:00 7zG.exe
+[   77.501423] boot-evidence[866]: -rw------- 1 zuno-windows zuno-windows   12451 Nov  6 11:00 History.txt
+[   77.502156] boot-evidence[866]: drwx------ 2 zuno-windows zuno-windows    4096 Nov 12 20:08 Lang
+[   77.502769] boot-evidence[866]: -rw------- 1 zuno-windows zuno-windows    6031 Feb 11  2026 License.txt
+[   77.503409] boot-evidence[866]: -rwx------ 1 zuno-windows zuno-windows   17408 Nov  6 09:00 Uninstall.exe
+[   77.504190] boot-evidence[866]: -rw------- 1 zuno-windows zuno-windows     366 Jan 28  2018 descript.ion
+[   77.504815] boot-evidence[866]: -rw------- 1 zuno-windows zuno-windows    1711 Nov  6 11:00 readme.txt
+[  103.994877] windows-pilot[869]: wine: could not open working directory L"unix\\", starting in the Windows directory.
+[  104.910806] windows-pilot[869]: 01bc:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+[  107.520076] boot-evidence[410]: M7_PILOT_DIAGNOSTIC sample=3
+[  108.086653] boot-evidence[936]: Name:	windows-pilot
+[  108.089093] boot-evidence[936]: Umask:	0077
+[  108.090816] boot-evidence[936]: State:	S (sleeping)
+[  108.091368] boot-evidence[936]: Tgid:	340
+[  108.092028] boot-evidence[936]: Ngid:	0
+[  108.092566] boot-evidence[936]: Pid:	340
+[  108.093448] boot-evidence[936]: PPid:	1
+[  108.093943] boot-evidence[936]: TracerPid:	0
+[  108.094512] boot-evidence[936]: Uid:	992	992	992	992
+[  108.094994] boot-evidence[936]: Gid:	987	987	987	987
+[  108.096258] boot-evidence[937]: /bin/sh /usr/lib/zunoos/windows-pilot
+[  108.167496] boot-evidence[947]: Name:	wineserver64
+[  108.169421] boot-evidence[947]: Umask:	0077
+[  108.169965] boot-evidence[947]: State:	S (sleeping)
+[  108.170557] boot-evidence[947]: Tgid:	370
+[  108.170908] boot-evidence[947]: Ngid:	0
+[  108.171246] boot-evidence[947]: Pid:	370
+[  108.171625] boot-evidence[947]: PPid:	1
+[  108.172001] boot-evidence[947]: TracerPid:	0
+[  108.172496] boot-evidence[947]: Uid:	992	992	992	992
+[  108.173152] boot-evidence[947]: Gid:	987	987	987	987
+[  108.177818] boot-evidence[948]: /usr/lib/wine/wineserver64 -p0
+[  108.202230] boot-evidence[952]: Name:	services.exe
+[  108.203130] boot-evidence[952]: Umask:	0077
+[  108.203524] boot-evidence[952]: State:	S (sleeping)
+[  108.204129] boot-evidence[952]: Tgid:	386
+[  108.204617] boot-evidence[952]: Ngid:	0
+[  108.205370] boot-evidence[952]: Pid:	386
+[  108.205658] boot-evidence[952]: PPid:	1
+[  108.206257] boot-evidence[952]: TracerPid:	0
+[  108.206623] boot-evidence[952]: Uid:	992	992	992	992
+[  108.207268] boot-evidence[952]: Gid:	987	987	987	987
+[  108.211838] boot-evidence[953]: C:\windows\system32\services.exe
+[  108.290481] boot-evidence[963]: Name:	explorer.exe
+[  108.291797] boot-evidence[963]: Umask:	0077
+[  108.292317] boot-evidence[963]: State:	S (sleeping)
+[  108.293336] boot-evidence[963]: Tgid:	412
+[  108.294700] boot-evidence[963]: Ngid:	0
+[  108.297308] boot-evidence[963]: Pid:	412
+[  108.300030] boot-evidence[963]: PPid:	1
+[  108.300523] boot-evidence[963]: TracerPid:	0
+[  108.301066] boot-evidence[963]: Uid:	992	992	992	992
+[  108.302636] boot-evidence[963]: Gid:	987	987	987	987
+[  108.304008] boot-evidence[964]: C:\windows\system32\explorer.exe /desktop
+[  108.383343] boot-evidence[975]: Name:	winedevice.exe
+[  108.384392] boot-evidence[975]: Umask:	0077
+[  108.385085] boot-evidence[975]: State:	S (sleeping)
+[  108.385654] boot-evidence[975]: Tgid:	499
+[  108.386181] boot-evidence[975]: Ngid:	0
+[  108.386685] boot-evidence[975]: Pid:	499
+[  108.387070] boot-evidence[975]: PPid:	1
+[  108.387466] boot-evidence[975]: TracerPid:	0
+[  108.387866] boot-evidence[975]: Uid:	992	992	992	992
+[  108.388519] boot-evidence[975]: Gid:	987	987	987	987
+[  108.389871] boot-evidence[976]: C:\windows\system32\winedevice.exe
+[  108.430461] boot-evidence[982]: Name:	svchost.exe
+[  108.433153] boot-evidence[982]: Umask:	0077
+[  108.433889] boot-evidence[982]: State:	S (sleeping)
+[  108.434574] boot-evidence[982]: Tgid:	516
+[  108.435019] boot-evidence[982]: Ngid:	0
+[  108.435413] boot-evidence[982]: Pid:	516
+[  108.435973] boot-evidence[982]: PPid:	1
+[  108.436420] boot-evidence[982]: TracerPid:	0
+[  108.436900] boot-evidence[982]: Uid:	992	992	992	992
+[  108.437571] boot-evidence[982]: Gid:	987	987	987	987
+[  108.440776] boot-evidence[983]: C:\windows\system32\svchost.exe -k LocalServiceNetworkRestricted
+[  108.464621] boot-evidence[987]: Name:	plugplay.exe
+[  108.466175] boot-evidence[987]: Umask:	0077
+[  108.466659] boot-evidence[987]: State:	S (sleeping)
+[  108.467141] boot-evidence[987]: Tgid:	522
+[  108.467832] boot-evidence[987]: Ngid:	0
+[  108.468310] boot-evidence[987]: Pid:	522
+[  108.468771] boot-evidence[987]: PPid:	1
+[  108.469208] boot-evidence[987]: TracerPid:	0
+[  108.469880] boot-evidence[987]: Uid:	992	992	992	992
+[  108.470361] boot-evidence[987]: Gid:	987	987	987	987
+[  108.471724] boot-evidence[988]: C:\windows\system32\plugplay.exe
+[  108.488147] boot-evidence[991]: Name:	winedevice.exe
+[  108.489068] boot-evidence[991]: Umask:	0077
+[  108.489504] boot-evidence[991]: State:	S (sleeping)
+[  108.490357] boot-evidence[991]: Tgid:	533
+[  108.490849] boot-evidence[991]: Ngid:	0
+[  108.491271] boot-evidence[991]: Pid:	533
+[  108.491666] boot-evidence[991]: PPid:	1
+[  108.492144] boot-evidence[991]: TracerPid:	0
+[  108.492639] boot-evidence[991]: Uid:	992	992	992	992
+[  108.493112] boot-evidence[991]: Gid:	987	987	987	987
+[  108.498156] boot-evidence[992]: C:\windows\system32\winedevice.exe
+[  108.574761] boot-evidence[1003]: Name:	7zFM.exe
+[  108.575749] boot-evidence[1003]: Umask:	0077
+[  108.576259] boot-evidence[1003]: State:	S (sleeping)
+[  108.576730] boot-evidence[1003]: Tgid:	725
+[  108.579356] boot-evidence[1003]: Ngid:	0
+[  108.579960] boot-evidence[1003]: Pid:	725
+[  108.580392] boot-evidence[1003]: PPid:	340
+[  108.580852] boot-evidence[1003]: TracerPid:	0
+[  108.581342] boot-evidence[1003]: Uid:	992	992	992	992
+[  108.582183] boot-evidence[1003]: Gid:	987	987	987	987
+[  108.583339] boot-evidence[1004]: C:\7-Zip\7zFM.exe C:\work\
+[  108.615465] boot-evidence[1009]: Name:	7zG.exe
+[  108.617678] boot-evidence[1009]: Umask:	0077
+[  108.618307] boot-evidence[1009]: State:	S (sleeping)
+[  108.618900] boot-evidence[1009]: Tgid:	869
+[  108.619504] boot-evidence[1009]: Ngid:	0
+[  108.619863] boot-evidence[1009]: Pid:	869
+[  108.620375] boot-evidence[1009]: PPid:	1
+[  108.620636] boot-evidence[1009]: TracerPid:	0
+[  108.621504] boot-evidence[1009]: Uid:	992	992	992	992
+[  108.622275] boot-evidence[1009]: Gid:	987	987	987	987
+[  108.627392] boot-evidence[1010]: C:\7-Zip\7zG.exe a -i#7zMap11015:40:7zEvent2147 -ad -saa -- C:\work\sample
+[  108.700087] boot-evidence[1012]: Result=success
+[  108.701973] boot-evidence[1012]: ExecMainStatus=0
+[  108.702354] boot-evidence[1012]: ActiveState=active
+[  108.713459] boot-evidence[1013]: total 4864
+[  108.714190] boot-evidence[1013]: -rw------- 1 zuno-windows zuno-windows  127444 Nov  6 09:00 7-zip.chm
+[  108.714959] boot-evidence[1013]: -rw------- 1 zuno-windows zuno-windows  101888 Nov  6 10:00 7-zip.dll
+[  108.715781] boot-evidence[1013]: -rw------- 1 zuno-windows zuno-windows   67584 Nov  6 10:00 7-zip32.dll
+[  108.716437] boot-evidence[1013]: -rw------- 1 zuno-windows zuno-windows 1897984 Nov  6 10:00 7z.dll
+[  108.717097] boot-evidence[1013]: -rwx------ 1 zuno-windows zuno-windows  574464 Nov  6 10:00 7z.exe
+[  108.717745] boot-evidence[1013]: -rw------- 1 zuno-windows zuno-windows  214016 Nov  6 10:00 7z.sfx
+[  108.723380] boot-evidence[1013]: -rw------- 1 zuno-windows zuno-windows  193024 Nov  6 10:00 7zCon.sfx
+[  108.725456] boot-evidence[1013]: -rwx------ 1 zuno-windows zuno-windows 1001472 Nov  6 10:00 7zFM.exe
+[  108.726208] boot-evidence[1013]: -rwx------ 1 zuno-windows zuno-windows  722432 Nov  6 10:00 7zG.exe
+[  108.726760] boot-evidence[1013]: -rw------- 1 zuno-windows zuno-windows   12451 Nov  6 11:00 History.txt
+[  108.727282] boot-evidence[1013]: drwx------ 2 zuno-windows zuno-windows    4096 Nov 12 20:08 Lang
+[  108.727892] boot-evidence[1013]: -rw------- 1 zuno-windows zuno-windows    6031 Feb 11  2026 License.txt
+[  108.728441] boot-evidence[1013]: -rwx------ 1 zuno-windows zuno-windows   17408 Nov  6 09:00 Uninstall.exe
+[  108.729230] boot-evidence[1013]: -rw------- 1 zuno-windows zuno-windows     366 Jan 28  2018 descript.ion
+[  108.729823] boot-evidence[1013]: -rw------- 1 zuno-windows zuno-windows    1711 Nov  6 11:00 readme.txt
+[  138.748504] boot-evidence[410]: M7_PILOT_DIAGNOSTIC sample=4
+[  139.293419] boot-evidence[1080]: Name:	windows-pilot
+[  139.294696] boot-evidence[1080]: Umask:	0077
+[  139.295250] boot-evidence[1080]: State:	S (sleeping)
+[  139.295820] boot-evidence[1080]: Tgid:	340
+[  139.296278] boot-evidence[1080]: Ngid:	0
+[  139.296764] boot-evidence[1080]: Pid:	340
+[  139.297200] boot-evidence[1080]: PPid:	1
+[  139.297886] boot-evidence[1080]: TracerPid:	0
+[  139.298432] boot-evidence[1080]: Uid:	992	992	992	992
+[  139.298969] boot-evidence[1080]: Gid:	987	987	987	987
+[  139.300756] boot-evidence[1081]: /bin/sh /usr/lib/zunoos/windows-pilot
+[  139.375760] boot-evidence[1091]: Name:	wineserver64
+[  139.376674] boot-evidence[1091]: Umask:	0077
+[  139.378164] boot-evidence[1091]: State:	R (running)
+[  139.378950] boot-evidence[1091]: Tgid:	370
+[  139.379321] boot-evidence[1091]: Ngid:	0
+[  139.379915] boot-evidence[1091]: Pid:	370
+[  139.380252] boot-evidence[1091]: PPid:	1
+[  139.380887] boot-evidence[1091]: TracerPid:	0
+[  139.381662] boot-evidence[1091]: Uid:	992	992	992	992
+[  139.382414] boot-evidence[1091]: Gid:	987	987	987	987
+[  139.388192] boot-evidence[1092]: /usr/lib/wine/wineserver64 -p0
+[  139.412844] boot-evidence[1096]: Name:	services.exe
+[  139.413968] boot-evidence[1096]: Umask:	0077
+[  139.414604] boot-evidence[1096]: State:	S (sleeping)
+[  139.415081] boot-evidence[1096]: Tgid:	386
+[  139.415540] boot-evidence[1096]: Ngid:	0
+[  139.415938] boot-evidence[1096]: Pid:	386
+[  139.416393] boot-evidence[1096]: PPid:	1
+[  139.416893] boot-evidence[1096]: TracerPid:	0
+[  139.417835] boot-evidence[1096]: Uid:	992	992	992	992
+[  139.418394] boot-evidence[1096]: Gid:	987	987	987	987
+[  139.420709] boot-evidence[1097]: C:\windows\system32\services.exe
+[  139.489311] boot-evidence[1107]: Name:	explorer.exe
+[  139.490377] boot-evidence[1107]: Umask:	0077
+[  139.493323] boot-evidence[1107]: State:	S (sleeping)
+[  139.495067] boot-evidence[1107]: Tgid:	412
+[  139.496105] boot-evidence[1107]: Ngid:	0
+[  139.496556] boot-evidence[1107]: Pid:	412
+[  139.497370] boot-evidence[1107]: PPid:	1
+[  139.497805] boot-evidence[1107]: TracerPid:	0
+[  139.498391] boot-evidence[1107]: Uid:	992	992	992	992
+[  139.500945] boot-evidence[1107]: Gid:	987	987	987	987
+[  139.504970] boot-evidence[1108]: C:\windows\system32\explorer.exe /desktop
+[  139.599456] boot-evidence[1119]: Name:	winedevice.exe
+[  139.603421] boot-evidence[1119]: Umask:	0077
+[  139.604454] boot-evidence[1119]: State:	S (sleeping)
+[  139.605179] boot-evidence[1119]: Tgid:	499
+[  139.605995] boot-evidence[1119]: Ngid:	0
+[  139.606614] boot-evidence[1119]: Pid:	499
+[  139.607119] boot-evidence[1119]: PPid:	1
+[  139.607557] boot-evidence[1119]: TracerPid:	0
+[  139.608018] boot-evidence[1119]: Uid:	992	992	992	992
+[  139.608479] boot-evidence[1119]: Gid:	987	987	987	987
+[  139.609827] boot-evidence[1120]: C:\windows\system32\winedevice.exe
+[  139.663584] boot-evidence[1126]: Name:	svchost.exe
+[  139.664806] boot-evidence[1126]: Umask:	0077
+[  139.665955] boot-evidence[1126]: State:	S (sleeping)
+[  139.666647] boot-evidence[1126]: Tgid:	516
+[  139.667302] boot-evidence[1126]: Ngid:	0
+[  139.667805] boot-evidence[1126]: Pid:	516
+[  139.669598] boot-evidence[1126]: PPid:	1
+[  139.670300] boot-evidence[1126]: TracerPid:	0
+[  139.670980] boot-evidence[1126]: Uid:	992	992	992	992
+[  139.671550] boot-evidence[1126]: Gid:	987	987	987	987
+[  139.674185] boot-evidence[1127]: C:\windows\system32\svchost.exe -k LocalServiceNetworkRestricted
+[  139.706250] boot-evidence[1131]: Name:	plugplay.exe
+[  139.707443] boot-evidence[1131]: Umask:	0077
+[  139.708000] boot-evidence[1131]: State:	S (sleeping)
+[  139.708495] boot-evidence[1131]: Tgid:	522
+[  139.709117] boot-evidence[1131]: Ngid:	0
+[  139.709676] boot-evidence[1131]: Pid:	522
+[  139.710159] boot-evidence[1131]: PPid:	1
+[  139.710868] boot-evidence[1131]: TracerPid:	0
+[  139.711456] boot-evidence[1131]: Uid:	992	992	992	992
+[  139.712151] boot-evidence[1131]: Gid:	987	987	987	987
+[  139.714844] boot-evidence[1132]: C:\windows\system32\plugplay.exe
+[  139.734485] boot-evidence[1135]: Name:	winedevice.exe
+[  139.735507] boot-evidence[1135]: Umask:	0077
+[  139.736524] boot-evidence[1135]: State:	S (sleeping)
+[  139.737225] boot-evidence[1135]: Tgid:	533
+[  139.738002] boot-evidence[1135]: Ngid:	0
+[  139.738608] boot-evidence[1135]: Pid:	533
+[  139.739092] boot-evidence[1135]: PPid:	1
+[  139.739706] boot-evidence[1135]: TracerPid:	0
+[  139.740181] boot-evidence[1135]: Uid:	992	992	992	992
+[  139.740764] boot-evidence[1135]: Gid:	987	987	987	987
+[  139.743826] boot-evidence[1136]: C:\windows\system32\winedevice.exe
+[  139.843549] boot-evidence[1147]: Name:	7zFM.exe
+[  139.844771] boot-evidence[1147]: Umask:	0077
+[  139.845345] boot-evidence[1147]: State:	S (sleeping)
+[  139.846427] boot-evidence[1147]: Tgid:	725
+[  139.847502] boot-evidence[1147]: Ngid:	0
+[  139.849309] boot-evidence[1147]: Pid:	725
+[  139.854543] boot-evidence[1147]: PPid:	340
+[  139.855377] boot-evidence[1147]: TracerPid:	0
+[  139.855937] boot-evidence[1147]: Uid:	992	992	992	992
+[  139.857412] boot-evidence[1147]: Gid:	987	987	987	987
+[  139.859574] boot-evidence[1148]: C:\7-Zip\7zFM.exe C:\work\
+[  139.906542] boot-evidence[1153]: Name:	7zG.exe
+[  139.907667] boot-evidence[1153]: Umask:	0077
+[  139.908078] boot-evidence[1153]: State:	S (sleeping)
+[  139.908653] boot-evidence[1153]: Tgid:	869
+[  139.913435] boot-evidence[1153]: Ngid:	0
+[  139.913867] boot-evidence[1153]: Pid:	869
+[  139.914595] boot-evidence[1153]: PPid:	1
+[  139.915202] boot-evidence[1153]: TracerPid:	0
+[  139.915518] boot-evidence[1153]: Uid:	992	992	992	992
+[  139.916073] boot-evidence[1153]: Gid:	987	987	987	987
+[  139.922328] boot-evidence[1154]: C:\7-Zip\7zG.exe a -i#7zMap11015:40:7zEvent2147 -ad -saa -- C:\work\sample
+[  140.011692] boot-evidence[1156]: Result=success
+[  140.012737] boot-evidence[1156]: ExecMainStatus=0
+[  140.017435] boot-evidence[1156]: ActiveState=active
+[  140.030104] boot-evidence[1157]: total 4864
+[  140.032706] boot-evidence[1157]: -rw------- 1 zuno-windows zuno-windows  127444 Nov  6 09:00 7-zip.chm
+[  140.033047] boot-evidence[1157]: -rw------- 1 zuno-windows zuno-windows  101888 Nov  6 10:00 7-zip.dll
+[  140.034156] boot-evidence[1157]: -rw------- 1 zuno-windows zuno-windows   67584 Nov  6 10:00 7-zip32.dll
+[  140.034558] boot-evidence[1157]: -rw------- 1 zuno-windows zuno-windows 1897984 Nov  6 10:00 7z.dll
+[  140.039084] boot-evidence[1157]: -rwx------ 1 zuno-windows zuno-windows  574464 Nov  6 10:00 7z.exe
+[  140.039388] boot-evidence[1157]: -rw------- 1 zuno-windows zuno-windows  214016 Nov  6 10:00 7z.sfx
+[  140.046639] boot-evidence[1157]: -rw------- 1 zuno-windows zuno-windows  193024 Nov  6 10:00 7zCon.sfx
+[  140.047221] boot-evidence[1157]: -rwx------ 1 zuno-windows zuno-windows 1001472 Nov  6 10:00 7zFM.exe
+[  140.051718] boot-evidence[1157]: -rwx------ 1 zuno-windows zuno-windows  722432 Nov  6 10:00 7zG.exe
+[  140.052101] boot-evidence[1157]: -rw------- 1 zuno-windows zuno-windows   12451 Nov  6 11:00 History.txt
+[  140.053693] boot-evidence[1157]: drwx------ 2 zuno-windows zuno-windows    4096 Nov 12 20:08 Lang
+[  140.053963] boot-evidence[1157]: -rw------- 1 zuno-windows zuno-windows    6031 Feb 11  2026 License.txt
+[  140.055334] boot-evidence[1157]: -rwx------ 1 zuno-windows zuno-windows   17408 Nov  6 09:00 Uninstall.exe
+[  140.055613] boot-evidence[1157]: -rw------- 1 zuno-windows zuno-windows     366 Jan 28  2018 descript.ion
+[  140.056678] boot-evidence[1157]: -rw------- 1 zuno-windows zuno-windows    1711 Nov  6 11:00 readme.txt
+[  165.388043] windows-pilot[869]: 01bc:fixme:explorerframe:taskbar_list_SetProgressState iface 00007FFFFEF0DBF0, hwnd 00000000000200DE, flags 2 stub!
+[  165.402350] windows-pilot[869]: 01bc:fixme:explorerframe:taskbar_list_SetProgressValue iface 00007FFFFEF0DBF0, hwnd 00000000000200DE, ullCompleted 81, ullTotal 81 stub!
+[  170.074200] boot-evidence[410]: M7_PILOT_DIAGNOSTIC sample=5
+[  170.650664] boot-evidence[1225]: Name:	windows-pilot
+[  170.652165] boot-evidence[1225]: Umask:	0077
+[  170.652629] boot-evidence[1225]: State:	S (sleeping)
+[  170.653477] boot-evidence[1225]: Tgid:	340
+[  170.654059] boot-evidence[1225]: Ngid:	0
+[  170.654327] boot-evidence[1225]: Pid:	340
+[  170.654812] boot-evidence[1225]: PPid:	1
+[  170.655368] boot-evidence[1225]: TracerPid:	0
+[  170.655903] boot-evidence[1225]: Uid:	992	992	992	992
+[  170.656237] boot-evidence[1225]: Gid:	987	987	987	987
+[  170.660759] boot-evidence[1226]: /bin/sh /usr/lib/zunoos/windows-pilot
+[  170.731685] boot-evidence[1236]: Name:	wineserver64
+[  170.733086] boot-evidence[1236]: Umask:	0077
+[  170.734582] boot-evidence[1236]: State:	S (sleeping)
+[  170.735368] boot-evidence[1236]: Tgid:	370
+[  170.735929] boot-evidence[1236]: Ngid:	0
+[  170.736492] boot-evidence[1236]: Pid:	370
+[  170.737083] boot-evidence[1236]: PPid:	1
+[  170.744478] boot-evidence[1236]: TracerPid:	0
+[  170.745130] boot-evidence[1236]: Uid:	992	992	992	992
+[  170.745746] boot-evidence[1236]: Gid:	987	987	987	987
+[  170.748845] boot-evidence[1237]: /usr/lib/wine/wineserver64 -p0
+[  170.773067] boot-evidence[1241]: Name:	services.exe
+[  170.774028] boot-evidence[1241]: Umask:	0077
+[  170.774468] boot-evidence[1241]: State:	S (sleeping)
+[  170.774931] boot-evidence[1241]: Tgid:	386
+[  170.775196] boot-evidence[1241]: Ngid:	0
+[  170.775455] boot-evidence[1241]: Pid:	386
+[  170.775705] boot-evidence[1241]: PPid:	1
+[  170.775964] boot-evidence[1241]: TracerPid:	0
+[  170.776212] boot-evidence[1241]: Uid:	992	992	992	992
+[  170.776686] boot-evidence[1241]: Gid:	987	987	987	987
+[  170.785730] boot-evidence[1242]: C:\windows\system32\services.exe
+[  170.860595] boot-evidence[1252]: Name:	explorer.exe
+[  170.867430] boot-evidence[1252]: Umask:	0077
+[  170.868104] boot-evidence[1252]: State:	S (sleeping)
+[  170.868628] boot-evidence[1252]: Tgid:	412
+[  170.869091] boot-evidence[1252]: Ngid:	0
+[  170.869641] boot-evidence[1252]: Pid:	412
+[  170.870068] boot-evidence[1252]: PPid:	1
+[  170.870538] boot-evidence[1252]: TracerPid:	0
+[  170.870990] boot-evidence[1252]: Uid:	992	992	992	992
+[  170.871489] boot-evidence[1252]: Gid:	987	987	987	987
+[  170.873680] boot-evidence[1253]: C:\windows\system32\explorer.exe /desktop
+[  170.950196] boot-evidence[1264]: Name:	winedevice.exe
+[  170.951324] boot-evidence[1264]: Umask:	0077
+[  170.951852] boot-evidence[1264]: State:	S (sleeping)
+[  170.952324] boot-evidence[1264]: Tgid:	499
+[  170.952797] boot-evidence[1264]: Ngid:	0
+[  170.953455] boot-evidence[1264]: Pid:	499
+[  170.953912] boot-evidence[1264]: PPid:	1
+[  170.954312] boot-evidence[1264]: TracerPid:	0
+[  170.954805] boot-evidence[1264]: Uid:	992	992	992	992
+[  170.955280] boot-evidence[1264]: Gid:	987	987	987	987
+[  170.956805] boot-evidence[1265]: C:\windows\system32\winedevice.exe
+[  170.998664] boot-evidence[1271]: Name:	svchost.exe
+[  170.999565] boot-evidence[1271]: Umask:	0077
+[  171.000451] boot-evidence[1271]: State:	S (sleeping)
+[  171.001063] boot-evidence[1271]: Tgid:	516
+[  171.001874] boot-evidence[1271]: Ngid:	0
+[  171.002344] boot-evidence[1271]: Pid:	516
+[  171.002823] boot-evidence[1271]: PPid:	1
+[  171.003308] boot-evidence[1271]: TracerPid:	0
+[  171.003791] boot-evidence[1271]: Uid:	992	992	992	992
+[  171.004332] boot-evidence[1271]: Gid:	987	987	987	987
+[  171.007818] boot-evidence[1272]: C:\windows\system32\svchost.exe -k LocalServiceNetworkRestricted
+[  171.033901] boot-evidence[1276]: Name:	plugplay.exe
+[  171.034961] boot-evidence[1276]: Umask:	0077
+[  171.035523] boot-evidence[1276]: State:	S (sleeping)
+[  171.035969] boot-evidence[1276]: Tgid:	522
+[  171.036467] boot-evidence[1276]: Ngid:	0
+[  171.036878] boot-evidence[1276]: Pid:	522
+[  171.037457] boot-evidence[1276]: PPid:	1
+[  171.037987] boot-evidence[1276]: TracerPid:	0
+[  171.038413] boot-evidence[1276]: Uid:	992	992	992	992
+[  171.038905] boot-evidence[1276]: Gid:	987	987	987	987
+[  171.040965] boot-evidence[1277]: C:\windows\system32\plugplay.exe
+[  171.058630] boot-evidence[1280]: Name:	winedevice.exe
+[  171.059525] boot-evidence[1280]: Umask:	0077
+[  171.060100] boot-evidence[1280]: State:	S (sleeping)
+[  171.060384] boot-evidence[1280]: Tgid:	533
+[  171.060719] boot-evidence[1280]: Ngid:	0
+[  171.061036] boot-evidence[1280]: Pid:	533
+[  171.061292] boot-evidence[1280]: PPid:	1
+[  171.063127] boot-evidence[1280]: TracerPid:	0
+[  171.064408] boot-evidence[1280]: Uid:	992	992	992	992
+[  171.065298] boot-evidence[1280]: Gid:	987	987	987	987
+[  171.071929] boot-evidence[1281]: C:\windows\system32\winedevice.exe
+[  171.163481] boot-evidence[1292]: Name:	7zFM.exe
+[  171.165093] boot-evidence[1292]: Umask:	0077
+[  171.166135] boot-evidence[1292]: State:	S (sleeping)
+[  171.166898] boot-evidence[1292]: Tgid:	725
+[  171.167450] boot-evidence[1292]: Ngid:	0
+[  171.167988] boot-evidence[1292]: Pid:	725
+[  171.168618] boot-evidence[1292]: PPid:	340
+[  171.169484] boot-evidence[1292]: TracerPid:	0
+[  171.170791] boot-evidence[1292]: Uid:	992	992	992	992
+[  171.172383] boot-evidence[1292]: Gid:	987	987	987	987
+[  171.177941] boot-evidence[1293]: C:\7-Zip\7zFM.exe C:\work\
+[  171.282996] boot-evidence[1297]: Result=success
+[  171.284376] boot-evidence[1297]: ExecMainStatus=0
+[  171.285612] boot-evidence[1297]: ActiveState=active
+[  171.297731] boot-evidence[1298]: total 4864
+[  171.298723] boot-evidence[1298]: -rw------- 1 zuno-windows zuno-windows  127444 Nov  6 09:00 7-zip.chm
+[  171.304490] boot-evidence[1298]: -rw------- 1 zuno-windows zuno-windows  101888 Nov  6 10:00 7-zip.dll
+[  171.307566] boot-evidence[1298]: -rw------- 1 zuno-windows zuno-windows   67584 Nov  6 10:00 7-zip32.dll
+[  171.308807] boot-evidence[1298]: -rw------- 1 zuno-windows zuno-windows 1897984 Nov  6 10:00 7z.dll
+[  171.310080] boot-evidence[1298]: -rwx------ 1 zuno-windows zuno-windows  574464 Nov  6 10:00 7z.exe
+[  171.311646] boot-evidence[1298]: -rw------- 1 zuno-windows zuno-windows  214016 Nov  6 10:00 7z.sfx
+[  171.316164] boot-evidence[1298]: -rw------- 1 zuno-windows zuno-windows  193024 Nov  6 10:00 7zCon.sfx
+[  171.317299] boot-evidence[1298]: -rwx------ 1 zuno-windows zuno-windows 1001472 Nov  6 10:00 7zFM.exe
+[  171.318021] boot-evidence[1298]: -rwx------ 1 zuno-windows zuno-windows  722432 Nov  6 10:00 7zG.exe
+[  171.319198] boot-evidence[1298]: -rw------- 1 zuno-windows zuno-windows   12451 Nov  6 11:00 History.txt
+[  171.322700] boot-evidence[1298]: drwx------ 2 zuno-windows zuno-windows    4096 Nov 12 20:08 Lang
+[  171.325979] boot-evidence[1298]: -rw------- 1 zuno-windows zuno-windows    6031 Feb 11  2026 License.txt
+[  171.328077] boot-evidence[1298]: -rwx------ 1 zuno-windows zuno-windows   17408 Nov  6 09:00 Uninstall.exe
+[  171.328928] boot-evidence[1298]: -rw------- 1 zuno-windows zuno-windows     366 Jan 28  2018 descript.ion
+[  171.329959] boot-evidence[1298]: -rw------- 1 zuno-windows zuno-windows    1711 Nov  6 11:00 readme.txt
+[  196.501398] windows-pilot[725]: 01ac:fixme:explorerframe:taskbar_list_SetProgressState iface 00007FFFFEF16220, hwnd 00007FFFFE8FEA80, flags 0 stub!
+[  201.326274] boot-evidence[410]: M7_PILOT_DIAGNOSTIC sample=6
+[  201.863805] boot-evidence[1366]: Name:	windows-pilot
+[  201.865208] boot-evidence[1366]: Umask:	0077
+[  201.866002] boot-evidence[1366]: State:	S (sleeping)
+[  201.866584] boot-evidence[1366]: Tgid:	340
+[  201.867107] boot-evidence[1366]: Ngid:	0
+[  201.867580] boot-evidence[1366]: Pid:	340
+[  201.868145] boot-evidence[1366]: PPid:	1
+[  201.868694] boot-evidence[1366]: TracerPid:	0
+[  201.869146] boot-evidence[1366]: Uid:	992	992	992	992
+[  201.869641] boot-evidence[1366]: Gid:	987	987	987	987
+[  201.871114] boot-evidence[1367]: /bin/sh /usr/lib/zunoos/windows-pilot
+[  201.951519] boot-evidence[1377]: Name:	wineserver64
+[  201.952685] boot-evidence[1377]: Umask:	0077
+[  201.953841] boot-evidence[1377]: State:	R (running)
+[  201.955727] boot-evidence[1377]: Tgid:	370
+[  201.956429] boot-evidence[1377]: Ngid:	0
+[  201.957149] boot-evidence[1377]: Pid:	370
+[  201.957701] boot-evidence[1377]: PPid:	1
+[  201.958282] boot-evidence[1377]: TracerPid:	0
+[  201.958763] boot-evidence[1377]: Uid:	992	992	992	992
+[  201.959412] boot-evidence[1377]: Gid:	987	987	987	987
+[  201.962822] boot-evidence[1378]: /usr/lib/wine/wineserver64 -p0
+[  201.986528] boot-evidence[1382]: Name:	services.exe
+[  201.987416] boot-evidence[1382]: Umask:	0077
+[  201.988218] boot-evidence[1382]: State:	S (sleeping)
+[  201.988957] boot-evidence[1382]: Tgid:	386
+[  201.989722] boot-evidence[1382]: Ngid:	0
+[  201.990275] boot-evidence[1382]: Pid:	386
+[  201.990772] boot-evidence[1382]: PPid:	1
+[  201.991210] boot-evidence[1382]: TracerPid:	0
+[  201.991851] boot-evidence[1382]: Uid:	992	992	992	992
+[  201.992446] boot-evidence[1382]: Gid:	987	987	987	987
+[  201.994177] boot-evidence[1383]: C:\windows\system32\services.exe
+[  202.068536] boot-evidence[1393]: Name:	explorer.exe
+[  202.069458] boot-evidence[1393]: Umask:	0077
+[  202.069748] boot-evidence[1393]: State:	S (sleeping)
+[  202.072903] boot-evidence[1393]: Tgid:	412
+[  202.073384] boot-evidence[1393]: Ngid:	0
+[  202.073915] boot-evidence[1393]: Pid:	412
+[  202.074199] boot-evidence[1393]: PPid:	1
+[  202.074457] boot-evidence[1393]: TracerPid:	0
+[  202.074949] boot-evidence[1393]: Uid:	992	992	992	992
+[  202.075671] boot-evidence[1393]: Gid:	987	987	987	987
+[  202.081751] boot-evidence[1394]: C:\windows\system32\explorer.exe /desktop
+[  202.176068] boot-evidence[1405]: Name:	winedevice.exe
+[  202.178599] boot-evidence[1405]: Umask:	0077
+[  202.179241] boot-evidence[1405]: State:	S (sleeping)
+[  202.179774] boot-evidence[1405]: Tgid:	499
+[  202.180266] boot-evidence[1405]: Ngid:	0
+[  202.181218] boot-evidence[1405]: Pid:	499
+[  202.181714] boot-evidence[1405]: PPid:	1
+[  202.184267] boot-evidence[1405]: TracerPid:	0
+[  202.185230] boot-evidence[1405]: Uid:	992	992	992	992
+[  202.185862] boot-evidence[1405]: Gid:	987	987	987	987
+[  202.191997] boot-evidence[1406]: C:\windows\system32\winedevice.exe
+[  202.239587] boot-evidence[1412]: Name:	svchost.exe
+[  202.241025] boot-evidence[1412]: Umask:	0077
+[  202.242090] boot-evidence[1412]: State:	S (sleeping)
+[  202.242971] boot-evidence[1412]: Tgid:	516
+[  202.243320] boot-evidence[1412]: Ngid:	0
+[  202.243994] boot-evidence[1412]: Pid:	516
+[  202.244572] boot-evidence[1412]: PPid:	1
+[  202.245587] boot-evidence[1412]: TracerPid:	0
+[  202.246153] boot-evidence[1412]: Uid:	992	992	992	992
+[  202.246874] boot-evidence[1412]: Gid:	987	987	987	987
+[  202.252177] boot-evidence[1413]: C:\windows\system32\svchost.exe -k LocalServiceNetworkRestricted
+[  202.281898] boot-evidence[1417]: Name:	plugplay.exe
+[  202.283055] boot-evidence[1417]: Umask:	0077
+[  202.283640] boot-evidence[1417]: State:	S (sleeping)
+[  202.285053] boot-evidence[1417]: Tgid:	522
+[  202.286064] boot-evidence[1417]: Ngid:	0
+[  202.286669] boot-evidence[1417]: Pid:	522
+[  202.287239] boot-evidence[1417]: PPid:	1
+[  202.287946] boot-evidence[1417]: TracerPid:	0
+[  202.288560] boot-evidence[1417]: Uid:	992	992	992	992
+[  202.289686] boot-evidence[1417]: Gid:	987	987	987	987
+[  202.291261] boot-evidence[1418]: C:\windows\system32\plugplay.exe
+[  202.310396] boot-evidence[1421]: Name:	winedevice.exe
+[  202.311263] boot-evidence[1421]: Umask:	0077
+[  202.311572] boot-evidence[1421]: State:	S (sleeping)
+[  202.311907] boot-evidence[1421]: Tgid:	533
+[  202.312720] boot-evidence[1421]: Ngid:	0
+[  202.314067] boot-evidence[1421]: Pid:	533
+[  202.314446] boot-evidence[1421]: PPid:	1
+[  202.314705] boot-evidence[1421]: TracerPid:	0
+[  202.315408] boot-evidence[1421]: Uid:	992	992	992	992
+[  202.316067] boot-evidence[1421]: Gid:	987	987	987	987
+[  202.324297] boot-evidence[1422]: C:\windows\system32\winedevice.exe
+[  202.416457] boot-evidence[1433]: Name:	7zFM.exe
+[  202.418860] boot-evidence[1433]: Umask:	0077
+[  202.419523] boot-evidence[1433]: State:	S (sleeping)
+[  202.420134] boot-evidence[1433]: Tgid:	725
+[  202.421574] boot-evidence[1433]: Ngid:	0
+[  202.422016] boot-evidence[1433]: Pid:	725
+[  202.422637] boot-evidence[1433]: PPid:	340
+[  202.423225] boot-evidence[1433]: TracerPid:	0
+[  202.423653] boot-evidence[1433]: Uid:	992	992	992	992
+[  202.424126] boot-evidence[1433]: Gid:	987	987	987	987
+[  202.430050] boot-evidence[1434]: C:\7-Zip\7zFM.exe C:\work\
+[  202.541600] boot-evidence[1438]: Result=success
+[  202.544282] boot-evidence[1438]: ExecMainStatus=0
+[  202.553493] boot-evidence[1438]: ActiveState=active
+[  202.564976] boot-evidence[1439]: total 4864
+[  202.574389] boot-evidence[1439]: -rw------- 1 zuno-windows zuno-windows  127444 Nov  6 09:00 7-zip.chm
+[  202.575007] boot-evidence[1439]: -rw------- 1 zuno-windows zuno-windows  101888 Nov  6 10:00 7-zip.dll
+[  202.575327] boot-evidence[1439]: -rw------- 1 zuno-windows zuno-windows   67584 Nov  6 10:00 7-zip32.dll
+[  202.576482] boot-evidence[1439]: -rw------- 1 zuno-windows zuno-windows 1897984 Nov  6 10:00 7z.dll
+[  202.576763] boot-evidence[1439]: -rwx------ 1 zuno-windows zuno-windows  574464 Nov  6 10:00 7z.exe
+[  202.578221] boot-evidence[1439]: -rw------- 1 zuno-windows zuno-windows  214016 Nov  6 10:00 7z.sfx
+[  202.578888] boot-evidence[1439]: -rw------- 1 zuno-windows zuno-windows  193024 Nov  6 10:00 7zCon.sfx
+[  202.579762] boot-evidence[1439]: -rwx------ 1 zuno-windows zuno-windows 1001472 Nov  6 10:00 7zFM.exe
+[  202.580055] boot-evidence[1439]: -rwx------ 1 zuno-windows zuno-windows  722432 Nov  6 10:00 7zG.exe
+[  202.581155] boot-evidence[1439]: -rw------- 1 zuno-windows zuno-windows   12451 Nov  6 11:00 History.txt
+[  202.581501] boot-evidence[1439]: drwx------ 2 zuno-windows zuno-windows    4096 Nov 12 20:08 Lang
+[  202.582219] boot-evidence[1439]: -rw------- 1 zuno-windows zuno-windows    6031 Feb 11  2026 License.txt
+[  202.582689] boot-evidence[1439]: -rwx------ 1 zuno-windows zuno-windows   17408 Nov  6 09:00 Uninstall.exe
+[  202.583814] boot-evidence[1439]: -rw------- 1 zuno-windows zuno-windows     366 Jan 28  2018 descript.ion
+[  202.586752] boot-evidence[1439]: -rw------- 1 zuno-windows zuno-windows    1711 Nov  6 11:00 readme.txt
