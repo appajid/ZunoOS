@@ -124,6 +124,8 @@ def validate(text, arch, fault=False):
     if 'fsck not present' in text or 'zunoos-root: clean' not in text: raise ValueError('missing root filesystem check')
     frame=re.search(r'ZUNO_M3 FRAME mono=([\d.]+) width=1024 height=768',text)
     if not frame: raise ValueError('no full-size frame callback')
+    ready=float(re.search(r'M3_READY uptime=([\d.]+)',text)[1])
+    if not 0<float(frame[1])<=ready+.1: raise ValueError('invalid frame/readiness ordering')
     if not re.search(r'ZUNO_M3 CONNECTED mono=[\d.]+ uid=(?!0\b)\d+',text): raise ValueError('client must be nonroot')
     if 'User=zuno' not in text: raise ValueError('compositor must be nonroot')
     failed=re.search(r'M3_FAILED_UNITS_BEGIN\s*(.*?)M3_FAILED_UNITS_END',text,re.S)
@@ -149,14 +151,18 @@ def validate(text, arch, fault=False):
         raise ValueError('post-input memory growth exceeded 16 MiB')
     draws=[int(x) for x in re.findall(r'ZUNO_M3 DRAW mono=[\d.]+ count=(\d+)',text)]
     if not draws or max(int(x) for x in re.findall(r' buffers=(\d+)',text))>2: raise ValueError('buffer bound exceeded')
-    if not fault and not 3<=max(draws)<=22: raise ValueError('unexpected draw count')
+    # Tab focus is an intentional additional redraw before Enter logout.
+    if not fault and not 3<=max(draws)<=(23 if 'source=enter' in text else 22): raise ValueError('unexpected draw count')
     # All pre-input idle snapshots are collected with exactly one surface draw.
     before=text.split('M3_IDLE_END')[0]
     if re.findall(r'ZUNO_M3 DRAW mono=[\d.]+ count=(\d+)',before) != ['1']:
         raise ValueError('unexpected idle redraws')
     pss_mib=int(re.search(r'M3_PSS_KIB=(\d+)',text)[1])/1024
     if pss_mib>250: raise ValueError('process PSS budget exceeded 250 MiB')
+    logouts=re.findall(r'ZUNO_M3 LOGOUT mono=[\d.]+ source=(\w+)',text.split('M3_LOGOUT_CHECK_BEGIN')[0])
+    if not fault and len(logouts)!=1: raise ValueError('missing or duplicate logout action')
     return {'frame_seconds':float(frame[1]),'samples':snapshots,'warm_samples':warm,
+            'logout_source':logouts[0] if logouts else None,
             'warm_idle_memory_mib':statistics.median(x['ram_mib'] for x in warm) if warm else None,
             'warm_guest_idle_percent':warm_idle,
             'idle_memory_mib':statistics.median(x['ram_mib'] for x in snapshots),
@@ -231,6 +237,8 @@ def run(arch, image, out, label, fault=False, logout='pointer'):
                 except subprocess.TimeoutExpired: process.kill(); process.wait()
                 text=log.read_text(errors='replace').replace('\r','')
                 record=validate(text,arch,fault)
+                if not fault and record['logout_source']!={'pointer':'pointer','escape':'escape','tab-enter':'enter'}[logout]:
+                    raise ValueError('logout input source mismatch')
                 record.update(arch=arch,label=label,fault=fault,logout=logout,host_frame_seconds=host_ready,
                               screenshots=screenshots,command=cmd,serial_sha256=hashlib.sha256(log.read_bytes()).hexdigest(),
                               host_loadavg_before=load_before,host_loadavg_after=os.getloadavg(),

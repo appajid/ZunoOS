@@ -54,6 +54,7 @@ def check(evidence):
         if row['runner_sha256']!=digest(REPO/'scripts/test_graphics.py'): raise ValueError('runner source drift')
         if row['image_manifest_sha256']!=digest(evidence/f'{arch}-image-SHA256SUMS'): raise ValueError('wrong image manifest')
         if not fault:
+            if row['logout_source']!={'pointer':'pointer','escape':'escape','tab-enter':'enter'}[row['logout']]: raise ValueError('wrong logout source')
             if set(row['screenshots'])!={'before','after'}: raise ValueError('missing scanout evidence')
             for stage,checksum in row['screenshots'].items():
                 if scanout_hash(evidence/f'{stem.name}-{stage}.png')!=checksum: raise ValueError('scanout pixels mismatch')
