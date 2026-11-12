@@ -42,7 +42,7 @@ def run(arch,image,out,label,smoke=False):
    while time.monotonic()<until:
     text=read()
     if (bool(marker(text)) if callable(marker) else text.count(marker)>=count):return text
-    if any(s in text for s in ['M6_ERROR','ZUNO_M6 ERROR','Kernel panic','Fontconfig error:','not able to start /usr/lib/zunoos/zuno-shell']):raise RuntimeError('guest failure '+str(log))
+    if any(s in text for s in ['M6_ERROR','ZUNO_M6 ERROR','Kernel panic','Fontconfig error:','not able to start /usr/lib/zunoos/zuno-shell',"launching '/usr/libexec/weston-keyboard'"]):raise RuntimeError('guest failure '+str(log))
     if process.poll() is not None:raise RuntimeError('QEMU exited')
     time.sleep(.05)
    raise TimeoutError(str(marker))

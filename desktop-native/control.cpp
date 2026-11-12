@@ -16,7 +16,7 @@ void Control::request(bool launch){
  if(socket_<0 || connect(socket_,reinterpret_cast<sockaddr*>(&a),sizeof(a))<0){finish("Application service unavailable");return;}
  const char* req=launch?"LAUNCH 1\n":"STOP 1\n";auto len=std::strlen(req);
  if(send(socket_,req,len,MSG_NOSIGNAL)!=static_cast<ssize_t>(len)){finish("Request failed");return;}
- deadline_=std::chrono::steady_clock::now()+std::chrono::seconds(5);status="Opening application";changed=true;
+ deadline_=std::chrono::steady_clock::now()+std::chrono::seconds(5);status=launch?"Opening Settings":"Closing Settings";changed=true;
  std::printf("ZUNO_M6 SHELL_REQUEST action=%s\n",launch?"launch":"stop");std::fflush(stdout);
 }
 void Control::pump(){

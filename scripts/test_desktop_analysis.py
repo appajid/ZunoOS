@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import re,unittest
 from test_desktop import REPO,normalize,validate
+from audit_desktop import no_helper
 class EvidenceTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):cls.raw=(REPO/'evidence/m6-development/arm64-pilot1.serial.log').read_text();cls.text=normalize(cls.raw)
@@ -45,4 +46,8 @@ class EvidenceTests(unittest.TestCase):
  def test_logout(self):self.reject('source=pointer','source=unknown')
  def test_failed_units(self):self.reject('M6_FAILED_UNITS_BEGIN','M6_FAILED_UNITS_BEGIN\nfailed.service loaded failed')
  def test_buffers(self):self.reject('buffers=2','buffers=5')
+class HelperPolicyTests(unittest.TestCase):
+ def test_disabled(self):no_helper("launching '/usr/lib/zunoos/zuno-shell'")
+ def test_unwanted_helper(self):
+  with self.assertRaises(ValueError):no_helper("launching '/usr/libexec/weston-keyboard'")
 if __name__=='__main__':unittest.main()

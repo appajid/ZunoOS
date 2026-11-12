@@ -4,6 +4,8 @@ from pathlib import Path
 from test_desktop import REPO,validate,digest,geometry
 from audit_graphics import scanout_hash,scanout_pixels
 PHASES={'launcher','maximized','minimized','document','normal','moved','resized','reopened','final-launcher'}
+def no_helper(text):
+ if re.search(r"launching '[^'\n]*/weston-keyboard'",text):raise ValueError('unused input-method helper launched')
 def scanouts(e,stem,r):
  if set(r['screenshots'])!=PHASES:raise ValueError('scanout coverage')
  for p,h in r['screenshots'].items():
@@ -26,7 +28,7 @@ def check(e):
  for name in sorted(names):
   p=e/name;r=json.loads(p.read_text());stem=p.stem;arch=stem.split('-')[0];raw=e/f'{stem}.serial.log'
   if digest(raw)!=r['serial_sha256']:raise ValueError('serial hash')
-  d=validate(raw.read_text(),arch)
+  no_helper(raw.read_text());d=validate(raw.read_text(),arch)
   if any(r[k]!=v for k,v in d.items()):raise ValueError('record drift')
   if r['arch']!=arch or r['runner_sha256']!=digest(REPO/'scripts/test_desktop.py') or r['helper_sha256']!=digest(REPO/'scripts/test_graphics.py') or r['image_manifest_sha256']!=digest(e/f'{arch}-image-SHA256SUMS'):raise ValueError('provenance drift')
   scanouts(e,stem,r);text=raw.read_text();block=text.split('action=resize',1)[1].split('source=escape',1)[0];dims=re.findall(r'role=settings width=(\d+) height=(\d+) maximized=0',block)
@@ -35,7 +37,7 @@ def check(e):
  for a in ['amd64','arm64']:
   folder=e/'ordinary';stem=f'{a}-ordinary';r=json.loads((folder/f'{stem}.json').read_text());raw=folder/f'{stem}.serial.log';text=raw.read_text()
   if digest(raw)!=r['serial_sha256'] or not r['smoke'] or 'M6_COLLECTOR_DISABLED' not in text or 'M6_INPUT_BEGIN' in text or 'M6_PROCESS phase=' in text:raise ValueError('ordinary boot scope/integrity')
-  scanouts(folder,stem,r)
+  no_helper(text);scanouts(folder,stem,r)
   if 'M6_SHELL_ACTION action=stop ok=true' not in text or text.count('M6_SHELL_ACTION action=restart ok=true')!=2 or 'ZUNO_M6 ERROR' in text or 'Fontconfig error:' in text:raise ValueError('ordinary workflow')
  summary={}
  for a in ['amd64','arm64']:

@@ -8,7 +8,8 @@ and ARM64 QEMU virtual-device profiles; physical/mobile devices remain unverifie
 ## Desktop model
 
 Weston 14 desktop-shell replaces kiosk-shell, with Pixman, one workspace,
-animations disabled and no Xwayland. A first-party C++ shell client provides a
+animations disabled and no Xwayland. The unused stock input-method helper is
+explicitly disabled with an empty input-method path; text input/IME is a later gate. A first-party C++ shell client provides a
 static background and a native launcher window. The privileged desktop-shell
 protocol is bound only on the client connection spawned by Weston. A separate
 unprivileged connection must be denied even with the same Unix desktop UID.
