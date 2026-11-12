@@ -69,10 +69,10 @@ def run(arch,image,out,label,smoke=False):
     before=geometry(shot('normal'));dx=25 if before['x']+825<1024 else -25;dy=20 if before['y']+700<768 else -20
     drag(qmp,before['x']+280,before['y']+55,dx,dy);moved=geometry(shot('moved'))
     if abs(moved['x']-before['x']-dx)>2 or abs(moved['y']-before['y']-dy)>2:raise ValueError('window move failed')
-    offset=len(read());drag(qmp,moved['x']+790,moved['y']+670,-160,-80)
+    offset=len(read());drag(qmp,moved['x']+790,moved['y']+670,-200,-120)
     text=wait(lambda t:bool(re.search(r'CONFIGURE mono=[\d.]+ role=settings width=(\d+) height=(\d+) maximized=0',t[offset:])))
     sizes=re.findall(r'CONFIGURE mono=[\d.]+ role=settings width=(\d+) height=(\d+) maximized=0',text[offset:]);w,h=map(int,sizes[-1]);shot('resized')
-    if not 640<=w<790 or not 600<=h<670:raise ValueError('window resize failed')
+    if (w,h)!=(640,600):raise ValueError('minimum window resize failed')
     qmp.key('esc');regex(r'LOGOUT mono=[\d.]+ source=escape');switch_minimized(qmp);regex(r'FOCUS_ENTER mono=[\d.]+ role=launcher',2)
     if not smoke:wait('M6_RELAUNCH_BEGIN',30)
     qmp.key('ret');wait('RESTORE opened=1 grant=none');regex(r'ZUNO_M6 FRAME mono=[\d.]+ width=800 height=680',3)

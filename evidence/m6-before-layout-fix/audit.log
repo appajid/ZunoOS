@@ -1,0 +1,98 @@
+{
+  "audit": {
+    "measured_boots": 6,
+    "ordinary_boots": 2,
+    "excluded_warmups": 2,
+    "ram_snapshots": 54,
+    "scanouts_verified": 54,
+    "settings_writes": 12,
+    "file_reads": 6,
+    "outside_path_denials": 18,
+    "launcher_denials": 36,
+    "shell_role_denials": 12,
+    "pointer_control_boots": 2,
+    "pointer_control_scanouts": 10,
+    "window_moves": 6,
+    "window_resizes": 6,
+    "same_process_minimize_restores": 6,
+    "settings_relaunches": 6,
+    "tampered_record_rejected": true,
+    "corrupt_png_rejected": true
+  },
+  "summary": {
+    "amd64": {
+      "frame_seconds": {
+        "median": 13.518728,
+        "min": 13.435753,
+        "max": 15.025239
+      },
+      "idle_mib": {
+        "median": 199.36328125,
+        "min": 198.56640625,
+        "max": 201.62890625
+      },
+      "warm_mib": {
+        "median": 212.8515625,
+        "min": 211.10546875,
+        "max": 217.88671875
+      },
+      "recovery_mib": {
+        "median": 213.00390625,
+        "min": 211.2421875,
+        "max": 217.77734375
+      },
+      "launcher_pss_mib": {
+        "median": 7.1875,
+        "min": 7.1484375,
+        "max": 7.193359375
+      },
+      "app_pss_mib": {
+        "median": 7.5625,
+        "min": 7.5078125,
+        "max": 7.5869140625
+      },
+      "broker_pss_mib": {
+        "median": 0.6201171875,
+        "min": 0.607421875,
+        "max": 0.640625
+      }
+    },
+    "arm64": {
+      "frame_seconds": {
+        "median": 17.058895,
+        "min": 16.934902,
+        "max": 17.283665
+      },
+      "idle_mib": {
+        "median": 148.296875,
+        "min": 136.6796875,
+        "max": 148.453125
+      },
+      "warm_mib": {
+        "median": 156.890625,
+        "min": 150.7578125,
+        "max": 160.0
+      },
+      "recovery_mib": {
+        "median": 154.85546875,
+        "min": 147.9921875,
+        "max": 156.08984375
+      },
+      "launcher_pss_mib": {
+        "median": 7.126953125,
+        "min": 7.12109375,
+        "max": 7.1298828125
+      },
+      "app_pss_mib": {
+        "median": 7.5087890625,
+        "min": 7.5048828125,
+        "max": 7.51953125
+      },
+      "broker_pss_mib": {
+        "median": 0.53515625,
+        "min": 0.53515625,
+        "max": 0.5390625
+      }
+    }
+  }
+}

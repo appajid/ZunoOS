@@ -1,0 +1,12 @@
+{
+  "document": "ZunoOS_M6_Verified_Results.docx",
+  "sha256": "80f5e0a71d4338eec44a936fe27552e92c510582f6642fd81d963733841913f5",
+  "rendered_pages": 6,
+  "all_pages_visually_inspected": true,
+  "checks": [
+    "No clipped text or split tables",
+    "Verified metric values and reproduction commands",
+    "Inspected launcher and 640x600 Settings scanouts",
+    "Footer and document card no longer overlap"
+  ]
+}

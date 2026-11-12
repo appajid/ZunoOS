@@ -1,0 +1,25 @@
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+{"arch": "amd64", "label": "ordinary", "smoke": true, "host_frame_seconds": 15.449813707731664, "host_loadavg_before": [7.07763671875, 8.134765625, 8.86181640625], "host_loadavg_after": [5.94873046875, 7.7802734375, 8.7080078125], "screenshots": {"launcher": "7196fde1d00f16a592bb440f02afd9fc158f719d2877405f1dca83aed6341d69", "maximized": "30cae3e7b26596892f9d6e2431953e7fc1257f2e49e2ec8f174db0623ff591b9", "minimized": "2e002de23517e39c3f52f261e302d6650e5c5b61cca431af83ce486015848e09", "document": "737fb306b9cac8cb83249fb8cae6d2bd938f9eec5ca67fe4b9595d93fabbbbd1", "normal": "938f263d466f8783241e8e46c1ab3c891ed33a522f12550f21cc64fe274d6675", "moved": "93640cb2783619a6829e44a15045a2efdc8a43a444a5a0dccb6f1e8743f2db4f", "resized": "cb8945813ea500af5e3a4a64daffa2b46d133168ed1abf4ef76365ac52d62190", "reopened": "9f50fe5fb1d50a99c7a351b0ba3334e5dce5f8ee2153c9e74311a708c52a2314", "final-launcher": "274ca5d55976f94805a81c8853fd016995be0e2ee67df23286c9dcee2997c939"}, "move_before": {"x": 9, "y": 35, "width": 800, "height": 680}, "move_after": {"x": 34, "y": 55, "width": 800, "height": 680}, "move_delta": [25, 20], "resize": [760, 650], "command": ["qemu-system-x86_64", "-accel", "tcg", "-smp", "2", "-m", "1024", "-display", "none", "-serial", "stdio", "-qmp", "unix:/tmp/zuno-m6-xj36vcj0/qmp.sock,server=on,wait=off", "-nic", "none", "-no-reboot", "-snapshot", "-machine", "q35", "-cpu", "max", "-vga", "none", "-device", "virtio-gpu-pci", "-device", "qemu-xhci,id=xhci", "-device", "usb-kbd", "-device", "usb-tablet", "-drive", "file=/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/build/m6-verified-amd64/rootfs.ext4,format=raw,if=virtio", "-kernel", "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/build/m6-verified-amd64/vmlinuz", "-initrd", "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/build/m6-verified-amd64/initrd.img", "-append", "root=/dev/vda rw console=ttyS0 loglevel=4"], "serial_sha256": "19ca6e75085d29ec7a14bc055aecfbf3d6b50e9fe2a9cb1d8c3313aca08dd5c6", "runner_sha256": "7015677f887370458390d7109cddb8f07a9084b2fd683ad11686e04991bc275d", "helper_sha256": "dbd622ff74e49c42cde5f6de0db474f2eb64515bdd8f7046450b1a6dbdea71bf", "image_manifest_sha256": "20712b2b19c1ba57efc2c76ba6425b85808b4dd73752fd138a47a28e061f153b"}
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+Traceback (most recent call last):
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/run-desktop-suite.py", line 12, in <module>
+    run(arch,image,a.output/'warmup','warmup')
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_desktop.py", line 60, in run
+    qmp=QMP(sock);regex(r'ZUNO_M6 FRAME mono=[\d.]+ width=720 height=480');host_frame=time.monotonic()-start
+                  ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_desktop.py", line 52, in regex
+    def regex(pattern,count=1):return wait(lambda t:len(re.findall(pattern,t))>=count)
+                                      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_desktop.py", line 45, in wait
+    if any(s in text for s in ['M6_ERROR','ZUNO_M6 ERROR','Kernel panic','Fontconfig error:','not able to start /usr/lib/zunoos/zuno-shell']):raise RuntimeError('guest failure '+str(log))
+                                                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: guest failure evidence/m6/warmup/amd64-warmup.serial.log

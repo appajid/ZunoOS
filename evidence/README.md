@@ -92,3 +92,32 @@ Negative controls reject altered RAM data and a corrupt picker image. Package
 comparisons, native ELF/dependency audits, immutable input fingerprints and
 post-suite golden-image checks accompany the cohort. The source archive excludes
 raw disks and compiler roots. Results are limited to the documented QEMU profile.
+
+## ZunoOS M6
+
+m6/ contains six measured desktop workflows, three per architecture: 54 RAM
+snapshots and 54 scanouts, twelve acknowledged preference writes, six approved
+file reads, eighteen path denials, 36 launcher API denials and twelve privileged
+shell-role denials. Each boot verifies same-process minimize/restore, real move
+and resize, app close and a new process on relaunch. ordinary/ contains full
+workflows without test injection; warmup/ is excluded from measured statistics.
+m6-development/README.md classifies pilots and harness corrections.
+
+audit_desktop.py re-parses closed logs, checks source/image/log/pixel hashes,
+re-derives window geometry, compares compositor configure dimensions and verifies
+visible preference changes. Negative controls reject an altered RAM record and
+a corrupt scanout. Source/binary/package audits and post-suite golden-image
+checks accompany the cohort. Raw images and compiler roots are excluded from the
+source archive. The M3 comparison is historical across differing workloads.
+
+M6 window-buttons/ contains two additional ordinary boots testing the pointer
+maximize, restore, minimize and close hit regions on each architecture. Their ten
+scanouts, same-PID evidence and geometry are independently audited, outside the
+RAM cohort. m6-attempt1/ preserves the rejected helper-startup attempt; no measured
+boot began there. The accepted cohort explicitly forbids the unused input-method
+helper and retains the original resource gates.
+
+The pre-layout functional cohort is retained under m6-before-layout-fix. Visual
+QA rejected its footer/card overlap. The corrected final cohort exercises
+640 by 600 Settings geometry and client-side minimum enforcement; the earlier
+cohort and layout-smoke failure contribute no accepted measurements.

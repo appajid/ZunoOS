@@ -163,3 +163,25 @@ This is one application and one curated file, with a trusted root broker and
 trusted desktop/picker identity. General app packaging, arbitrary file browsing,
 comprehensive sandboxing, Windows apps and physical/mobile devices remain later
 work. The Rust runtime has no external crates and adds no Debian runtime package.
+
+## M6 native desktop increment
+
+A first-party C++ launcher/background client now uses Weston's desktop-shell
+module. Settings opens through the Rust lifecycle broker. Native controls support
+maximize/restore, minimize/switch, title-bar move, resize and close. Tab and Enter
+operate the launcher; F10, Space, M, explicit Alt/Tab selection and Escape support
+the tested keyboard workflow. Closing Settings leaves the desktop running.
+
+```sh
+python3 scripts/run-desktop-suite.py evidence/m6-repeat
+python3 scripts/run-window-buttons-suite.py evidence/m6-repeat
+python3 scripts/audit_desktop.py evidence/m6-repeat --self-test
+```
+
+Prepare both build/m6-verified-ARCH fixtures following docs/builder.md and stop
+the builder first. docs/M6-design.md defines the scope and gates; docs/M6-report.md
+contains verified results and the historical M3 comparison. The implementation
+adds no Debian runtime packages or third-party Rust crates. It remains a
+single-app, single-output prototype, with Settings restarted on launcher open.
+General app discovery/activation, taskbar, authenticated login/locking,
+accessibility, mobile/physical hardware and Windows compatibility are later work.

@@ -1,0 +1,6 @@
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+{"arch": "arm64", "label": "pilot1", "memory_mib": {"M6": 155.1953125, "M6_WARM": 163.0390625, "M6_RECOVERY": 157.69140625}, "frame_seconds": 20.998942}

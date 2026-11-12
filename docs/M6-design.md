@@ -33,7 +33,8 @@ multiple displays, accessibility and a complete taskbar remain later work.
 Normal geometry is remembered before maximize so a compositor configure with
 zero suggested restore dimensions does not leave the app maximized. Allocations
 are bounded to 1920 by 1200, with minimum 640 by 600 for Settings and 640 by 420
-for the launcher. Buffers are retired after release and event loops block when
+for the launcher. Normal configure suggestions below the declared minimum are
+clamped by the client, including when the compositor ignores min_size. Buffers are retired after release and event loops block when
 idle. The background uses one fixed immutable 1024 by 768 SHM buffer. This
 prototype is explicitly one virtual output; it does not claim adaptive mobile UI.
 

@@ -1,0 +1,19 @@
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+Traceback (most recent call last):
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_desktop.py", line 93, in <module>
+    t=normalize(raw)
+    
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_desktop.py", line 66, in run
+    qmp.key('o');wait('M5_PICKER_REQUEST');regex(r'FOCUS_ENTER mono=[\d.]+ role=picker');time.sleep(.3);qmp.key('ret');wait('FILE_READ opened=1');chord(qmp,'alt','tab');regex(r'FOCUS_ENTER mono=[\d.]+ role=settings',3);shot('document')
+                                                                                                                                                                         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_desktop.py", line 52, in regex
+    def regex(pattern,count=1):return wait(lambda t:len(re.findall(pattern,t))>=count)
+                                      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_desktop.py", line 46, in wait
+    if process.poll() is not None:raise RuntimeError('QEMU exited')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: QEMU exited

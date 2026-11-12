@@ -1,0 +1,274 @@
+Loading, please wait...
+Starting systemd-udevd version 257.13-1~deb13u1
+Begin: Loading essential drivers ... done.
+Begin: Running /scripts/init-premount ... done.
+Begin: Mounting root file system ... Begin: Running /scripts/local-top ... done.
+Begin: Running /scripts/local-premount ... done.
+Begin: Will now check root file system ... fsck from util-linux 2.41.5
+[/sbin/fsck.ext4 (1) -- /dev/vda] fsck.ext4 -a -C0 /dev/vda 
+zunoos-root: clean, 21686/98304 files, 242376/393216 blocks
+done.
+done.
+Begin: Running /scripts/local-bottom ... done.
+Begin: Running /scripts/init-bottom ... done.
+[!p]104[?7h
+[0;1;39mWelcome to [0m[1mZunoOS desktop shell preview[0m[0;1;39m![0m
+
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-modprobe.slice[0m - Slice /system/modprobe.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
+[[0;32m  OK  [0m] Created slice [0;1;39muser.slice[0m - User and Session Slice.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-conso…[0mequests to Console Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Set up automount [0;1;39mproc-sys-fs-binfm…[0mormats File System Automount Point.
+         Expecting device [0;1;39mdev-dri-card0.device[0m - /dev/dri/card0...
+         Expecting device [0;1;39mdev-input-zunokey…device[0m - /dev/input/zunokeyboard...
+         Expecting device [0;1;39mdev-input-zunopoi….device[0m - /dev/input/zunopointer...
+         Expecting device [0;1;39mdev-ttyAMA0.device[0m - /dev/ttyAMA0...
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-creds.socket[0m - Credential Encryption/Decryption.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-initctl.socke…[0m- initctl Compatibility Named Pipe.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-dev-…socket[0m - Journal Socket (/dev/log).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald.socket[0m - Journal Sockets.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-control.socket[0m - udev Control Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-kernel.socket[0m - udev Kernel Socket.
+         Mounting [0;1;39mdev-hugepages.mount[0m - Huge Pages File System...
+         Mounting [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System...
+         Mounting [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock...
+         Mounting [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System...
+         Mounting [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System...
+         Mounting [0;1;39mtmp.mount[0m - Temporary Directory /tmp...
+         Starting [0;1;39mkmod-static-nodes.service[0m…eate List of Static Device Nodes...
+         Starting [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs...
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+         Starting [0;1;39mmodprobe@efi_pstore.servi…[0m - Load Kernel Module efi_pstore...
+         Starting [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse...
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+         Starting [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules...
+         Starting [0;1;39msystemd-remount-fs.servic…[0munt Root and Kernel File Systems...
+         Starting [0;1;39msystemd-udev-load-credent…[0mLoad udev Rules from Credentials...
+         Starting [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices...
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-hugepages.mount[0m - Huge Pages File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mtmp.mount[0m - Temporary Directory /tmp.
+[[0;32m  OK  [0m] Finished [0;1;39mkmod-static-nodes.service[0m…Create List of Static Device Nodes.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@efi_pstore.service[0m - Load Kernel Module efi_pstore.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-fs.servic…[0mmount Root and Kernel File Systems.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-load-credent…[0m- Load udev Rules from Credentials.
+         Mounting [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System...
+         Mounting [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System...
+         Starting [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0m Device Nodes in /dev gracefully...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
+[[0;32m  OK  [0m] Mounted [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+         Starting [0;1;39msystemd-journal-flush.ser…[0msh Journal to Persistent Storage...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mic Device Nodes in /dev gracefully.
+         Starting [0;1;39msystemd-sysusers.service[0m - Create System Users...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysusers.service[0m - Create System Users.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-flush.ser…[0mlush Journal to Persistent Storage.
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0meate Static Device Nodes in /dev...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mCreate Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysext.socket[0m… System Extension Image Management.
+         Starting [0;1;39msystemd-tmpfiles-setup.se…[0mate System Files and Directories...
+         Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mreate System Files and Directories.
+         Starting [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache...
+         Starting [0;1;39msystemd-journal-catalog-u…ervice[0m - Rebuild Journal Catalog...
+[[0;32m  OK  [0m] Found device [0;1;39mdev-dri-card0.device[0m - /dev/dri/card0.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-input-zunokeyboard.device[0m - QEMU_USB_Keyboard.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-input-zunopointer.device[0m - QEMU_USB_Tablet.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-catalog-u….service[0m - Rebuild Journal Catalog.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+[[0;32m  OK  [0m] Finished [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache.
+         Starting [0;1;39msystemd-update-done.service[0m - Update is Completed...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-done.service[0m - Update is Completed.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily.timer[0m - Daily apt download activities.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily-upgrade.timer[0m - …y apt upgrade and clean activities.
+[[0;32m  OK  [0m] Started [0;1;39mdpkg-db-backup.timer[0m - Daily dpkg database backup timer.
+[[0;32m  OK  [0m] Started [0;1;39me2scrub_all.timer[0m - Period…Metadata Check for All Filesystems.
+[[0;32m  OK  [0m] Started [0;1;39mfstrim.timer[0m - Discard unused filesystem blocks once a week.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-clean.tim…[0my Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Started [0;1;39mzunoos-boot-evidence.timer[0m…asurement after the console target.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-hostnamed.socket[0m - Hostname Service Socket.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+         Starting [0;1;39me2scrub_reap.service[0m - Re…ne ext4 Metadata Check Snapshots...
+[[0;32m  OK  [0m] Started [0;1;39mseatd.service[0m - Seat management daemon.
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+         Starting [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Started [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Finished [0;1;39me2scrub_reap.service[0m - Re…line ext4 Metadata Check Snapshots.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-ttyAMA0.device[0m - /dev/ttyAMA0.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+[[0;32m  OK  [0m] Started [0;1;39mserial-getty@ttyAMA0.service[0m - Serial Getty on ttyAMA0.
+[[0;32m  OK  [0m] Reached target [0;1;39mgetty.target[0m - Login Prompts.
+         Starting [0;1;39mzuno-platform.service[0m - ZunoOS platform preference service...
+         Starting [0;1;39mzuno-portal.service[0m - ZunoOS prototype file grant broker...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+[[0;32m  OK  [0m] Started [0;1;39mzuno-platform.service[0m - ZunoOS platform preference service.
+[[0;32m  OK  [0m] Started [0;1;39mzuno-portal.service[0m - ZunoOS prototype file grant broker.
+[   18.549994] zuno-app-runtime[329]: M5_PORTAL_READY
+         Starting [0;1;39mzuno-session.service[0m - ZunoOS minimal graphical session...
+[   19.126014] weston[332]: Date: 2026-11-12 UTC
+[   19.127664] weston[332]: [12:09:18.653] weston 14.0.2
+[   19.133048] weston[332]:                https://wayland.freedesktop.org
+[   19.134706] weston[332]:                Bug reports to: https://gitlab.freedesktop.org/wayland/weston/issues/
+[   19.136274] weston[332]:                Build: 14.0.2
+[   19.137888] weston[332]: [12:09:18.661] Command line: /usr/bin/weston --config=/etc/xdg/weston/weston.ini --socket=wayland-0
+[   19.141390] weston[332]: [12:09:18.661] OS: Linux, 6.12.107+deb13-arm64, #1 SMP Debian 6.12.107-1 (2026-08-29), aarch64
+[   19.142720] weston[332]: [12:09:18.661] Flight recorder: enabled
+[   19.143760] weston[332]: [12:09:18.661] warning: XDG_RUNTIME_DIR "/run/zuno" is not configured
+[   19.146602] weston[332]: correctly.  Unix access mode must be 0700 (current mode is 0750),
+[   19.147928] weston[332]: and must be owned by the user UID 996 (current owner is UID 996).
+[   19.154438] weston[332]: Refer to your distribution on how to get it, or
+[   19.166544] weston[332]: http://www.freedesktop.org/wiki/Specifications/basedir-spec
+[   19.167934] weston[332]: on how to implement it.
+[   19.168872] weston[332]: [12:09:18.665] Using config file '/etc/xdg/weston/weston.ini'
+[   19.170578] weston[332]: [12:09:18.670] Output repaint window is 7 ms maximum.
+[   19.171754] weston[332]: [12:09:18.673] Loading module '/usr/lib/aarch64-linux-gnu/libweston-14/drm-backend.so'
+[   19.182544] weston[332]: [12:09:18.703] initializing drm backend
+[   19.184072] weston[332]: [12:09:18.704] Trying libseat launcher...
+[   19.185140] weston[332]: [12:09:18.713] [libseat/libseat.c:62] Seat opened with backend 'seatd'
+[   19.186618] weston[332]: [12:09:18.713] [libseat/backend/seatd.c:212] Enabling seat
+[   19.187756] weston[332]: [12:09:18.714] libseat: session control granted
+[   19.234378] weston[332]: [12:09:18.775] using /dev/dri/card0
+[   19.238292] weston[332]: [12:09:18.775] DRM: supports atomic modesetting
+[   19.242768] weston[332]: [12:09:18.775] DRM: does not support GBM modifiers
+[   19.244034] weston[332]: [12:09:18.776] DRM: does not support Atomic async page flip
+[   19.249918] weston[332]: [12:09:18.778] DRM: supports picture aspect ratio
+[   19.253882] weston[332]: [12:09:18.779] Using Pixman renderer
+[   19.519708] weston[332]: [12:09:19.059] event1  - QEMU QEMU USB Keyboard: is tagged by udev as: Keyboard
+[   19.527136] weston[332]: [12:09:19.064] event1  - QEMU QEMU USB Keyboard: device is a keyboard
+[   19.749914] weston[332]: [12:09:19.291] event2  - QEMU QEMU USB Tablet: is tagged by udev as: Mouse
+[   19.759688] weston[332]: [12:09:19.299] event2  - QEMU QEMU USB Tablet: device is a pointer
+[   19.786242] weston[332]: [12:09:19.327] event0  - gpio-keys: is tagged by udev as: Keyboard
+[   19.787900] weston[332]: [12:09:19.328] event0  - gpio-keys: device is a keyboard
+[   19.895038] weston[332]: [12:09:19.435] libinput: configuring device "QEMU QEMU USB Keyboard".
+[   19.906082] weston[332]: [12:09:19.437] libinput: configuring device "QEMU QEMU USB Tablet".
+[   19.907990] weston[332]: [12:09:19.437] input device event2 has no enabled output associated (none named), skipping calibration for now.
+[   19.913824] weston[332]: [12:09:19.437] libinput: configuring device "gpio-keys".
+[   19.914872] weston[332]: [12:09:19.445] DRM: EDID for the following head fails conformity:
+[   19.916246] weston[332]: Block 1, CTA-861 Extension Block:
+[   19.922586] weston[332]:   Padding: Contains non-zero bytes.
+[   19.923836] weston[332]: [12:09:19.447] DRM: head 'Virtual-1' found, connector 37 is connected, EDID make 'Red Hat, Inc.', model 'QEMU Monitor', serial ''
+[   19.929466] weston[332]:                Supported EOTF modes: SDR
+[   19.930814] weston[332]:                Supported colorimetry modes: default
+[   19.934336] weston[332]: [12:09:19.453] Registered plugin API 'weston_drm_output_api_v1' of size 40
+[   19.942240] weston[332]: [12:09:19.454] Registered plugin API 'weston_drm_virtual_output_api_v2' of size 48
+[   19.943690] weston[332]: [12:09:19.454] Color manager: no-op
+[   19.946152] weston[332]:                  protocol support: no
+[   19.947720] weston[332]: [12:09:19.458] Output 'Virtual-1' attempts EOTF mode SDR and colorimetry mode default.
+[   19.949048] weston[332]: [12:09:19.459] Output 'Virtual-1' using color profile: stock sRGB color profile
+[   19.953914] weston[332]: [12:09:19.482] DRM: output Virtual-1 uses shadow framebuffer.
+[   19.960246] weston[332]: [12:09:19.482] Output Virtual-1 (crtc 36) video modes:
+[   19.961710] weston[332]:                1280x800@75.0, preferred, 107.3 MHz
+[   19.962750] weston[332]:                5120x2160@50.0 64:27, 742.5 MHz
+[   19.965522] weston[332]:                4096x2160@50.0 256:135, 594.0 MHz
+[   19.966616] weston[332]:                3840x2160@60.0 16:9, 594.0 MHz
+[   19.967552] weston[332]:                3840x2160@59.9 16:9, 593.4 MHz
+[   19.968748] weston[332]:                3840x2160@50.0 16:9, 594.0 MHz
+[   19.972238] weston[332]:                1920x1440@60.0, 234.0 MHz
+[   19.973702] weston[332]:                2560x1080@50.0 64:27, 185.6 MHz
+[   19.975248] weston[332]:                1856x1392@60.0, 218.2 MHz
+[   19.979674] weston[332]:                1792x1344@60.0, 204.8 MHz
+[   19.982138] weston[332]:                2048x1152@60.0, 162.0 MHz
+[   19.984386] weston[332]:                1920x1200@59.9, 193.2 MHz
+[   19.990140] weston[332]:                1920x1080@60.0, 148.5 MHz
+[   19.991504] weston[332]:                1920x1080@50.0 16:9, 148.5 MHz
+[   19.992776] weston[332]:                1600x1200@60.0, 162.0 MHz
+[   20.001886] weston[332]:                1680x1050@60.0, 146.2 MHz
+[   20.002972] weston[332]:                1400x1050@60.0, 121.8 MHz
+[   20.004016] weston[332]:                1280x1024@60.0, 108.0 MHz
+[   20.004970] weston[332]:                1440x900@59.9, 106.5 MHz
+[   20.010440] weston[332]:                1280x960@60.0, 108.0 MHz
+[   20.013880] weston[332]:                1360x768@60.0, 85.5 MHz
+[   20.016982] weston[332]:                1280x768@59.9, 79.5 MHz
+[   20.021652] weston[332]:                1024x768@60.0, current, 65.0 MHz
+[   20.024082] weston[332]:                800x600@60.3, 40.0 MHz
+[   20.029680] weston[332]:                640x480@60.0 4:3, 25.2 MHz
+[   20.034616] weston[332]:                640x480@59.9, 25.2 MHz
+[   20.037418] weston[332]: [12:09:19.492] associating input device event1 with output Virtual-1 (none by udev)
+[   20.046318] weston[332]: [12:09:19.492] associating input device event2 with output Virtual-1 (none by udev)
+[   20.048396] weston[332]: [12:09:19.507] associating input device event0 with output Virtual-1 (none by udev)
+[   20.054566] weston[332]: [12:09:19.508] Output 'Virtual-1' enabled with head(s) Virtual-1
+[   20.066948] weston[332]: [12:09:19.508] Compositor capabilities:
+[   20.068432] weston[332]:                arbitrary surface rotation: yes
+[   20.073146] weston[332]:                screen capture uses y-flip: no
+[   20.075138] weston[332]:                cursor planes: yes
+[   20.078668] weston[332]:                arbitrary resolutions: no
+[   20.085398] weston[332]:                view mask clipping: yes
+[   20.090484] weston[332]:                explicit sync: no
+[   20.091616] weston[332]:                color operations: no
+[[0;32m  OK  [0m] Started [0;1;39mzuno-session.service[0m - ZunoOS minimal graphical session.
+[   20.098244] weston[332]:                presentation clock: CLOCK_MONOTONIC, id 1
+[   20.099414] weston[332]:                presentation clock resolution: 0.000000001 s
+[   20.102120] weston[332]: [12:09:19.515] Loading module '/usr/lib/aarch64-linux-gnu/weston/desktop-shell.so'
+[   20.107462] weston[332]: [12:09:19.526] launching '/usr/libexec/weston-keyboard'
+[   20.109842] weston[332]: [12:09:19.544] launching '/usr/lib/zunoos/zuno-shell'
+         Starting [0;1;39mzuno-first-app.service[0m - …e application contract bootstrap...
+[   20.356778] weston[357]: could not load cursor 'dnd-move'
+[   20.361062] weston[357]: could not load cursor 'dnd-copy'
+[   20.362218] weston[357]: could not load cursor 'dnd-none'
+[   20.540280] zuno-app-runtime[361]: M5_INSTALL idempotent=0
+[[0;32m  OK  [0m] Finished [0;1;39mzuno-first-app.service[0m - …ple application contract bootstrap.
+[[0;32m  OK  [0m] Reached target [0;1;39mmulti-user.target[0m - Multi-User System.
+[[0;32m  OK  [0m] Started [0;1;39mzunoos-boot-evidence.servi…[0m ZunoOS console benchmark evidence.
+[!p]104[?7h[6n[32766;32766H[6n[   20.968210] weston[358]: ZUNO_M6 CONNECTED mono=20.955857 uid=996
+[   20.975974] weston[358]: ZUNO_M6 CONFIGURE mono=20.975275 role=launcher width=720 height=480 maximized=0 activated=0
+[   21.044414] weston[358]: ZUNO_M6 DESKTOP_READY mono=21.040722
+[!p]104[?7h[6n[32766;32766H[6n[   21.053104] weston[358]: ZUNO_M6 DRAW mono=21.040955 count=1 buffers=1 pending=0
+[   21.102268] boot-evidence[364]: M6_PILOT_BOOT
+[   21.181232] weston[358]: ZUNO_M6 FOCUS_ENTER mono=21.180405 role=launcher
+[   21.182542] weston[358]: ZUNO_M6 CONFIGURE mono=21.180645 role=launcher width=720 height=480 maximized=0 activated=1
+[   21.198542] weston[358]: ZUNO_M6 FRAME mono=21.197944 width=720 height=480
+[   21.772134] weston[358]: ZUNO_M6 SHELL_REQUEST action=launch
+[   21.824636] weston[358]: ZUNO_M6 DRAW mono=21.823983 count=2 buffers=2 pending=0
+[   22.409060] zuno-app-runtime[329]: M6_SHELL_ACTION action=restart ok=true
+[   22.422274] weston[358]: ZUNO_M6 SHELL_REPLY ok=1
+[   22.423670] weston[358]: ZUNO_M6 DRAW mono=22.411236 count=3 buffers=2 pending=0
+
+ZunoOS desktop shell preview zunoos ttyAMA0
+zunoos login: [   22.494244] zuno-settings[369]: ZUNO_M5 RESTORE opened=0 grant=none
+[   22.514416] zuno-settings[369]: ZUNO_M6 CONNECTED mono=22.504612 uid=993
+[   22.515910] zuno-settings[369]: ZUNO_M6 CONFIGURE mono=22.509969 role=settings width=800 height=680 maximized=0 activated=0
+[   22.517288] zuno-settings[369]: ZUNO_M6 IPC_READY mono=22.510982 epoch=10843766132588381309 revision=0 reduced_motion=0 commits=0
+[   22.689676] zuno-settings[369]: ZUNO_M6 DRAW mono=22.688358 count=1 buffers=1 pending=0
+[   22.697672] weston[358]: ZUNO_M6 FOCUS_LEAVE mono=22.696147 role=launcher
+[   22.698978] weston[358]: ZUNO_M6 CONFIGURE mono=22.696344 role=launcher width=720 height=480 maximized=0 activated=0
+[   22.700324] zuno-settings[369]: ZUNO_M6 FOCUS_ENTER mono=22.696334 role=settings
+[   22.701488] zuno-settings[369]: ZUNO_M6 CONFIGURE mono=22.696597 role=settings width=800 height=680 maximized=0 activated=1
+[   22.726130] zuno-settings[369]: ZUNO_M6 FRAME mono=22.725062 width=800 height=680
+[   22.781650] zuno-settings[369]: ZUNO_M6 WINDOW_REQUEST mono=22.777482 action=maximize
+[   22.782884] zuno-settings[369]: ZUNO_M6 CONFIGURE mono=22.778683 role=settings width=1024 height=768 maximized=1 activated=1
+[   22.846534] zuno-settings[369]: ZUNO_M6 DRAW mono=22.843924 count=2 buffers=2 pending=0
+[   22.945742] zuno-settings[369]: ZUNO_M6 REQUEST mono=22.944474 source=keyboard mode=set
+[   22.958574] zuno-settings[369]: ZUNO_M6 IPC_APPLIED mono=22.954381 epoch=10843766132588381309 revision=1 reduced_motion=1 commits=1
+[   23.018010] zuno-settings[369]: ZUNO_M6 DRAW mono=23.017227 count=3 buffers=2 pending=0
+[   23.556560] zuno-settings[369]: ZUNO_M6 WINDOW_REQUEST mono=23.551146 action=restore
+[   23.562872] zuno-settings[369]: ZUNO_M6 CONFIGURE mono=23.558651 role=settings width=800 height=680 maximized=0 activated=1
+[   23.600682] zuno-settings[369]: ZUNO_M6 DRAW mono=23.600110 count=4 buffers=2 pending=0
+[   23.718136] zuno-settings[369]: ZUNO_M6 WINDOW_REQUEST mono=23.715961 action=minimize
+[   23.720292] zuno-settings[369]: ZUNO_M6 FOCUS_LEAVE mono=23.719782 role=settings
+[   24.587342] weston[358]: ZUNO_M6 FOCUS_ENTER mono=24.581422 role=launcher
+[   24.593724] zuno-settings[369]: ZUNO_M6 CONFIGURE mono=24.582011 role=settings width=800 height=680 maximized=0 activated=0
+qemu-system-aarch64: terminating on signal 15 from pid 19764 (<unknown process>)

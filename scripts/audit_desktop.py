@@ -15,12 +15,27 @@ def scanouts(e,stem,r):
  dx,dy=r['move_delta']
  if abs(dx)!=25 or abs(dy)!=20 or abs(moved['x']-normal['x']-dx)>2 or abs(moved['y']-normal['y']-dy)>2:raise ValueError('move did not occur')
  w,h=r['resize'];sized=geometry(e/f'{stem}-resized.png',w,h)
- if not 640<=w<790 or not 600<=h<670 or abs(sized['x']-moved['x'])>2 or abs(sized['y']-moved['y'])>2:raise ValueError('resize did not occur')
+ if (w,h)!=(640,600) or abs(sized['x']-moved['x'])>2 or abs(sized['y']-moved['y'])>2:raise ValueError('resize did not occur')
  try:geometry(e/f'{stem}-minimized.png')
  except ValueError:pass
  else:raise ValueError('minimized window still visible')
  offset=(320*1024+64)*3;a=scanout_pixels(e/f'{stem}-maximized.png')[offset:offset+3];b=scanout_pixels(e/f'{stem}-reopened.png')[offset:offset+3]
  if b[0]-a[0]<25 or abs(b[1]-a[1])>2 or abs(b[2]-a[2])>2:raise ValueError('settings change not visible')
+def buttons(e):
+ for a in ['amd64','arm64']:
+  folder=e/'window-buttons';stem=f'{a}-buttons';r=json.loads((folder/f'{stem}.json').read_text());raw=folder/f'{stem}.serial.log';text=raw.read_text();no_helper(text)
+  if digest(raw)!=r['serial_sha256'] or r['arch']!=a or r['runner_sha256']!=digest(REPO/'scripts/test_window_buttons.py') or r['helper_sha256']!=digest(REPO/'scripts/test_desktop.py') or r['png_helper_sha256']!=digest(REPO/'scripts/test_graphics.py') or r['image_manifest_sha256']!=digest(e/f'{a}-image-SHA256SUMS'):raise ValueError('pointer control provenance')
+  if set(r['screenshots'])!={'normal','maximized','restored','minimized','closed'}:raise ValueError('pointer control scanouts')
+  for phase,h in r['screenshots'].items():
+   if scanout_hash(folder/f'{stem}-{phase}.png')!=h:raise ValueError('pointer control pixel hash')
+  normal=geometry(folder/f'{stem}-normal.png');restored=geometry(folder/f'{stem}-restored.png');maximized=geometry(folder/f'{stem}-maximized.png',1024,768)
+  if normal!=r['geometry'] or restored!=normal or restored!=r['restored'] or maximized!=r['maximized'] or maximized['x']!=0 or maximized['y']!=0:raise ValueError('pointer control geometry')
+  for phase in ['minimized','closed']:
+   try:geometry(folder/f'{stem}-{phase}.png')
+   except ValueError:pass
+   else:raise ValueError('pointer hidden/closed window still visible')
+  if re.findall(r'WINDOW_REQUEST mono=[\d.]+ action=(\w+)',text)!=['maximize','restore','minimize'] or not re.search(r'LOGOUT mono=[\d.]+ source=pointer',text) or 'M6_COLLECTOR_DISABLED' not in text or 'ZUNO_M6 ERROR' in text or 'Fontconfig error:' in text:raise ValueError('pointer control workflow')
+  if list(map(int,re.findall(r'zuno-settings\[(\d+)\]: ZUNO_M6 CONNECTED .*uid=993',text)))!=[r['pid']]:raise ValueError('pointer minimize restarted app')
 def check(e):
  names={f'{a}-run{i}.json' for a in ['amd64','arm64'] for i in [1,2,3]}
  if {p.name for p in e.glob('*-run*.json')}!=names:raise ValueError('exactly six measured boots')
@@ -44,6 +59,7 @@ def check(e):
   subset=[r for r in rows if r['arch']==a];summary[a]={}
   for key,fn in [('frame_seconds',lambda r:r['frame_seconds']),('idle_mib',lambda r:r['memory_mib']['M6']),('warm_mib',lambda r:r['memory_mib']['M6_WARM']),('recovery_mib',lambda r:r['memory_mib']['M6_RECOVERY']),('launcher_pss_mib',lambda r:r['processes']['warm:zuno-shell']['pss_kib']/1024),('app_pss_mib',lambda r:r['processes']['warm:zuno-settings']['pss_kib']/1024),('broker_pss_mib',lambda r:r['processes']['warm:zuno-app-runtime']['pss_kib']/1024)]:
    v=[fn(r) for r in subset];summary[a][key]=dict(median=statistics.median(v),min=min(v),max=max(v))
+ buttons(e)
  return rows,summary
 
 def main():
@@ -60,6 +76,6 @@ def main():
  (a.evidence/'summary.json').write_text(json.dumps(s,indent=2)+'\n')
  data=[dict(arch=r['arch'],run=r['label'],frame_seconds=r['frame_seconds'],idle_mib=r['memory_mib']['M6'],warm_mib=r['memory_mib']['M6_WARM'],recovery_mib=r['memory_mib']['M6_RECOVERY'],launcher_pss_mib=r['processes']['warm:zuno-shell']['pss_kib']/1024,app_pss_mib=r['processes']['warm:zuno-settings']['pss_kib']/1024,broker_pss_mib=r['processes']['warm:zuno-app-runtime']['pss_kib']/1024) for r in rows]
  with (a.evidence/'runs.csv').open('w') as f:w=csv.DictWriter(f,fieldnames=list(data[0]));w.writeheader();w.writerows(data)
- audit=dict(measured_boots=6,ordinary_boots=2,excluded_warmups=2,ram_snapshots=54,scanouts_verified=54,settings_writes=12,file_reads=6,outside_path_denials=18,launcher_denials=36,shell_role_denials=12,window_moves=6,window_resizes=6,same_process_minimize_restores=6,settings_relaunches=6,tampered_record_rejected=tamper,corrupt_png_rejected=corrupt)
+ audit=dict(measured_boots=6,ordinary_boots=2,excluded_warmups=2,ram_snapshots=54,scanouts_verified=54,settings_writes=12,file_reads=6,outside_path_denials=18,launcher_denials=36,shell_role_denials=12,pointer_control_boots=2,pointer_control_scanouts=10,window_moves=6,window_resizes=6,same_process_minimize_restores=6,settings_relaunches=6,tampered_record_rejected=tamper,corrupt_png_rejected=corrupt)
  (a.evidence/'audit.json').write_text(json.dumps(audit,indent=2)+'\n');print(json.dumps(dict(audit=audit,summary=s),indent=2))
 if __name__=='__main__':main()

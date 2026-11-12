@@ -1,0 +1,16 @@
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+Traceback (most recent call last):
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_desktop.py", line 146, in <module>
+    p=argparse.ArgumentParser();p.add_argument('arch',choices=['amd64','arm64']);p.add_argument('image',type=Path);p.add_argument('output',type=Path);p.add_argument('label');p.add_argument('--smoke',action='store_true');a=p.parse_args();run(a.arch,a.image,a.output,a.label,a.smoke)
+                                                                                                                                                                                                                                             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_desktop.py", line 73, in run
+    text=wait(lambda t:bool(re.search(r'CONFIGURE mono=[\d.]+ role=settings width=(\d+) height=(\d+) maximized=0',t[offset:])))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_desktop.py", line 46, in wait
+    if process.poll() is not None:raise RuntimeError('QEMU exited')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: QEMU exited

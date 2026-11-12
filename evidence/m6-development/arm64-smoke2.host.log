@@ -1,0 +1,19 @@
+vmlinuz: OK
+initrd.img: OK
+rootfs.ext4: OK
+packages.tsv: OK
+build.env: OK
+Traceback (most recent call last):
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_desktop.py", line 89, in <module>
+    if qmp:qmp.close()
+    
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_desktop.py", line 61, in run
+    if not smoke:wait('M6_INPUT_BEGIN')
+                           ^^^^^^^^^^^^
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_desktop.py", line 48, in regex
+    raise TimeoutError(str(marker))
+    
+  File "/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/zunoos/scripts/test_desktop.py", line 42, in wait
+    while time.monotonic()<until:
+    
+RuntimeError: QEMU exited

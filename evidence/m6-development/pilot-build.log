@@ -1,0 +1,106 @@
+   Compiling zuno-platform v0.1.0 (/src-platform)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.48s
+     Running unittests src/main.rs (src-platform/target/debug/deps/zuno_platform-960af18bde36940e)
+
+running 5 tests
+test model::tests::overflow_is_transactional ... ok
+test model::tests::restarts_invalidate_old_epochs ... ok
+test model::tests::same_value_is_idempotent ... ok
+test model::tests::stale_writes_do_not_mutate ... ok
+test model::tests::state_changes_are_versioned ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+/out-m6/zuno-settings: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=341623e9387f6b9316dfcfee9dcc3b2704ee5ff4, for GNU/Linux 3.7.0, stripped
+61299e12a6fbe4910c4526f8c8f0abfffd1d3f17dc37a6129de1e6015d397e9d  /out-m6/zuno-settings
+   Compiling zuno-desktop-runtime v0.1.0 (/src-app-runtime)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.53s
+     Running unittests src/main.rs (src-app-runtime/target/debug/deps/zuno_desktop_runtime-a4bcea65550bd249)
+
+running 10 tests
+test linux_tests::nofollow_rejects_symlink ... ok
+test manifest::tests::architecture ... ok
+test manifest::tests::digest ... ok
+test manifest::tests::duplicate ... ok
+test manifest::tests::nonascii ... ok
+test manifest::tests::permission ... ok
+test manifest::tests::size ... ok
+test manifest::tests::traversal ... ok
+test manifest::tests::unknown ... ok
+test manifest::tests::valid ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Compiling zuno-desktop-runtime v0.1.0 (/src-app-runtime)
+    Finished `release` profile [optimized] target(s) in 4.06s
+/out-m6/zuno-settings:                                ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=341623e9387f6b9316dfcfee9dcc3b2704ee5ff4, for GNU/Linux 3.7.0, stripped
+/src-app-runtime/target/release/zuno-desktop-runtime: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=64e038249221268912f29f1863f86af64d651800, for GNU/Linux 3.7.0, stripped
+M6_FROZEN_BUILD_OK mode=compile arch=arm64
+I: chroot architecture arm64 is equal to the host's architecture
+W: gpg --version failed: cannot infer signed-by value
+I: automatically chosen format: directory
+W: Download is performed unsandboxed as root as file /var/tmp/zuno-root.ZT6l3y/var/lib/apt/lists/partial couldn't be accessed by user _apt
+I: running apt-get update...
+I: downloading packages with apt...
+I: extracting archives...
+I: installing essential packages...
+I: installing remaining packages inside the chroot...
+I: cleaning package lists and apt cache...
+I: success in 85.2398 seconds
+passwd: password changed.
+update-initramfs: Generating /boot/initrd.img-6.12.107+deb13-arm64
+BUILD_OK arch=arm64 output=/var/tmp/zuno-m6-pilot-arm64
+M6_FROZEN_BUILD_OK mode=image arch=arm64
+   Compiling zuno-platform v0.1.0 (/src-platform)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.03s
+     Running unittests src/main.rs (src-platform/target/debug/deps/zuno_platform-d9f00d4d95f5a62c)
+
+running 5 tests
+test model::tests::overflow_is_transactional ... ok
+test model::tests::restarts_invalidate_old_epochs ... ok
+test model::tests::same_value_is_idempotent ... ok
+test model::tests::stale_writes_do_not_mutate ... ok
+test model::tests::state_changes_are_versioned ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+/out-m6/zuno-settings: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=653e03f25e1c6531caa4f27437d063d68e9b8014, for GNU/Linux 3.2.0, stripped
+9d3f4ecf4580dae046860033c882cb6796d4c12b16f6a39cb3c8f5fdf9956a52  /out-m6/zuno-settings
+   Compiling zuno-desktop-runtime v0.1.0 (/src-app-runtime)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.26s
+     Running unittests src/main.rs (src-app-runtime/target/debug/deps/zuno_desktop_runtime-b4b52fb0486d7a8d)
+
+running 10 tests
+test linux_tests::nofollow_rejects_symlink ... ok
+test manifest::tests::architecture ... ok
+test manifest::tests::digest ... ok
+test manifest::tests::duplicate ... ok
+test manifest::tests::nonascii ... ok
+test manifest::tests::permission ... ok
+test manifest::tests::size ... ok
+test manifest::tests::traversal ... ok
+test manifest::tests::unknown ... ok
+test manifest::tests::valid ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+   Compiling zuno-desktop-runtime v0.1.0 (/src-app-runtime)
+    Finished `release` profile [optimized] target(s) in 48.56s
+/out-m6/zuno-settings:                                ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=653e03f25e1c6531caa4f27437d063d68e9b8014, for GNU/Linux 3.2.0, stripped
+/src-app-runtime/target/release/zuno-desktop-runtime: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=9c4706c69beea5f671c58a1c96a59c1a112e963b, for GNU/Linux 3.2.0, stripped
+M6_FROZEN_BUILD_OK mode=compile arch=amd64
+I: amd64 cannot be executed natively, but transparently using qemu-user binfmt emulation
+W: gpg --version failed: cannot infer signed-by value
+I: automatically chosen format: directory
+W: Download is performed unsandboxed as root as file /var/tmp/zuno-root.6Ck0e0/var/lib/apt/lists/partial couldn't be accessed by user _apt
+I: running apt-get update...
+I: downloading packages with apt...
+I: extracting archives...
+I: installing essential packages...
+I: installing remaining packages inside the chroot...
+I: cleaning package lists and apt cache...
+I: success in 344.6385 seconds
+passwd: password changed.
+update-initramfs: Generating /boot/initrd.img-6.12.107+deb13-amd64
+BUILD_OK arch=amd64 output=/var/tmp/zuno-m6-pilot-amd64
+M6_FROZEN_BUILD_OK mode=image arch=amd64

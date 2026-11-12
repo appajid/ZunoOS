@@ -199,3 +199,59 @@ the golden image. The trusted broker uses a root-owned Unix socket directory
 and kernel peer identities. The app's document boundary is enforced by a systemd
 mount namespace and UID separation; do not interpret the prototype as a full
 hostile-application sandbox or a mobile-ready runtime.
+
+## M6 desktop shell increment
+
+M6 stages desktop-native and desktop-runtime along with inherited inputs. The
+C++ executable serves the launcher, Settings and picker roles; a small diagnostic
+checks privileged shell-role denial. The private Weston 14 protocol and license
+are retained. Native runtime/model tests and C++ warning-as-error builds run in
+both architecture compiler roots, outside the runtime images.
+
+```sh
+sh scripts/build-m6.sh compile ARCH
+sh scripts/build-m6.sh image ARCH /var/tmp/zuno-m6-final-ARCH
+sh scripts/audit-m6-image.sh ARCH /var/tmp/zuno-m6-final-ARCH
+```
+
+Use fresh image paths. Export vmlinuz, initrd.img, rootfs.ext4, packages.tsv,
+build.env, SHA256SUMS, BINARIES.sha256, source-inputs.sha256, image-audit.json,
+filesystem-header.txt and libraries.txt into build/m6-verified-ARCH. Preserve
+compiler inventories/source manifests. Stop the localhost transfer server and
+power off the builder before the sequential suite.
+
+```sh
+cargo build --release --locked
+python3 scripts/run-desktop-suite.py evidence/m6-repeat
+python3 scripts/run-window-buttons-suite.py evidence/m6-repeat
+python3 scripts/audit_desktop.py evidence/m6-repeat --self-test
+python3 scripts/test_desktop_analysis.py
+```
+
+The suite runs ordinary workflow boots without injection, full excluded warm-ups
+and six measured boots alternating architectures. Verification requires
+zuno.m6=verify. Initial samples have the launcher without Settings; warm/recovery
+samples include Settings. The scripted workflow uses Enter, F10, Space, M,
+explicit Alt/Tab selection, a trusted file picker, pointer move/resize, Escape,
+relaunch, pointer close and launcher Stop. In the two-window profile, hold Alt,
+tap Tab twice and release Alt to select Settings. Explicit keyboard switching is
+also used after closing picker/app windows; automatic focus is not assumed.
+
+The auditor re-derives window position from close-control scanout pixels and
+checks resize dimensions against compositor configure events. It checks both
+ordinary and measured scanouts and rejects altered RAM or a corrupt image.
+M3 comparison is historical and includes different workloads. See M6-design.md
+for budgets, one-output limits and trust assumptions. The prototype retains a
+trusted root broker and desktop identity; it is not a full hostile-app sandbox.
+
+M6 explicitly disables the unused stock on-screen keyboard with an empty
+[input-method] path. Text input/IME remains a future gate. The harness and audit
+reject helper startup, in addition to font-cache errors. The rejected initial
+acceptance attempt remains under evidence/m6-attempt1 and contributes no measured
+figures. Always use the manifests from the accepted final cohort.
+
+The minimum-size resize check drags below the declared limit and requires a
+640 by 600 resulting Settings window. The client clamps normal configure
+suggestions because Weston may suggest dimensions below min_size. Visual QA
+also verifies the footer below the document card. The earlier functional cohort
+under evidence/m6-before-layout-fix is preserved but excluded from final results.

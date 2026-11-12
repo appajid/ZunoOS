@@ -1,0 +1,38 @@
+   Compiling zuno-platform v0.1.0 (/src-platform)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.10s
+     Running unittests src/main.rs (src-platform/target/debug/deps/zuno_platform-960af18bde36940e)
+
+running 5 tests
+test model::tests::overflow_is_transactional ... ok
+test model::tests::restarts_invalidate_old_epochs ... ok
+test model::tests::same_value_is_idempotent ... ok
+test model::tests::stale_writes_do_not_mutate ... ok
+test model::tests::state_changes_are_versioned ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+/out-m6/zuno-settings: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=335b7f4ae0cbc823fde9d1dbfff103ec5153e00b, for GNU/Linux 3.7.0, stripped
+5dfe1573bf75ba1b04ce3ae0b0616700feb5a87755a496e40c834f0d9956fd9c  /out-m6/zuno-settings
+   Compiling zuno-desktop-runtime v0.1.0 (/src-app-runtime)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.41s
+     Running unittests src/main.rs (src-app-runtime/target/debug/deps/zuno_desktop_runtime-a4bcea65550bd249)
+
+running 10 tests
+test linux_tests::nofollow_rejects_symlink ... ok
+test manifest::tests::architecture ... ok
+test manifest::tests::digest ... ok
+test manifest::tests::duplicate ... ok
+test manifest::tests::nonascii ... ok
+test manifest::tests::permission ... ok
+test manifest::tests::size ... ok
+test manifest::tests::traversal ... ok
+test manifest::tests::unknown ... ok
+test manifest::tests::valid ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Compiling zuno-desktop-runtime v0.1.0 (/src-app-runtime)
+    Finished `release` profile [optimized] target(s) in 5.76s
+/out-m6/zuno-settings:                                ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=335b7f4ae0cbc823fde9d1dbfff103ec5153e00b, for GNU/Linux 3.7.0, stripped
+/src-app-runtime/target/release/zuno-desktop-runtime: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=64e038249221268912f29f1863f86af64d651800, for GNU/Linux 3.7.0, stripped
+M6_FROZEN_BUILD_OK mode=compile arch=arm64
