@@ -1,0 +1,29 @@
+[Unit]
+Description=ZunoOS M7 disposable compatibility pilot
+After=zuno-app-runtime.service
+Requires=zuno-session.service
+[Service]
+Type=simple
+User=zuno-windows
+Group=zuno-windows
+SupplementaryGroups=zuno-app
+RuntimeDirectory=zuno-windows
+StateDirectory=zuno-windows
+CacheDirectory=zuno-windows
+Environment=XDG_CACHE_HOME=/var/cache/zuno-windows
+Environment=HOME=/var/lib/zuno-windows
+UMask=0077
+ExecStart=/usr/lib/zunoos/windows-pilot
+PrivateTmp=yes
+PrivateNetwork=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+InaccessiblePaths=-/opt/zuno/documents -/var/lib/zuno-apps -/var/lib/zuno-platform
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+StandardOutput=journal+console
+StandardError=journal+console
+TimeoutStopSec=10
