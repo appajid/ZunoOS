@@ -24,6 +24,8 @@ cp /etc/resolv.conf "$root/etc/resolv.conf"
 chroot "$root" apt-get update
 chroot "$root" apt-get install -y --no-install-recommends wine64 fonts-wine
 chroot "$root" apt-get clean
+# Package indexes are build-time metadata; dpkg inventory remains installed.
+find "$root/var/lib/apt/lists" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
 chroot "$root" useradd --system --uid 992 --user-group --no-create-home --shell /usr/sbin/nologin zuno-windows
 mkdir -p "$root/usr/share/zunoos/windows"
 (cd "$repo/cache/m7" && printf '%s\n' '9b697f65ecc2d9b0152f5ee96d72dde522a7827690349d9307935dacf40f42ec  7z2606-x64.exe' | sha256sum -c -)
@@ -36,7 +38,7 @@ chroot "$root" dpkg-query -W '-f=${binary:Package}\t${Version}\t${Architecture}\
 cp "$base/build.env" "$out/build.env"
 printf 'ZUNO_OPTIONAL_COMPAT=wine64-7zip2606-x64\n' >> "$out/build.env"
 cp "$base/SHA256SUMS" "$out/base-SHA256SUMS"
-(cd "$repo" && find config/windows -type f -print; printf '%s\n' scripts/build-m7.sh scripts/windows-workflow.sh scripts/windows-evidence.sh docs/M7-design.md) | while read -r f; do (cd "$repo" && sha256sum "$f"); done > "$out/source-inputs.sha256"
+(cd "$repo" && find config/windows -type f -print; printf '%s\n' scripts/build-m7.sh scripts/audit-m7-image.sh scripts/windows-workflow.sh scripts/windows-evidence.sh docs/M7-design.md) | while read -r f; do (cd "$repo" && sha256sum "$f"); done > "$out/source-inputs.sha256"
 cleanup;trap - EXIT
 (cd "$out" && sha256sum vmlinuz initrd.img rootfs.ext4 packages.tsv build.env > SHA256SUMS)
 printf 'M7_BUILD_OK\n'
