@@ -1,0 +1,31 @@
+test_app_restarted (test_native_analysis.NativeAcceptanceTests.test_app_restarted) ... ok
+test_blocked_gui (test_native_analysis.NativeAcceptanceTests.test_blocked_gui) ... ok
+test_buffer_growth (test_native_analysis.NativeAcceptanceTests.test_buffer_growth) ... ok
+test_console_prefixes (test_native_analysis.NativeAcceptanceTests.test_console_prefixes) ... ok
+test_early_sample (test_native_analysis.NativeAcceptanceTests.test_early_sample) ... ok
+test_epoch_reused (test_native_analysis.NativeAcceptanceTests.test_epoch_reused) ... ok
+test_failed_unit (test_native_analysis.NativeAcceptanceTests.test_failed_unit) ... ok
+test_false_latency_summary (test_native_analysis.NativeAcceptanceTests.test_false_latency_summary) ... ok
+test_gui_revision_diverged (test_native_analysis.NativeAcceptanceTests.test_gui_revision_diverged) ... ok
+test_idle_redraw (test_native_analysis.NativeAcceptanceTests.test_idle_redraw) ... ok
+test_independent_read_disagrees (test_native_analysis.NativeAcceptanceTests.test_independent_read_disagrees) ... ok
+test_memory_budget (test_native_analysis.NativeAcceptanceTests.test_memory_budget) ... ok
+test_missing_authorization_check (test_native_analysis.NativeAcceptanceTests.test_missing_authorization_check) ... ok
+test_missing_gui_commit (test_native_analysis.NativeAcceptanceTests.test_missing_gui_commit) ... ok
+test_no_service_restart (test_native_analysis.NativeAcceptanceTests.test_no_service_restart) ... ok
+test_real_control (test_native_analysis.NativeAcceptanceTests.test_real_control) ... ok
+test_root_service (test_native_analysis.NativeAcceptanceTests.test_root_service) ... ok
+test_root_test_caller (test_native_analysis.NativeAcceptanceTests.test_root_test_caller) ... ok
+test_service_stress_growth (test_native_analysis.NativeAcceptanceTests.test_service_stress_growth) ... ok
+test_service_threads (test_native_analysis.NativeAcceptanceTests.test_service_threads) ... ok
+test_shared_identity (test_native_analysis.NativeAcceptanceTests.test_shared_identity) ... ok
+test_truncated_latency (test_native_analysis.NativeAcceptanceTests.test_truncated_latency) ... ok
+test_unclean_logout (test_native_analysis.NativeAcceptanceTests.test_unclean_logout) ... ok
+test_unknown_ipc_error (test_native_analysis.NativeAcceptanceTests.test_unknown_ipc_error) ... ok
+test_wrong_architecture (test_native_analysis.NativeAcceptanceTests.test_wrong_architecture) ... ok
+test_wrong_negative_identity (test_native_analysis.NativeAcceptanceTests.test_wrong_negative_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.071s
+
+OK

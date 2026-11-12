@@ -1,0 +1,122 @@
+{
+  "audit": {
+    "measured_boots": 6,
+    "ordinary_boots": 2,
+    "excluded_warmups": 2,
+    "ram_snapshots": 54,
+    "latency_samples": 6000,
+    "gui_commits": 132,
+    "scanouts_verified": 18,
+    "paused_service_recoveries": 6,
+    "crash_recoveries": 6,
+    "logout_modes_per_architecture": 3,
+    "tampered_record_rejected": true,
+    "corrupt_png_rejected": true
+  },
+  "summary": {
+    "amd64": {
+      "frame_seconds": {
+        "median": 15.887636,
+        "min": 14.96299,
+        "max": 17.604073
+      },
+      "host_frame_seconds": {
+        "median": 17.250965374987572,
+        "min": 16.32446337491274,
+        "max": 19.093681042082608
+      },
+      "idle_memory_mib": {
+        "median": 195.41015625,
+        "min": 193.75390625,
+        "max": 198.6953125
+      },
+      "warm_memory_mib": {
+        "median": 202.34375,
+        "min": 199.69140625,
+        "max": 202.9921875
+      },
+      "recovery_memory_mib": {
+        "median": 205.62109375,
+        "min": 202.5625,
+        "max": 206.03515625
+      },
+      "service_pss_mib": {
+        "median": 0.853515625,
+        "min": 0.8515625,
+        "max": 0.8671875
+      },
+      "client_pss_mib": {
+        "median": 9.5556640625,
+        "min": 9.4697265625,
+        "max": 9.630859375
+      },
+      "latency_p50_us": {
+        "median": 1445,
+        "min": 1255,
+        "max": 1525
+      },
+      "latency_p95_us": {
+        "median": 1887,
+        "min": 1504,
+        "max": 6722
+      },
+      "latency_max_us": {
+        "median": 4200,
+        "min": 1820,
+        "max": 29928
+      }
+    },
+    "arm64": {
+      "frame_seconds": {
+        "median": 21.897297,
+        "min": 20.24486,
+        "max": 22.246064
+      },
+      "host_frame_seconds": {
+        "median": 22.680692040827125,
+        "min": 20.809399458114058,
+        "max": 22.90848712529987
+      },
+      "idle_memory_mib": {
+        "median": 142.875,
+        "min": 137.84375,
+        "max": 143.796875
+      },
+      "warm_memory_mib": {
+        "median": 143.2265625,
+        "min": 140.3828125,
+        "max": 149.2265625
+      },
+      "recovery_memory_mib": {
+        "median": 144.06640625,
+        "min": 144.05078125,
+        "max": 148.94921875
+      },
+      "service_pss_mib": {
+        "median": 0.7412109375,
+        "min": 0.7412109375,
+        "max": 0.7421875
+      },
+      "client_pss_mib": {
+        "median": 9.625,
+        "min": 9.6171875,
+        "max": 9.6259765625
+      },
+      "latency_p50_us": {
+        "median": 1870,
+        "min": 1846,
+        "max": 1940
+      },
+      "latency_p95_us": {
+        "median": 2306,
+        "min": 2280,
+        "max": 2778
+      },
+      "latency_max_us": {
+        "median": 4724,
+        "min": 4306,
+        "max": 8444
+      }
+    }
+  }
+}

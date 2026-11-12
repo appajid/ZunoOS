@@ -1,0 +1,29 @@
+test_bad_teardown (test_graphics_analysis.AcceptanceChecks.test_bad_teardown) ... ok
+test_buffer_growth (test_graphics_analysis.AcceptanceChecks.test_buffer_growth) ... ok
+test_duplicate_memory_field (test_graphics_analysis.AcceptanceChecks.test_duplicate_memory_field) ... ok
+test_early_sample (test_graphics_analysis.AcceptanceChecks.test_early_sample) ... ok
+test_failed_units (test_graphics_analysis.AcceptanceChecks.test_failed_units) ... ok
+test_fault_does_not_hide_other_errors (test_graphics_analysis.AcceptanceChecks.test_fault_does_not_hide_other_errors) ... ok
+test_font_cache_error (test_graphics_analysis.AcceptanceChecks.test_font_cache_error) ... ok
+test_idle_cpu_load (test_graphics_analysis.AcceptanceChecks.test_idle_cpu_load) ... ok
+test_idle_redraw (test_graphics_analysis.AcceptanceChecks.test_idle_redraw) ... ok
+test_injected_disconnect_is_expected (test_graphics_analysis.AcceptanceChecks.test_injected_disconnect_is_expected) ... ok
+test_journal_console_prefixes (test_graphics_analysis.AcceptanceChecks.test_journal_console_prefixes) ... ok
+test_memory_budget (test_graphics_analysis.AcceptanceChecks.test_memory_budget) ... ok
+test_missing_frame (test_graphics_analysis.AcceptanceChecks.test_missing_frame) ... ok
+test_missing_fsck (test_graphics_analysis.AcceptanceChecks.test_missing_fsck) ... ok
+test_missing_input_actions (test_graphics_analysis.AcceptanceChecks.test_missing_input_actions) ... ok
+test_missing_pointer_delivery (test_graphics_analysis.AcceptanceChecks.test_missing_pointer_delivery) ... ok
+test_missing_teardown (test_graphics_analysis.AcceptanceChecks.test_missing_teardown) ... ok
+test_pss_budget (test_graphics_analysis.AcceptanceChecks.test_pss_budget) ... ok
+test_ram_drift (test_graphics_analysis.AcceptanceChecks.test_ram_drift) ... ok
+test_root_client (test_graphics_analysis.AcceptanceChecks.test_root_client) ... ok
+test_root_compositor (test_graphics_analysis.AcceptanceChecks.test_root_compositor) ... ok
+test_valid_control (test_graphics_analysis.AcceptanceChecks.test_valid_control) ... ok
+test_warm_memory_growth (test_graphics_analysis.AcceptanceChecks.test_warm_memory_growth) ... ok
+test_wrong_architecture (test_graphics_analysis.AcceptanceChecks.test_wrong_architecture) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.006s
+
+OK

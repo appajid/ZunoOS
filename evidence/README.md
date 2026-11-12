@@ -59,3 +59,19 @@ executed runner is independently snapshotted and its hash is checked per run.
 archive excludes raw disk images and compiler roots, which remain local under
 the ignored build directory. No physical-hardware or complete-desktop claim is
 established by the virtual graphics cohort.
+
+## ZunoOS M4
+
+`m4/` contains six measured native app/service boots, three per architecture,
+with 54 RAM snapshots, 6000 timed IPC calls, 132 GUI writes and 18 scanouts.
+Each boot includes a service pause, timeout reconciliation and crash recovery.
+`ordinary/` contains two boots without fault injection; `warmup/` contains two
+excluded warm-ups. `m4-development/README.md` classifies diagnostic attempts.
+
+`audit_native.py` re-parses closed serial logs, verifies record and pixel hashes,
+checks visible preference changes, and rejects altered RAM data and corrupt PNGs.
+`runs.csv` and `summary.json` are derived measurements. Image audits and source
+fingerprints verify production bytes, native ELF targets, locked accounts,
+package inventories and filesystem occupancy. Post-suite checks verify that
+snapshot boots left the golden images unchanged. The source archive excludes
+raw disks and compiler roots. See `docs/M4-report.md` for scope and limitations.

@@ -111,3 +111,28 @@ headline statistics. `docs/M3-report.md` contains the verified results and limit
 Physical devices, accelerated rendering, authenticated login, Windows apps and
 mobile behavior remain unverified. The QEMU-specific device policy is explicit
 in `config/graphics` and is not a generic hardware-support claim.
+
+## M4 native app and IPC
+
+The C++20 Settings app communicates asynchronously with a separate Rust service
+over the versioned system D-Bus interface `org.zunoos.Platform1`. Both processes
+run under locked non-root accounts. The service has no external Rust crates;
+both reuse runtime libraries already present in M3. The preference is ephemeral
+and demonstrates acknowledged writes, revision checks and restart recovery.
+
+Inside the disposable Linux builder, use `scripts/build-m4.sh compile ARCH`,
+`scripts/build-m4.sh image ARCH /var/tmp/zuno-m4-final-ARCH`, and
+`scripts/audit-m4-image.sh ARCH /var/tmp/zuno-m4-final-ARCH`. Export fixtures as
+`build/m4-verified-ARCH` following `docs/builder.md`, then stop the builder.
+On the host, run the suite and independent audit against a new evidence folder:
+
+```sh
+python3 scripts/run-native-suite.py evidence/m4-repeat
+python3 scripts/audit_native.py evidence/m4-repeat --self-test
+```
+
+`docs/M4-design.md` defines the protocol and gates. `docs/M4-report.md` records
+verified results; `evidence/m4` contains the acceptance cohort. The verification
+collector requires `zuno.m4=verify` and disables itself on ordinary boots.
+Broker reconnection, durable settings, system-wide preference effects, physical
+devices, mobile behavior and Windows applications remain later work.

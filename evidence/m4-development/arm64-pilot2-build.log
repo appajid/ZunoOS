@@ -1,0 +1,38 @@
+/out-m4/zuno-settings: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=1da96e1c083d4c119bce6e7b76ecb8f1545929e4, for GNU/Linux 3.7.0, stripped
+/out-m4/ipc-check:     ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=34914bd30580d244df16d7c7a0c7aa290ef92a63, for GNU/Linux 3.7.0, stripped
+97ed1c9f5087d2af4a4987f15cdadd6f7a6d4bb6d3d799b1613a58001d9230f1  /out-m4/zuno-settings
+6baf102ea6424a7e35b7d42f50c2a99de7bc2fdc3d4b0d974d3369c3e2944b18  /out-m4/ipc-check
+   Compiling zuno-platform v0.1.0 (/src-platform)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.52s
+     Running unittests src/main.rs (src-platform/target/debug/deps/zuno_platform-960af18bde36940e)
+
+running 5 tests
+test model::tests::overflow_is_transactional ... ok
+test model::tests::restarts_invalidate_old_epochs ... ok
+test model::tests::same_value_is_idempotent ... ok
+test model::tests::stale_writes_do_not_mutate ... ok
+test model::tests::state_changes_are_versioned ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling zuno-platform v0.1.0 (/src-platform)
+    Finished `release` profile [optimized] target(s) in 3.72s
+/out-m4/zuno-settings:                      ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=1da96e1c083d4c119bce6e7b76ecb8f1545929e4, for GNU/Linux 3.7.0, stripped
+/out-m4/ipc-check:                          ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=34914bd30580d244df16d7c7a0c7aa290ef92a63, for GNU/Linux 3.7.0, stripped
+/src-platform/target/release/zuno-platform: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=32a3804a856a41888b0f212ecae263027854a14c, for GNU/Linux 3.7.0, stripped
+M4_FROZEN_BUILD_OK mode=compile arch=arm64
+I: chroot architecture arm64 is equal to the host's architecture
+W: gpg --version failed: cannot infer signed-by value
+I: automatically chosen format: directory
+W: Download is performed unsandboxed as root as file /var/tmp/zuno-root.U1Fz3l/var/lib/apt/lists/partial couldn't be accessed by user _apt
+I: running apt-get update...
+I: downloading packages with apt...
+I: extracting archives...
+I: installing essential packages...
+I: installing remaining packages inside the chroot...
+I: cleaning package lists and apt cache...
+I: success in 69.5061 seconds
+passwd: password changed.
+update-initramfs: Generating /boot/initrd.img-6.12.107+deb13-arm64
+BUILD_OK arch=arm64 output=/var/tmp/zuno-m4-pilot2-arm64
+M4_FROZEN_BUILD_OK mode=image arch=arm64

@@ -62,7 +62,8 @@ apart, after 60 seconds initially and ten seconds after interaction/recovery.
 The diagnostic native CLI and root evidence collector are development-fixture
 components included in the measured footprint. Fault injection is enabled only
 by an explicit `zuno.m4=verify` kernel argument. Ordinary preview boots disable the
-collector. Arbitrary malformed-wire fuzzing, broker restart, long-duration leak
+collector. Broker reconnection is not implemented; a bus restart requires a session restart.
+Arbitrary malformed-wire fuzzing, broker restart validation, long-duration leak
 freedom, persistence and generic device policies are not accepted by this gate.
 
 ## Primary references

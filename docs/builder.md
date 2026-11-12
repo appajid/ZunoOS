@@ -114,3 +114,47 @@ QEMU TCG, direct kernel/initramfs, a virtio GPU, USB keyboard/tablet, no network
 and snapshot-mode disks. Its two warm-ups are excluded, followed by six measured
 boots and two expected compositor-failure boots. This accepts only the QEMU
 hardware profile, not physical display/input support.
+
+## M4 native app and service
+
+M4 uses the same hardware and pinned Debian runtime inputs. In the disposable
+Linux builder, use a 24 GiB scratch disk and adequate compiler RAM (this run used
+3 GiB). These are builder resources, not ZunoOS minimum requirements. Foreign
+amd64 execution on the ARM64 builder must pass arch-test first.
+
+```sh
+sh scripts/build-m4.sh compile ARCH
+sh scripts/build-m4.sh image ARCH /var/tmp/zuno-m4-final-ARCH
+sh scripts/audit-m4-image.sh ARCH /var/tmp/zuno-m4-final-ARCH
+```
+
+ARCH is arm64 or amd64. Compiler roots are retained under task-specific
+`/var/tmp/zuno-compiler.m4-ARCH` directories for fast iterations. Their marker
+files must match the requested architecture. Runtime images are built in fresh,
+separate roots with no compiler or SDK packages. Every invocation stages immutable
+source inputs before running lengthy commands. Use fresh image output paths.
+
+Export these files into `build/m4-verified-ARCH`: vmlinuz, initrd.img, rootfs.ext4,
+packages.tsv, build.env, SHA256SUMS, BINARIES.sha256, source-inputs.sha256,
+image-audit.json, filesystem-header.txt and libraries.txt. Verify the five payload
+hashes. Stop the localhost transfer server and power off the builder before tests.
+
+```sh
+cargo build --release --locked
+python3 scripts/run-native-suite.py evidence/m4-repeat
+python3 scripts/audit_native.py evidence/m4-repeat --self-test
+```
+
+The suite automatically copies the image manifests/audit sidecars into its fresh
+evidence directory. It runs ordinary preview boots, excluded warm-ups and three
+measured boots per architecture. Each measured boot includes native protocol and
+permission checks, 1000 timed calls, GUI writes, pause/timeout reconciliation,
+service crash/restart and logout. Fault injection requires the explicit
+`zuno.m4=verify` kernel parameter; ordinary preview boots disable the collector.
+
+The standalone `test_native.py` accepts architecture, image directory, evidence
+directory and label. Its analysis-only `validate` function rechecks raw serial
+proof; `audit_native.py` adds pixel, image-manifest and source integrity checks.
+The test CLI and collector are development-fixture components included in the
+reported footprint. Runtime service policy and public XML live in
+`config/platform` and `platform/org.zunoos.Platform1.xml`.

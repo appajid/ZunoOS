@@ -1,0 +1,33 @@
+I: amd64 cannot be executed natively, but transparently using qemu-user binfmt emulation
+W: gpg --version failed: cannot infer signed-by value
+I: automatically chosen format: directory
+I: running apt-get update...
+I: downloading packages with apt...
+I: extracting archives...
+I: installing essential packages...
+I: installing remaining packages inside the chroot...
+I: cleaning package lists and apt cache...
+I: success in 148.3285 seconds
+/out-m4/zuno-settings: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=03e2425370cff5e200b0288776eb1a00a168e43e, for GNU/Linux 3.2.0, stripped
+/out-m4/ipc-check:     ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=eb4deeee081d79674f37ea9434948bf5b828cc28, for GNU/Linux 3.2.0, stripped
+79eae5429f97e22e69e2fa96626bd2546c5d576da8380d9095fc2539e4abfc7b  /out-m4/zuno-settings
+e282e20b409adccdc1fed20645233a88bb12ee4d437d9e7a20a4a63a952de4b8  /out-m4/ipc-check
+   Compiling zuno-platform v0.1.0 (/src-platform)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.38s
+     Running unittests src/main.rs (src-platform/target/debug/deps/zuno_platform-d9f00d4d95f5a62c)
+
+running 5 tests
+test model::tests::overflow_is_transactional ... ok
+test model::tests::restarts_invalidate_old_epochs ... ok
+test model::tests::same_value_is_idempotent ... ok
+test model::tests::stale_writes_do_not_mutate ... ok
+test model::tests::state_changes_are_versioned ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Compiling zuno-platform v0.1.0 (/src-platform)
+    Finished `release` profile [optimized] target(s) in 38.17s
+/out-m4/zuno-settings:                      ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=03e2425370cff5e200b0288776eb1a00a168e43e, for GNU/Linux 3.2.0, stripped
+/out-m4/ipc-check:                          ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=eb4deeee081d79674f37ea9434948bf5b828cc28, for GNU/Linux 3.2.0, stripped
+/src-platform/target/release/zuno-platform: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=339bc0cab7509be613091fb21cacfd21172e208f, for GNU/Linux 3.2.0, stripped
+M4_FROZEN_BUILD_OK mode=compile arch=amd64

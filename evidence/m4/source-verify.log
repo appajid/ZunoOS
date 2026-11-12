@@ -1,0 +1,4 @@
+arm64: 23 image production source fingerprints match
+arm64: 10 compiler production source fingerprints match
+amd64: 23 image production source fingerprints match
+amd64: 10 compiler production source fingerprints match

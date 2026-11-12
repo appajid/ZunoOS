@@ -1,0 +1,14 @@
+{
+  "measured_boots": 6,
+  "ordinary_boots": 2,
+  "excluded_warmups": 2,
+  "ram_snapshots": 54,
+  "latency_samples": 6000,
+  "gui_commits": 132,
+  "scanouts_verified": 18,
+  "paused_service_recoveries": 6,
+  "crash_recoveries": 6,
+  "logout_modes_per_architecture": 3,
+  "tampered_record_rejected": true,
+  "corrupt_png_rejected": true
+}
