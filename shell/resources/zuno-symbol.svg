@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="200 150 750 570"><defs>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#A400FF"/><stop offset=".45" stop-color="#3440FF"/><stop offset="1" stop-color="#00DDEB"/></linearGradient>
+<linearGradient id="middle" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FBB000"/><stop offset=".38" stop-color="#FF6530"/><stop offset=".65" stop-color="#7032FF"/><stop offset="1" stop-color="#008CFF"/></linearGradient>
+<linearGradient id="bottom" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#FF8D17"/><stop offset=".45" stop-color="#E100C8"/><stop offset="1" stop-color="#B600F5"/></linearGradient>
+<linearGradient id="os" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7E16FF"/><stop offset=".55" stop-color="#EC18B2"/><stop offset="1" stop-color="#FF7925"/></linearGradient>
+</defs><g id="editable-symbol" transform="translate(285 135)">
+<path id="top-ribbon" fill="url(#top)" d="M105 175 L166 89 Q180 70 208 70 H566 Q603 70 588 105 Q580 125 555 145 L505 187 H105 Z"/>
+<path id="diagonal-ribbon" fill="url(#middle)" d="M410 175 H518 L238 415 Q219 434 207 457 H100 Q92 428 117 399 Z"/>
+<path id="lower-ribbon" fill="url(#bottom)" d="M100 399 L238 337 H610 L563 414 Q550 438 520 438 H140 Q92 438 100 399 Z"/>
+</g></svg>

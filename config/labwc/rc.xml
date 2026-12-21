@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<!-- ZunoOS window manager settings for labwc (Debian 13 ships labwc 0.8). -->
+<labwc_config>
+  <core>
+    <decoration>server</decoration>
+    <gap>0</gap>
+    <adaptiveSync>no</adaptiveSync>
+  </core>
+
+  <placement><policy>center</policy></placement>
+
+  <theme>
+    <name>ZunoOS</name>
+    <!-- close, minimise and zoom on the left, like macOS -->
+    <titlebar>
+      <layout>close,iconify,max:</layout>
+      <showTitle>yes</showTitle>
+    </titlebar>
+    <cornerRadius>10</cornerRadius>
+    <dropShadows>yes</dropShadows>
+    <font place="ActiveWindow"><name>Inter</name><size>10</size><weight>bold</weight></font>
+    <font place="InactiveWindow"><name>Inter</name><size>10</size><weight>bold</weight></font>
+    <font place="MenuItem"><name>Inter</name><size>10</size></font>
+    <font place="OnScreenDisplay"><name>Inter</name><size>11</size></font>
+  </theme>
+
+  <windowSwitcher show="yes" preview="yes" outlines="yes" allWorkspaces="no">
+    <fields>
+      <field content="icon" width="8%" />
+      <field content="title" width="92%" />
+    </fields>
+  </windowSwitcher>
+
+  <snapping><range>10</range><topMaximize>yes</topMaximize></snapping>
+
+  <keyboard>
+    <default />
+    <!-- Spotlight -->
+    <keybind key="W-space"><action name="Execute" command="zuno-spotlight" /></keybind>
+    <!-- Screenshots: whole screen, area; saved to Pictures, as on macOS -->
+    <keybind key="S-W-3"><action name="Execute" command="zuno-screenshot screen" /></keybind>
+    <keybind key="S-W-4"><action name="Execute" command="zuno-screenshot area" /></keybind>
+    <keybind key="Print"><action name="Execute" command="zuno-screenshot screen" /></keybind>
+    <!-- Windows -->
+    <keybind key="W-q"><action name="Close" /></keybind>
+    <keybind key="W-m"><action name="Iconify" /></keybind>
+    <keybind key="W-Up"><action name="ToggleMaximize" /></keybind>
+    <keybind key="W-Left"><action name="SnapToEdge" direction="left" /></keybind>
+    <keybind key="W-Right"><action name="SnapToEdge" direction="right" /></keybind>
+    <keybind key="C-A-t"><action name="Execute" command="qterminal" /></keybind>
+    <keybind key="W-e"><action name="Execute" command="pcmanfm-qt" /></keybind>
+  </keyboard>
+
+  <mouse>
+    <default />
+    <context name="Title">
+      <mousebind button="Left" action="DoubleClick"><action name="ToggleMaximize" /></mousebind>
+    </context>
+    <!-- no right-click root menu: the desktop is driven by the menu bar and Dock -->
+    <context name="Root">
+      <mousebind button="Left" action="Press" />
+      <mousebind button="Right" action="Press" />
+      <mousebind button="Middle" action="Press" />
+    </context>
+  </mouse>
+
+  <touchpad>
+    <naturalScroll>yes</naturalScroll>
+    <tap>yes</tap>
+  </touchpad>
+  <libinput>
+    <device category="touchpad"><naturalScroll>yes</naturalScroll><tap>yes</tap></device>
+  </libinput>
+</labwc_config>

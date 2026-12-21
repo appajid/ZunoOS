@@ -1,0 +1,6 @@
+#!/bin/sh
+# Desktop picture. The user's choice is a path in ~/.config/zunoos/wallpaper.
+conf="${XDG_CONFIG_HOME:-$HOME/.config}/zunoos/wallpaper"
+pic=/usr/share/zunoos/wallpapers/default.jpg
+[ -r "$conf" ] && [ -r "$(cat "$conf")" ] && pic="$(cat "$conf")"
+exec swaybg -m fill -i "$pic"

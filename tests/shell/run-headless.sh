@@ -1,0 +1,40 @@
+#!/bin/sh
+# Run the ZunoOS session in a headless labwc and take screenshots.
+# Development only: on hosts without LayerShellQt the panels are normal
+# windows, so this adds window rules that place them.
+# Usage: ZUNO_RUN="commands" run-headless.sh SHELL_BUILD_DIR OUT_DIR
+set -eu
+build=$(realpath "$1"); out=$(realpath -m "$2"); shift 2
+src=$(cd "$(dirname "$0")/../.." && pwd)
+W=${ZUNO_W:-1280} H=${ZUNO_H:-800}
+home=$(mktemp -d); export HOME=$home XDG_CONFIG_HOME=$home/.config XDG_DATA_HOME=$home/.local/share
+export XDG_RUNTIME_DIR=$home/run; mkdir -p "$XDG_RUNTIME_DIR" "$out"; chmod 700 "$XDG_RUNTIME_DIR"
+mkdir -p "$XDG_CONFIG_HOME/labwc" "$XDG_DATA_HOME/themes" "$home/bin" "$home/Pictures" "$XDG_CONFIG_HOME/zunoos"
+cp "$src"/config/labwc/* "$XDG_CONFIG_HOME/labwc/"
+cp -r "$src/config/theme/ZunoOS" "$XDG_DATA_HOME/themes/"
+cp "$build"/zuno-menubar "$build"/zuno-dock "$src"/config/session/zuno-* "$home/bin/"
+echo "${ZUNO_WALLPAPER:-$src/../wallpaper.jpg}" > "$XDG_CONFIG_HOME/zunoos/wallpaper"
+cp "$src/shell/dock/dock.conf" "$XDG_CONFIG_HOME/zunoos/dock.conf"
+export PATH=$home/bin:$PATH
+# Development fallback placement: reserve space and pin the two panels.
+dockh=128; reserved=70
+sed -i "s|</core>|</core><margin top=\"28\" bottom=\"$reserved\" />\
+<windowRules>\
+<windowRule identifier=\"zuno-menubar\" serverDecoration=\"no\" skipTaskbar=\"yes\" skipWindowSwitcher=\"yes\" fixedPosition=\"yes\" ignoreFocusRequest=\"yes\"><action name=\"MoveTo\" x=\"0\" y=\"0\" /></windowRule>\
+<windowRule identifier=\"zuno-dock\" serverDecoration=\"no\" skipTaskbar=\"yes\" skipWindowSwitcher=\"yes\" fixedPosition=\"yes\" ignoreFocusRequest=\"yes\"><action name=\"MoveTo\" x=\"0\" y=\"$((H-dockh))\" /></windowRule>\
+</windowRules>|" "$XDG_CONFIG_HOME/labwc/rc.xml"
+sed -i '/lxqt-policykit-agent/d' "$XDG_CONFIG_HOME/labwc/autostart"
+cat > "$home/inside.sh" <<IN
+#!/bin/sh
+sleep 3
+wlr-randr --output HEADLESS-1 --custom-mode ${W}x${H} 2>/dev/null || true
+OUT="$out" sh -c "\$ZUNO_RUN" &
+sleep ${ZUNO_WAIT:-8}
+grim "$out/desktop.png"
+labwc --exit
+IN
+chmod +x "$home/inside.sh"
+export WLR_BACKENDS=headless WLR_RENDERER=pixman WLR_HEADLESS_OUTPUTS=1 WLR_LIBINPUT_NO_DEVICES=1
+timeout 90 dbus-run-session -- labwc -s "$home/inside.sh" >"$out/labwc.log" 2>&1 || true
+ls -l "$out"
+rm -rf "$home"

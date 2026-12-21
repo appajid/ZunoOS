@@ -1,0 +1,11 @@
+#!/bin/sh
+# zuno-screenshot screen|area — saves a PNG to Pictures, like macOS.
+set -eu
+dir="$(xdg-user-dir PICTURES 2>/dev/null || echo "$HOME/Pictures")"
+mkdir -p "$dir"
+file="$dir/Screenshot $(date '+%Y-%m-%d at %H.%M.%S').png"
+case "${1:-screen}" in
+  area) geom="$(slurp)" || exit 0; grim -g "$geom" "$file" ;;
+  *)    grim "$file" ;;
+esac
+command -v notify-send >/dev/null && notify-send -a Screenshot -i "$file" "Screenshot saved" "$(basename "$file")" || true

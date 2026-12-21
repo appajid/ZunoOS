@@ -1,0 +1,36 @@
+cmake_minimum_required(VERSION 3.22)
+project(zunoos-shell VERSION 0.1 LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)
+
+find_package(Qt6 6.4 REQUIRED COMPONENTS Widgets DBus Svg WaylandClient)
+# Debian 13 ships LayerShellQt 6.3. Without it (development hosts) the
+# panels run as normal windows that labwc places with window rules.
+find_package(LayerShellQt CONFIG QUIET)
+
+add_library(zunoshell STATIC
+    common/theme.cpp
+    common/apps.cpp
+    common/toplevels.cpp
+    common/panel.cpp
+    resources/shell.qrc)
+qt6_generate_wayland_protocol_client_sources(zunoshell FILES
+    ${CMAKE_CURRENT_SOURCE_DIR}/protocols/wlr-foreign-toplevel-management-unstable-v1.xml)
+target_include_directories(zunoshell PUBLIC common ${CMAKE_CURRENT_BINARY_DIR})
+target_link_libraries(zunoshell PUBLIC Qt6::Widgets Qt6::DBus Qt6::Svg Qt6::WaylandClient Qt6::GuiPrivate)
+if(LayerShellQt_FOUND)
+    target_compile_definitions(zunoshell PUBLIC ZUNO_LAYER_SHELL=1)
+    target_link_libraries(zunoshell PUBLIC LayerShellQt::Interface)
+endif()
+
+add_executable(zuno-menubar menubar/main.cpp menubar/menubar.cpp menubar/status.cpp)
+target_link_libraries(zuno-menubar PRIVATE zunoshell)
+
+add_executable(zuno-dock dock/main.cpp dock/dock.cpp)
+target_link_libraries(zuno-dock PRIVATE zunoshell)
+
+install(TARGETS zuno-menubar zuno-dock RUNTIME DESTINATION bin)
+install(FILES dock/dock.conf DESTINATION /etc/xdg/zunoos)
