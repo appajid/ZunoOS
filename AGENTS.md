@@ -1,8 +1,10 @@
 # ZunoOS · Working guide
 
-Read `docs/Roadmap.md` first. It is the plan. This file is how to work.
+Read `docs/Roadmap.md` and `docs/Architecture.md` first. They are the plan and the structure. This file is how to work.
 
-## What ships
+## What ships today
+
+The desktop is being rebuilt to the structure in `docs/Architecture.md`. Until then:
 
 | Program | Source |
 |---|---|
@@ -21,6 +23,9 @@ Read `docs/Roadmap.md` first. It is the plan. This file is how to work.
 | Configuration and assets | `config/`, `assets/` |
 
 ## Rules
+
+These rules replace section 8 of the November plan where they differ.
+
 
 1. **Edit in place.** Never copy a source folder to make a new revision. Git keeps history.
 2. **Commit after each finished change** with a plain message.
