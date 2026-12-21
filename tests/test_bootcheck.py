@@ -198,6 +198,25 @@ class Bootcheck(unittest.TestCase):
         p.write_bytes(b'\0' * 9 + b'\xff' * 8); self.refused('bundle-signature', 'write-record', 'B', p)
         self.assertEqual((self.d / 'slots/B.rec').read_bytes(), before)
 
+    def test_repair_record(self):
+        good = (self.d / 'slots/B.rec').read_bytes()
+        b = self.bundle(self.sign(manifest(self.root['B'])))
+        def repair(bundle=b, device='B'):
+            return ('repair-record', 'B', bundle, self.d, self.d / 'dev' / device)
+        for damage in (lambda p: p.unlink(), lambda p: p.write_bytes(b''), lambda p: p.write_bytes(bytes(SIZE)),
+                       lambda p: p.write_bytes(good + b'x')):
+            damage(self.d / 'slots/B.rec')
+            code, text = self.call(*repair())
+            self.assertEqual(code, 0, text)
+            self.assertIn('RECORD_REPAIRED slot=B version=1.3.20', text)
+            self.assertEqual(self.call('verify-slot', 'B')[0], 0)
+        # It must never bless a system that differs from the signed one.
+        before = (self.d / 'slots/B.rec').read_bytes()
+        self.refused('payload-digest', *repair(device='A'))
+        c = self.bundle(self.sign(manifest(self.root['B']), 'other'))
+        self.refused('record-signature', *repair(c))
+        self.assertEqual((self.d / 'slots/B.rec').read_bytes(), before)
+
     def test_arguments(self):
         self.refused('slot-argument', 'verify-slot', 'C')
         self.refused('slot-argument', 'verify-slot', '../A')

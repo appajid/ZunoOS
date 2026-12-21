@@ -1,0 +1,20 @@
+broken image: no slot starts
+_
+[?2004h[?2004l
+[?2004h> [?2004l
+ZUNO_ROOT REFUSED reason=payload-digest
+
+_
+[?2004h[?2004l
+[?2004h> [?2004l
+ZUNO_ROOT RECORD_REPAIRED slot=A version=1.3.20 sha256=7d8ce916463275c276a7f88620a0c004e6bcd819c14269775a2ced38093b2c99
+ZUNO_RESCUE BOOT_RECORD_REPAIRED slot=A
+
+_
+[?2004h[?2004l
+[?2004h> [?2004l
+-rw-r--r-- 1 root root 9332326400 Dec 21 21:30 installed.img
+-rw------- 1 root root      65536 Dec 21 21:30 installed.img.A.rec.damaged
+-rw------- 1 root root      65536 Dec 21 21:30 installed.img.B.rec.damaged
+
+RESCUE arm64 {'wrong update refused': True, 'A repaired': True, 'second attempt keeps evidence': True, 'repaired system starts': True} PASS

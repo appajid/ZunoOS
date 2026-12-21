@@ -54,3 +54,12 @@ reset, filesystem repair or boot-state repair in this command; C3 is separate.
 sync
 umount /work
 poweroff -f
+
+Repair a damaged boot record (R6 and later)
+If an installed disk shows ZUNO_ROOT REFUSED reason=record-... for a slot that was
+not being updated, copy the exported disk image and the signed update file that
+installed that slot to /work, then run
+  zuno-repair-boot /work/installed.img A /work/managed-alpha-update.raucb
+Use B for slot B. The command refuses unless the slot already holds exactly the
+system in that signed file. It keeps each damaged record beside the image as
+installed.img.A.rec.damaged-1, -2 and so on.

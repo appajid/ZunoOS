@@ -4,6 +4,7 @@
 //   boot DEVICE FSTYPE         initramfs: authenticate the selected slot
 //   verify-slot A|B            running system: check a slot against its record
 //   write-record A|B BUNDLE    running system: save the bundle signature
+//   repair-record A|B BUNDLE BOOT DEVICE   rescue media: rebuild a lost record
 //
 // A record holds the CMS block that already ends every signed update bundle.
 // Certificate dates and revocation are checked by zuno-trust at installation.
@@ -361,36 +362,62 @@ int verify_slot(char slot) {
     printf("ZUNO_ROOT SLOT_VERIFIED slot=%c version=%s sha256=%s\n", slot, m.version, m.sha256);
     return 0;
 }
+// Fill and authenticate a record from a bundle. Leaves it in fresh and in record.
+Manifest record_from(const char* bundle, unsigned char* fresh) {
+    Fd f(open(bundle, O_RDONLY | O_CLOEXEC | O_NOFOLLOW));
+    need(f.fd >= 0, "bundle-open");
+    struct stat st{};
+    unsigned char tail[8];
+    need(!fstat(f.fd, &st) && S_ISREG(st.st_mode) && st.st_size > 8 && read_at(f.fd, tail, 8, st.st_size - 8), "bundle-read");
+    uint64_t n = 0;
+    for (unsigned char b : tail) n = n << 8 | b;
+    need(n && n <= cms_cap && n <= uint64_t(st.st_size) - 8, "bundle-signature");
+    memset(fresh, 0, record_size);
+    memcpy(fresh, magic, sizeof magic);
+    for (int i = 0; i < 4; i++) fresh[16 + i] = (unsigned char)(n >> (8 * i));
+    need(read_at(f.fd, fresh + header_size, size_t(n), st.st_size - 8 - off_t(n)), "bundle-read");
+    record_digest(fresh, fresh + 32);
+    memcpy(record, fresh, record_size);
+    return check_record();
+}
+void store(int fd, const unsigned char* fresh) {
+    need(write_at(fd, fresh, record_size, 0) && !fsync(fd), "record-write");
+    posix_fadvise(fd, 0, 0, POSIX_FADV_DONTNEED);
+    need(read_at(fd, record, record_size, 0) && !memcmp(record, fresh, record_size), "record-readback");
+}
+unsigned char fresh[record_size];
 int write_record(char slot, const char* bundle) {
 #ifndef ZUNO_BOOTCHECK_TEST
     // The running slot's own record must never be opened for writing.
     need(selected_slot() != slot, "active-slot");
 #endif
-    unsigned char fresh[record_size] = {};
-    {
-        Fd f(open(bundle, O_RDONLY | O_CLOEXEC | O_NOFOLLOW));
-        need(f.fd >= 0, "bundle-open");
-        struct stat st{};
-        unsigned char tail[8];
-        need(!fstat(f.fd, &st) && S_ISREG(st.st_mode) && st.st_size > 8 && read_at(f.fd, tail, 8, st.st_size - 8), "bundle-read");
-        uint64_t n = 0;
-        for (unsigned char b : tail) n = n << 8 | b;
-        need(n && n <= cms_cap && n <= uint64_t(st.st_size) - 8, "bundle-signature");
-        memcpy(fresh, magic, sizeof magic);
-        for (int i = 0; i < 4; i++) fresh[16 + i] = (unsigned char)(n >> (8 * i));
-        need(read_at(f.fd, fresh + header_size, size_t(n), st.st_size - 8 - off_t(n)), "bundle-read");
-        record_digest(fresh, fresh + 32);
-    }
-    memcpy(record, fresh, record_size);
-    Manifest m = check_record();
+    Manifest m = record_from(bundle, fresh);
     // Rewrite in place. The file already has its blocks, so ext2 metadata stays put.
-    {
-        Fd f(open_record(slot, O_RDWR));
-        need(write_at(f.fd, fresh, record_size, 0) && !fsync(f.fd), "record-write");
-        posix_fadvise(f.fd, 0, 0, POSIX_FADV_DONTNEED);
-        need(read_at(f.fd, record, record_size, 0) && !memcmp(record, fresh, record_size), "record-readback");
-    }
+    Fd f(open_record(slot, O_RDWR));
+    store(f.fd, fresh);
     printf("ZUNO_ROOT RECORD_WRITTEN slot=%c version=%s sha256=%s\n", slot, m.version, m.sha256);
+    return 0;
+}
+// Rescue only. The bundle proves what the slot should hold, and the slot must
+// already hold exactly that. This restores a record; it never approves new contents.
+int repair_record(char slot, const char* bundle, const char* boot_path, const char* device) {
+#ifndef ZUNO_BOOTCHECK_TEST
+    static char line[8192];
+    need(small_file("/proc/cmdline", line, sizeof line) && !strstr(line, "rauc.slot="), "rescue-media-required");
+#endif
+    need(strlen(boot_path) < sizeof boot_dir, "boot-directory");
+    strcpy(boot_dir, boot_path);
+    Manifest m = record_from(bundle, fresh);
+    check_payload(device, m);
+    char path[320];
+    record_path(slot, path);
+    // A lost or resized file is recreated at its full size.
+    Fd f(open(path, O_RDWR | O_CREAT | O_CLOEXEC | O_NOFOLLOW, 0600));
+    struct stat st{};
+    need(f.fd >= 0 && !fstat(f.fd, &st) && S_ISREG(st.st_mode) && st.st_nlink == 1, "record-file");
+    need(!ftruncate(f.fd, off_t(record_size)), "record-size");
+    store(f.fd, fresh);
+    printf("ZUNO_ROOT RECORD_REPAIRED slot=%c version=%s sha256=%s\n", slot, m.version, m.sha256);
     return 0;
 }
 }  // namespace
@@ -402,6 +429,7 @@ int main(int argc, char** argv) {
     if (argc == 4 && !strcmp(argv[1], "boot")) return boot(argv[2], argv[3]);
     if (argc == 3 && !strcmp(argv[1], "verify-slot")) return verify_slot(slot_arg(argv[2]));
     if (argc == 4 && !strcmp(argv[1], "write-record")) return write_record(slot_arg(argv[2]), argv[3]);
-    fputs("usage: zuno-bootcheck boot DEVICE FSTYPE | verify-slot A|B | write-record A|B BUNDLE\n", stderr);
+    if (argc == 6 && !strcmp(argv[1], "repair-record")) return repair_record(slot_arg(argv[2]), argv[3], argv[4], argv[5]);
+    fputs("usage: zuno-bootcheck boot DEVICE FSTYPE | verify-slot A|B | write-record A|B BUNDLE | repair-record A|B BUNDLE BOOT DEVICE\n", stderr);
     return 64;
 }

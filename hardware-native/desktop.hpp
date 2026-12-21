@@ -19,6 +19,8 @@ class Desktop {
  std::vector<std::string> update_files_;
  std::string selected_bundle_, update_request_;
  int update_index_{};
+ bool update_poll_{};
+ bool update_waiting() const { return update_poll_ && page==18 && update_view_==UpdateView::progress; }
  void show_updates(); void update_action(); void update_reply(bool ok);
  std::vector<std::string> trash_entries_;std::vector<bool> trash_dirs_;
  int trash_selection_{-1},trash_first_{},trash_focus_{};bool trash_keyboard_{};

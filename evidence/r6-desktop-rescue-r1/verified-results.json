@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-22",
+ "scope": "QEMU TCG, throwaway keys, roots derived from signed 1.3.19",
+ "release": false,
+ "update_page": {
+  "amd64": "ready without user action after 147 s, 41 automatic checks",
+  "arm64": "ready without user action after 147 s, 43 automatic checks"
+ },
+ "rescue_repair": {
+  "amd64": "pass",
+  "arm64": "pass"
+ },
+ "mousepad_amd64": "install, open, save on 1.3.21, update to 1.3.25, reopen, edit, remove, document kept (sha256 296513467f75ee52a1508956b00fd461ea6b83dcd17b35afbab99f7c3ea7eac3)",
+ "regression_found_and_fixed": "1.3.24 changed os-release VERSION_ID, which broke every app pack. Restored and now enforced by the build.",
+ "sources": {
+  "hardware-native/desktop.cpp": "eff49bf514883f64c7291261f0ce1ece22a7de497173cabfbb9593ef73097ea7",
+  "controls/src/main.rs": "ee3c92adc276b649699aa54753c236c827ce15b646f45e0de2accc772e5638a7",
+  "bootcheck/main.cpp": "83bedd74af0d010977067039126bb7028c85bae132e16519726d1c0d147d6c17",
+  "rescue/repair-boot-record.sh": "86afdeae2d6c31b49fec368340154a5b438a2657d2973cba94bb79380ca605e6",
+  "scripts/r6/build-root.sh": "0d6fbd628ecd48e56a0daa42b01cfb504e61fa623e7167a3ea8e899fcc182c44"
+ },
+ "test_roots": {
+  "amd64": {
+   "1.3.25": "12b0c3c41d18815f006bfe91635e61959e2fdf09a0708eba29175278c691ce16",
+   "1.3.26": "701e65350e00242fe10b428d1003d480a8bcf55f0df804f977b87e9433b05726"
+  },
+  "arm64": {
+   "1.3.25": "747592d194b3d9d3951e307438543636f1b6ba4e6f028adf79cc3f1c04b9f2c1",
+   "1.3.26": "9feb18d5f883fc4cf938c58ab50a1b2326b78f049e46261354c857cbb2172827"
+  }
+ }
+}

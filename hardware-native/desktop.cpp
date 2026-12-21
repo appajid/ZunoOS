@@ -99,7 +99,7 @@ static std::string read_recent_state(int root){
 
 Desktop::Desktop(const char* root,const char* controls):controls_path_(controls){std::printf("ZUNO_M108 PAGE_SIZE bytes=%ld\n",sysconf(_SC_PAGESIZE));dir_=open(root,O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);if(dir_<0)status="Personal storage unavailable";else{list();wallpaper_id_=read_wallpaper(dir_);theme=read_preference(dir_,".appearance");light=read_preference(dir_,".color-scheme");zuno_recent::decode(read_recent_state(dir_),recent_);}std::printf("ZUNO_M103 LOADED light=%d wallpaper=%d\n",light,theme);std::fflush(stdout);input_.request();}
 Desktop::~Desktop(){if(undo_parent_>=0)close(undo_parent_);if(socket_>=0)close(socket_);if(dir_>=0)close(dir_);for(int fd:parents_)close(fd);}
-int Desktop::timeout()const{int a=socket_<0?-1:std::max(0,int(std::chrono::duration_cast<std::chrono::milliseconds>(deadline_-std::chrono::steady_clock::now()).count())),b=input_.timeout();int t=a<0?b:b<0?a:std::min(a,b);if((install_pending_||removal_pending_) && socket_<0){int delay=std::max(0,int(std::chrono::duration_cast<std::chrono::milliseconds>(next_install_check_-std::chrono::steady_clock::now()).count()));return t<0?delay:std::min(t,delay);}return t;}
+int Desktop::timeout()const{int a=socket_<0?-1:std::max(0,int(std::chrono::duration_cast<std::chrono::milliseconds>(deadline_-std::chrono::steady_clock::now()).count())),b=input_.timeout();int t=a<0?b:b<0?a:std::min(a,b);if((install_pending_||removal_pending_||update_waiting()) && socket_<0){int delay=std::max(0,int(std::chrono::duration_cast<std::chrono::milliseconds>(next_install_check_-std::chrono::steady_clock::now()).count()));return t<0?delay:std::min(t,delay);}return t;}
 void Desktop::request(const std::string&s){if(socket_>=0){status="An operation is still running";return;}update_request_=s.substr(0,s.find('\t'));removal_query_=s.starts_with("REMOVESTATE\t");removal_submit_=!removal_query_&&(s.ends_with("\tremove-keep")||s.ends_with("\tremove-delete"));installer_query_=s=="NPPSTATE"||s=="ZIPSTATE"||s=="APKSTATE";installer_submit_=s=="NPP\tguided"||s=="WINDOWS\tguided"||s=="APK\tinstall";quick_valid=false;quick_network.clear();quick_audio.clear();status_request_=s=="STATUS";system_request_=s=="SYSTEM";if(system_request_){system_valid_=false;system_={};}if(controls_path_.size()>=sizeof(sockaddr_un{}.sun_path)){status="Desktop controls path invalid";return;}socket_=socket(AF_UNIX,SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK,0);sockaddr_un a{};a.sun_family=AF_UNIX;std::strcpy(a.sun_path,controls_path_.c_str());
  if(socket_<0||connect(socket_,reinterpret_cast<sockaddr*>(&a),sizeof a)<0){if(socket_>=0)close(socket_);socket_=-1;status="Desktop controls unavailable";return;}
  std::string wire=session_request(s)+"\n";if(send(socket_,wire.data(),wire.size(),MSG_NOSIGNAL)!=ssize_t(wire.size())){close(socket_);socket_=-1;status="Request could not be sent";return;}
@@ -112,6 +112,14 @@ void Desktop::pump(){input_.pump();if(input_.changed){input_.changed=false;chang
     next_install_check_=std::chrono::steady_clock::now()+std::chrono::seconds(1);
     request("REMOVESTATE\t"+removal_task());
     if(socket_<0)removal_pending_=false;
+    return;
+ }
+ // Only while the user is looking at the update page. No background polling.
+ if(update_waiting()&&!install_pending_&&!removal_pending_&&std::chrono::steady_clock::now()>=next_install_check_){
+    next_install_check_=std::chrono::steady_clock::now()+std::chrono::seconds(3);
+    request("UPDATECHECK\t"+selected_bundle_);
+    if(socket_>=0)status="Update in progress";
+    else update_poll_=false;
     return;
  }
  if(install_pending_&&std::chrono::steady_clock::now()>=next_install_check_){next_install_check_=std::chrono::steady_clock::now()+std::chrono::seconds(1);request(npp_selected_?"NPPSTATE":apk_selected_?"APKSTATE":"ZIPSTATE");if(socket_<0)install_pending_=false;}return;}char b[2048];bool expired=std::chrono::steady_clock::now()>=deadline_;auto n=expired?-1:recv(socket_,b,sizeof b,MSG_DONTWAIT);if(n>0){response_.append(b,n);if(response_.size()>16384){status="Oversized response rejected";if(system_request_){system_valid_=false;system_={};}close(socket_);socket_=-1;changed=true;}return;}
@@ -347,7 +355,7 @@ void Desktop::leave_system(){page=system_return_;field=system_field_;focus_page_
 void Desktop::show_updates(){
  if(socket_>=0){status="Wait for the current request";return;}
  page=18;field=-1;changed=true;
- if(update_view_==UpdateView::progress){request("UPDATECHECK\t"+selected_bundle_);return;}
+ if(update_view_==UpdateView::progress){update_poll_=true;request("UPDATECHECK\t"+selected_bundle_);return;}
  update_view_=UpdateView::choose;update_index_=0;update_files_.clear();request("UPDATEFILES");
 }
 void Desktop::update_action(){
@@ -357,7 +365,7 @@ void Desktop::update_action(){
     if(update_files_.empty()){show_updates();return;}
     selected_bundle_=update_files_.at(update_index_);update_view_=UpdateView::confirm;status="Review the selected file";break;
  case UpdateView::confirm:request("UPDATE\t"+selected_bundle_+"\tCONFIRM");break;
- case UpdateView::progress:request("UPDATECHECK\t"+selected_bundle_);break;
+ case UpdateView::progress:update_poll_=true;request("UPDATECHECK\t"+selected_bundle_);break;
  case UpdateView::ready:activate(6);break;
  }
  changed=true;
@@ -373,7 +381,8 @@ void Desktop::update_reply(bool ok){
     update_index_=0;status=update_files_.empty()?"No update bundles in this folder":"Choose an update bundle";
     std::printf("ZUNO_UPDATE_UI FILES count=%zu\n",update_files_.size());
  }else if(update_request_=="UPDATE" && ok){
-    update_view_=UpdateView::progress;status="Update submitted. Check progress before restarting.";
+    update_view_=UpdateView::progress;update_poll_=true;status="Update submitted. Keep ZunoOS running.";
+    next_install_check_=std::chrono::steady_clock::now()+std::chrono::seconds(3);
     std::puts("ZUNO_UPDATE_UI SUBMITTED");
  }else if(update_request_=="UPDATECHECK"){
     if(ok && response_.starts_with("OK\nReady\n")){
@@ -382,7 +391,7 @@ void Desktop::update_reply(bool ok){
     }else if(ok){status="Update in progress";std::puts("ZUNO_UPDATE_UI WORKING");}
     else if(response_.find("Update refused or failed")!=std::string::npos){
        update_view_=UpdateView::choose;std::puts("ZUNO_UPDATE_UI REFUSED");
-    }
+    }else update_poll_=false; // Unclear answer: stop asking and leave the button.
  }
  std::fflush(stdout);
 }
@@ -730,15 +739,16 @@ void Desktop::draw(cairo_t*c,int w,int h,cairo_surface_t*logo){
        }
     }else{
        const char* message=update_view_==UpdateView::confirm?"Verify the signature and install to the inactive slot?":
-          update_view_==UpdateView::ready?"Update verified. Your next boot will try the updated slot.":"The updater is checking the selected bundle.";
+          update_view_==UpdateView::ready?"Update verified. Your next boot will try the updated slot.":"Checking and installing. This can take a few minutes.";
        text(40,215,16,message);
+       if(update_view_==UpdateView::progress)text(40,245,14,update_poll_?"This page updates by itself. Do not turn off the computer.":"Automatic checking stopped. Select Check progress to try again.",true);
     }
     const char* action=choose?(update_files_.empty()?"Refresh files":"Review selected file"):update_view_==UpdateView::confirm?"Install signed update":update_view_==UpdateView::ready?"Open power menu":"Check progress";
     button(40,540,280,action);button(340,540,200,"Back");
  }
  if(page==15){text(40,160,18,"Bluetooth is not configured on this preview.");text(40,198,15,"Device discovery and pairing are not available yet.",true);text(40,240,14,"Escape returns to Home.",true);}
  if(page==13){text(32,146,14,"Choose a wallpaper. Your selection is saved automatically.",true);zuno_wallpapers::GalleryLayout grid(w,h);wallpaper_columns_=grid.columns;for(int i=0;i<zuno_wallpapers::count;++i){int xx=grid.x(i),yy=grid.y(i);zuno_skin::panel(c,xx,yy,grid.card_width,grid.card_height,i==wallpaper_id_?skin.selected:skin.surface,skin.border,10);auto*thumb=zuno_wallpapers::thumbnail(i);if(thumb){cairo_save(c);cairo_translate(c,xx+(grid.card_width-grid.image_width())/2,yy+8);cairo_scale(c,grid.image_width()/160.0,grid.image_height()/90.0);cairo_set_source_surface(c,thumb,0,0);cairo_paint(c);cairo_restore(c);}text(xx+8,yy+grid.card_height-20,13,zuno_wallpapers::titles[i]);if(zuno::ax::capture)zuno::ax::capture->button(xx,yy,grid.card_width,grid.card_height,std::string(zuno_wallpapers::titles[i])+(i==wallpaper_id_?", selected":""));if(i==wallpaper_focus_){zuno_skin::rounded(c,xx+2,yy+2,grid.card_width-4,grid.card_height-4,9);zuno_skin::source(c,skin.accent);cairo_set_line_width(c,2);cairo_stroke(c);}}text(32,grid.caption_y,13,"Arrow keys: browse   Enter: apply   Esc: appearance",true);}
- if(page==12){text(40,154,15,"ZunoOS development preview",true);int right=w/2+10;box(40,185,w/2-50,310,.08,.16,.20);box(right,185,w/2-50,310,.08,.16,.20);
+ if(page==12){text(40,154,15,"Managed Alpha for virtual machines",true);int right=w/2+10;box(40,185,w/2-50,310,.08,.16,.20);box(right,185,w/2-50,310,.08,.16,.20);
   if(system_valid_){text(62,218,14,"Architecture",true);text(62,250,22,system_.arch=="aarch64"?"ARM64":"x86-64");text(62,298,14,"Kernel",true);text(62,330,18,system_.kernel);text(62,378,14,"Booted system",true);text(62,410,20,system_.version+" | slot "+system_.slot);
    text(right+22,218,14,"Available / total memory",true);text(right+22,250,22,std::to_string(system_.available/1024)+" / "+std::to_string(system_.total/1024)+" MiB");text(right+22,298,14,"Last update request",true);std::string u=system_.update=="none"?"No request recorded":system_.update=="unavailable"?"Status unavailable":system_.update=="pending"?"Pending / check needed":system_.update=="ready"?"Ready request":"Failed request";text(right+22,330,18,u);if(system_.source!="-")text(right+22,365,15,"Requested from slot "+system_.source,true);
   }else{lines(62,225,17,"System details unavailable.\nRefresh when the current operation finishes.",4);}

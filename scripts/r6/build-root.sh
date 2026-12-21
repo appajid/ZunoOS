@@ -14,17 +14,22 @@ grep -Fxq "compatible=zunoos-managed-alpha-$arch-update" "$root/etc/rauc/system.
 for t in zuno-bootcheck zuno-update; do readelf -h "$tools/$t" | grep -q "Machine:.*$machine"; done
 install -o0 -g0 -m755 "$tools/zuno-bootcheck" "$tools/zuno-update" "$root/usr/lib/zunoos/"
 echo "$version" > "$root/usr/lib/zunoos/system-version"
-# Earlier roots still introduce themselves as a hardware test fixture.
-cat > "$root/usr/lib/os-release" <<OS
-NAME=ZunoOS
-ID=zunoos
-ID_LIKE=debian
-VERSION_ID=$version
-PRETTY_NAME="ZunoOS $version Managed Alpha"
-OS
-ln -sfn ../usr/lib/os-release "$root/etc/os-release"
+# Name the release for people. ID and VERSION_ID stay as they are: app packs are
+# systemd extensions, and their extension-release must match those two fields.
+for os in "$root/usr/lib/os-release" "$root/etc/os-release"; do
+ [ -L "$os" ] && continue
+ before=$(grep -E '^(ID|VERSION_ID)=' "$os")
+ sed -i -e '/^IMAGE_VERSION=/d' -e "s/^PRETTY_NAME=.*/PRETTY_NAME=\"ZunoOS $version Managed Alpha\"/" "$os"
+ echo "IMAGE_VERSION=$version" >> "$os"
+ test "$(grep -E '^(ID|VERSION_ID)=' "$os")" = "$before"
+done
 printf 'ZunoOS %s Managed Alpha\n\n' "$version" > "$root/etc/issue"
 printf 'ZunoOS %s Managed Alpha\n' "$version" > "$root/etc/issue.net"
+# An optional rebuilt desktop shell. Settings and the picker keep their reviewed builds.
+if [ -e "$tools/zuno-shell" ]; then
+ readelf -h "$tools/zuno-shell" | grep -q "Machine:.*$machine"
+ install -o0 -g0 -m755 "$tools/zuno-shell" "$root/usr/lib/zunoos/zuno-shell"
+fi
 # The updater activates a slot itself, only after it has checked the written payload.
 sed -i '/^activate-installed=/d;/^\[system\]$/a activate-installed=false' "$root/etc/rauc/system.conf"
 test "$(grep -c '^activate-installed=false$' "$root/etc/rauc/system.conf")" = 1

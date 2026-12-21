@@ -60,6 +60,7 @@ fn zip_installed() -> bool {
     }
     std::path::Path::new("/var/lib/zuno-windows/prefix/drive_c/7-Zip/7zFM.exe").is_file()
 }
+fn launch_failed(name:&str)->String{format!("{name} did not start. Remove it, install it again and retry.")}
 fn apk_registered() -> bool { std::path::Path::new("/state/zuno-apk-registry/notepad").is_file() }
 fn action(req:&str)->Result<String,String>{
  let a=req.split('\t').collect::<Vec<_>>();
@@ -94,6 +95,9 @@ fn action(req:&str)->Result<String,String>{
     if *task=="remove" && unit_busy(service)? {return Err(format!("Close {name} before removing it"));}
     let unit=if *task=="launch"{service.into()}else{format!("{package}@{task}.service")};
     command("/usr/bin/systemctl",&["start",&unit])?;
+    // systemd reports success when a start condition skips the unit, so check
+    // that the editor is really running before telling the user it opened.
+    if *task=="launch" && !unit_busy(&unit)? {return Err(launch_failed(name));}
     Ok(format!("{name} request completed"))
  },
  ["REMOVESTATE", app @ ("APK"|"WINDOWS"), task @ ("remove-keep"|"remove-delete")]=>{
@@ -179,5 +183,6 @@ fn main(){if std::env::var("LISTEN_FDS").ok().as_deref()!=Some("1")||std::env::v
  #[test] fn editor_requests(){for t in ["prepare","launch","remove"]{assert!(editor_unit(t).is_some());}for t in ["","sh","../launch","launch.service","launch\tremove","reopen"]{assert!(editor_unit(t).is_none());}}
  #[cfg(target_arch="aarch64")]
  #[test] fn arm_guided_only(){assert!(!windows_available("install"));assert!(action("WINDOWS\tinstall").is_err());}
+ #[test] fn launch_failure_is_reported(){let m=launch_failed("Mousepad");assert!(m.starts_with("Mousepad did not start"));assert!(!m.contains("completed"));}
  #[test] fn command_boundary(){for s in ["WINRUNTIME\tinstall","WINRUNTIME\tremove","WINRUNTIME\tdelete\tCONFIRM","WINRUNTIME\tinstall\tCONFIRM\textra","VOLUME\t101","VOLUME\t-1","VOLUME\t5;id","POWER\tpoweroff","WINDOWS\tsh","NOTEPAD\tsh","NOTEPAD\tlaunch\textra","STATUS\textra", "SYSTEM\textra", "SYSTEM\t../../etc/shadow", "WIFI\t../../tmp\t61\t62"]{assert!(action(s).is_err());}}
 }
