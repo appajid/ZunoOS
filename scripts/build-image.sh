@@ -74,7 +74,9 @@ mkdir -p "$sdk/src"
 cp -r "$repo/shell" "$sdk/src/"
 in_root "$sdk" sh -c 'cmake -S /src/shell -B /src/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr >/dev/null && ninja -C /src/build'
 grep -q 'ZUNO_LAYER_SHELL=1' "$sdk/src/build/build.ninja" || { echo "LayerShellQt not found in the SDK" >&2; exit 1; }
-install -m755 "$sdk/src/build/zuno-menubar" "$sdk/src/build/zuno-dock" "$root/usr/bin/"
+install -m755 "$sdk/src/build/zuno-menubar" "$sdk/src/build/zuno-dock" \
+  "$sdk/src/build/zuno-spotlight" "$root/usr/bin/"
+install -m644 "$repo/shell/spotlight/zuno-spotlight.desktop" "$root/usr/share/applications/"
 
 echo "== 3/6 Desktop session, theme and apps"
 install -d "$root/etc/xdg/labwc" "$root/etc/xdg/zunoos" "$root/usr/lib/zunoos" \
@@ -138,7 +140,7 @@ in_root "$root" update-initramfs -u -k all >/dev/null
 for m in dev/pts dev proc sys; do umount -l "$root/$m"; done
 set -- "$root"/boot/vmlinuz-*;   [ $# = 1 ] || { echo "expected one kernel" >&2; exit 1; }; cp "$1" "$out/vmlinuz"
 set -- "$root"/boot/initrd.img-*; [ $# = 1 ] || { echo "expected one initramfs" >&2; exit 1; }; cp "$1" "$out/initrd.img"
-chroot "$root" sh -c 'lsinitramfs /boot/initrd.img-*' | grep -q 'scripts/live' || { echo "initramfs lacks live-boot" >&2; exit 1; }
+chroot "$root" sh -c 'lsinitramfs /boot/initrd.img-*' | grep 'scripts/live' >/dev/null || { echo "initramfs lacks live-boot" >&2; exit 1; }
 
 echo "== 6/6 Images"
 chroot "$root" dpkg-query -W -f='${Package}\t${Version}\t${Architecture}\n' > "$out/packages.tsv"
