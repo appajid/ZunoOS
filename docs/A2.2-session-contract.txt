@@ -1,0 +1,75 @@
+ZunoOS A2.2 — bounded desktop login and cleanup contract
+20 November 2026. This describes the implementation; acceptance and measured
+results belong to A2.2-results.txt and its hash-pinned verification record.
+
+The trusted desktop starts at a real protected Weston sign-in surface. Home and
+private app views are not admitted by booting the existing fixed-UID desktop.
+A root, socket-activated C++ owner authenticates the fixed zuno account with PAM,
+checks account validity, establishes credentials and opens one PAM session. A
+root-only kernel-held file lock prevents duplicate owners. Successful admission
+creates a fresh non-secret generation and a cleanup marker under /run/zuno-login.
+
+Lock/unlock retains that owner and PAM session. Unlock uses a separate short PAM
+authentication/account transaction; rejection does not poison the owning session's
+later credential deletion or PAM close. Password buffers are wiped. Authentication
+and reply deadlines are bounded; an authenticated idle owner waits without a
+periodic timer. The resource helper exists only while reconciling a transition.
+
+Logout conceals the UI and revokes admission before stopping native app, picker,
+portal, controls, first-app bootstrap and the previous platform-service instance.
+The app unit's control group includes its children. Restarting the desktop bus
+ends old notification/name ownership and connections. PAM session/credentials are
+closed once. A successful cleanup removes the dirty marker and recreates sign-in.
+The first-app completion latch is reset so later sessions can launch Settings.
+
+The platform preference service is machine-wide: the retained session platform.conf
+explicitly Wants it, and boot health requires its Ping before initial login.
+A new instance may therefore run at the greeter. Cleanup requires the OLD instance
+to end, not permanent absence of that machine service. Its old epoch must be
+rejected without mutation. The system bus itself is machine-wide and is not reset.
+This does not impose fresh PAM authorization on every machine-preference method.
+
+App/picker/portal service admission and privileged controls/portal requests check
+the live owner and current generation. Stale requests are refused. The generation
+is a freshness fence, not a secret capability or a same-UID sandbox. Native app
+termination closes managed app/child descriptors; pending portal clients and old
+desktop-bus connections are closed. Bytes already copied or a descriptor retained
+by an unmanaged external process cannot be generally revoked by this mechanism.
+
+Launcher/compositor loss closes the owning connection and invokes cleanup. Root
+owner SIGKILL is reconciled by ExecStopPost under the same kernel lock. SIGKILL
+cannot run PAM close callbacks: only managed OS resources are recovered in that
+case. Arbitrary third-party PAM modules' external resources are not qualified.
+An external compositor restart can return a canceled/nonzero request status when
+owner cleanup reconciles the same units. Recovery is judged by completed cleanup,
+old-process absence, a fresh protected greeter and successful new authentication.
+
+A failed cleanup retains the dirty marker and refuses admission. Administrative
+recovery must actually clear the scoped services and reset the desktop bus before
+sign-in resumes. Tests use an explicit, verified masked-bus fault and remove the
+runtime-only fault before exercising recovery; the ordinary root is not modified.
+
+During machine shutdown admission is revoked, process teardown is delegated to
+PID 1 only when its state is stopping, and the owner still attempts PAM close,
+credential deletion and end. KillMode=mixed signals the owner first, allowing its
+cleanup child to finish; the same 75-second stop deadline still bounds all children.
+
+A compositor correction distinguishes fade curtains from fullscreen backing
+surfaces by their distinct label role. Their shared no-op commit callback was not
+a valid type discriminator for their different private data. Nullable activation
+candidates are also rejected. Fade completion is logged for readiness checks;
+tests wait for that actual event rather than clicking through an input shield.
+The existing protected lock protocol, app isolation and teardown fixes remain.
+
+Scope: fixed-account native-only development profiles on x86-64 and ARM64 QEMU,
+Linux 7.3.4-zuno-m12; ARM64 uses the retained 4-KiB kernel profile. First-party
+login/resource logic is C++; broker admission is Rust; the small compositor patch
+is against retained Weston C source. No new framework, package or polling daemon.
+One connection-owned PAM helper remains while signed in.
+
+This is not logind/user-service integration, multiuser isolation, user-created
+credential provisioning, production trust or Alpha/Beta admission. The fixed UID,
+synthetic fixture credentials and development signing trust remain. The managed
+unit closure excludes optional Wine/translation; no new Windows/macOS/mobile or
+physical driver/suspend support is established. Physical ARM64 and current-build
+ThinkPad testing remain pending. The physical USB is unchanged. Full A2 stays open.

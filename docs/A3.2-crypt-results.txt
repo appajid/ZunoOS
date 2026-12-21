@@ -1,0 +1,53 @@
+ZunoOS A3.2-crypt — recovery-key/header command-failure checkpoint
+21 November 2026
+STATUS: VERIFIED bounded checkpoint; evidence/a3.2-crypt-r1/verified-results.json.
+Ten QEMU workflows, eight state audits, eight Root A/GPT checks and eight
+principal-file full readbacks passed. Full A3 and Alpha/Beta remain open.
+
+Scope: two injected command failures per target ABI, fresh retry and ordinary/cold
+desktop qualification. Exact previously qualified A3.2-space/copy product binaries
+and templates are reused; native/unit/package-negative qualifications are inherited,
+not counted as new runs. No shipping binary, desktop-root, package or resident-
+service growth and no new boot/idle-memory performance claim.
+
+Each architecture has three fresh M12-based installer stages. Only keyfail/headerfail
+contain a QA cryptsetup wrapper: it returns42 before invoking real luksAddKey, or43
+before invoking real luksHeaderBackup. All surrounding commands run normally.
+These are injected nonzero exits, not actual device/storage faults, mid-command
+writes or power cuts. Retry stage, package and normal desktop root have no hooks.
+The wrapper prints fixed nonsecret markers only; credentials never enter arguments.
+
+Required failure results: refusal, private partial retained, no final image or
+external header backup, terminal restored, no installer scratch/mount/mapper/loop
+left, expected test exit and clean shutdown. Same-name frontend and backend reuse
+must refuse without prompting or mutation. Fresh-name install with ordinary tools
+must publish successfully. Both partials' full hashes before/after retry and final
+readback must match. Partials are preserved evidence, never resume/boot targets.
+
+Independent expected states: key-add failure leaves one slot, disk key accepted,
+recovery refused and decrypted state unformatted. Header-backup failure leaves
+two valid keys, a clean prepared ext4 filesystem, new identity, locked root and
+new-login password hash, empty user/app state, removed initial credentials and
+no installation-complete marker. No backup/final means no successful installation;
+valid keys or a clean filesystem alone do not establish readiness to boot.
+
+Successful fresh installations must pass new disk/recovery/PAM login, old shared-
+login refusal, lock/unlock, logout/fresh login, note create/reopen/cold persistence
+and clean shutdown via existing keyboard controls. Independent read-only audits
+check successful state/keys/matching private backup/identity/shadow/permissions,
+exact note/recent data, empty app state and ext4 fsck. Eight full Root A/GPT checks
+cover both failed partials and factory/normal images on both architectures.
+Eight principal files are fully read back/frozen, with failed hashes preserved.
+Staging files are frozen for preservation, not independently fsck-qualified by
+that receipt. Compiler must cleanly stop with no loop/SDK mounts; stopped qcow
+container check required. Both cold-note screenshots must be visually verified.
+
+Canonical new profiles: HD2 build/a32crypt-r1-{arm64,amd64}; evidence a3.2-crypt-r1.
+No historical profile overwritten. Local report/tools/source/evidence publication
+is HD2 releases/A3.2-crypt, with every archive member read back. Private QA values,
+header backups and signing keys excluded. Engineering hashes are not signatures.
+
+Full A3 remains open: encrypted-state power cuts, partial key/header/backup writes,
+cleanup failures, post-link durability, candidate A/B update/rollback and production
+trust require separate tests. A2 input/sleep/authorization, physical ARM64/current
+ThinkPad and Alpha/Beta readiness remain pending. Test USB unchanged.

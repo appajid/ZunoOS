@@ -1,0 +1,42 @@
+ZunoOS A3.2 — engineering image installer guide
+20 November 2026
+
+This checkpoint creates regular virtual disk images only. It is not a physical
+installer, signed release, graphical setup wizard or Alpha/Beta distribution.
+Use the architecture-matched package and its separately paired pinned source.
+The package inventory's externally supplied SHA-256 is a local engineering trust
+anchor, not a production signature. Keep the source-template pin trusted too.
+Run scripts/verify-a32-package.py with the explicit package, template, architecture
+and inventory pin before using the Linux tools. Argument order is:
+  python3 scripts/verify-a32-package.py PACKAGE ARCH INVENTORY_SHA256 TEMPLATE
+ARCH is arm64 or amd64. The package verifier itself must come from trusted source.
+
+Choose a new absolute canonical path ending .img in a private directory. Existing
+final, .partial and .luks-header names are never overwrite targets. Supply three
+different strong credentials at the console: disk unlock, recovery and desktop
+login. Entry is hidden and confirmed. Do not put passwords on a command line.
+The frontend passes sealed descriptors to the Rust backend; use a real terminal.
+This remains a fixed single desktop account, not a multiuser account manager.
+
+During installation NEW.img.partial is private unfinished work. NEW.img does not
+appear until the held image is finalized, state storage is cleanly closed and
+synced, and exclusive Linux linkat publication succeeds. The filesystem must
+support held-descriptor linkat AT_EMPTY_PATH and directory sync; no pathname-copy
+fallback is used. A final directory-sync or partial-cleanup error after linking
+can leave a completed NEW.img despite an error receipt. Preserve all artifacts
+and inspect before any further action. Never infer success from a filename alone.
+
+After interruption, do not boot, rename, resume or overwrite the .partial image.
+A late partial can contain fully prepared, bootable internal data; the suffix is
+an unpublished-work boundary, not a cryptographic prevention of manual boot.
+Preserve the original artifacts and retry using a different new destination.
+Keep the matching private .luks-header backup separate and secure. Its keyslots
+are security-sensitive; it is not part of any source/evidence publication.
+Never restore a mismatched header to a different image. See A3.1 recovery guide.
+
+Qualified here: two earlier paused checkpoints, one actual late QEMU stop per ABI,
+fresh-name retry and ordinary/cold desktop workflows. A QEMU quit can flush host
+buffers. This is not physical USB/controller power-loss durability testing.
+Broader update/rollback/outage timing, A2 sleep/authorization, pointer reliability,
+production trust/custody, hardware and Alpha/Beta readiness remain open.
+Physical ARM64/current-build ThinkPad testing pending; USB unchanged.

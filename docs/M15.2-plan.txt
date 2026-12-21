@@ -1,0 +1,39 @@
+ZunoOS M15.2 — bounded desktop keyboard-navigation reliability
+
+M15.2 was not previously subdivided in the local desktop plan. This increment
+follows accepted M15.1: reverse Tab through the compact Keyboard Settings list,
+and a visible General Settings focus outline. No new daemon/package/assets or
+input protocol/service change. C++20 changes only keyboard-pane.hpp and the
+Settings Shift-modifier forwarding in session.cpp; Rust services remain exact.
+The historic architecture's separate mobile experiments remain future scope.
+
+Before/after regressions on actual old/current headers, both native ABIs:
+reverse/forward seven-control cycle, arrows/Home/End/Escape/General activation;
+actual Cairo focus outline at800x600/800x680/1024x768, both schemes, contrast>=3.
+Full inherited native preflight and Rust tests. Rebuild C++ roles in fresh SDKs.
+
+Fresh HD2 profiles m152-r1-{arm64,amd64} cloned from accepted m151-r6 masters and
+stages with initial readback against accepted hashes. Only four executable
+copies/two manifest hashes change in each root. Keep kernel/initrd/module,
+services/policies, assets, packages, credentials/trust unchanged. Preserve all
+old profiles. No USB update. No signing-key export.
+
+Six QEMU workflows: targeted ordinary desktop plus cold persistence, then full
+inherited diagnostic user/lifecycle/bus/isolation/System/report/resource flow
+perABI. Normal initrd and no observer/shares in ordinary cases. Verify Shift+Tab
+through real Wayland events in restored/maximized Settings, both schemes;
+General button activation, per-user layout persistence, Files draft/Compose,
+picker/private grants and PAM. Each workflow must acknowledge fresh page/focus
+markers; retain failed attempts with new identities if a correction is needed.
+
+Fixed bounds vs M15.1: native growth<=16KiB; compressed root growth<=64KiB;
+diagnostic settled RAM median<=M15.1+8MiB; max quietCPU<=3%. Same2CPU/1GiB,
+1024x768/noNIC profiles; ARMvirt EFI/HVF and x86Q35 BIOS/TCG. Existing6quietCPU/
+3RAM samples after warm caches. Do not compile/audit/bulk hash during runtime.
+No new boot-speed or physical performance claim. Physical ARM64 and current
+ThinkPad remain pending. No new Windows/macOS/mobile/update qualification.
+
+Independent read-only stopped-disk state/identity/report/GPT/slot/boot/root/source/
+ELF/resource audits; actual PNG review; complete artifact readback/freeze;
+clean compiler/rootRO/container check; verified source/evidence publication on
+HD2. Only verified-results.json plus publication proof can close this increment.

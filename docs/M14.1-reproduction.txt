@@ -1,0 +1,73 @@
+ZunoOS M14.1 reproduction and evidence map
+
+Read AGENTS.md, docs/storage.md and M14.1-plan.txt. Verify Macintosh HD2 identity
+through scripts/start-storage-builder.py --check-storage. Preserve accepted M12,
+M13 and all failed M14 attempts. Use fresh output identities and writable clones
+mode 0600. Do not replay hardcoded recipes into already-frozen candidate folders.
+
+Canonical integration is build/m14-r2-{arm64,amd64}, with matching stage clones
+of accepted m12-k734r2-stage images. The compiler uses its configured internal SSD
+exception; bulk outputs, virtual disks and publication remain on Macintosh HD2.
+The inherited native-only installed encrypted disk supplies the synthetic identity
+and private-data baseline. This is not a new physical installer qualification.
+
+run-m14-r2-assembly.sh runs the per-ABI platform-package builder, stage preparation,
+payload generation and disk assembly. Module blobs/public build-ID notes are the
+accepted M13 GPU R2 and x86 LPC R3 outputs. Private keys stay internal. The package
+postinst regenerates dependency metadata and the ordinary target-kernel initrd,
+then refreshes its boot alias. Explicit target-kernel selection is required when
+inspecting modules inside a chroot. Force-new configuration handling and exact
+comparisons prevent inherited local unit/journal files replacing the intended
+package defaults. The normal initrd must contain no M13 host-tool injection.
+
+Healthy v1/v2 and deliberate bad-boot payloads share the integration package and
+retained development update certificate. Existing payload recording intentionally
+removes standalone v2/badboot duplicates after signing; their bytes remain inside
+signed RAUC bundles, with expected size/SHA recorded before cleanup. Do not treat
+that cleanup as missing source. New installed fixtures replace only the reserved
+root A extent of a fresh accepted-M12 disk clone; original state/GPT identities
+remain. No physical disk or ThinkPad USB is written.
+
+run-m14-r2-qemu.py ARCH runs test_m14_r2_boot.py across user/recovery/update/badboot,
+module-reload and signature-rejected scenarios. Fixed-command agents remain QA
+fixtures inside these roots. Normal firmware boots load each slot's own initrd;
+no M13 override or host-supplied driver/unit is used. Driver reload is unforced,
+with compositor stop/restart and subsequent GUI/PAM checks. The damaged-signature
+case changes only the last CMS byte while preserving payload and signature length.
+
+run-m14-r2-audits.sh independently checks stopped encrypted state, user-tree
+snapshots, GPT and slot/health state. audit-m14-r2-grub.sh separately verifies the
+normal slot-initrd path on all case images. The custom-init compiler uses
+DM_DISABLE_UDEV=1 and explicit mapper nodes; clean up only its own loops/mappers.
+
+audit-m14-r2-payload-v5.sh is the final component auditor. It verifies CMS metadata
+and streams rootfs.squashfs directly from signed bundles, checking exact recorded
+SHA/size before comparing signed modules, policies, vmlinuz/initrd and healthy
+native bytes. It avoids applying archive ownership to the compiler's host-owned
+9P filesystem. The streamed inner root uses a 512 MiB temporary RAM filesystem,
+then is discarded; all persistent artifacts stay on HD2. Large 9P writes stalled
+the 6.12 compiler kernel, so the x86 raw-disk assembly was completed by the host
+from the unchanged payload after preserving the partial write and checking the
+read-only-shutdown compiler container. Source/kernel bytes in ZunoOS did not change. Earlier standalone-root and owner/extraction audit pilots are
+retained and are not final passes. Guest RAUC updates use normal verification.
+
+readback-m14-r2.py waits for completed build/stopped-audit flags before reading
+candidate files twice and freezing them. It excludes active case disks from the
+initial build-file pass. Visual review covers normal, updated and reloaded desktop
+views. Finish with finish-m14-compiler.sh, then check the closed compiler QCOW
+container. accept-m14-r2.py gates resource, runtime, source, signature, audit,
+readback, visual and shutdown evidence before producing verified-results.json.
+write-m14-report.py derives final numbers; publish-m14.py excludes private keys,
+local config, build/cache and unrelated evidence, verifies archive members and
+reads all published artifacts back. M14 release review remains separate/open.
+
+Final profile correction
+ARM64 remains m14-r2 with evidence/m14.1. The first x86 run completed GUI and
+clean shutdown but its controller queried the already-closed QMP socket. Preserve
+that rejected controller run. Fresh m14-r3-amd64 uses identical verified R2 build
+inputs, with evidence/m14.1-r3 and test_m14_r3_boot.py/run-m14-r3-qemu.py. The fix
+skips status queries after intentional shutdown; all functional/resource checks
+remain. x86-input-transfer.json verifies identical OS/package/update bytes.
+R3 audits use audit-m14-r3-* and run-m14-r3-audits.sh. Final readback/acceptance
+are readback-m14-final.py and accept-m14-final.py. Original R2 source snapshots
+and prior completed ARM receipts remain preserved.

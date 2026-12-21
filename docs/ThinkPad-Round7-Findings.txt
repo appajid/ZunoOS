@@ -1,0 +1,18 @@
+ZunoOS ThinkPad file persistence inspection
+
+The USB was inspected read-only. Both m8-file-test/saved-note.txt and
+m8-file-test/trash-me.txt are present after reboot. Both contain the exact
+text "Welcome to ZunoOS." followed by a newline, not the expected custom
+sentence. Successful create and rename operations are recorded; no successful
+Trash action (kind=4) is present in the saved session logs. The last recorded
+file action is a successful rename (kind=3).
+
+File existence persisted, but custom-text persistence and Trash persistence
+remain unverified. These observations do not show that a trashed file returned
+or establish why the intended actions differed from stored results.
+
+No USB files were changed and no OS update was applied. Original logs,
+hashes and the read-only root hash are retained in evidence/m8-thinkpad-round7.
+Temporary raw inspection copies were removed after extracting the findings.
+Next: repeat Trash using the fifth bottom button; then save/open a new note
+with controlled custom text before another shutdown/reboot check.

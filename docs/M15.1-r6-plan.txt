@@ -1,0 +1,39 @@
+M15.1 R6 final integration qualification — not a production release
+
+Fresh R6 candidates preserve rejected R5 and all earlier profiles. R5 completed
+eight ARM64 flows, but never qualifies: fixed 140px wallpaper rows overlap the
+status/dock at800x680. R6 shares adaptive geometry across drawing, a11y and click
+bounds, leaving status/dock clear. Regression raster/edge/gap/arrow tests cover
+800x680,1024x768,800x600,640x600,1366x768 in both schemes. Old code fails, new
+code passes both ABIs. Thumbnail surfaces stay cached/bounded; scaling uses no
+extra full-size images. Other Desktop branches are byte-identical source.
+
+English selection also lost the inherited right-Alt Compose option. Restore
+compose:ralt only for US; retain standard Indic AltGr. Actual module compile
+function tests fail old/pass new, and both ABI real Weston headless protocol/
+malformed/peer/mode/pref/lifecycle tests repeat. Pinned Weston14.0.2 ABI remains.
+Installed weston.ini is unchanged and already uses preferred display mode;
+never install the old repository template (it would drop compose:ralt).
+
+C++ preflight R9 fully rebuilds roles, compiling Desktop once for unit linking.
+Rust controls source is unchanged: exact R8 release binary and source retained,
+with cached native Cargo tests repeated, not falsely attributed to an R9 build.
+Five licensed fonts, ten JPEG wallpapers/thumbnails and the compact language
+menu/actual Settings list are integrated; no new daemon/package or polling.
+
+Eighteen QEMU workflows (nine/ABI): normal save/cold/bare flag; additional real
+800x680 gallery top/bottom edge/gap/row navigation and Compose after Telugu->US,
+exact UTF8 note reopen; diagnostic user/lifecycle/bus/isolation/System/report/
+resource; recovery; signed update; unhealthy fallback; signature refusal.
+Ordinary images use normal initrd/no QA share/observer. Gallery/language caches
+warm before fixed diagnostic RAM/CPU gates. RAM median<=M14.10+16MiB, quietCPU<=3%,
+changed native<=+64KiB, external tools<=2MiB/probe<=32KiB, ARM4KiB/W^X/NX/RELRO.
+Retain existing R4 root allowance<=M14.10+4MiB+256KiB for supplied assets; report
+exact total and increment. No build/audit/bulk read while target VMs run.
+
+Independent read-only state/report/preferences/UTF8/history/credential/identity/
+GPT/slot/GRUB/payload/config/font/license/wallpaper/module/native/source audits;
+actual screenshots; double artifact reads/freeze; clean compiler shutdown and
+container check; verified HD2 source/evidence publication. Keys internal/excluded.
+Physical ARM64/current ThinkPad pending, USB unchanged. Alpha/Beta/production,
+fresh trust/credentials and full ordinary A-side/login lifecycle remain open.

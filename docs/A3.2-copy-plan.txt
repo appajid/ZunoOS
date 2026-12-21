@@ -1,0 +1,12 @@
+21 November 2026 — bounded actual copy interruption checkpoint (bounded checkpoint verified)
+Reuse exact qualified A3.2-space binaries and templates; no product rebuild/change.
+QA-only write observer forwards writes unchanged, accumulates successful writes
+only to interrupted.img.partial, and blocks after 16 MiB. Host QMP quits the VM
+at that gate while copying, before copy readback/finalization. No guest shutdown.
+Verify final/header absent, private partial/prefix retained, no copy_verified or
+complete receipt; fresh retry must refuse same name then succeed with no hooks.
+Verify exact partial SHA unchanged, normal/cold desktop, read-only state/root/GPT.
+This is a controlled guest stop, not host/USB/controller power-loss durability.
+Cut stages may be unclean and are preserved, not accepted clean boot images.
+Other failure timings, A/B update/rollback, trust, A2 input/sleep, physical ARM64/
+current ThinkPad and Alpha/Beta admission remain open. USB unchanged.

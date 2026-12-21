@@ -1,0 +1,51 @@
+ZunoOS C3 schema boundary — verified
+Date: 24 November 2026
+Status: schema-version exit item verified on x86-64 and ARM64 QEMU. C3 remains
+PARTIAL because graphical desktop health confirmation after independent rescue
+and final publication audit are still open.
+
+Contract
+--------
+GRUB boot state uses schema version 1. The boot configuration supplies version
+1 as the compatibility default for older boot-state environments without a
+STATE_SCHEMA field. It then loads STATE_SCHEMA from grubenv and halts with
+ZUNO_M9 UNSUPPORTED_STATE_SCHEMA if an explicit value differs from 1. A
+STATE_SCHEMA_ACCEPTED marker is emitted before slot selection. New disk and
+template builders write STATE_SCHEMA=1. This supports existing schema-1 layouts;
+it does not migrate or repair other state formats.
+
+Verification
+------------
+Six independent private disk-image copies were tested, one explicit schema-1,
+one legacy versionless and one explicit unknown-version case per architecture.
+Each used QEMU with 1 GiB RAM and networking disabled: x86-64 q35/TCG and ARM64
+virt/HVF. For both targets, explicit version 1 and absent-version compatibility
+selected slot A, emitted STATE_SCHEMA_ACCEPTED schema=1 and unlocked the
+encrypted root. Version 99 halted with the recovery-media-required marker
+before slot selection, passphrase request or encrypted-root unlock. Test
+credentials were not written to serial logs. The original C2 images were not
+modified; all six images were disposable private copies on Macintosh HD2.
+
+The first run passed the behavioral assertions, but its serial logs did not
+report the accepted schema value. The test fixture was improved to emit an
+explicit accepted-version marker, the copies were reset to pristine slot state,
+and all six cases were rerun. Only the second run is accepted as evidence.
+
+Evidence and reproduction
+-------------------------
+- evidence/c3-r1/schema-r1/verified-results.json summarizes the accepted matrix.
+- Per-case JSON records bind serial SHA-256 values and state the result.
+- Per-case serial logs show the GRUB refusal or acceptance, slot selection and
+  encrypted-state unlock markers. Private image copies and credentials are not
+  in the public evidence set.
+- scripts/prepare-c3-schema-r1.sh prepares disposable copies in the guarded
+  Linux storage builder. scripts/run-c3-schema-r1.py executes the six QEMU
+  cases; scripts/verify-c3-schema-r1.py rechecks source contracts and evidence.
+
+Open C3 work
+------------
+The schema-version exit item is closed for the tested GRUB configuration and
+the eight existing image generators. C3 still needs a graphical/input-path boot
+through desktop health confirmation on restored images, followed by final
+read-back publication on Macintosh HD2. No claim is made about physical ARM64;
+that test remains pending. C3 and Alpha/Beta are not complete.

@@ -1,0 +1,36 @@
+ZunoOS A3.2-ab reproduction — 22 November 2026
+
+Fixed R1 paths are exclusive and retained. A rerun needs new profile/evidence/script
+identities; never overwrite the accepted/pilot case images. Validate Macintosh HD2
+using scripts/start-storage-builder.py --check-storage; keep syncing closed. Clone
+accepted a32cleanup-r1-{arch}/normal.img into control/update/badhealth test cases,
+mode 0600. Credentials remain in ignored local QA configuration, never logged.
+
+Start retained compiler through guarded launcher with persistent TTY. Run
+scripts/prepare-a32ab-r1.py: exact A2.2R8 root extraction in RAM, source inventory
+comparison, QA observer/unit, good/bad builtin verification, development-signed
+v2/badhealth RAUC bundles with explicit keyring verification, Root A case assembly
+and readback. A per-architecture prepared receipt gates runtime; do not start a
+case while its raw Root A is still being written. All persistent bulk data stays
+on HD2; only temporary build working files use compiler RAM.
+
+scripts/sequence-a32ab-r1.py {arm64|amd64} runs control/update/badhealth using
+scripts/run-a32ab-r1.py and fixed-command tests/a32ab-r1/agent.sh. Target 1GiB/two
+CPUs, ARM HVF/x86 TCG, NIC none. Firmware boot, hidden console unlock with both
+current keys across boots, current PAM login and GUI note checks. Root QA channel
+is virtserial org.zunoos.abqa; bundle export readonly abbundles. No arbitrary
+commands. Reboot waits for ready/idle; pending polls do not raise product limits.
+
+After per-architecture cases stop, scripts/monitor-a32ab-host-r1.py performs full
+raw reads/freezing, scripts/audit-a32ab-images-r1.py checks slots/GPT. Compiler
+scripts/final-a32ab-audits-r1.sh runs six read-only state/key/header/fsck audits,
+detaches loops, checks SDK mounts absent, remounts root ro and powers off. Check
+stopped compiler qcow2, inspect screenshot pairs, parse identity/idle/health markers,
+then accept only if all guards pass. Local report/source/evidence publication on
+HD2 must exclude private values/headers/keys and verify all archive members.
+
+Keep current-account source and every original slot/backing path. Six case VMs
+contain twenty boot attempts; failed-health B is expected to fail before observer
+readiness and confirmed-good status. Rollback A must remain byte-identical to QA
+control A. Existing native/unit qualification is inherited, not rerun. No hardware,
+power-cut, production-trust or Alpha/Beta claim follows from this checkpoint.

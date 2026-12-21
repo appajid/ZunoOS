@@ -1,0 +1,84 @@
+ZunoOS A3.2 — bounded packaging and interrupted-install checkpoint
+20 November 2026
+STATUS: VERIFIED bounded checkpoint; evidence/a3.2-r2/verified-results.json.
+Eight target QEMU workflows, six checkpoint audits, four stopped-state audits,
+four Root A/GPT readbacks and final artifact checks passed. Full A3 stays open.
+
+The installer previously wrote directly to the final .img name while its contents
+were incomplete. The revised Rust backend writes private .img.partial work and
+publishes the held inode exclusively only after preparation and clean close/sync.
+The C++ console refuses stale partial/header artifacts before password entry.
+No final-name replacement or unsafe pathname fallback is permitted. The inherited
+single-account credential setup and shipping desktop payload are retained.
+
+Candidate: build/a32-r2-{arm64,amd64} on Macintosh HD2. R1 ARM compilation failed
+because C char has different signedness across the ABIs; std::ffi::c_char fixes
+the linkat declaration. Failed sources/logs are preserved. Native R2 builds use
+10 Rust unit tests per ABI, 4 publication probes per ABI on the actual HD2 share,
+4 core terminal policy/signal cases per ABI and 2 artifact-conflict cases per ABI.
+The four binaries have PIE, RELRO, immediate binding and nonexecuting stacks.
+
+Tools packages contain only the two binaries, README, template pin and inventory.
+ARM64 422,699 bytes; x86-64 472,163 bytes, excluding separate 2,889,875,456-byte
+source templates. Both templates are exact A2.4 R3 copies. Five negative admission
+cases per ABI: wrong architecture, modified binary, missing binary, changed
+inventory, wrong template. These are local engineering hash pins, not signatures.
+QA checkpoint hooks are absent from packages and fresh retry stages.
+
+Per ABI, real native-target QEMU installer runs use 1GiB RAM and two virtual CPUs,
+ARM64 HVF and x86-64 TCG. Source copy/readback runs on the HD2 share. The first
+two checkpoints are paused snapshots before state encryption format and before
+adding the recovery key. Only the late checkpoint is an actual guest stop before
+publication, after state sync/unmount/map close/loop detach. QEMU quit can flush
+host buffers; no physical controller/power-loss durability claim is made.
+The final .img name remained absent at all three checkpoints. Independently
+inspect plaintext-wiped/no-LUKS state, one-slot/no-filesystem state, then clean
+two-slot late encrypted state. A late partial can contain complete internal data.
+Never force-boot, rename, resume or overwrite unpublished partial work.
+
+Retry refused the preserved destination through both frontend and backend,
+left its full SHA unchanged, and completed a fresh name with unmodified packaged
+tools. The final success receipt follows exclusive publication and directory sync.
+A post-link directory-sync/cleanup failure may leave a completed final image;
+that is an inspect-and-preserve outcome, never an automatic overwrite request.
+
+Ordinary and cold desktop workflows passed on both architectures: old shared
+login refused, new login/lock/unlock/logout/new login, note creation/reopen and
+clean shutdown. Cold boot uses recovery; ordinary uses disk key. Controls here
+are keyboard-driven; the inherited pointer/input observation stays open.
+Independent audits check exact note/recent-file contents, empty application data,
+root lock/new identity/shadow, two keyslots/new key acceptance/old key refusal,
+matching private header metadata, clean decrypted ext4, boot environment, unchanged
+Root A and GPT primary/backup CRC/identities. No new desktop package, daemon or
+root payload byte; no fresh boot-speed or idle-memory improvement is claimed.
+
+Verification-tool incidents are retained: an early blkid assertion was corrected
+because partition-entry metadata does not imply a filesystem; the final audit
+selects TYPE explicitly. A compiler terminal launch lacked interactive input,
+so the idle VM was SIGTERM-stopped before audits, then restarted with journal
+replay. Its recovery and final filesystem/container checks are separate evidence.
+Neither incident is an accepted clean initial run or a target OS bug fix.
+
+Scope still open: broader interrupted update/rollback/recovery timing matrix,
+production signing/custody/rotation, A2 sleep/authorization, pointer/input
+reliability, current physical ThinkPad/ARM64, Alpha and Beta readiness. The USB
+is unchanged. This is one independently bounded A3.2 checkpoint, not closure of
+the whole installation/update/recovery or release-readiness gate.
+
+Retained cut-stage.img fixtures were intentionally stopped and may have unclean
+staging root filesystems. Freezing/hashing them is preservation, not a clean
+boot/shutdown qualification. Fresh retry-stage and accepted desktop runs must
+shut down cleanly. Never substitute interrupted fixtures for accepted disks.
+
+Visual evidence: both cold-boot screenshots show a32-persistence.txt and the
+expected note. The immediate x86 normal saved-note capture shows an earlier empty
+Files frame; retained but not accepted as visual proof. Cold preview and independent
+state audit supply that proof. No rendering/pointer fix or root cause is claimed.
+
+Measured external-tool sizes (bytes):
+                 ARM64       x86-64
+C++ frontend      18,424      18,576
+Rust backend     399,640     448,952
+Frontend growth is 4,096 bytes per ABI; backend file sizes are unchanged. These
+are offline installer binaries, not new resident desktop processes. Shared Linux
+runtime dependencies are not included in the small tools-package byte count.

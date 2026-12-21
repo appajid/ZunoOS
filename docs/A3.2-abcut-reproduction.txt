@@ -1,0 +1,35 @@
+ZunoOS A3.2-abcut reproduction — 22 November 2026
+
+Fixed R1 paths are retained; a new run needs new profile/evidence/script identities.
+Validate configured Macintosh HD2 and keep syncing closed. Copy accepted A3.2-ab
+control.img to fresh cut.img 0600 per ABI, and exact signed v2 bundle to bundles/.
+Private QA configuration stays ignored and is never printed. Start retained compiler
+using guarded storage launcher with persistent TTY. prepare-a32abcut-r1.py creates
+QA A root in guest RAM, compiles the ABI gate/probe, checks only permitted file
+deltas, preserves native product binaries and assembles/readbacks new slot A.
+probe-a32abcut-r1.sh tests unarmed20MiB and armed16MiB regular-file behavior. Actual
+guest RAUC gate selects only block /dev/vda5; probe override applies only to SDK file.
+
+sequence-a32abcut-r1.py {arm64|amd64}: cut workflow verifies A/account/GUI, arms gate,
+starts real update, waits exact flushed16MiB marker, QMP stops/quits without guest
+shutdown. No ready/complete receipt allowed. Freeze/hash cut.img, cp-c to new
+resume.img and verify full hash before boot. Resume workflow must boot A and reject
+old pending status, then fresh full update/cold B/operator rollback/cold A, preserving
+full user-tree hashes/ownership and current login. Gate must not recur after reboot.
+
+Initial original auditor R1 failed on missing receipt in ro,noload. Keep its log and
+source. Use corrected audit-a32abcut-original-r2.py; do not replay original journal.
+Create separate journal-view.img and verify its entire cut hash before mounting it.
+audit-a32abcut-journal-r1.py performs ordinary analysis-clone mount/unmount, records
+pending receipt and recovery log, then readonly fsck0; no generic repair. Updated
+coordinator final-a32abcut-audits-r2.sh waits for verified clones/runtime receipts,
+runs original/analysis/final-state checks and different pending->ready request IDs,
+then detaches loops, root ro and powers off. Check stopped compiler qcow2.
+
+monitor-a32abcut-host-r1.py freezes/readbacks six raw files and checks exact prepared
+A, partial cut/analysis B versus complete retried B and GPT identity/CRC. Runtime
+marker audit verifies twelve healthy starts including two actual cut endings;
+inspect cold-B/rollback GUI screenshots, then accept only after all gates pass.
+Publication must exclude private values/headers/keys and read every archived member.
+No earlier fixtures may be overwritten; no hardware/physical power-loss or universal
+A/B update qualification follows from this one defined timing boundary.

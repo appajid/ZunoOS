@@ -1,0 +1,38 @@
+ZunoOS A3.3.3 — isolated custody and rotation rehearsal
+22 November 2026
+
+Status: laboratory qualification verified on x86-64 and ARM64 QEMU.
+No managed owner or production keys were created. Full A3.3 and Alpha/Beta remain open.
+
+Verified target results
+arm64: 41 native rotation-policy checks plus 53 prior verification regression checks; 44 QEMU rotation checks (20 allow, 24 refusal), including 3 actual RAUC install refusals.
+Two healthy A boots, login/wrong-password refusal, lock/unlock, saved-note preview, logout/application cleanup and clean shutdown. Independent encrypted-state/filesystem, whole-slot, GPT and complete-image audits passed.
+On-demand verifier 59744 bytes; compressed QA root growth 155648 bytes. Observer cgroup peak 67100672 bytes includes slot-hash page cache and excludes separate RAUC service; not verifier RSS, idle desktop RAM or a boot-performance benchmark.
+amd64: 41 native rotation-policy checks plus 53 prior verification regression checks; 44 QEMU rotation checks (20 allow, 24 refusal), including 3 actual RAUC install refusals.
+Two healthy A boots, login/wrong-password refusal, lock/unlock, saved-note preview, logout/application cleanup and clean shutdown. Independent encrypted-state/filesystem, whole-slot, GPT and complete-image audits passed.
+On-demand verifier 57488 bytes; compressed QA root growth 159744 bytes. Observer cgroup peak 67080192 bytes includes slot-hash page cache and excludes separate RAUC service; not verifier RSS, idle desktop RAM or a boot-performance benchmark.
+
+Custody and recovery rehearsal
+Fresh RSA4096 qualification CA/leaf/recovery keys are encrypted PKCS8 at rest, stored internally outside source, HD2 and all builder exports. A random local unlock file remains in the same protected laboratory directory; this is single-operator automation, not two-person or physical offline custody. Private directory 0700, encrypted key files 0600. Existing development keys were unchanged.
+A private-only tar backup is protected with CMS AuthEnvelopedData AES256GCM to a separate recovery identity. Wrong unlock credentials, the wrong recovery identity and modified encrypted backup were refused. Authenticated restore matched the original encrypted key/certificate bytes. The restored leaf signed target-verified indexes and bundles; the restored CA issued a new leaf whose signatures were verified on both QEMU architectures.
+The encrypted backup and original keys are separate directories on the same internal device, not a physically separate backup. Managed keys still require named human signing/backup owners and a separate offline backup/unlock/restore ceremony. No secrets were requested in chat or exported to source, evidence, public fixtures or target guests.
+
+Rotation, bootstrap and incident cases
+Under the first update root, old and new leaves verify during overlap. A fresh CRL revokes the old leaf; old signatures are refused while new/restored/restored-CA-issued leaves verify. An intentionally stale fallback policy still accepts the old leaf; a converged policy refuses it.
+An independent bootstrap CA signs an exact-byte root-replacement index bound to architecture, bootstrap role, payload hash/size and the pinned ceremony plan. Valid authorization verifies; an update-root signer, unsigned/tampered payload, wrong role/architecture/source binding are refused. New-root policy accepts its new signer and refuses old-root signers.
+A partially populated candidate policy missing its CRL refuses admission. Re-selecting the retained complete policy restores verification. This is an incomplete-policy snapshot rehearsal, not a power-loss test or durable atomic bridge implementation.
+A separate rescue-role CA verifies rescue-template indexes and rejects update signers and the bootstrap signer. No permanent emergency bypass anchor is introduced.
+Three real RAUC install attempts per ABI refuse a revoked old leaf and two old-root signers under the replacement root. Refusal reasons are checked; access errors cannot count as crypto refusal. Full A/B slot and boot-environment hashes remain equal before and after. Positive miniature bundles are verify/extract-only, never installed.
+
+Scope and limits
+The active/fallback/rescue labels describe public policy snapshots selected through temporary read-only bind mounts in disposable guests. They do not mean actual slot B or rescue media were rebuilt/enrolled/booted. The corrected QA A root uses the retired-leaf policy after cleanup/reboot. Four baseline checks on each of two boots confirm old-leaf refusal, new-leaf acceptance and independently pinned bootstrap authorization. Root-replacement policy snapshots remain temporary. This phase does not distribute persistent revocation or root replacement to a fleet.
+Restored older policy snapshots can re-enable older trust. No hardware antirollback, verified boot, trusted time or physical compromise resistance is claimed. Fixed small-fixture caps, version floor and synthetic source pin remain qualification policy.
+No new resident process or shipping-root change. The existing fixed-command QA observer remains 64 MiB/16 tasks. Kernel/other product binaries and existing LUKS/account credentials are unchanged. Bulk outputs and publication are on Macintosh HD2. USB unchanged; physical ARM64 remains pending.
+
+Corrections before acceptance
+The first test fixture setup accidentally used the preexisting development-key share. That attempt is retained as an unaccepted pilot, moved outside the share, and replaced with entirely fresh keys outside all builder exports. Fresh CA pins differ from the pilot and the guest cannot access the corrected private-key directory. No production key was involved. A second review found bootstrap/rescue shared the update-policy selector. The corrected verifier pins independent role anchors outside that selectable directory, adds default-update-context refusal/acceptance tests, and persists the leaf-retired QA A policy across reboot. Earlier fixtures and logs remain unaccepted pilots. Native checks and the previous 53-case verification regression passed before final QEMU qualification.
+
+Next existing release gates
+A3.3.3 isolated rehearsal is complete in this bounded scope; managed custody is not ready. C1/C2 must integrate shipping-worker trust admission (T14), authenticated policy installation, real active/fallback/rescue convergence, durable interrupted transition and independent rescue boot. Named custodians and physically separate offline backup remain required before managed Alpha keys. Remaining A2/A4/A5/A6/B1 gates still apply. Physical ARM64 stays pending.
+
+Evidence: evidence/a3.3.3-r1/verified-results.json, custody-rehearsal.json, key-isolation.json, per-ABI native/QEMU/root/state/runtime records, image-identity.json, visual-inspection.json and publication-verification.json.

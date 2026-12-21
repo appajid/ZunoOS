@@ -1,0 +1,89 @@
+ZunoOS C2 — independent installation and rescue qualification
+Date: 23 November 2026
+Status: PASS in QEMU for x86-64 and ARM64; physical ARM64 remains pending.
+
+Scope
+-----
+Booted the offline rescue media as an independent VM with the rescue disk
+read-only, no host-directory share, no compiler, no network, and no external
+kernel/initrd. Each VM created a fresh encrypted test installation, exercised
+the install and rescue refusal paths, restored a damaged LUKS header into a new
+image, checked state preservation, then booted the ordinary installed copy from
+slot A and the restored copy from slot B. The desktop checks opened the saved
+note, checked login rejection/acceptance, lock/logout cleanup, and clean shutdown.
+
+The export virtual disks were only test transport between the isolated rescue
+VM and a separate desktop VM; they are not an installer path or evidence of
+physical-disk support. No USB or physical machine was modified. Physical ARM64
+testing remains pending.
+
+Build and test setup
+-------------------
+- Base kernel: 7.3.4-zuno-m12.
+- QEMU guest resources: 1,024 MiB RAM and 2 vCPUs for each run.
+- ARM64: QEMU virt with HVF. x86-64: QEMU q35 with TCG software emulation.
+- Rescue root: 133 MiB used; it is inside the rescue image, not a host-mounted
+  root or externally supplied initrd.
+- The corrected install templates and rescue media remain under
+  /Volumes/Macintosh HD2/ZunoOS/build/c2-r1-{arm64,amd64}/. Private, credential-
+  bearing test disks were kept in mode-0600 local scratch because Macintosh HD2
+  is mounted with ownership disabled. They are excluded from publication.
+
+Results
+-------
+Both architectures completed the same install/rescue matrix. The installer
+frontend and backend each rejected FAT and /tmp before asking for credentials.
+Rescue rejected seven invalid backup/binding cases before creating output:
+foreign and tampered headers, unsupported binding schema, wrong architecture,
+wrong template pin, wrong LUKS UUID, and mismatched disk geometry. It also refused
+an existing output, a symlink target, a block-device target, a non-ext4 target,
+and a destination without enough space. Source hashes stayed unchanged on all
+refusals.
+
+For the valid recovery case, the original damaged image remained unchanged. The
+tool restored only the header into a new copy; the test compared every byte
+outside the header, unlocked the recovered LUKS volume, ran a read-only fsck, and
+matched machine identity, account shadow hash, ownership/mode, and the saved
+"C2 saved safely!" note. The restored image was configured for a one-time B trial
+and passed a cold ordinary boot with the expected B health marker. Both ordinary
+A and recovered B desktop sessions opened the saved note and completed the
+authentication, lock/logout cleanup, and shutdown checks.
+
+| Architecture | Rescue media SHA-256 | A/B image root result | Cold ordinary boots | QEMU RAM sample |
+| --- | --- | --- | --- | --- |
+| ARM64 | af016a2688df424132ada103693cb9624a4a90c9bdfa85e867a022852932baba | Both 1 GiB root slots exactly match the corrected template, including zero-filled tails | A: 1.0.0; recovered B: 1.1.0 | MemTotal 988,748 KiB; MemAvailable 873,100 KiB at rescue prompt |
+| x86-64 | 224ecf94504fb007ebd8c27cd859400d7cef5ea92ae86cbc9834ab19986ca3e0 | Both 1 GiB root slots exactly match the corrected template, including zero-filled tails | A: 1.0.0; recovered B: 1.1.0 | MemTotal 992,988 KiB; MemAvailable 853,612 KiB at rescue prompt |
+
+The x86-64 rescue prompt was reached in 15.762 seconds in this QEMU TCG run.
+This is an emulated host-side observation, not a physical-boot benchmark. No
+comparable ARM64 stopwatch value was retained; the ARM guest memory sample is
+from its rescue prompt. Neither figure is a claim about idle desktop RAM or
+hardware boot performance.
+
+Template correction carried into C2
+-----------------------------------
+C2 found that the C1 paired installer template still used a legacy B-root
+offset, despite the fresh GPT layout. The C1 paired-template B claim was
+withdrawn, and its historical publication was preserved. C2 rebuilt corrected
+templates using the actual GPT A/B boundaries, then independently installed
+them and compared each complete 1 GiB root slot after boot. The corrected C2
+results supersede that withdrawn C1 paired-template claim; they do not rewrite
+the old C1 publication or close the separate C3 boot-state recovery work.
+
+Reproducibility and evidence
+---------------------------
+- Corrected template layout: evidence/c2-r1/{arm64,amd64}-corrected-template.json
+- Media component manifests: evidence/c2-r1/{arm64,amd64}-media-r{5,4}.json
+- Independent install/rescue runtime: evidence/c2-r1/{arm64,amd64}-independent-*-runtime.json
+- Ordinary A and recovered B runtime: evidence/c2-r1/{arm64,amd64}-{normal,cold}-*-runtime.json
+- Root-slot and GPT CRC/hash audit: evidence/c2-r1/image-identity.json
+- Serial logs and screenshots: evidence/c2-r1/ (credentials were not logged)
+- C1 layout correction: docs/C1-Paired-Template-Correction-2026-11-23.txt
+
+Release boundary
+----------------
+C2 is a QEMU engineering qualification only. It does not establish physical
+ARM64 support, cold-cache or power-loss safety, installer suitability for real
+disks, production trust/custody, full A3.2/A3.3 closure, or Alpha/Beta readiness.
+Next existing milestone: C3 boot-state recovery and convergence testing. Keep
+the current ThinkPad/USB and physical ARM64 testing statuses unchanged.

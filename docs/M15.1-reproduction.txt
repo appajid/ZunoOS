@@ -1,0 +1,87 @@
+CURRENT M15.1 R6 INTEGRATION — supersedes older instructions below
+
+Use M15.1-r6-plan.txt and M15.1-r6-reproduction.txt together with the mandatory
+M15.1-r6-reproduction-followup.txt. The frozen R6 starting recipe is supplemented
+by explicitly named pre-runtime, supported-display, pointer and fresh-page-ack
+corrections; old files and failed disks/logs are preserved, not overwritten.
+Current final controllers: queue-m151-r6-compiler7.sh / audit queue5;
+test_m151_r6_boot_ack3.py for fresh x86 badboot-r3 and signature-rejected-r2;
+previously passing x86 update-r2 and other per-case logs are retained by hash.
+The runtime-r3 aggregate binds all18 successful workflows. Skin controller4,
+acceptance controller8, report-m151-r6-final-supported.py and
+close-m151-r6-docs-ack3.py are the current final verification/report recipes.
+Publication: publish-m151-r6-final-ack3.py. Acceptance requires all audits,
+resource gates, actual screenshot review, double complete artifact readback and
+clean stopped-compiler check. Do not run an old failed recipe as an accepted one.
+Physical ARM64 and current ThinkPad pending. USB unchanged; development fixture
+credentials/trust are synthetic and do not constitute Alpha/production approval.
+
+Older development recipes retained for history:
+
+ZunoOS M15.1 reproduction — development fixtures only
+
+Read AGENTS.md/storage.md. Check HD2 identity; use start-storage-builder.py.
+Preserve every earlier accepted/rejected path. Source baseline is verified
+M14.10 publication; provenance-m151-r3.py checks archive/manifest and records
+four changed C++ files, four new header/config assets,102 unchanged inputs.
+
+Final accepted-candidate naming: m151-r3-{arm64,amd64} and matching stages,
+evidence/m15.1-r3. SDK source/output preflight R4 on both architectures. Run
+build-m151-preflight-r4.sh. Before compilation, attest-m151-profile-r3.py reads
+both accepted-root account tables and checks C++ constants: session UID996,
+app UID993 and app group988. Do not assume UID equals GID. All inherited C++/
+Rust/System/report and new skin/contrast/capsule tests run, including real app
+UID/GID read-only permissions and actual rendered full-volume bar text contrast.
+Final-native tests add pending/draft and real partial-write cleanup tests.
+
+clone-m151-r3.py creates fresh installed/stage/component copies from accepted
+M14.10 with complete copy hashes. Bulk data on HD2; writable raw0600. Freeze
+recipes/tests/config/plan. queue-m151-r3-compiler.sh in compiler, then host
+assemble-m151-r3-host.py and qualify-m151-r3-queue.py. ARM build/assembly/all8
+runtime precede x86 build/assembly/all8runtime. No build/audit/bulk read during
+runtime. Never modify running recipes; preserve failed candidates and use fresh
+paths for any correction. Resource/deadline budgets remain unchanged.
+
+Stage adds two explicit appearance overrides/default byte; three C++ role ELFs,
+sample copy/manifests change. Rust controls must cmp M14.10. No new unit/daemon,
+font/library/blur surface/animation timer. Existing bus creates a mode0640 file
+owner996/group988; session can write only this capsule through one fixed path.
+App reads with existing group988. Private0600 preferences/Personal permissions
+and private Wayland runtime/bus authorization remain unchanged.
+
+Ordinary normal-plain/cold normal-persistence share one disk. First selects
+Light/Purple, captures pages, verifies actual light Settings/picker/lock, saves
+report/note and shuts down. Cold boot verifies both private choices and reopens
+them. Independent normal-flag selects Dark/Calm; bare QA flag still enables no
+observer. Both ABIs then run full inherited user/recovery/update/badboot/
+signature-refusal diagnostics. Underlying System/report contract remains M14.10.
+
+Read-only audit-m151-r3-queue.sh checks14 final disks,6 payloads, exact reports/
+recent state/private choices, inherited user/credentials/identity/receipts/GPT/
+slots/GRUB, explicit config/ELF/compiled-source identities and QA separation.
+verify-m151-r3-skins.py checks native proofs, baseline identities and actual
+scheme/capsule/window/cold markers. Review originals/hash duplicates. Double
+read/freeze with readback-m151-r3.py. Finish compiler after audits; check stopped
+compiler container without repair. Acceptance requires every gate. Locally
+publish reports/source/evidence on HD2, read every archive member and all output
+files back; private keys excluded. Physical ARM64/current ThinkPad pending;
+USB unchanged. No alpha deployment/new Windows/macOS/mobile/hardware claim.
+
+Retained attempts: initial ARM preflight R1 failed secondary light contrast.
+R2 preflight fixed that; static review then rejected the pre-runtime R1 candidate
+for Audio accent fill. Fresh R2 candidate/SDK R3 fixed Audio but its first real
+ARM boot correctly refused a capsule using mistaken expected group993 (app UID)
+instead of existing group988. Controller times out unchanged; target stopped,
+idle waiters stopped, all original disks/logs/source/SDKs retained unaccepted.
+Final R3/SDK R4 fixes the group and independently attests identities before
+compilation. Fresh16 workflows, no relaxed permissions or increased budgets.
+
+Canonical R3 host reader uses qualify-m151-r3-controller2.py and
+ test_m151_normal_r3_controller2.py. Finalization uses
+finalize-m151-r3-controller2.py, verify-m151-r3-skins-controller2.py and
+accept-m151-r3-controller2.py. Before any R3 target boot, this separate frozen
+reader revision handled the existing mono=timestamp field between SKIN event
+name and detail. Only that formatting field is normalized for exact predicates;
+raw logs/SHA proofs stay untouched and ok=0 cannot satisfy success. Original
+117 audit-input hashes remain required; audit-inputs-controller2.json adds five
+reader/acceptance hashes. The unused first R3 reader/waiter logs are retained.

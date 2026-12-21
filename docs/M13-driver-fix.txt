@@ -1,0 +1,82 @@
+ZunoOS M13 — effective driver and native resume changes
+
+Accepted bounded QEMU profiles: ARM64 m13-r20 and x86-64 m13-r20. Qualification requires
+evidence/m13-final/verified-results.json. Runtime files named in older partial
+attempts must not be substituted for these profiles.
+
+Native-2D graphics
+The original Linux 7.3.4 virtio-GPU freeze path resets the virtual device, while
+object save/recreation was gated on the hibernation flag. Ordinary deep sleep
+returned a blank scanout and invalid resource IDs. The project patch routes
+PM_SUSPEND_PREPARE/PM_POST_SUSPEND through the existing native-2D resource
+save/restore lifecycle. Virgl/3D suspend remains outside this profile and is
+refused by that notifier. Patch: tests/m13/virtgpu-s3.patch.
+
+Q35 power control
+Independent QEMU I/O reads showed PM control 0x0604 changing from 0x0001 to
+0xffff after wake. A second sleep request did not enter S3, and poweroff could
+fall through into an init panic. Firmware/SMM comparisons and loading the
+unmodified Intel bridge module did not restore the vendor-specific decoding.
+The final external LPC module saves/restores the PMBASE/ACPI-control PCI
+registers in the noirq suspend/resume phases. It also restores the saved SCI
+enable bit, explicitly masking the sleep-enable trigger. The quirk is guarded
+by exact bridge ID 0x2918 and DMI manufacturer QEMU; it is not a real-hardware
+qualification. MFD core was already built into this kernel. No new vmlinuz or
+kernel configuration was required. Patch: tests/m13/lpc-qemu-s3.patch.
+
+The final focused test verified PM control 0x0001 after all three genuine
+sleep/wake cycles, plus retained lock/PAM/input/Settings and clean poweroff.
+The full reliability test repeats another three actual sleep cycles. These
+results do not establish arbitrary GPE, peripheral wake-source or physical
+power-management coverage.
+
+Native resume policy
+The inherited test-media service tried to set up /var/log/zuno-hardware and
+export to USB evidence media inside an immutable installed profile. It failed
+at systemd's namespace step before network recovery ran. The new native unit
+keeps bounded Rust recover/complete operations and the existing security/resource
+limits, but omits unconditional test-media collection and grants write access
+only to /run/zuno-controls. Source: config/hardware/zuno-resume-native.service.
+Both ABIs exercise the no-interface recovery path on each boot; x86 also verifies
+the service after each real wake. Real networking still requires hardware tests.
+
+Integration and verification
+The graphics and LPC source changes use separate module build directories and
+the retained architecture-specific 7.3.4 configs/symbol versions/certificates.
+Original kernel sources and accepted M12 roots remain preserved. Signatures are
+appended after final ELF inspection: an earlier inspection tool rewrote a signed
+bridge module, which independent CMS verification rejected. That unsigned pilot
+is retained and excluded from acceptance. Final module signatures are verified
+against public certificates; actual loaded build-ID notes are checked in the
+guest, and the LPC bridge must be bound on x86. Out-of-tree taint is expected;
+upstream acceptance and production trust/enforcement are not claimed.
+
+The vmlinuz, native C++/Rust binaries and immutable SquashFS slots remain exactly
+M12-identical. Effective modules and the native unit differ through the new QA
+initrd and bind mounts. Original module/unit files remain in the system slot.
+Production package, signed A/B integration, module unload/reload and wider
+hardware/3D coverage remain M14 release gates.
+
+Test support
+Only observer, Rust probe, build-ID note and native policy are copied from a
+read-only host share into a 2 MiB-bounded tmpfs; the share is unmounted before
+the desktop starts. Existing mounted-root utilities are invoked through chroot,
+without adding utilities to the minimal initramfs. ARM uses a virtual serial
+control channel; x86 uses a separate raw/clocal legacy serial channel with EOF
+reopen. Tools do not persist in encrypted user state. Controllers and diagnostic
+helpers are QA fixtures, not production remote-management interfaces.
+
+Earlier wrong mount syntax, inspection/preparation assumptions and incomplete
+runs are retained with source/logs. See evidence/m13-final/attempt-index.json.
+Only the final acceptance index qualifies the stated architecture profiles.
+Physical ARM64 and physical M13 ThinkPad testing remain pending. USB unchanged.
+
+Budget follow-up and final candidate identity
+The kernel patches above remain unchanged. R16 targeted sleep passed, but its
+full x86 soak failed the 16 MiB growth guard. R17 x86 then exceeded the absolute
+RAM ceiling despite a smaller volatile journal. R20 both-ABI candidates retain
+the signed GPU R2/LPC R3 fixes and native unit, cap volatile logging at 4 MiB,
+and bound the per-CPU allocator cache with fraction 256. The fixed budgets and
+MemAvailable metric remain unchanged. R18/R19 are diagnostic comparisons only.
+Qualification is exclusively gated by m13-final/verified-results.json. The old
+system-slot files are still unchanged; production integration remains pending.

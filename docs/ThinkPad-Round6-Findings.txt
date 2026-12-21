@@ -1,0 +1,38 @@
+ZunoOS M8 — ThinkPad successful sleep/Wi-Fi series
+
+Verified from saved USB evidence
+Boot ID: 68a0f584-7866-4bd5-850b-5b3e563f6730
+Six real ACPI S3 entry/exit pairs are recorded. All six captured a connected
+Wi-Fi baseline and returned Ready after waking. The first FIVE each have
+post-wake DNS success and the expected interface-bound SHA-256 file transfer.
+The sixth has a resume-ready record but no post-wake transfer, so it is not
+counted as a fully verified network cycle.
+
+One Wi-Fi service start is recorded for this boot, with no intervening stop
+or restart. No manual setup replacement or fallback repair is logged during
+the series. Normal reassociation and DHCP recovered. This demonstrates the
+sleep/Wi-Fi sequence on this ThinkPad; it does not exercise the bounded repair
+fallback on physical hardware, guarantee all networks or prove all M8 gates.
+
+Scope confirmed by the user: only diagnostic choices 3 and 5 were tested.
+Five connected sleep/Wi-Fi cycles are verified. Per-cycle display/input/audio
+observations, file persistence, Ethernet and three cold boots are not inferred.
+
+Single-boot observations, not a performance cohort
+First desktop frame: 10.808629 seconds on kernel monotonic clock.
+Systemd kernel + userspace startup: 10.711 seconds (excludes firmware/bootloader).
+MemTotal minus MemAvailable samples: 358.00, 359.36, 359.35 MiB. This is a
+system-wide availability estimate, not application PSS. Only one new boot ID
+is present; three same-final-image cold boots remain required.
+
+Remaining work
+1. Confirm display/input/audio after wake as a broader hardware check.
+2. Create/open/rename/trash a disposable file and verify surviving files after
+   shutdown/reboot.
+3. Ethernet transfer plus unplug/replug if a cable/router port is available.
+4. Three fully powered-off boots with matched conditions and saved samples.
+5. Identify and test a real ARM64 device.
+
+Original logs, hashes, per-cycle UTC times and this assessment are retained
+in evidence/m8-thinkpad-round6/. USB inspection was read-only; no OS update
+was needed or applied for this successful series. M8 remains incomplete.

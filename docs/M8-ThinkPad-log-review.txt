@@ -1,0 +1,70 @@
+ZunoOS M8 — first ThinkPad physical log review
+13 November 2026
+
+Device: Lenovo ThinkPad Edge E530, type 3259T2Q, i3-2328M, 8 GB RAM.
+Boot ID: 64caa332-a99f-4be9-97e7-a48ac99fc051.
+Three original USB logs copied read-only and SHA256 recorded in
+../evidence/m8-thinkpad-physical/assessment.json. Logs contain hardware identifiers;
+no Wi-Fi password was provided or found in these collected test actions.
+
+VERIFIED PHYSICAL EVIDENCE
+Linux bound i915 and drove connected LVDS-1 at 1366x768. Weston 14.0.2 used
+Pixman software rendering: this is not a GPU acceleration certification.
+Launcher first-frame callback: 11.030196 seconds on the kernel monotonic clock.
+systemd: 5.787 s kernel + 5.141 s userspace = 10.929 s. These omit firmware and
+bootloader time and are not stopwatch measurements from the power button.
+No failed systemd units were listed at the boot collection instant.
+User reported Settings opens, touchpad moves pointer, maximize button works,
+and Ctrl+Alt+F2 opens the diagnostic menu. Logs confirm Settings changed to
+1366x768 maximized at 271.679645 s. TrackPoint and USB mouse enumeration alone
+are not separate functional input passes. Poweroff was requested in the saved
+menu log; user moved the USB back after shutdown. The log does not itself prove
+all final shutdown stages or disk power-off behavior.
+
+MEMORY — DO NOT CALL THESE THREE IDLE REPEATS
+MemTotal: 7,707,160 KiB. Metric: MemTotal minus MemAvailable.
+71.27 s: 358.01 MiB, launcher-only at the sampling instant.
+76.28 s: 363.32 MiB; Settings had opened at 74.126 s.
+81.28 s: 363.31 MiB; Settings remained open.
+The mixed-state median is 363.31 MiB. There is no clean three-sample launcher-only
+median or three-boot performance result. Four sampled process PSS values:
+Weston 18.90 MiB; shell 7.66 MiB; platform 0.74 MiB; app runtime 0.62 MiB.
+Their 27.92 MiB sum excludes Settings, other services and kernel memory. It is
+not total OS memory. This hardware profile differs from the prior VM baseline.
+
+F10 INVESTIGATION
+User reports both F10 and Fn+F10 fail, while the pointer maximize button works.
+The app handles Wayland key code KEY_F10 through the same maximize() method
+used by the pointer. The physical logs record focus/configure/window requests,
+not raw key codes or modifier state. They cannot show what either physical key
+combination emitted or whether the compositor consumed it.
+The same unchanged disk image passes F10 maximize in USB-keyboard QEMU preflight.
+The additional PS/2-keyboard preflight PASSED F10 maximize, settings IPC,
+diagnostic saving and clean shutdown; see ps2-investigation.json and its serial
+log. PS/2 transport alone is not enough to explain the
+physical failure. Firmware action-key mapping, modifiers/focus, and compositor
+interception remain hypotheses. No physical F10 fix is claimed or flashed.
+Next diagnostic: a bounded local function-key-only input capture for F10 versus
+Fn+F10, paired with app delivery and modifier evidence. Do not change BIOS
+settings or remap display-switch keys merely on speculation. Use the working
+maximize button until the physical event path is measured.
+
+OTHER FINDINGS AND LIMITS
+Intel Wireless-N 2230 loaded iwlwifi 2030-6.ucode; Realtek bound r8169.
+Both links were down with no usable address in the collected logs. Neither
+network transfer, reconnect nor DNS has passed. Kernel could not load
+regulatory.db. Added wireless-regdb to the next image package recipe; shell
+syntax check passes. The current USB is unchanged; package installation and
+physical kernel load still require verification on a new candidate.
+Reference: https://packages.debian.org/trixie/wireless-regdb
+Audio now identified: snd_hda_intel, Conexant CX20590 analog device 0 and HDMI
+device 3. Device enumeration is not an audible playback or microphone pass.
+Kernel lists deep suspend, but no supervised suspend/resume cycle was performed.
+ACPI/ASPM warnings are recorded; no kernel workaround is justified by a functional
+failure in this evidence. ARM64 physical target remains unassigned.
+
+STATUS
+M8 remains incomplete. Preserve this first-boot evidence; next tests need a
+measured F10 event path, clean repeat memory samples, real network transfer,
+audible audio, five supervised suspend/resume cycles, and ARM64 hardware.
+No USB writes occurred during this log review.

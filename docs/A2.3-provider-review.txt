@@ -1,0 +1,40 @@
+ZunoOS A2.3 — retained provider and session boundary review
+20 November 2026
+
+The provider is the existing minimal, fixed-account connection-owned PAM helper,
+not logind or a user service manager. Its source is auth/session/owner.cpp and
+lifetime.hpp; managed resource reconciliation is resources.cpp. Source identity
+is compared with both A2.2 frozen native SDK snapshots in shipping-source-identity.
+Runtime conclusions require the fresh A2.3 matrix and stopped-state evidence.
+
+Initial authentication establishes PAM credentials/session once. LOCK retains
+the owner; UNLOCK performs a separate authenticate/account transaction and does
+not replace the owning session. Socket EOF and handled signals invoke cleanup;
+SIGKILL cannot invoke PAM callbacks, so ExecStopPost only reconciles managed OS
+resources. Idle authenticated input uses blocking poll, not a periodic timer.
+
+Resource closure is deliberately fixed: controls, first-app, app, picker, portal,
+platform, compositor and desktop bus. The old platform process must end; a fresh
+machine-wide platform may exist at the greeter because of its inherited Wants
+and boot-health Ping. Its epoch/revision API rejects old-instance writes; this
+is not new authentication of every machine preference call. The system bus is
+machine-wide and stays running. A2.3 does not expand the closure to optional Wine
+or translation runtimes, which are absent in this native qualification profile.
+
+Admission uses a root-owned current generation plus a live exclusive kernel
+lock. Controls/portal verify freshness per message, and native app/picker/portal
+unit starts also check admission. Generation is public, not a secret capability.
+No same-UID isolation claim is made. Killing managed processes closes their
+handles and descendants; copied bytes or handles in unmanaged external clients
+cannot be revoked by this design.
+
+Cleanup revokes the active marker first, then stops managed services, resets the
+private desktop bus and removes dirty state only on success. Dirty failure must
+refuse new admission. During PID1 shutdown, teardown is delegated without
+starting replacement services; the owner still attempts PAM closure. The owner
+unit uses KillMode=mixed and a 75-second stop bound, with no new package/daemon.
+
+The next provisioning milestone must remove shared fixture credentials from
+any distributable candidate. A2.3 does not establish multiuser support, production
+trust, full installation readiness, Windows compatibility, physical driver or
+suspend qualification. Physical ARM64 remains pending.

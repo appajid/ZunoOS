@@ -1,0 +1,59 @@
+ZunoOS Managed Alpha 1.3.1 RC2 revision 2
+Installation and recovery for the x86-64 and ARM64 QEMU profiles
+
+Before changing an installation
+Use the RC2 revision 2 signed release index and the corresponding enrolled
+public trust to check the media. Select media/amd64 for x86-64 or media/arm64
+for ARM64. Keep a stopped copy of the original virtual disk and its backing
+chain. Keep the disk-unlock credential, recovery credential and matching LUKS
+header backup private and accessible independently of the installation.
+
+New installation
+Boot managed-alpha-rescue.img read-only as the first virtio disk. Attach a
+fresh ext4 workspace labelled ZUNOWORK as the second disk. Allow at least
+8 GiB for that workspace. Use two vCPUs and 1 GiB of guest RAM. The AMD64
+desktop profile uses q35. The ARM64 desktop profile uses EDK2/GRUB with the
+project's RTC device tree. Both desktop profiles need a virtio GPU and input
+devices. The rescue environment can operate offline.
+
+At the rescue prompt, read the embedded pin and create a new regular file.
+
+  arch=$(cat /etc/zunoos/rescue-arch)
+  pin=$(cut -d' ' -f2 /etc/zunoos/install-source.pin)
+  zuno-provision /payload/install-template.img /work/installed.img "$arch" "$pin" --create-new-image
+
+Provide separate disk-unlock, recovery and desktop credentials at the prompts.
+After a successful provision, shut down rescue and export the new image from
+the workspace. Compare the full export to the installed file. Boot the export
+as the first virtio disk. The first boot should select A, accept a disk-unlock
+or recovery credential, and reach the desktop greeter.
+
+If an update is interrupted
+Boot a writable copy of the installation. An interrupted write to B should
+leave A bootable. Unlock the state volume and confirm that your files are
+present. The maintenance command /usr/lib/zunoos/zuno-update stage-status
+reports an interrupted request when the worker stopped with a pending receipt.
+Keep using the confirmed slot. For a fresh retry, place the original signed
+bundle for the correct architecture in the supported inbox. Use the normal
+update action, or run the maintenance command below from an authorized console.
+
+  /usr/lib/zunoos/zuno-update stage managed-alpha-update.raucb
+
+An exit status of 75 means the worker is still running. Poll stage-status.
+Reboot after successful completion, then verify the selected slot, desktop
+and saved files. From a healthy system, the maintenance command
+/usr/lib/zunoos/zuno-update status shows the selected slot and GRUB flags.
+
+If the new slot fails to boot
+Allow firmware and GRUB to try the previously confirmed slot. Unlock and
+verify your files before attempting another installation. If both slots are
+unavailable, stop the VM, preserve the copy, and boot the matching independent
+rescue image. Retain a known-good boot-state backup and matching header for
+the disk. For a deliberate rollback from a healthy updated B to a known-good
+A, the tested maintenance command is 'rauc status mark-active other'. Check
+that ORDER names A first, shut down, and cold boot to A. Use this command only
+when the other slot is known good.
+
+This procedure covers virtual regular-file installations with shared schema-1
+state. Cross-schema migration and physical device installation have separate
+qualification requirements.

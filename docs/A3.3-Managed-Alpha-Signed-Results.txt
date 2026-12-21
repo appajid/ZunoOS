@@ -1,0 +1,42 @@
+ZunoOS A3.3 — production-signed Managed Alpha installation and rescue
+24 November 2026
+
+Signing inputs
+--------------
+Macintosh HD2 supplied the four public CMS signatures. Verification checked
+the enrolled update and rescue leaf certificates and their revocation lists
+before assembling the images. Each signature authenticated the exact
+architecture-specific update manifest or rescue template pin reviewed in the
+offline signing request. The encrypted key image was safely detached after
+signing. Assembly and testing used the public artifacts.
+
+Signed A/B installation in QEMU
+-------------------------------
+On x86-64 and ARM64, slot A authenticated the production update manifest,
+verified the dm-verity payload, and installed to B. B booted healthy,
+authenticated the same signed update, and installed to A. A booted healthy
+again after a separate shutdown and restart. The tests retained the saved
+test note. A read-only audit of each stopped QA disk checked both GPT tables,
+both slot payloads, and the boot-state flags. Both slots matched the signed
+root digest and remained eligible with their trial bits clear.
+
+Signed rescue provisioning in QEMU
+----------------------------------
+The x86-64 and ARM64 rescue guests booted independently from read-only signed
+media. They rejected an incorrect template hash before creating a destination.
+The normal provisioning entry point authenticated the signed template pin
+before requesting the first test credential. Each guest created a new
+virtual image on a disposable ext4 workspace. The installer verified the
+template copy and created encrypted state and a recovery header. The tests
+confirmed that both provisioned slot payloads matched the signed managed root,
+that the state partition had a LUKS header, and that the final image and
+recovery header had mode 0600.
+
+Test scope and storage
+----------------------
+The update checks used test-only boot console access on disposable QA clones.
+The rescue tests ran without networking or a host filesystem share. The
+built update and rescue candidates remain under build/a33-managed-alpha-r1
+on Macintosh HD2. The signed-media hashes, logs, and public signatures are
+in releases/A3.3-managed-alpha-signed-r1. The rescue provisioning checks
+covered new virtual disk images. Physical ARM64 testing remains pending.

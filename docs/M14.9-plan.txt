@@ -1,0 +1,52 @@
+ZunoOS M14.9 — observer-free candidate boot, fallback and persistence
+
+Bounded QEMU qualification of the unchanged M14.8 native payloads. Bulk artifacts
+on Macintosh HD2; fresh mode0600 clones only. Preserve every earlier master and
+backing path. Physical ARM64/current ThinkPad M14 pending; USB unchanged.
+
+This closes the normal-initrd candidate-B boot/recovery/persistence coverage gap,
+not the entire uninstrumented installation/migration or production-release gate.
+Candidates were staged by the real signed updater during accepted M14.8 diagnostic
+runs. New tests attach no host share, observer or test protocol. No product source,
+root, executable, kernel, initrd, driver, security policy or dependency changes.
+No rebuild is warranted for byte-identical already verified payloads.
+
+Per ABI: clone accepted M14.8 update.img and badboot.img into fresh m149-r1.
+Verify each clone against the accepted full-image hash before any edit. Prepare
+only boot configuration/environment on each copy: normal root initrd, no QA flag,
+remove the copied diagnostic initrd, reset boot eligibility/trial counters to
+B-first/A-fallback. Remove only the empty diagnostic mountpoint from cloned
+state; verify no persistent tool or inbox content. Preserve receipt, credentials,
+identity and complete native user tree. Record exact before/after configuration.
+
+Five QEMU workflows per ABI: healthy B first boot/save/native Settings/grant/PAM;
+B cold reboot and GUI reopen of saved custom text; B recovery-key boot/reopen;
+intentional unhealthy B -> automatic healthy A fallback/save/Settings/grant/PAM;
+A cold reboot and GUI reopen. The three B workflows share one explicit persistence
+chain; the two fallback workflows share another. Every workflow captures System
+values, verifies expected actual slot/version/last-request state, explicit refresh
+and no polling. Normal GUI shutdown only. Fallback must log actual failed B health,
+then selected/confirmed A, with no B health confirmation.
+
+Fixed target profile: 2CPU/1GiB/noNIC/1024x768/rawHD2; ARM virt EFI/HVF/4KiB,
+x86 Q35 BIOS/TCG. Original bounded boot/GUI deadlines retained. No build/audit/bulk
+hash during runtime. Sequential ARM then x86. Freeze input hashes before launch;
+failures preserve their full profile and require fresh revision paths.
+
+Footprint gate: zero production root/native/initrd growth and exact M14.8 bytes;
+no new resident service. Existing M14.8 measured resource bounds are inherited,
+not newly measured idle RAM/CPU. System displays request-time memory snapshots;
+these are not a new controlled performance benchmark. This milestone cannot
+claim faster boot or hardware performance from wall-clock durations.
+
+Independent stopped-disk read-only encrypted-state/GPT/slots/boot audits verify
+new file contents/ownership/modes and unchanged inherited user tree/credentials/
+identity/receipt; old QA tool contents absent, normal initrd identity, exact slot
+hashes and expected final boot state. Root/native separation/protection proofs
+are inherited only after whole payload identity is verified. Review original
+screenshots; two complete artifact reads/freeze; clean compiler shutdown/container
+check; acceptance/report/source-evidence publication with member/output readback.
+
+Production trust/credentials/verified boot, uninstrumented A-side installation,
+full login-manager lifetime, same-UID/traffic confidentiality, physical ARM64,
+current ThinkPad/driver/suspend and general Windows/macOS/mobile remain pending.

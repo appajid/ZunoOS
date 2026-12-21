@@ -1,0 +1,39 @@
+ZunoOS Managed Alpha RC2 signed A/B updates and rescue
+24–25 November 2026
+
+Production signatures
+---------------------
+All four public CMS signatures matched the independently supplied RC2
+digests. The host verified the enrolled production certificate chains
+and CRLs and the exact approved update manifests and rescue pins.
+
+Signed A/B updates
+-------------------
+x86-64 and ARM64 QEMU booted the RC1 A slot and authenticated the signed
+RC2 verity bundle for the actual A-to-B install. Each booted and confirmed
+RC2 B, installed the same signed bundle back onto A, then cold-booted and
+confirmed RC2 A. Each written root matched the RC2 fingerprint, both
+slots were healthy with no trials pending, and the saved note was
+preserved across all three boots. Both updated roots contained the
+lock-before-suspend guard.
+
+Signed rescue
+-------------
+Both signed rescue images booted read-only. Each authenticated the
+rescue pin, rejected an incorrect requested pin, provisioned a fresh
+LUKS-encrypted installation, and verified the RC2 root bytes in both
+slots. A separate cryptsetup test accepted the new recovery key. The
+rescue and update workflows shut down cleanly. QEMU used 1 GiB per guest.
+
+Release status
+--------------
+The signed RAUC manifests identify version 1.3.1. The RC2 root
+boot health labels for amd64 were 1.3.0 and 1.3.0 on B and A.
+boot health labels for arm64 were 1.3.0 and 1.3.0 on B and A.
+Slot read-back hashes identify the installed bytes as RC2.
+This version discrepancy remains open for release admission.
+
+The signed media remain on Macintosh HD2 at the paths and SHA-256
+fingerprints in verified-results.json. The results archive contains the
+public proofs and serial evidence. The release index and final Alpha
+admission review remain pending. Physical ARM64 testing remains pending.

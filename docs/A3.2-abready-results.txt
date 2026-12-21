@@ -1,0 +1,54 @@
+ZunoOS A3.2-abready — VERIFIED bounded post-activation interruption checkpoint
+22 November 2026
+
+Scope: actual QEMU stop/quit after complete signed A-to-B installation, ready
+receipt, B activation and explicit QA sync; before first B boot. This is not a
+physical power/cache-loss test or interruption during GRUB environment writes.
+Both x86-64 (TCG) and ARM64 (HVF, 4KiB profile) used 1GiB RAM, two vCPUs, no NIC.
+Target kernel 7.3.4-zuno-m12 unchanged. Physical ARM64 pending; USB unchanged.
+
+Four VM workflows, ten healthy starts, two intentionally unclean VM stop endings.
+Per ABI: original A login/note/lock/logout; install/activate/sync/hold; QMP stop
+and quit. Freeze original cut.img 0400; full SHA equals runtime baseline after
+all audits. Exact preboot clone resume.img boots B directly, cold B, operator
+RAUC CLI rollback to A, cold A; final clean poweroff. No second update required.
+Every healthy boot checks current identity/shadow/updater/kernel, disk/recovery
+unlock alternation, old login rejection, correct login, saved note, lock/wrong
+unlock rejection/correct unlock, logout and application cleanup. Full file-tree
+hash/mode/ownership snapshots match across cut and recovery. No app-data growth.
+
+Independent read-only original audits validate both current LUKS keys, matching
+private header backup, unchanged identity/shadow/note, ready receipt and B-first
+boot order. Original mounts use ro,noload; no repair, journal replay or boot on
+originals. Mounted filesystem recovery flags and fsck results are recorded below;
+they are not conflated with clean unmount. Independent final recovery audits
+require fsck exit0, unchanged LUKS metadata/credentials, old keys refused, root
+locked, provisioning seed absent, user files600 uid996/gid988 and exact content.
+Ready request receipt persists unchanged; no staging candidate remains.
+
+All four images pass full readbacks, primary/backup GPT CRC/identity/geometry
+checks. Entire A slot matches prepared QA A plus retained source tail; complete
+signed v2 B payload exists already in original and entire B slot is identical
+after B boots and rollback. Final boot order A B, both healthy, TRY counters0.
+Source root and exact development-signed bundle pinned to accepted A3.2-ab.
+Only fixed-command QA observer differs in A; default shipping root/services,
+existing native ELFs and kernel unchanged. No new resident service or product
+binary fix required. QA compressed-root differences are below; no new speed or
+memory benchmark is claimed. Previous partial-write fixtures remain untouched.
+
+Compiler loops and SDK mounts removed, root remounted read-only, compiler shut
+down cleanly; stopped QCOW container check reports no errors. Screenshots manually
+checked on both architectures. Source and evidence archives are engineering
+snapshots, not consumer installers or production signed releases. Private QA
+credentials, signing keys and LUKS header backups excluded from publication.
+Craft remained clean-room; no native binary finding or access-mode change.
+
+Remaining: other cut windows (including activation writes and rollback selection),
+physical power-loss/controller caches, production trust/custody, full release
+readiness, A2 input/sleep/authorization and physical current-build hardware gates.
+This does not close full A3, Alpha or Beta. Google Drive stays closed over private
+fixtures. Attached document completed-milestone claims are not accepted evidence.
+
+arm64: original needs_recovery=True; readonly fsck exit=0; original GRUB={'ORDER': 'B A', 'A_OK': '1', 'A_TRY': '0', 'B_OK': '1', 'B_TRY': '0'}; QA root delta=0 bytes relative preceding QA root.
+
+amd64: original needs_recovery=True; readonly fsck exit=0; original GRUB={'ORDER': 'B A', 'A_OK': '1', 'A_TRY': '0', 'B_OK': '1', 'B_TRY': '0'}; QA root delta=0 bytes relative preceding QA root.

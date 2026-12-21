@@ -1,0 +1,78 @@
+ZunoOS M14.1 canonical reproduction and evidence map
+
+Qualification is gated by evidence/m14.1-final/verified-results.json. Candidate
+identities are m14-r5-arm64 and m14-r6-amd64 on Macintosh HD2, with matching stage
+folders. ARM evidence is in m14.1-r5; x86 controlled-retry evidence is in m14.1-r6. M14 desktop release acceptance remains separate.
+Read AGENTS.md and docs/storage.md; validate HD2 UUID with start-storage-builder.py.
+Preserve every earlier candidate, pilot, backing path and private key/header backup.
+Never rerun hardcoded output recipes into accepted/frozen folders.
+
+Fresh stages clone accepted R2 integration inputs, with new writable mode 0600.
+Fresh installed-disk fixtures clone the accepted M12 encrypted-state baseline.
+The retained SSD compiler is the documented exception; persistent bulk outputs
+remain on HD2. Protocol source evidence is the pinned RAUC 1.13 Mark XML and
+status implementation retained in the M12 source publication. The status CLI
+retrieves all slot status before Mark; direct Mark avoids that preliminary work.
+
+build-m14-r5-updater-cwd.sh builds updates-m14 with locked/offline Cargo in the
+project directory, so its .cargo linker policy applies. Each ABI runs three unit
+tests. Check <=512 KiB, maximum 4096 ELF LOAD alignment, W^X, NX stack and RELRO
+before accepting a binary. A validated typed reply must name rootfs.0 for A or
+rootfs.1 for B. Health signals and time limits remain inherited; no bypass exists
+for a failed frame/data/IPC/built-in check.
+
+run-m14-r5-assembly.sh builds the qa2 platform package, prepares ordinary initrds
+and makes v1/v2/badboot payloads. Signed M13 GPU R2 and x86 LPC R3 blobs remain
+unchanged. Normal module resolution must prefer updates/zuno. Each slot carries
+its own regenerated encrypted-state initrd; no M13 host-tool hook is present.
+The package also carries the native resume and journal/allocator policies, plus
+the versioned Rust updater. Healthy native desktop bytes and vmlinuz match M12;
+only the updater is a deliberate project-ELF exception.
+
+assemble-m14-r5-host.py writes the completed root A prefix directly on the Mac,
+clears any remainder of the original payload and preserves the known zero padding,
+all other partitions and identities. It syncs before publishing readiness. This
+avoids the recovered compiler's large-9P-write stall. No physical device is written.
+
+run-m14-r5-qemu.py ARCH runs test_m14_r5_boot.py: normal/recovery boot, signed
+upgrade, deliberate bad-candidate fallback, unforced driver unload/reload and
+signature rejection. It skips QMP polling after intentional final shutdown.
+A/B confirmation acknowledgements are required; a failed B must never produce
+CONFIRM_MARKED slot=B. Idle checks require the on-demand updater to stop.
+
+run-m14-r5-audits.sh checks stopped encrypted state, pre/post user-tree snapshots,
+GPT CRCs and slot/health state. audit-m14-r5-grub.sh independently confirms that
+GRUB selects the initrd from the chosen root. Compiler-only DM_DISABLE_UDEV and
+explicit mapper nodes are required by its custom-init environment.
+
+audit-m14-r5-payload.sh streams bundle-contained roots into a 512 MiB temporary
+RAM filesystem. It verifies CMS metadata and exact pre-sign root hashes before
+checking modules, policies, initrd/vmlinuz, desktop and updater bytes. It avoids
+filesystem-ownership extraction and large writes to the compiler's host share.
+All persistent artifacts remain on HD2. audit-m14-r5-native-elf.py verifies the
+fourteen inherited project ELFs and the one intentional updater exception.
+
+readback-m14-r5.py waits for stopped audits, reads candidate artifacts twice and
+freezes them. Manually review normal/updated/reloaded GUI snapshots. Finish with
+finish-m14-r5-compiler.sh, then check the closed QCOW container. Final acceptance
+uses accept-m14-r5.py; reports/publication use write-m14-r5-report.py and
+publish-m14-r5.py, with private-key/local-config exclusions and complete archive
+member/publication readback.
+
+R1 packaging, R2/R3 controller/health failures, compiler-share and audit pilots,
+and R4/R5 early ELF-layout preflights are retained. They are not final passes.
+See the attempt index and verified report for scope. Physical ARM64 and physical
+M14 ThinkPad checks remain pending; USB unchanged. QA agents, synthetic credentials,
+development trust and the native-only compatibility boundary remain release gates.
+
+Controlled x86 verification schedule
+The x86 R5 update stress run hit the unchanged 180-second install cap while bulk
+verification scanned HD2. Preserve its original image/logs; it is not a pass.
+R6 x86 clones unchanged R5 OS/package/bundle inputs and runs all six workflows
+without competing bulk scans/audits. run-m14-r6-qemu.py and test_m14_r6_boot.py
+retain the existing gates and add early failure on unexpected install refusal.
+Only after runtime succeeds are run-m14-r6-audits.sh/audit-m14-r6-grub.sh run.
+finish-m14-controlled-verification.py then reads back artifacts and compares all
+carried-forward R5/R6 input bytes. Final acceptance and compiler shutdown use
+accept-m14-controlled.py and finish-m14-controlled-compiler.sh. No timeout/budget
+increase is used. Heavy-contention update performance remains a release limit.

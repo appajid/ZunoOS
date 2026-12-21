@@ -1,0 +1,87 @@
+ZunoOS M14.5 — service runtime cleanup and protected lock state
+2026-11-17T09:47:19.605588+05:30
+
+Verified scope: native-only x86-64 and ARM64 QEMU development profiles.
+Macintosh HD2 holds bulk artifacts. Overall M14 production review remains open.
+Physical ARM64 and current ThinkPad M14 tests remain pending; USB unchanged.
+
+Change
+The compositor previously preserved both disposable runtime and lock state.
+Simply removing both on failure could permit a fresh unlocked session. A separate
+active(exited) oneshot guard now owns private /run/zuno-lock. It has no resident
+process. The compositor owns only /run/zuno with preservation on explicit restart.
+A full stop or failure removes the server socket/runtime; dependent Settings
+also stops and its private runtime is removed. Protected lock state survives
+and the existing PAM success path clears it. The guard persists until privileged
+teardown or reboot; this is not full login-manager/PAM-session lifetime support.
+
+The architecture-independent zuno-session-lifecycle 0.14.5+qa1 package contains
+two service-policy files, no executable or maintainer script. All seventeen
+inherited project ELF files, including C++ desktop, Rust services/updater/probe
+and M14.4 private compositor plugin, remain byte-identical. Kernel remains
+7.3.4-zuno-m12; signed drivers and normal initrd remain unchanged.
+
+Verification
+Ten independent QEMU workflows: five per architecture. Normal desktop, recovery
+key boot, signed B upgrade, unhealthy-B fallback, and signature rejection.
+The normal workflow retains private-runtime permission checks, Settings/document
+grant/reopen, repeated/minimized/near-close/locked compositor restarts and PAM.
+New full-stop tests check removal of both runtime folders and synthetic files,
+then reopen Settings and check its private socket boundary. Locked stop/start
+retains the same lock-marker inode. An unprivileged app cannot stop the guard.
+A deliberate compositor SIGKILL tests failure cleanup: manual restart stays
+locked, a wrong password is denied, and correct PAM authentication unlocks.
+The injected kill is expected, not an unplanned crash or suspend test.
+
+Independent stopped-disk audits compare encrypted saved state, complete user
+tree/owners/modes, identity/shadow hashes, GPT, slot contents, boot selection,
+payloads, inherited binaries, source provenance and package contents. Two
+complete artifact reads and frozen manifests precede acceptance. Compiler
+mounts/devices are cleaned, its root remounted read-only and container checked.
+
+Measurements
+2 CPUs, 1 GiB, no NIC, 1024x768, raw disks on HD2. ARM virt EFI/HVF/4KiB;
+x86 Q35 BIOS/TCG. RAM is MemTotal-MemAvailable, three idle samples. Quiet CPU
+uses six 30-second windows, excluding idle/iowait. No build, audit or bulk reads
+overlap accepted target runtime; no cache dropping or deadline/budget increases.
+
+arm64:
+  idle RAM median: 158.523 MiB
+  RAM samples: 159.113, 158.016, 158.523
+  maximum quiet CPU: 0.283%
+  compressed root: 408305664 bytes
+  growth over M14.4: 0 bytes
+  canonical HD2 profile: build/m145-r5-arm64
+
+amd64:
+  idle RAM median: 218.996 MiB
+  RAM samples: 218.949, 218.996, 219.418
+  maximum quiet CPU: 0.100%
+  compressed root: 419753984 bytes
+  growth over M14.4: 0 bytes
+  canonical HD2 profile: build/m145-r5-amd64
+
+Fixed gates: RAM median <= M14.4+16MiB, quiet CPU <=3%, root growth <=4MiB.
+These are bounded virtual observations, not physical performance guarantees.
+
+Attempts retained
+R1: QA preflight incorrectly used cgroup pseudo-file size to infer emptiness;
+corrected before runtime acceptance to read actual process-list contents.
+R2: ARM inherited lock/PAM checks passed; a controller Settings click failed.
+R3: unchanged guest inputs; tile click also lacked post-unlock pointer motion.
+R4: keyboard and moved-pointer diagnostics passed, as did unlocked runtime
+cleanup; a repeated-coordinate click on the new desktop then failed. R5
+forces actual pointer movement before clicking and removes the keyboard
+diagnostic workaround. Guest roots and helpers remain unchanged R2 inputs.
+All rejected profiles/evidence remain preserved.
+
+Limits
+Development trust, synthetic credentials and privileged test observers remain.
+No production trust, Secure Boot, full login-lifetime, arbitrary-app isolation,
+general leak-free, physical suspend or hardware certification claim. Shared bus
+policies and same-UID app isolation remain separate work. No new Windows/macOS
+or mobile qualification; Windows results remain in separate M11 profiles.
+Publication readback is recorded separately after packaging.
+
+Evidence: evidence/m14.5-r5/verified-results.json.
+Reproduction: docs/M14.5-reproduction.txt.

@@ -1,0 +1,121 @@
+ZunoOS M11 — bounded Windows compatibility expansion
+15 November 2026
+
+Status: M11 bounded desktop compatibility milestone verified in x86-64 and
+ARM64 QEMU. Machine-checked acceptance: evidence/m11/verified-results.json.
+Translation evaluation is complete with rejected profiles; translation support
+is not delivered. This is a desktop prototype, not a production OS release.
+Physical ARM64 testing remains pending. No ThinkPad M11 test or USB update was
+performed. Earlier physical M8 evidence does not qualify this new build.
+
+DELIVERED
+The C++ Windows page can prepare, open, stop and remove an on-demand Notepad++
+profile through a fixed Rust IPC broker and dependency-free Rust helper. The
+vendor app is Notepad++ 8.9.9.1, official minimalist portable x64/classic ARM64
+archives. Vendor archive SHA256 and PE architectures were checked. No independent
+publisher-signature verification is claimed. Portable deployment/removal is
+qualified, not the vendor installer/uninstaller.
+
+Wine 10.0~repack-6 uses native Wayland. Xwayland, Mono, Gecko and DXVK were not
+added. A dedicated UID 985 owns a private prefix and work directory. Fixed
+requests, peer checks, systemd isolation, private networking, no Z: mapping,
+root-owned payload hashes, a nonblocking operation lock and bounded bootstrap
+avoid arbitrary commands and paths. This is defense in depth, not proof that
+Wine can safely run hostile executables. Remove deletes the private Wine
+prefix while retaining documents; system Wine/vendor files and caches are not
+purged. The work directory is separate from the native file portal.
+
+FIXES
+ARM Wine startup required upstream PAC unwind and BTI landing-pad fixes,
+rebuilt with branch protection enabled and Debian installed paths. An initial
+upstream-layout build could not find NLS files and was rejected. ELF segments
+were relinked to 4 KiB alignment with separate code/data, RELRO and NX stack;
+64 KiB page kernels and ARM64EC are not qualified.
+Rust O_NOFOLLOW now uses the correct architecture-specific value, covered by
+actual kernel symlink tests. Profile removal no longer kills an already stopped
+Wine server. Payload assembly refreshes both native manifests consistently.
+The test harness waits for initial IPC completion and correctly selects Save As
+filenames; its earlier failures remain recorded as rejected pilots.
+
+Idle CPU instrumentation was corrected: process/PSS scans had contaminated the
+next CPU interval. Final CPU checks use two quiet 30-second windows, printing
+only after each interval. A 5 ms timer-slack experiment was not adopted. Final
+profiles use the default 50,000 ns timer slack; no CPU quota or affinity trick
+was used to meet the idle gate.
+
+VERIFICATION
+Both architectures passed 401 inherited native C++ assertions, 36 Windows-panel
+assertions, four Rust broker tests and five Rust compatibility tests. Each
+completed three native desktop boots and 270 GUI checkpoints. Independent
+read-only stopped-disk audits checked data, package identity, binaries,
+preferences, private state and boot logs. Each architecture also completed two
+fresh-prefix editor workflows: prepare, launch, edit UTF-8, Save As, close,
+reopen, reject removal while active, stop, remove and preserve saved documents.
+All four independent disk audits matched the exact 55-byte saved file SHA256:
+ba6f7cbc82ac00187a3140bf3768409f10b46c0ac18bae6fc5acff71f86c1604.
+The seed and 90 unrelated native notes stayed unchanged. No compatibility
+processes remained after stop and removal. Screenshots were visually reviewed.
+
+RESOURCES (QEMU observations; not minimum-RAM requirements or startup peaks)
+                           x86-64                 ARM64
+Native median guest RAM    218.29 MiB              163.04 MiB
+Change from M10.10 median   -6.06 MiB               -4.16 MiB
+Native idle CPU maximum    0.60%                   0.20%
+90-file native scan max    5.324 ms                0.630 ms
+Editor sampled guest max   406.46 MiB              260.48 MiB
+Editor compatibility PSS    165.17 MiB max          104.82 MiB max
+Editor quiet idle CPU      2.48–2.86%               0.53–0.82%
+Stripped C++ desktop       172,600 bytes           168,416 bytes (unchanged)
+Rust compatibility helper  424,376 bytes           379,160 bytes
+
+Native/editor guests used 1 GiB, two virtual CPUs and 1024x768 output. x86-64
+used TCG; ARM64 used HVF on an Apple M2 Max. Resource gates passed: <=32 MiB
+native RAM growth, <=3% native idle CPU, <=500 ms search, <=650 MiB sampled whole
+editor guest, <=256 MiB compatibility PSS and <=5% quiet editor idle CPU.
+The historical 128 MiB Wine PSS optimization goal remains open on x86-64;
+it was not silently redefined as the M11 256 MiB gate.
+
+The private prefixes occupied approximately 782 MiB (x64) and 555 MiB (ARM64).
+Vendor payloads were 9,759,568 and 10,100,048 bytes respectively. ARM64 Debian
+Wine additions cost about 531.78 MiB installed, plus the custom replacement
+components; originals are preserved by dpkg diversion. Wine has substantial
+on-disk cost despite no compatibility daemon at ordinary idle. See package and
+footprint evidence for allocation details. Default native-only M10 images are
+preserved separately from M11 compatibility test profiles.
+
+First-frame observations varied: x64 19.91–24.86 s; ARM64 2.05–37.51 s. External
+HD2/build I/O and different fixture conditions make these unsuitable as a
+controlled speed comparison or physical boot claim. They are reported rather
+than hidden. No production boot-performance promise is made.
+
+TRANSLATION
+The separate Linux-user QEMU + x64 Wine evaluation on ARM64 is CLI-only. Its
+final disposition, cap, source/extracted digest, occupied layer cost and cleanup
+checks are recorded in translation-qualification.json. It is never installed
+or enabled in the default desktop. The first full foreign-root experiment
+worked functionally but exceeded the 1 GiB layer budget and was rejected for
+footprint. A dependency-selected thin layer failed Wine startup (kernel32 c0000135 and
+user32 CreateDialogParamW); it is rejected, not a supported translation profile.
+Neither translation profile meets all M11 shipping gates. Translation remains
+experimental and excluded; the full-root CLI byte match is a bounded observation. No x64
+Windows GUI-on-ARM, 32-bit, games, .NET, plugins, hardware drivers or general
+Windows compatibility claim follows from a successful archive roundtrip.
+
+ARTIFACTS AND LIMITS
+Canonical immutable candidates on Macintosh HD2:
+ build/m11-quiet-amd64/zunoos-m8-thinkpad-bios.img
+ build/m11-final-arm64/rootfs.ext4 (with matching kernel/initrd/evidence media)
+Keep their absolute backing paths and all retained test overlays intact.
+Rejected pilots are retained and are not release candidates. Full artifact
+hashes, archive readbacks and compiler shutdown checks accompany closure.
+Corresponding Wine source, Debian patches, local patches/build recipes and the
+matching Notepad++ source archive are retained in the third-party source pack.
+Private development signing keys are excluded from source/evidence archives.
+
+M11 does not qualify the M9 signed-update path with the new compatibility
+payload; the existing signed native-only fixtures remain unchanged. There is
+no installer/encryption/mobile/Mac application support claim. General Notepad++
+settings dialogs, plugins, remote access and network functions are unqualified.
+Future physical ARM64 and fresh ThinkPad tests remain distinct work. M12's
+installer/recovery design should retain a native-only option and explicit,
+removable compatibility components before any production release.

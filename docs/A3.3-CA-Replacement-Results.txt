@@ -1,0 +1,79 @@
+ZunoOS A3.3 — authenticated certificate authority replacement
+24 November 2026
+
+Result
+------
+The isolated CA replacement qualification passed on x86-64 and ARM64 QEMU.
+Five separate test authorities cover the old and new update roles, the old
+and new rescue roles, and independent bootstrap authorization. Ten encrypted
+test private keys reside outside the project source, Macintosh HD2, and
+builder shares. The verifier, public certificates, CRLs, and signed approvals
+are part of the evidence.
+
+Authenticated A/B transition
+----------------------------
+The qualification roots started with the independent bootstrap anchor and a pin
+for the intended replacement policy. The worker first authenticates the incoming transport under its
+current update authority. It also requires a bootstrap signature over a
+canonical record binding the role, architecture, current and intended policy
+digests, and exact authenticated verity manifest. The manifest binds the
+complete replacement root. The qualification verifier applies this approval
+check to every candidate it admits.
+
+The real worker refused four cases on each architecture. They covered
+missing approval, self-approval by the old updater, bootstrap approval for the
+wrong architecture, and bootstrap approval for a different payload. Runtime
+refusal markers show these requests stopped before writing the inactive slot.
+
+The authorized old transport installed the new root into B. B booted healthy,
+refused the old CA, and verified a new-CA test payload. After a clean stop and
+cold restart, B kept those decisions. A separately authorized new transport
+then installed the same root into A. A retained its equivalent decisions
+through a further cold restart. The test note remained readable. Read-only
+audits matched both stopped slot payloads to the signed root, validated both
+GPT copies and confirmed both slots were eligible with their trial flags clear.
+
+Authenticated rescue replacement
+--------------------------------
+The old rescue environment booted with the replacement disk attached read
+only. Its standalone verifier refused authorization by the old rescue signer
+itself and approval for the wrong architecture. An otherwise valid bootstrap
+approval carrying the wrong image digest failed the whole-image hash check.
+The valid bootstrap approval authenticated the complete replacement image.
+The replacement then booted separately without the old disk, with no network
+or host shares. It accepted its new rescue CA and refused both the old rescue
+CA and the update-role signer. The normal provisioning entry point verified
+the signed template pin before invoking its argument parser.
+
+The rescue image's embedded installer template now has the new update policy
+in both ordinary slots. The builder removed the qualification observer from
+these payloads, then read back both slot payloads and the complete template
+hash against the pin used by the rescue verifier. This check exercised the
+rescue boot and provisioning gate. The full provisioning workflow remains
+covered by the earlier A3.2 qualification.
+
+Corrections and limits
+----------------------
+I corrected the ARM64 verifier's conditional compilation so that the rescue
+build dispatches only its rescue commands. The old rescue clone selects its
+source root explicitly in the dual-disk test because the two clones share
+filesystem identifiers. The verifier uses the existing crypto library and
+adds no resident service. The updater/rescue verifier sizes in bytes were
+56,952/44,192 for x86-64 and 59,272/46,136 for ARM64. The first embedded-template preparation stopped
+after ARM64 when its shell was edited during the run. I restarted preparation
+for x86-64 and used a read-only audit of both embedded templates.
+
+This run exercises an explicitly preauthorized replacement target, independent
+bootstrap approval, and restart boundaries between successful slot writes.
+During the rollout the remaining old slot or old rescue media can still
+carry old trust. Managed custody, an independently approved production
+bootstrap ceremony, hardware-backed rollback protection, and physical
+power-loss qualification remain open. Physical ARM64 testing is pending.
+
+Reproduction and storage
+------------------------
+The QEMU test artifacts are on Macintosh HD2 under build/a33-ca-replacement-r1.
+The evidence package contains verified-results.json, public authority pins,
+per-architecture serial logs, stopped-image audits, test scripts, and the
+SHA-256 publication manifest. The verified evidence can be re-derived with
+scripts/verify_ca_replacement.py.

@@ -1,0 +1,126 @@
+ZunoOS A2.2 — verified desktop login, logout and application cleanup
+20 November 2026 | BOUNDED ENGINEERING CHECKPOINT VERIFIED
+Full A2, Alpha and Beta admission remain OPEN. Physical ARM64 remains pending.
+
+Delivered
+The ordinary installed desktop now starts at protected sign-in. Correct PAM
+account authentication opens one connection-owned session; lock/unlock retains
+it. File > Sign out revokes admission, ends old native app/child processes and
+portal connections, resets desktop-bus ownership, closes PAM and returns to a
+fresh sign-in screen. Supervisor/launcher/compositor loss is reconciled, and a
+failed cleanup blocks admission until recovery actually succeeds. C++ and Rust
+first-party code, retained minimal Debian base, no added package/framework/poller.
+
+Verified tests
+Six complete QEMU workflows: ordinary login/logout, cold persistence and full
+negative/recovery qualification on EACH of x86-64 and ARM64. Ordinary/cold runs
+have no QA agent/share. Diagnostic tools are explicit, copied to RAM and do not
+replace the product login, app broker or compositor. Actual tested Root A payloads
+match the independently audited product roots.
+
+Both architectures passed initial concealment; wrong password; valid login;
+Settings launch/maximize/restore; actual read-only file grant/write denial and
+closed descriptor; wrong/correct unlock retaining the owner; logout/new login;
+and clean GUI shutdown. The 16-byte note A22 saved safely survived cold reboot.
+The Settings open counter persisted from 0 to 1 to 2 across ordinary/cold runs.
+
+Diagnostic checks passed locked/expired-account denial and exact credential
+restoration; fake/stale admission rejection; duplicate owner refusal; app child
+termination and empty app scope; old process, held portal and desktop-bus closure;
+fresh generations; stale controls/portal refusal; live old platform epoch refusal
+without mutation; app kill/relaunch; launcher loss; owner SIGKILL; compositor
+restart; verified masked-bus cleanup failure/refusal; recovery and new login.
+A compositor restart request returned 1 while owner cleanup reconciled the same
+units; acceptance required the actual old-process cleanup and recovered sign-in,
+not a successful request return code. Graceful shutdown completed PAM close,
+credential deletion and end; SIGKILL cannot execute PAM callbacks.
+
+Fixes and integration corrections
+- Corrected a compositor type confusion: fade curtains and fullscreen backing
+  surfaces shared a callback but had different private-data types. Captured stack
+  addresses were resolved against byte-matched retained binaries. Distinct label
+  roles now prevent the cast; nullable activation is rejected. Exact old-function
+  regressions reproduce three contract failures per ABI; corrected cases pass.
+- Added actual fade-complete readiness acknowledgement. Tests interact after the
+  compositor removes the input shield; no OS authentication timeout was raised.
+- Corrected shutdown ownership: PID 1 stopping-state delegation avoids conflicting
+  restart jobs, and mixed unit termination lets the cleanup child finish while
+  retaining the 75-second cgroup stop deadline.
+- Reset the first-app completion latch, admitted all native roles consistently,
+  and used the canonical desktop-runtime broker. Early wrong-legacy-crate and
+  packaging/controller pilots remain excluded from acceptance.
+
+Measured footprint (instrumented QEMU scene, not a hardware/boot benchmark)
+                                ARM64                 x86-64
+Compressed Root A bytes         410488832            421941248
+Growth over M15.2                16384 bytes          16384 bytes
+Login-owner executable          22600 bytes          22752 bytes
+Resource-helper executable      22592 bytes          14552 bytes
+Median idle owner PSS           932 KiB               1041 KiB
+Owner idle CPU tick delta       0                     0
+System used-memory median       169.65 MiB            231.82 MiB
+Quiet aggregate CPU             0.165%                0.330%
+
+PSS has three samples; owner CPU samples span about one second. Used memory is
+MemTotal-MemAvailable, three samples. Quiet CPU is one three-second interval,
+excluding idle+iowait. Scene: authenticated Home, Settings restored behind it after
+a grant, diagnostic observer, 2 vCPUs/1024 MiB/no NIC, HD2 images, one target VM.
+This does not establish boot-speed, whole-system zero CPU or a universal regression
+comparison against earlier scenes. Explicit gates passed: helpers <=64 KiB each,
+compressed growth <=2 MiB/ABI, idle owner PSS <=12 MiB, no new idle wake timer.
+
+Independent verification
+All undeclared system-file bytes, metadata, owners and xattrs match M15.2; current
+unit definitions and ELF properties pass. Native C++/Rust regression checks and
+canonical broker/source proofs are retained. Kernel, normal initrd, drivers,
+assets and other inherited components remain unchanged except the declared delta.
+Read-only stopped ext4 checks passed. Baseline private files, shadow/identity,
+LUKS metadata and GPT identifiers remain intact. Only the exact test note/history
+and verified app open counter change. No persistent QA payload remains. Four
+accepted case Root A readbacks match the audited roots; both immutable masters
+have complete stable full-file SHA-256 reads. Final compiler remount/shutdown and
+QCOW structure check passed. Initial and recovered UI screenshots on both ABIs
+were visually reviewed at 1024x768.
+
+Canonical artifacts and evidence
+HD2 product profiles: build/a22-r8-arm64 and build/a22-r8-amd64.
+Read-only master: installed.img in each profile. Accepted ordinary/cold state:
+normal.img; accepted diagnostic state: diagnostic-r3.img, tools-v10.
+Native output: build/a22-native-r12-ARCH. Ordinary/cold evidence: evidence/a2.2-r8;
+final diagnostic/data/resource/artifact acceptance: evidence/a2.2-r10.
+Canonical acceptance: evidence/a2.2-r10/verified-results.json.
+Local publication: Macintosh HD2/ZunoOS/releases/A2.2; its separate publication
+receipt verifies the copied reports and source/evidence archives. Raw test images
+stay in their original HD2 profiles; the archives are not an installer release.
+
+Retained pilots and audit corrections
+ALL build/a22-* and evidence/a2.2-* identities remain. Earlier integration,
+frame/readiness, wrong broker, compositor crash and null-guard-only pilots are
+unaccepted. The first R8 diagnostic incorrectly required permanent absence of a
+machine preference service; installed session platform.conf explicitly Wants a
+new instance. The corrected contract verifies old process death and old-epoch
+refusal. R9 stopped on the external restart return status while recovery completed;
+R10 requires completed recovery and verifies its runtime fault before testing it.
+The initial stopped-state comparison wrongly treated the app open counter as
+immutable; the final audit requires exact monotonic opens matching runtime logs
+and preserves every other byte/metadata entry. An isolated C/C++ conversion test
+harness compile error is retained; it was not a product compile failure. No
+partial run or unused x86 case was promoted to a pass.
+
+Limits and next stages
+Fixed trusted account/UID and synthetic M12 credentials remain; no user-created
+credentials, logind/user-service or multiuser qualification is claimed. Generation
+fencing is not a same-UID sandbox. The machine preference API retains its existing
+policy. Managed app/child termination closes owned grants; unmanaged retained FDs
+or copied data cannot generally be revoked. Arbitrary PAM module external cleanup
+on SIGKILL is not guaranteed. The qualified unit closure is native-only; optional
+Wine/translation and Windows/macOS apps are not newly qualified by this result.
+No new mobile, driver, physical suspend or production signing/verified-boot claim.
+Physical ARM64 and current-build ThinkPad testing remain pending; USB unchanged.
+
+Next: A2.3 broader ordinary lifecycle/provider/regression qualification, then A2.4
+user-created credentials/provisioning. Trust, installation/recovery, desktop and
+supply-chain/operator gates continue before Alpha hardening and Beta. This bounded
+checkpoint does not change A1's immutable release-admission records or approve
+Alpha/Beta. See A2.2-session-contract.txt, A2.2-reproduction.txt and the current
+Release-Readiness-Checklist.txt.

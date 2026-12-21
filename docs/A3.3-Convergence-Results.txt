@@ -1,0 +1,68 @@
+ZunoOS A3.3 — isolated signing and revocation across A, B and rescue
+24 November 2026
+
+QEMU result
+-----------
+The release signing and revocation convergence check passed on x86-64 and
+ARM64 using separate encrypted laboratory update and rescue authorities.
+The test media and public fixture data are under HD2 build/a33-convergence-r1.
+The evidence package includes reports, serial logs, hashes, public
+certificates and revocation lists, and the reproduction source.
+
+A/B update signing
+------------------
+An ordinary A3.2 installation copy received a qualification A/B pair with
+the existing C1 updater and a fresh public update policy embedded in the
+read-only roots. During overlap, A verified the old and new update signers
+and rejected the rescue signer. The production-path updater worker then
+admitted and installed a full verity bundle signed by the new update leaf.
+Slot B booted version 1.2.0 with the retired policy. It accepted the new
+signer and returned a worker refusal for the revoked old signer, then shut
+down cleanly. A fresh VM boot retained B and the revoked-signer refusal.
+A second full worker installation wrote the same signed root to A. Both A
+and B subsequently confirmed health with the retired policy. A also retained
+its decisions after a separate cold VM boot. The saved user note was checked
+at each checkpoint. Stopped disk read-back compared both slot payloads with
+the authenticated root manifest and validated both GPT copies. Boot-state
+read-back confirmed both slots good, both trial flags clear and schema 1.
+
+Independent rescue
+------------------
+Booted four standalone rescue media profiles in total, overlap and retired
+for each architecture. The compiled rescue verifier authenticates the exact
+architecture and pinned template digest with a rescue-role signature.
+The normal rescue provisioning entry point verifies the bundled signature
+before invoking the existing provisioner. Overlap accepted old and new
+rescue signers. Retired rescue accepted the new signer and rejected the
+revoked old signer. Both phases rejected an otherwise valid updater-role
+signer and a signature bound to the other architecture. A separate host
+check identified the exact old leaf revocation in both CRLs. A separate boot exercised the normal provisioning entry point against a
+revoked default signature and an empty CRL. Both conditions refused before
+reaching provisioning. Restoring the original signature and CRL restored
+normal entry. No credential prompt occurred in the gate checks.
+A3.2 retains the full installation and recovery result for the pinned
+template. The new rescue media booted with their own firmware and root
+filesystem, without a network or host share.
+
+Footprint and custody
+---------------------
+The updater and verity worker architecture is inherited from C1. The
+new rescue pin check is an on-demand executable that reuses the existing
+crypto library. It occupies 30,192 bytes on x86-64 and 76,976 bytes
+on ARM64. The test observer is confined to qualification slots.
+The six new signing keys are encrypted PKCS8 in a mode-0700 directory on
+the internal disk, outside the builder, guests and published evidence.
+The construction key existed only in a disposable builder-local directory.
+It was removed after bundle assembly. Its certificate is not in any
+admission anchor.
+
+Remaining release work
+----------------------
+This result qualifies a signer change under each retained role authority,
+and the staged rollout and cold reboot boundaries tested above. During the
+mixed stage, the older fallback slot and older rescue image still carry
+the overlap policy. Retire that exposure by completing both slot writes
+and replacing the rescue media before treating the old signers as retired.
+Managed human custody, physically separate backup, authenticated authority
+replacement and arbitrary interrupted-write or power-loss testing remain
+outside this result. Physical ARM64 testing remains pending.

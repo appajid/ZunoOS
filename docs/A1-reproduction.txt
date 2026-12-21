@@ -1,0 +1,49 @@
+ZunoOS A1 reproduction — canonical R2
+Read AGENTS.md and docs/storage.md. Verify selected volume with
+python3 scripts/start-storage-builder.py --check-storage.
+Use new evidence/profile suffixes for any repeat; never rerun into existing
+paths or change accepted master bytes. All bulk copies remain on HD2.
+
+python3 scripts/test_release_readiness.py
+python3 scripts/run-a1-baseline-r2.py
+The runner pins accepted M15.2 installed.img by size/SHA256 from its readback,
+creates APFS clones, derives the exact ordinary controller with new evidence/profile paths plus initial activated=1 and fresh Home
+pointer acknowledgement; all subsequent predicates remain inherited, then runs ARM and x86 sequentially. Cold tests
+reuse each architecture's ordinary writable clone. No compiler/bulk hashing
+runs while target guests execute. Masters checked afterward; stopped clones
+read twice and frozen. No USB and no persistent OS change.
+
+python3 scripts/verify-a1-results-r2.py
+Independent host audit validates records and fresh serial hashes, exact derived
+controller, QEMU commands and acceptance markers, PNG format and frozen disk/readback-record metadata. The runner performed two
+complete byte reads; the independent auditor does not repeat a third bulk read.
+Review actual PNGs for both architectures, particularly home, reverse-tab
+General focus in both modes/sizes, saved report, picker and lock/unlock. Record
+reviewed paths in visual-review.json; do not substitute PNG header checks for
+visual review. No independent decrypted-state audit is claimed in this scope.
+
+python3 scripts/finalize-a1-r2.py
+Requires ordinary-audit and actual visual review; reruns admission regressions,
+binds candidate baseline proof and emits exact current gate refusal results.
+Other gates remain pending/bounded. Only after evidence is complete append A1
+acceptance to the ledger and publish. Publication script freezes source/evidence
+archive membership, checks every archived file, writes checksum manifests and
+copies reports to Macintosh HD2/releases/A1. Keep per-member and double-read
+proof. No private keys, local configuration, build/cache directories or unrelated
+historic evidence in the source/evidence archive.
+
+Inherited source/binaries referenced at HD2/releases/M15.2 and its verified
+archive; A1 itself makes no clean product rebuild claim. All inherited release
+limitations remain. Physical ARM64/current ThinkPad testing pending.
+
+R1 is unaccepted: first ARM boot passed, cold input-menu acknowledgement failed.
+Preserve evidence/a1-r1 and build/a1-r1-*; do not reuse these paths. R2 requires
+an explicit initial input response. No guest/product input fix is claimed.
+Canonical evidence: evidence/a1-r2. Archive retains failed R1 as well as R2.
+
+Focused input investigation runs only after baseline/stop/readback completion:
+python3 scripts/queue-a1-startup.py (or probe-a1-startup.py after all targets stop).
+Three new ARM ordinary cold clones retain original first-input menu sequence;
+no Home readiness barrier until an optional diagnostic recovery after timeout.
+Record evidence/a1-startup-r1/results.json and freeze clones. No full desktop
+regression or root-cause guarantee follows from these focused observations.

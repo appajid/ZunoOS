@@ -1,0 +1,36 @@
+M14.5 bounded QEMU reproduction
+
+Read AGENTS.md and docs/storage.md. Verify Macintosh HD2 identity with the
+storage launcher; no internal fallback. Preserve every accepted/rejected path.
+Never modify a running recipe or reuse a frozen output name for new bytes.
+Use fresh private 0600 writable test clones, never accepted masters or USB.
+
+R1/R2 build recipes install the architecture-independent lifecycle package on
+fresh M14.4 stage clones and regenerate signed native-only payloads. Existing
+kernel, normal initrd, drivers, updater and all seventeen native project ELFs
+are retained. R1 is rejected QA preflight; R2/R3/R4 are retained input-controller pilots.
+R5 copies unchanged R2 guest inputs into fresh HD2 profiles; input-transfer.json
+records this inheritance. It does not claim another compilation. The controller forces actual pointer
+travel before clicking fresh surfaces; identical absolute coordinates could
+emit no device motion in the rejected pilots. No keyboard workaround remains. Guest helpers
+remain tests/m145/agent-r2.sh and lifecycle-r2.sh. Host test controller is
+scripts/test_m145_r5_boot.py; coordinator qualify-m145-r5-queue.py captures inputs
+before sequential ARM64/x86 tests, with five fresh case disks each. No build,
+audit or bulk readbacks overlap target runtime. Fixed resource gates are in plan.
+
+After both runtime.exit files equal zero, audit-m145-r5-queue.sh runs inside the
+retained compiler VM: stopped-disk/state/GPT/slot/GRUB/payload/native/source
+checks. audit-m145-r5-package.py checks the config-only package. Review actual
+PNG images and bind their hashes in visual-review.json. readback-m145-r5.py
+performs two full logical artifact reads and freezes them. Compiler default
+queue baseline/final checks do not tune target or host disks. Run the compiler
+finisher only after successful audits; verify clean shutdown and qemu-img check.
+accept-m145-r5.py requires the complete evidence gates. report-m145-r5.py creates
+the human report only after acceptance. Publication fully reads every archive
+member and double-reads every published file. Never copy private signing keys.
+
+Synthetic credentials belong only to these development fixtures; never use them
+on a production installation. A deliberate locked compositor SIGKILL is an
+expected failure injection. It does not qualify suspend or physical behavior.
+Guard lifetime remains distinct from a full user login lifecycle. Physical ARM64
+and current ThinkPad M14 verification remain pending, USB unchanged.

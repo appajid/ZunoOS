@@ -1,0 +1,19 @@
+ZunoOS M12 — verified bounded QEMU milestone
+
+M12 (16 November 2026): installer/encrypted-state qualification passed on
+x86-64 BIOS and ARM64 EFI QEMU using Linux 7.3.4-zuno-m12. This is a native-only,
+regular-file virtual-disk installer prototype, not a physical/production release.
+Two unique installs and seven refusal cases per target; real user/recovery/wrong
+key boots, new-password PAM unlock, signed B update, failed-B fallback, prompt
+interruption/recovery and modified-signature rejection passed. Native GUI data,
+paths/types/content hashes and mode/UID/GID fields were independently checked.
+Header destruction/restoration passed on isolated clones. Native binaries and
+54 reused source files match accepted M11; new Rust installer is under 512 KiB.
+Settled RAM: x64 233.66 MiB (control 219.18); ARM64
+167.71 MiB (control 168.89). Quiet CPU/resource and root
+footprint budgets passed. Native C++ desktop bytes unchanged. Optional Wine and
+translation are excluded; M11 compatibility profiles retain their own results.
+Physical ARM64 and physical M12 ThinkPad installation remain pending; USB unchanged.
+See M12-results.txt, M12-reproduction.txt and evidence/m12-k734r2/verified-results.json.
+
+All acceptance gates passed; artifact readback is verified. Publication readback is recorded separately.

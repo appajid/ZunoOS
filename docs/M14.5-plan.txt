@@ -1,0 +1,51 @@
+ZunoOS M14.5 — bounded service runtime cleanup with protected lock state
+
+Fresh HD2 m145-r1 profiles cloned from accepted m144-r3. Preserve all previous
+accepted and rejected profiles/backing paths. Physical ARM64/current ThinkPad M14
+remain pending, USB unchanged. Overall M14 production release remains open.
+
+Current compositor service preserves both its XDG directory and lock marker
+forever until reboot. Merely switching preservation off could erase lock state
+on a failed compositor and permit an unauthenticated fresh start. Separate their
+ownership: a process-free active(exited) oneshot owns private /run/zuno-lock;
+the compositor owns only private /run/zuno with RuntimeDirectoryPreserve=restart.
+Full compositor stop/failure removes its disposable runtime and socket. Explicit
+restart preserves it. Lock state survives compositor stop/failure and is cleared
+only by successful existing authentication (or privileged guard teardown).
+No new resident process. Package only two unit policies; preserve every inherited
+native ELF, C++/Rust service, M14.4 plugin, kernel/initrd, driver and updater byte.
+
+Do not claim full PAM/login-manager session lifecycle compliance: the guard has
+its own lifetime and persists until explicit privileged teardown/reboot. Existing
+shared session/a11y buses and same-UID app limits remain separate. Verify an
+unprivileged app account cannot stop the guard; no new public root-control API.
+
+Five actual QEMU workflows/ABI:normal plus M14.4 restart/minimize/near-close/
+locked/PAM/private-runtime regressions; recovery-key boot; signed update;
+unhealthy-B fallback; modified-signature refusal. Add unlocked full stop/start
+with active Settings: server/app runtime folders and synthetic transient files
+must disappear, new GUI and picker/Settings access must work after fresh start.
+While locked, full stop/start must remove server runtime but retain protected
+lock marker and present lock UI. Deliberate SIGKILL of compositor is an explicit
+failure injection, not an unplanned crash: cleanup must finish; protected marker
+must survive; explicit restart stays locked; wrong password denied then correct
+PAM unlock. No VM pause presented as sleep; no suspend qualification claimed.
+
+Require actual active(exited) guard and no live guard PID/cgroup processes;
+UID996/GID988/mode0700; new package in each healthy slot. Existing M14.4 module
+mapping and diagnostics remain checked. All user files/identity/persistent app
+state remain outside disposable runtime cleanup. Save a GUI-created note before
+update/fallback/refusal; compare complete saved user tree independently afterward.
+
+Fixed resource gates before testing:three idle RAM samples median <=M14.4+16MiB,
+six30-second quiet CPU windows <=3%, compressed-root growth <=4MiB. No cache
+changes, daemon addition, health/deadline increases or budget waivers. Native-only,
+2CPUs/1GiB/noNIC/1024x768; ARM virt EFI/HVF/4KiB; x86 Q35 BIOS/TCG. No build,
+audit or bulk hash read overlaps accepted target runtime.
+
+Independent stopped-disk read-only LUKS/state/GPT/slot/boot/payload/source/ELF
+and policy-package audits. Two complete artifact reads, frozen manifests, clean
+compiler shutdown/container check, real screenshot review and complete local
+publication readback precede acceptance. Development trust/synthetic credentials/
+privileged QA observer remain, not production security or arbitrary app/hardware
+qualification. No new Windows/macOS/mobile/suspend/driver support claim.

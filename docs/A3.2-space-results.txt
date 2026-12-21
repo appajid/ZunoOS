@@ -1,0 +1,59 @@
+ZunoOS A3.2-space — low-space and real ENOSPC checkpoint
+20 November 2026
+STATUS: VERIFIED bounded checkpoint; evidence/a3.2-space-r1/verified-results.json.
+Eight target QEMU workflows, native/PTY/package regressions, six read-only state/
+filesystem audits, four Root A/GPT checks and primary-image readbacks passed.
+
+The console previously requested all credentials before checking available space,
+and the backend hashed the whole 2,756 MiB source before low-space refusal. The
+C++ frontend now checks the target filesystem first; the Rust backend independently
+checks before hashing or consuming credential descriptors. Required availability
+is 2,788 MiB, matching image size plus 32 MiB. Free-space checking is a preflight,
+not a reservation or a guarantee against quotas, competing writes or storage loss.
+
+Candidate tools/profiles: HD2 build/a32space-r1-{arm64,amd64}.
+Existing A3.2 R2 profiles and all earlier images are preserved. C++ frontend grows
+by 4,096 bytes per ABI (22,520 ARM64 / 22,672 x86-64); Rust backend file sizes remain
+399,640 / 448,952 bytes. Normal desktop Root A is unchanged, with no extra resident
+service or package. No new idle-memory or boot-speed benchmark is claimed.
+
+Native regression: 10 Rust tests per ABI, existing hidden/confirmed credential
+policy/signal and stale partial/header PTY tests. Exact binary/source identity and
+PIE/RELRO/immediate binding/nonexecuting stack audits. Architecture-matched package
+inventories include the new tools, README and template pin; five negative admission
+cases per ABI. These remain locally pinned engineering inventories, not signatures.
+
+Actual target-QEMU failure tests: each architecture uses its own 3,200 MiB ext4
+container on HD2; HD2 itself is not filled. A test filler leaves 32 MiB available:
+both frontend and backend must refuse before passwords or source-hash invocation.
+After removing only that test filler, a QA df wrapper captures actual sufficient
+free space, consumes it using a new filler, then returns the earlier reading.
+The real copy receives kernel ENOSPC; the QA write observer logs only that errno,
+never buffers, and does not inject/alter errors. Hash wrapper tracks invocation.
+Required observations: one source hash for copying, actual write ENOSPC, refusal,
+no final/header, private partial retained, unchanged partial metadata after both
+same-name refusals, restored terminal, no scratch/loop leak and clean shutdown.
+This is resource exhaustion, not a guest or physical power-cut experiment.
+
+Fresh retries use separate stages with original external tools and no df/hash/
+write-observer hooks. The failed container must retain the same full host SHA
+before/after retry. New final images publish only after success; private partial
+names disappear. Ordinary/cold GUI workflows then verify disk/recovery/new-login
+keys, old shared-login refusal, lock/unlock, logout/fresh login, note persistence
+and clean shutdown, using existing keyboard controls. Pointer/input qualification
+remains open; a delayed screenshot capture is test observability, not an OS fix.
+
+Independent audits: capped ext4 fsck and exact retained tree, private sparse failed
+partial with initial source bytes/full digest; factory/normal decrypted ext4 fsck,
+two keyslots/new keys/old key refusal, matching private header metadata, root lock,
+fresh/stable identity/shadow, exact saved note/recent file and empty application
+data. Full Root A/GPT checks and principal-image full readback/freeze are required.
+Retained staging images are frozen for preservation, not independently fsck-
+qualified by the primary-image receipt. Compiler must stop cleanly with no loops/
+SDK mounts; stopped qcow check must pass. Private credentials, headers and signing
+keys are excluded from source/evidence publication on HD2.
+
+No exhaustive failure or release closure: actual copy power cuts, keyslot/header/
+state failure timings, post-link durability, A/B update/rollback and production
+trust/custody remain open. A2 sleep/authorization and pointer/input gates, physical
+ARM64/current-build ThinkPad and Alpha/Beta admission remain open. USB unchanged.

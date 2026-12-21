@@ -1,0 +1,41 @@
+ZunoOS A3.2-copy — actual copy-interruption checkpoint
+21 November 2026
+STATUS: VERIFIED bounded checkpoint; evidence/a3.2-copy-r1/verified-results.json.
+Eight QEMU workflows, four read-only state audits, two partial audits, four
+Root A/GPT checks and six principal-image readbacks passed.
+
+Exact previously qualified A3.2-space installer binaries are reused on x86-64 and
+ARM64; no shipping code, binary, desktop root, package or resident-service growth.
+Native/unit/package qualifications are inherited byte-for-byte, not counted as
+new runs. New C++ QA-only write gate is compiled for each target ABI and installed
+only in each cut stage. Retry stages, tools packages and normal root omit it.
+
+The hook forwards real write calls unchanged and counts successful writes only
+to interrupted.img.partial. After 16 MiB it emits a nonsecret console marker and
+blocks before returning to the caller. Host QMP quits the VM at that point. This
+is an actual controlled guest stop during copying, before copy readback,
+copy_verified, identity/encryption setup or final publication. No guest shutdown
+is expected. It is not a physical host/controller/USB power-loss experiment:
+QEMU quit and host caches may flush writes. Earlier paused-only snapshots are
+not being substituted for this stop.
+
+Required cut observations: private sparse partial of expected logical size,
+initial source prefix matches, no final/header or completion receipt, no clean
+guest-exit marker. Retained cut-stage filesystem may be unclean; freezing it is
+preservation, not clean-boot qualification. Do not force-boot or rename partials.
+
+A separate retry stage uses original external tools and no gate. Frontend/backend
+must refuse the same name without new credentials or partial mutation. A fresh
+name must install successfully. Full host partial hashes before/after retry and
+final readback must match. Ordinary/cold keyboard desktop workflows then verify
+new disk/recovery/login credentials, old shared-login refusal, lock/unlock,
+logout/fresh login, saved-note persistence and clean shutdown. Independent read-
+only encrypted-state/key/header/fsck/identity/data/Root A/GPT audits are required.
+Final principal images are fully read back and frozen. No new performance claim.
+
+Profiles: HD2 build/a32copy-r1-{arm64,amd64}. Evidence: a3.2-copy-r1.
+All prior images/partials/backing paths preserved. Private credentials, header
+backups and signing keys excluded from report/source/evidence publication.
+Broader encryption/key/header/state/post-link failures, A/B update/rollback,
+production trust, A2 input/sleep/authorization, physical ARM64/current ThinkPad and
+Alpha/Beta readiness remain open. Test USB unchanged.

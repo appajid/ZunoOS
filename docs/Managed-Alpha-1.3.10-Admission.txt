@@ -1,0 +1,127 @@
+ZunoOS 1.3.10 • closed x86-64 Beta admission review • 4 December 2026
+
+Decision
+The authenticated 1.3.10 update roots passed the QEMU desktop matrix on both
+architectures. The project admission checker blocks integrated QEMU Alpha
+and closed x86-64 Beta. This review does not authorize distribution. Physical
+ARM64 is deferred and does not count against the closed x86-64 track.
+
+Evidence directory on Macintosh HD2
+/Volumes/Macintosh HD2/ZunoOS/build/alpha-1.3.10-admission-r1
+verified-observations.json identifies the evidence for each accepted case.
+qemu-alpha-admission.json and x86-beta-admission.json list the open gates.
+The checklist covers 9 QEMU Alpha gates and 11 x86 Beta gates. The desktop/accessibility and accounts/session gates pass both tracks.
+Seven Alpha gates remain open;
+x86 Beta also requires physical x86 qualification and representative feedback.
+Gate counts describe evidence coverage and do not estimate a release date.
+
+1. Integrated Alpha
+Both enrolled update signatures, verity bundle digests, architecture and
+version were checked against the retained public enrollment. Both slots
+of each new rescue template matched the signed compressed root byte for byte
+and the remaining slot space was verified zero. The unsigned rescue reached
+its operator console and refused provisioning on each architecture. The old
+rescue signatures verified against the old pins and failed against the new
+ones. The returned rescue signatures passed enrolled verification, ordinary
+fresh provisioning and recovery. A fresh signed package index remains open. The QEMU rescue scope is creation
+of a new virtual disk image on an ext4 workspace.
+
+On slot B, guest authorization probes and graphical controls exercised
+locked and expired account refusal, session owner and crash cleanup, logout,
+lock acknowledgement, suspend and wake, wrong-password refusal after wake
+and subsequent successful unlock. x86 woke through QMP. ARM used the RTC
+on its UEFI QEMU profile. The ARM test now detaches the read-only diagnostics
+share before suspend. These runs used an instrumented boot partition.
+
+On both slots across each architecture, five update refusal cases covered
+a foreign signer, wrong architecture, corrupt payload, unusable clock and a
+stale revocation list. The verifier accepted the valid control. Both roots
+and boot state survived the refusals. See each architecture's trust-1 folder.
+
+On slot A, the three ordinary boot profiles exercised default, wide and 2×
+displays. Four instrumented profiles covered accessibility, desktop controls,
+multilingual input, and hotplug under memory pressure. The first accessibility
+and desktop runs exposed permissions on the host-exported test probes. A
+read-only share with traversable, executable probe files allowed the actual
+unprivileged desktop and isolated app accounts to complete those checks.
+All seven profiles passed on each architecture. The C3-named runtime harness
+uses older installed base disks with the signed candidate root staged onto
+disposable overlays. These matrix runs are independent of fresh provisioning.
+
+Retained app tests were checked against their serial log hashes. Six signed
+uninstall/reinstall cases covered 7-Zip 26.06 x64 and Android Notepad 3.0.6
+on x86, and Notepad on ARM. Three failed-boot tests preserved the ZIP or saved
+note on rollback from 1.3.10 B to 1.3.9 A. They are earlier runs using
+enlarged encrypted test state. The APK checked this review was 2,339,700
+bytes, SHA-256 9184fd374c00d5b1246d0073750e13a9fd759c68fe8e4ba1b73be0c5d2e9b2d0.
+The hash matches the guided-workflow test pin; it does not establish rights
+to redistribute the APK.
+
+Signed rescue outcome
+The owner supplied amd64-rescue.cms and arm64-rescue.cms for request
+374f739adabbd34d09358dea1b4c3985d24d19d1e44eb018aca96c16fffd2508.
+Each authenticated only its own unmodified pin. Each signed rescue installed
+two matching 1.3.10 root slots on a fresh, encrypted QEMU disk. After a test
+copy lost its LUKS header, the ordinary rescue restored a new copy from the
+bound backup. All bytes outside the header range matched the clean disk.
+Fresh and recovered disks booted slot A and accepted graphical login on
+both architectures. The ordinary single-account session gate now passes.
+See Signed-rescue-results.txt and signed-rescue-proof-index.json in the HD2
+evidence directory. Standalone raw QEMU images on Seagate were compared
+sector for sector with their tested overlays. The remaining integration work
+includes adequate writable space and app workflows on a standard fresh
+installation, the interrupted-update matrix, and a frozen signed package index.
+
+2. Representative Alpha hardening
+A controlled x86 legacy-BIOS QEMU boot using the rescue medium as the only
+USB mass-storage disk failed before mounting its root. A separate kernel
+profile and initramfs add the USB/SCSI and ThinkPad drivers. Rescue now
+identifies the sibling payload partition on the disk that supplied its root
+and mounts it read-only with journal replay disabled. QEMU confirmed the
+new profile booted through BIOS and GRUB, reached the rescue console, and
+read /dev/sda4 without mounting a work disk. The kernel, read-only boot log
+and overlay digests are in e530-usb-3/verified.json. This is an engineering
+USB rescue check. The installed desktop/bootloader/update path still needs
+hardware disk discovery, drivers, firmware and a qualified graphical image.
+The engineering disk is a qcow2 overlay for the lab, not a USB flash image.
+
+The signed ordinary template still has a small 512 MiB state partition.
+Provide and qualify a supported provisioning path with adequate writable
+space for on-demand runtimes and user data. Run real install, first launch,
+reopen after restart, remove/retain and update/rollback on a fresh install.
+Desktop scopes are compact native apps, 7-Zip via Wine on x86, and Android
+Notepad in tablet layout. Gaming, Office suites, GenOffice, other Windows
+apps and physical ARM64 have no acceptance claim in this review.
+
+Longer representative use, repeat boot, upgrade and recovery cycles,
+confirmed performance budgets and issue triage remain open. In the retained
+four-vCPU, 4 GiB x86 QEMU sustained-load trial the four 32 MiB heap runs
+took 106.956, 85.146, 88.266 and 85.299 seconds to reopen the saved Android
+note. The first also missed the host load floor. The four-run target of
+less than 82.68 seconds each remains unmet.
+
+Qualify the physical Lenovo ThinkPad 3259T2Q, Intel Core i3, legacy BIOS,
+8 GB, on a separately identified disposable drive after the physical desktop
+candidate is ready. Previous M8 results apply to its earlier live image.
+Use removable media only. ZUNOEVID holds a production backup and is excluded.
+No tester invitation or physical test occurred in this review.
+
+3. Frozen closed Beta
+Reconcile the package/copyright inventories collected from both guests
+with source, license and redistribution records, firmware and on-demand
+packs. Record the source/build revisions, provenance and patch ownership.
+Freeze a specific x86 candidate, sign the index offline, read back and
+verify all artifacts, rehearse the release instructions from a clean install
+and rerun admission. Keep ARM64 QEMU results separate from any hardware
+support claim. Record operator authorization before distributing the build.
+
+Representative tester procedure
+Record the exact release-index digest, device, boot mode and test dates.
+Test a fresh removable-media boot, graphical login, keyboard and pointer,
+display, audio, Wi-Fi transfer before/after sleep, lock/unlock, file creation
+and persistence, app install/uninstall with retained data, update, failed
+trial boot, rollback and recovery. Record expected and observed behavior,
+reproduction steps and disposition for each defect. Mark unavailable
+Ethernet and untested peripherals explicitly. Only share redacted diagnostic
+exports, candidate identifiers and relevant timestamps. Never submit unlock
+material, user documents, disk headers, private keys or production backups.

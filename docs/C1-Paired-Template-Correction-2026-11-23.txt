@@ -1,0 +1,31 @@
+ZunoOS C1 paired-template correction — 23 November 2026
+
+The C2 source/layout inspection found that C1 install-template.img wrote ordinary
+B at legacy706MiB although its GPT already places B at1218MiB. fresh_gpt changes
+identities only; it does not enlarge/move partitions. Actual B starts with zeros,
+and A's unused tail contains the misplaced B prefix. This was missed in C1's
+artifact audit, which checked the same hard-coded offsets. The ordinary paired
+A/B template qualification claim is WITHDRAWN for both C1 templates. Do not use
+those templates as a qualified paired-slot installation source.
+
+The actual C1 trust/refusal/update/fallback/retry QEMU controls used corrected
+GPT-derived QA root placements and retain their bounded runtime value. They do
+not establish the invalid ordinary-template B claim. Existing source/evidence,
+images and published snapshots are preserved unchanged for audit.
+
+C2 is building NEW templates using actual GPT offsets, zeroing all unused root
+slot tails and checking complete-slot hashes. It will repeat fresh installation,
+ordinary A and B boot/login/persistence and independent header recovery on both
+ABIs before accepting its corrected candidate. This correction is currently
+PENDING qualification; C2 is not complete. Physical ARM64 remains pending and
+the physical USB is unchanged. C3 and managed release gates remain open.
+
+C2 follow-up — 23 November 2026
+-------------------------------
+The pending C2 work above is now complete. Fresh GPT-derived templates passed
+independent installation, complete A/B root and unused-tail comparison, ordinary
+A and recovered B cold desktop boot, and independent offline header recovery on
+x86-64 and ARM64 QEMU. The old C1 publication and its withdrawn claim remain
+preserved as history. See docs/C2-results.txt and evidence/c2-r1/verified-results.json.
+C3 boot-state recovery and managed release gates remain open; physical ARM64 is
+still pending.

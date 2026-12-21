@@ -1,0 +1,139 @@
+ZunoOS M13 — verified bounded QEMU reliability
+
+M13 bounded QEMU reliability qualification verified
+
+Accepted architecture/profile identities:
+arm64: m13-r20 on Macintosh HD2
+amd64: m13-r20 on Macintosh HD2
+
+Linux 7.3.4-zuno-m12 plus the separately signed native-2D virtual graphics
+module fix and x86 QEMU power-controller fix. x86-64 BIOS/TCG and ARM64 EFI/HVF on the development Mac; two vCPUs,
+1 GiB configured RAM, 1024x768 virtio graphics, no guest NIC.
+Physical ARM64 and physical M13 ThinkPad testing remain pending. USB unchanged.
+
+Measured reliability and budgets (guest MemTotal minus MemAvailable):
+amd64: 30.34 minutes; three complete firmware boots; initial median 215.80 MiB, late median 218.31 MiB, growth +2.51 MiB; maximum quiet CPU 0.859%. RAM headroom against M12+32 MiB: 47.34 MiB. Rust QA probe 354,736 bytes; signed graphics module 265,217 bytes.
+arm64: 30.34 minutes; three complete firmware boots; initial median 156.00 MiB, late median 157.84 MiB, growth +1.83 MiB; maximum quiet CPU 0.395%. RAM headroom against M12+32 MiB: 41.87 MiB. Rust QA probe 321,808 bytes; signed graphics module 165,001 bytes.
+arm64: QA initrd 12,738,320 bytes; copied QA tool files 328,440 bytes. The GPU module is preloaded from the initrd, not copied into the RAM tool area.
+amd64: QA initrd 13,099,333 bytes; copied QA tool files 361,368 bytes. The GPU module is preloaded from the initrd, not copied into the RAM tool area.
+x86-64 signed QEMU LPC module: 63,033 bytes.
+
+Seven 20-second quiet CPU windows and fourteen process/memory observations
+per architecture passed CPU <=3%, late RAM <=M12 median+32 MiB, late-versus-initial
+RAM growth <=16 MiB, launcher RSS growth <=8 MiB and FD growth <=4. The original
+compositor and launcher process identities survived the whole soak. These are
+bounded observations, not minimum-RAM claims or proof against long-term leaks.
+
+Faults and workflows verified on both architectures
+- A real 600 MiB allocation in a 704 MiB memory cgroup left <=30% memory
+  available while the native desktop saved a document successfully.
+- A separate 96 MiB cgroup killed only its deliberately oversized Rust probe.
+  Exact cgroup limit/peak and oom-kill result were recorded; desktop PIDs survived.
+- Three background controls service kills recovered through socket activation,
+  each with a new PID; three Settings kills reopened through the normal launcher.
+- Repeated file previews, window maximize/restore, PAM lock/unlock, rejected
+  invalid IPC requests and successful status requests throughout the soak.
+- Two further complete boots preserved notes, rename and Trash state. Independent
+  stopped-disk audits checked exact new data, the one-entry recent-file encoding,
+  modes/owner/group, all 92 original user entries, machine-id and password hash.
+- Filesystem checks, primary/backup GPT CRCs and identities, original firmware
+  bytes, entire root A and empty B, healthy boot state and QA initrd readback passed.
+  Diagnostic tools did not persist in encrypted user state.
+
+Suspend and the graphics fix
+Three genuine x86-64 deep-suspend/QMP-wake cycles passed. After each wake, the
+lock screen rendered, PAM unlocked, keyboard/pointer-driven Settings maximized
+and restored, and private files were verified. Resumed lock/desktop screenshots
+were captured; invalid graphics-resource errors did not recur. ARM64 QEMU has no
+compatible board wake contract and only s2idle: virtual deep suspend is unqualified.
+VM pause was not substituted for suspend. Physical sleep/network/audio/battery
+coverage does not follow from these virtual tests.
+
+The small project patch routes ordinary suspend through the existing virtio-GPU
+object save/restore lifecycle used for hibernation. The signed modules were
+checked cryptographically against the retained public kernel certificate, compared
+with their deployed bytes, and identified by the actual loaded build-ID note.
+Kernel source patches affect virtgpu_kms.c and the QEMU-only LPC PM path. The 3D/Virgl path is outside this native-2D profile
+and is refused for suspend by the patched notifier. The x86 LPC quirk saves and
+restores the Q35 vendor PM registers plus the saved SCI-enable bit, clearing the
+sleep-enable trigger. It is guarded by the QEMU manufacturer and exact bridge
+ID. Three targeted cycles retained PM control 0x0001; another three cycles ran
+inside the final soak. Clean poweroff passed. Upstream acceptance is not
+claimed. The external modules have the expected out-of-tree taint.
+
+Footprint and integration boundary
+The vmlinuz, immutable SquashFS roots and native C++/Rust desktop bytes remain
+M12-identical: compressed system-root growth is zero. The effective graphics
+modules, native resume policy, log/allocator policy and QA boot initrd changed. The driver override is preloaded from the
+initrd; the original module remains in the system slot. Production module/package
+and signed A/B integration, module unload/reload and general 3D/hardware coverage
+remain M14 release gates. This is not an entirely unchanged kernel runtime.
+No production service, indexer or permanent package was added. QA tools use
+a 2 MiB-bounded tmpfs, copying only the small observer, Rust probe and build-ID
+note and native unit/log/memory policies, unmounting the host share before desktop startup.
+ARM uses the virtual serial controller; x86 uses a separate legacy serial port.
+ARM does not claim deep sleep. Native recovery now runs without assuming USB
+evidence/log directories; it retains strict filesystem protection and needs only
+/run/zuno-controls writable. Both ABIs verify the no-interface recovery path.
+
+Retained failures and corrections
+The first baseline R3 soak/three-boot checks passed, but its initial suspend
+capability parser missed a timestamp-split line. Separate real suspend tests then
+exposed a blank scanout. Waiting after wake and a QEMU PCI PM reset option did
+not fix it; those attempts are rejected. The signed driver fix restored graphics
+and PAM, while a live host diagnostic dependency stalled the post-wake audit.
+RAM-backed x86 tools removed that dependency. The controller uses a separate
+raw/clocal legacy serial port with EOF reopen for independent diagnostics.
+Those diagnostics exposed lost Q35 power decoding; adding the standard bridge
+driver alone and changing firmware settings did not fix it. The scoped PM
+register/SCI restore patch did. Native recovery also needed its policy separated
+from the legacy USB diagnostic exporter. The minimal boot environment
+lacked the copy/permission utilities used in the first RAM bootstrap; the final
+hook explicitly invokes the existing mounted-system utilities through chroot.
+Earlier observer mount syntax, inspection-path assumptions, preparation ordering,
+read-only duplicate agent copy, and expected recent-file metadata audit fixtures
+were corrected in versioned recipes. No failed or partial test counts as a pass.
+Independent signature verification also caught an inspection tool rewriting an
+already-signed module. Signing now runs after inspection, and final CMS
+signatures verify against the retained public certificates. Unsigned/partial
+pilots are excluded from acceptance. All prior images and failures are retained.
+
+Memory-policy corrections
+R16 failed the fixed RAM-growth guard (17.625 MiB >16 MiB). R17 x86 passed
+functional checks but exceeded the unchanged late-median ceiling: 266.578125
+MiB versus 265.65625 MiB. These runs are rejected. Short R18/R19 zoneinfo
+diagnostics identified variable per-CPU free-page caches retaining tens of MiB.
+R20 applies vm.percpu_pagelist_high_fraction=256 before desktop startup, then
+verifies the live setting and reruns both full suites. No cache dropping, metric
+adjustment or budget increase is used. This bounds allocator caches for the
+1 GiB QEMU profile; it is not a general physical-hardware tuning claim.
+The measured decrease reflects smaller allocator reserves, not a reduced
+application heap or proof of a smaller working set. Allocation throughput
+outside the exercised workloads has not been benchmarked.
+Volatile journal retention is capped at 4 MiB, 1 MiB files and four files,
+with full host serial evidence retained. The logging change alone was insufficient.
+
+Remaining release gates
+Physical ARM64 and physical M13 ThinkPad testing; longer soaks and wider workloads;
+controlled boot/performance measurements; driver integration into signed system
+updates; production trust, credentials, verified boot and removal of QA agents.
+This native-only profile excludes Wine/translation and does not requalify M11
+Windows compatibility. ARM64 retains 4 KiB kernel/ELF alignment.
+Boots shared external HD2 with verification traffic and are not controlled speed
+benchmarks. Cross-architecture TCG/HVF figures are not physical comparisons.
+M14 production release acceptance does not follow automatically.
+Visual checks cover the exercised views, not complete layout certification.
+The inherited Files help/footer spacing at 1024x768 remains a UI refinement item.
+Known inherited warnings remain: shared runtime mode 0750 versus XDG 0700,
+and the optional no-BTF systemd filesystem-filter probe. No broad BPF or
+production session-isolation claim is made. x86 TCG logged occasional 24–25 ms
+input-processing lag under load; physical latency remains unmeasured.
+See M13-security-ownership.txt and M13-driver-fix.txt.
+
+Evidence and reproduction
+Canonical acceptance: evidence/m13-final/verified-results.json. Per-architecture
+runtime/audit evidence stays under the named profile. Complete artifact readback,
+source provenance, compiler queue/default cleanup and read-only clean shutdown
+precede acceptance. Release archives on Macintosh HD2 exclude private keys/local
+configuration; every archive member and published file is read back.
+See M13-reproduction.txt for the fixed source recipes and retained limitations.

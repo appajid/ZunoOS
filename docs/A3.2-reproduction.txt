@@ -1,0 +1,55 @@
+ZunoOS A3.2 — retained reproduction identities
+20 November 2026
+
+Read AGENTS.md and docs/storage.md. Preserve every prior image and backing path.
+The accepted source template inputs remain A2.4 R3 and shipping desktop Root A
+remains A2.2 R8. The candidate tools are build/a32-r2-{arm64,amd64}; failed R1
+ARM c_char build evidence is retained separately. Never overwrite these runs.
+All bulk images/packages are on the verified Macintosh HD2 volume. The compiler
+is the retained guarded Linux VM. Start scripts/start-storage-builder.py with a
+persistent terminal; never launch multiple writers to its active qcow container.
+
+Build recipe: scripts/build-a32-r2.sh, offline native Rust/C++ SDKs. Retained logs
+show 10 Rust tests/ABI, four publication tests/ABI on the actual HD2 share,
+four core PTY cases/ABI and two pre-prompt conflict cases/ABI. Frozen SDK sources,
+ELF/hardening audit, package inventory/pins and failure logs are in evidence.
+New reproduction requires new identities in scripts; fixed profiles refuse reuse.
+
+Packaging/admission: scripts/package-a32-r2.py and verify-a32-package.py.
+Five deliberately invalid package/source cases per ABI are refused. The admission
+inventory hash is independently supplied engineering metadata, not a signature.
+QA checkpoint hooks are only in cut-stage.img, never the package/retry stage or
+shipping root. Stage preparation evidence records hashes and hook separation.
+
+Installer workflow: scripts/test-a32-install-r1.py ARCH cut, then ARCH retry
+(filename r1 retained; qualified contents explicitly target a32-r2 profiles).
+Cut mode runs the real frontend/backend in each target ABI VM; QA-only wrappers
+pause before luksFormat, before luksAddKey and after losetup detach. Host QMP
+pauses before copying snapshots, continues the first two and quits at the last.
+Only the last is an actual guest power cut; not host-controller power removal.
+Retry checks stale-destination refusal and unchanged retained partial SHA, then
+uses actual unmodified packaged tools with a fresh installed.img target.
+
+Freeze installed.img and clone to normal.img. Run run-a32-desktop-r2.py ARCH normal,
+then cold. Normal uses disk key; cold uses recovery. Both test old-login refusal,
+new login, lock/unlock, logout/new login and clean shutdown using keyboard paths.
+Normal saves a32-persistence.txt (16 bytes); cold opens it. This does not close
+the inherited pointer/input or sleep/authorization gates.
+
+Independent Linux read-only audits: audit-a32-checkpoints-r2.py, audit-a32-state-r2.py.
+Host Root A and primary/backup GPT CRC audit: audit-a32-images-r2.py. All audit
+output paths/inputs are explicit; images are not mounted while writable by a VM.
+Final image full readback/freeze and source/package/archive checks must pass
+before writing verified-results or publishing. Secrets/local config/private
+header backups/private signing keys are excluded from public archives.
+
+A compiler terminal-launch pilot was stopped with SIGTERM before any audits;
+its record is separate from target installer power-cut tests. Its journal replay
+and final read-only root/container checks must be recorded, not called a clean
+initial shutdown. The early blkid auditor assertion was corrected to select TYPE;
+its failed script/log are preserved. No OS bug was inferred from that audit error.
+
+Retained cut-stage.img fixtures were intentionally stopped and may have unclean
+staging root filesystems. Freezing/hashing them is preservation, not a clean
+boot/shutdown qualification. Fresh retry-stage and accepted desktop runs must
+shut down cleanly. Never substitute interrupted fixtures for accepted disks.

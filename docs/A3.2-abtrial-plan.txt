@@ -1,0 +1,9 @@
+ZunoOS A3.2-abtrial — VERIFIED bounded checkpoint
+Scope: actual QMP stop/quit after B encrypted-state authentication succeeds and
+initrd sync/unmount publishes M12_BOOT_TRIAL slot=B try=1, before B health/Mark.
+No OS/test injection added: exact accepted corrected A3.2-abrollback-r2 A/B roots,
+Rust updater, kernel and development-signed bundle reused with verified SHA pins.
+Fresh input raw clones match accepted R2 recovered-image full SHA before boot.
+No native recompilation or new unit-test run claimed. Prior 13 tests/ABI and
+completion-race fix qualification inherited from the accepted R2 checkpoint.
+See results and canonical evidence/a3.2-abtrial-r1/verified-results.json.

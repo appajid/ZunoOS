@@ -1,0 +1,24 @@
+ZunoOS A3.2 space-failure checkpoint — operator notes
+The console now checks for at least 2,788 MiB available in the selected target
+filesystem before requesting credentials. The Rust backend independently checks
+before hashing source contents or consuming credential descriptors. The fixed
+source image remains 2,756 MiB; 32 MiB is additional working reserve.
+
+This is a preflight, not a reservation. Another process, quotas or storage errors
+can prevent later writes even if the check passes. On copy failure, preserve the
+private NEW.img.partial and any other artifacts. Do not rename, resume, force-boot
+or overwrite partial work. The same destination refuses reuse. Choose a new
+name on a filesystem with enough space. Never remove files you have not identified.
+Final images still publish only after finalization under the prior A3.2 contract.
+
+This checkpoint supports regular-file virtual images only. It is not a physical
+installer or production release. The fault tests use their own capped ext4 image;
+Macintosh HD2 itself is not filled. A QA-only df wrapper simulates another actor
+consuming free space after a successful check; actual writes receive kernel
+ENOSPC. An observer logs only that error code, never buffers or passwords.
+Fresh successful retries contain no such wrappers/observers.
+
+This is separate from actual power-cut tests. Copy power cuts, other encryption/
+header/post-publication failure timings, A/B update/rollback, production trust,
+A2 input/sleep/authorization, physical ARM64/current ThinkPad and Alpha/Beta
+readiness remain pending. The test USB is unchanged.

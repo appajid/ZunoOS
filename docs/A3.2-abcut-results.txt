@@ -1,0 +1,94 @@
+ZunoOS A3.2-abcut — interrupted inactive-slot write, recovery, retry and rollback
+22 November 2026
+STATUS: VERIFIED bounded checkpoint; evidence/a3.2-abcut-r1/verified-results.json.
+Four QEMU workflows / twelve healthy starts, two actual VM stops, two original
+read-only inspections, two analysis journal-replay audits, two clean recovered-state
+audits, six slot/GPT checks and six whole-image readbacks passed.
+
+Scope and source
+Fresh HD2 copies of accepted A3.2-ab control.img, preserving the current encrypted
+account/credentials and saved note. This is not another provisioning run. Existing
+signed A3.2-ab v2 bundle is reused byte-for-byte; existing development trust only.
+Profiles build/a32abcut-r1-{arm64,amd64}; evidence/a3.2-abcut-r1. All earlier case
+images, signing identity and private backups retained. Default shipping root and
+resident services unchanged. Target 1GiB/two CPUs, NIC none, ARM HVF/x86 TCG, Linux
+7.3.4-zuno-m12; ARM 4KiB. Native/offline audits use retained ARM Linux6.12 compiler.
+
+Exact interruption boundary
+A QA-only RAUC shared library plus service environment drop-in is added to test A,
+with fixed ARMCUT/RECOVER observer commands. Source inventory permits only those
+three file changes; all existing native product binaries/kernel remain unchanged.
+The gate delegates normal calls while unarmed. Armed block writes target only
+/dev/vda5, inactive slot B. It limits calls to at most 1MiB and pauses after exactly
+16MiB of real writes plus a successful fdatasync. No payload buffers are logged.
+Native SDK probes first verify unarmed completion and the exact armed boundary.
+Host QMP stop/quit at the marker actually terminates the guest without guest
+shutdown, update-worker-complete/ready receipt, reboot or B activation. The cut
+original is frozen 0400 and never booted/repaired. This is a controlled guest stop
+after a deliberate partial-B flush, not unsynced writes, physical power loss or
+controller-cache durability. QEMU/host storage may flush further accepted I/O.
+
+Recovery and retry controls
+A new resume.img must fully hash-match the cut original before any boot. Only this
+copy boots normally, including normal ext4 journal recovery. It must select healthy
+A, preserve private identity/shadow/full user-tree contents, modes and ownership,
+and refuse the interrupted pending receipt as ready. No automatic install resume
+is claimed. A fresh full signed update request must get a new request ID, complete
+A->B, cold B, operator RAUC-CLI rollback B->A and cold A, with GUI note opening,
+old/shared and wrong login/unlock refusals, correct current login/unlock and logout
+cleanup at every healthy start. Original cut hash must remain identical afterwards.
+Four VM workflows contain twelve healthy starts: two cut-workflow A starts ending
+in intentional VM stops and ten recovery-workflow starts ending in clean reboot/
+shutdown. Twelve healthy starts does not mean twelve clean final shutdowns.
+Successful B is exact prior signed v2 (no cut gate). A's /run arm flag disappears
+on boot; no gate may reappear during fresh retry. No product timeout is raised.
+
+Independent inspections and journal lesson
+Each original is opened strictly read-only with journal replay disabled: keys and
+matching private backup metadata/UUID, filesystem recovery flags/readonly-fsck exit,
+visible source identity/note and boot-state exclusion of B are recorded. Original
+fsck may report pending recovery; this is not a clean-original claim.
+The first ARM auditor incorrectly assumed update-receipt was visible in ro,noload.
+It was absent there even though normal recovery restored pending state. Its failed
+log/source are retained, and the corrected R2 auditor records visibility instead
+of assuming it. This was an audit assumption fix, not an OS data-loss fix.
+Separate journal-view.img copies are independently verified against cut SHA before
+normal mount/unmount journal replay, never booted or generic-repaired. Read recovered
+pending receipt, same identity/shadow/note and staging size; require clean post-fsck
+and cleared recovery flag. Recovery-log observation is recorded per architecture.
+This does not overwrite or repair the original to conceal the failure.
+Each final resume image receives a read-only state/key/header/fsck/ownership audit,
+exact source user-tree/shadow comparison, ready receipt with a different ID and no
+leftover staging bundle. Two original inspections, two analysis replay audits and
+two clean recovered-state audits are separate scopes. Existing backups are checked
+metadata/UUID, not restored in new header-recovery boot trials.
+
+Slots, preservation and footprint
+Six final raw-file reads: original cuts, analysis copies and recovered images for
+each ABI. Original SHA must match the post-cut receipt, and both pre-use copies must
+have matched it. Full slot A must match known prepared-input overlay exactly. Cut B
+must have signed-v2 first16MiB but NOT a complete payload; analysis B must remain
+identical to cut B. Retried B must match complete signed v2. GPT primary/backup CRC,
+disk/partition identities and geometry must remain source-identical. Compiler loops
+and SDK binds absent, root ro/clean shutdown and stopped qcow2 check required.
+One fixed-command QA observer is inherited in these test roots; a small test-only
+library/drop-in is new. QA root delta is measured relative to prior QA root,
+separately from zero default-root/service growth. No new memory, boot-speed or
+install-duration benchmark is claimed. Signed bundle stays engineering-only.
+
+Remaining gates
+Other interruption times (copy, verification, activation, first boot/health,
+rollback activation), actual disk/write failures, migration across changed kernel/
+schema and production trust/custody need separate controls. This single boundary
+does not close full A3 or Alpha/Beta admission. A2 input/sleep/authorization, current
+ThinkPad and physical ARM64 remain pending; USB unchanged. Google Drive stays closed.
+Attached document milestone claims remain ignored per user; repository evidence
+controls status. Private credentials, headers and signing keys stay out of archives.
+Craft clean-room native inspection remains unavailable; these are direct source/
+hash/QEMU findings, not Craft binary-inspection findings; access mode unchanged.
+
+Observed per-architecture journal, receipt and boot-state results:
+arm64: {"analysis_post_fsck_exit": 0, "analysis_recovery_log_observed": true, "cut_grubenv": {"A_OK": "1", "A_TRY": "0", "B_OK": "0", "B_TRY": "0", "ORDER": "A B"}, "final_grubenv": {"A_OK": "1", "A_TRY": "0", "B_OK": "1", "B_TRY": "0", "ORDER": "A B"}, "identity_shadow_user_tree_preserved": true, "original_needs_recovery": true, "original_readonly_fsck_exit": 4, "pending_to_fresh_ready_request": true, "receipt_visible_without_replay": false}
+amd64: {"analysis_post_fsck_exit": 0, "analysis_recovery_log_observed": true, "cut_grubenv": {"A_OK": "1", "A_TRY": "0", "B_OK": "0", "B_TRY": "0", "ORDER": "A B"}, "final_grubenv": {"A_OK": "1", "A_TRY": "0", "B_OK": "1", "B_TRY": "0", "ORDER": "A B"}, "identity_shadow_user_tree_preserved": true, "original_needs_recovery": true, "original_readonly_fsck_exit": 4, "pending_to_fresh_ready_request": true, "receipt_visible_without_replay": false}
+
+Source provenance: uncommitted checkpoint snapshot; repository HEAD 1b1ed3ce4b6545f3f03723f3717435cb996a7aed. Source hashes/archive identify actual checkpoint bytes.

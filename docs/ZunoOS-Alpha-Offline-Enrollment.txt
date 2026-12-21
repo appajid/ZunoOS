@@ -1,0 +1,40 @@
+ZunoOS managed Alpha — offline key enrollment
+24 November 2026
+
+The kit generates separate update, rescue, and bootstrap signing roles.
+Appaji Ambarisha Darbha is the signing and backup/recovery custodian.
+The enrollment request binds the managed Alpha channel and both target
+architectures to this one enrollment attempt.
+
+Run on the offline signing machine
+----------------------------------
+1. Copy zuno-enroll-offline.py and request.txt to the signing machine.
+   Make sure the machine has Python 3 and OpenSSL 3 installed. Disconnect
+   it from the network before opening the terminal for the ceremony.
+2. From the kit directory, run the following command. Replace the output
+   path with a new directory on your private offline storage.
+
+   python3 zuno-enroll-offline.py --request request.txt --output /path/to/offline/ZunoOS-Alpha
+
+   If the default openssl reports LibreSSL, add --openssl followed by the
+   path to your local OpenSSL 3 executable.
+3. Review the displayed channel and nonce. Type ENROLL. Enter separate
+   passphrases for the three CA keys and three signing keys at the terminal
+   prompts. Use at least 16 characters for each. A short or reused
+   passphrase or a mismatched confirmation repeats only that key's prompt.
+   The script stores keys as encrypted PKCS#8 files and keeps the CA
+   databases alongside them. Keep the entire private directory and all
+   passphrases under your offline custody.
+4. Copy only the public-enrollment folder back to the Mac. Separately note
+   the Enrollment manifest SHA-256 displayed on the offline terminal.
+   Provide the public folder's location and that exact displayed digest
+   so the import can be checked against independent custody information.
+
+Verification and enrollment
+---------------------------
+The verification runner uses the original request and the independently
+reported digest. It checks the certificate chain, code-signing purpose,
+current CRL and proof of possession for each role. Both architecture
+guests must pass with the same public evidence. Sealing public pins into
+managed boot media is a separate publication step on a fresh candidate.
+Physical ARM64 testing remains pending.

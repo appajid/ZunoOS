@@ -1,0 +1,7 @@
+ZunoOS A3.2-abready — VERIFIED bounded checkpoint
+Scope: actual QEMU stop/quit after complete signed A-to-B installation, ready
+receipt, B activation and explicit QA sync; before first B boot. This is not a
+physical power/cache-loss test or interruption during GRUB environment writes.
+Both x86-64 (TCG) and ARM64 (HVF, 4KiB profile) used 1GiB RAM, two vCPUs, no NIC.
+Target kernel 7.3.4-zuno-m12 unchanged. Physical ARM64 pending; USB unchanged.
+See results and canonical evidence/a3.2-abready-r1/verified-results.json.

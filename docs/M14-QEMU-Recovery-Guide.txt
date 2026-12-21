@@ -1,0 +1,82 @@
+ZunoOS development candidate recovery guide
+
+Scope: disposable QEMU virtual-disk fixtures. Physical installation, dual boot,
+USB repair and production recovery media are unqualified. Preserve accepted master
+images and backing paths; use a new writable clone for each recovery exercise.
+These fixtures contain synthetic credentials and development update trust.
+
+Encrypted-state access
+At the boot prompt use the fixture's recorded user key or its recovery key.
+Recovery-key startup was qualified in M12 and is rerun for M14.1. Do not format or
+reinstall to address an unlock failure. Keep real recovery secrets and private
+header backups outside source/evidence publications. M12's isolated header-restore
+exercise does not authorize applying those headers to different disks or devices.
+
+Signed update refusal
+A bundle with a damaged signature must be rejected before candidate boot. Preserve
+the working slot and user state, record the rejection and select a separately
+verified bundle. M14.1 explicitly tests this boundary; a pending or failed test
+is not a release pass.
+
+Failed-candidate fallback
+A candidate that fails desktop health must return automatically to the previous
+healthy slot. M14.1 tests a deliberate bad desktop candidate and independently
+checks the pre-update user-tree content and permissions after fallback. A fallback
+is a recovery event, not a successful upgrade. Both slot images need the relevant
+platform fixes; normal module resolution must not depend on a temporary QA initrd.
+
+Evidence and escalation
+Retain serial logs, boot-slot metadata, package/module identities and stopped-disk
+audit results. Avoid changing accepted images while investigating. A missing USB,
+physical Wi-Fi/audio failure or unsupported ARM board is outside these virtual
+tests and requires separate hardware evidence. The existing ThinkPad USB remains
+unchanged. Production operator recovery instructions remain a release gate.
+
+Disk-contention boundary discovered during M14.1
+One x86 update exceeded the unchanged 180-second installation cap during heavy
+concurrent external-drive verification. That run is retained and rejected. The
+controlled retry defers bulk verification and audits until VM workflows finish;
+its limits and functional gates are unchanged. Heavy-contention update behaviour
+remains a release-review item. A client timeout is not evidence of a completed
+upgrade; preserve the failed fixture separately and use a fresh clone for another
+qualification run. The old healthy slot and user data need independent verification.
+
+M14.2 QA update commands may return pending (75) after the notification window.
+Do not treat pending/interrupted as ready or trigger an automatic reboot. The
+on-demand worker owns the candidate until real completion. After worker loss,
+status is interrupted; retry only after RAUC is idle. This does not certify
+arbitrary physical power-loss recovery. See the canonical M14.2 report.
+
+M14.4 bounded QEMU recovery qualification
+Current candidates:HD2 build/m144-r3-{arm64,amd64}. Recovery-key boot, signed
+upgrade, unhealthy-B fallback and signature refusal are requalified on both.
+Use a fresh mode0600 clone, not an immutable accepted image. Kernel/drivers and
+encrypted state protocol stay unchanged; each healthy slot explicitly loads the
+private compositor module and retains M14.3 owner-only runtime folders. A locked
+compositor restart remains locked and requires real PAM success. Expected failed
+endpoint binding is a controlled QA test; do not widen runtime permissions.
+M14.2 pending/interruption rules still apply. See M14.4-results.txt and
+M14.4-reproduction.txt. Physical ARM64/current ThinkPad M14 remain pending;
+these instructions do not authorize real-disk repair or USB replacement.
+
+M14.5: use fresh mode0600 clones of HD2 build/m145-r5-{arm64,amd64}; never
+modify accepted masters. The separate session guard owns protected lock state.
+Do not stop it to recover a compositor; a locked replacement compositor must
+remain locked until valid PAM authentication. Recovery-key boot, signed update,
+unhealthy-B fallback and signature refusal are requalified in QEMU. Existing
+M14.2 pending-install rules remain. No USB or real-disk repair is authorized by
+this guide. Physical ARM64/current ThinkPad M14 tests remain pending.
+
+M14.6: use fresh mode0600 copies of HD2 build/m146-r4-{arm64,amd64}; never
+alter accepted masters. Recovery/update/fallback/signature-refusal workflows
+are requalified. Do not widen app bus permissions to work around refused
+requests. Notification owners retain replace/close APIs on their own connection.
+Existing guard/PAM and pending-update rules remain. Physical ARM64/current
+ThinkPad M14 pending; USB unchanged.
+
+M14.7: use fresh mode0600 copies of HD2 build/m147-r5-{arm64,amd64}, never
+accepted masters. Normal initrd/root omit automated QA. Only explicit diagnostic
+clones use observer-initrd.img plus zuno.qa=1 and read-only tools/bundle shares;
+a flag alone does not activate QA. Tool tmpfs and bundle mount are separate.
+Do not add the former mandatory m9bundles fstab mount back to normal images.
+Physical ARM64/current ThinkPad M14 pending; USB unchanged.

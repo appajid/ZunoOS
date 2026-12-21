@@ -1,0 +1,61 @@
+ZunoOS C3 — bounded boot-state recovery
+24 November 2026
+Verified in x86-64 and ARM64 QEMU
+
+Boot refusal and independent rescue
+-----------------------------------
+Both architectures refused boot when grubenv was missing or malformed, or
+when neither slot was eligible. The independently booted C2 rescue image
+restored missing and malformed environments from the matching saved backup.
+The restored bytes matched the backup. The rescue checks also verified the
+encrypted filesystem, machine identity, account shadow entry and saved note.
+
+Boot-state version
+------------------
+Both QEMU architectures passed explicit schema 1, the legacy layout with no
+schema field, and refusal of explicit schema 99 before slot selection and
+passphrase entry. GRUB uses schema 1 as the compatibility default for older
+images. All eight image generators now write STATE_SCHEMA=1. The schema matrix
+used dedicated images with the updated GRUB configuration. Arbitrary schema
+migration or downgrade and recovery from damage to the boot filesystem are
+outside the verified scope.
+
+Graphical boot after rescue
+---------------------------
+The original installed images were extracted from the independent C3 rescue
+work disks mounted read only. The extracted grubenv matched each original
+rescue backup byte for byte. The SHA-256 of each boot input matches the image
+in that rescue work disk. Ordinary firmware boots ran against individual QEMU
+copy-on-write overlays with networking disabled, two vCPUs and 1 GiB RAM.
+x86-64 used q35/TCG. ARM64 used virt/HVF. The guests used virtio graphics and a
+virtual USB keyboard.
+
+On both architectures, slot A unlocked and ZunoOS reported a rendered frame,
+working Rust IPC, persistent data, a read-only system root and verified built-in
+apps in the boot health marker. Both desktops rejected an incorrect password,
+accepted the recovered account password and opened c2-persistence.txt in
+Files. The captured previews show “C2 saved safely!”. Lock and unlock worked,
+logout ran session cleanup and returned to the greeter, and a fresh login
+preceded orderly power-off from the desktop. Read-only inspection of the
+stopped overlays confirmed A_OK=1, A_TRY=0 and B_OK=0 on both architectures.
+
+The test controller uses QMP over standard I/O with a separate raw serial
+terminal. This resolved the earlier local socket restriction. An ARM64 pilot
+stalled while the controller was entering keyboard events. Continuous serial
+reading resolved the controller stall. The accepted runs used that controller
+on both architectures. No new in-guest component was required.
+
+Evidence
+--------
+- evidence/c3-desktop-r1/verified-results.json binds the desktop runs, boot
+  sources, serial logs, captured frames and stopped boot-state audits.
+- evidence/c3-desktop-r1/rescue-image-audit.json links the boot inputs to
+  the independent rescue logs and original boot-state backups.
+- evidence/c3-r1/schema-r1/ contains the six schema cases.
+- scripts/run-c3-desktop-r2.py exercises the restored images.
+  scripts/extract-c3-boot-state.py exports the stopped overlays' named boot
+  partition. scripts/verify_c3_desktop.py verifies the desktop evidence.
+- The Macintosh HD2 C3-r3-verified package has a SHA-256 publication manifest.
+
+C3 closes within the documented QEMU scope. Physical ARM64 testing and the
+remaining A3.2, A3.3, Alpha and Beta gates retain their separate status.

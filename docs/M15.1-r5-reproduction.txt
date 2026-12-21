@@ -1,0 +1,48 @@
+M15.1 final R5 integration reproduction — developer QEMU fixtures
+
+Read AGENTS.md/storage.md; verify HD2 identity before any bulk output. Use
+start-storage-builder.py with an interactive PTY, not a closed stdin pipe.
+One idle console start was SIGTERM-restarted before build work; journal recovery
+was logged. Final clean guest shutdown and host container check remain required.
+Compiler workspace remains the documented SSD exception; all target payloads,
+images, stages and publication go to Macintosh HD2. Preserve old identities.
+
+clone-m151-r5.py clones accepted M14.10 inputs with complete hashes.
+provenance-m151-r5.py verifies the M14.10 source archive/manifest, records six
+explicit changed native files and all new source/assets; 100 controlled inputs
+unchanged. Full preflight build-m151-preflight-r8.sh ARCH compiles current native
+product/Rust controls and all inherited/new tests. It copies tests/files-r2:
+F6 opens the library, then explicitly applies dimming before checking persistence.
+R6/R7 SDK attempts and failed old F6 expectations remain retained, no target boot.
+
+queue-m151-r5-compiler2.sh runs build-m151-r5-queue2.sh. The original wait-only
+queue was stopped before any build; baseline queue settings record is reused.
+ARM payload assembly may overlap x86 native preflight, but no target runtime
+starts until x86 preflight is finished. All target runtime runs without build,
+audit or bulk host reads. ARM full runtime precedes x86 payload build/runtime.
+prepare-m151-r5-stage.sh installs exact verified keyboard module (SDK input-v4),
+current policy/config/fonts/licenses/wallpapers and native role executable.
+Three root versions and development-signed bundles are built; diagnostic tools
+and observer initrd stay separate. Normal initrd/kernel/updater remain unchanged.
+
+assemble-m151-r5-host.py prepares immutable master and writable0600 case copies;
+prepare-m151-r5-cases.sh prepares explicit diagnostic boot override/flag only.
+qualify-m151-r5-controller2.py runs ordinary normal/cold/flag followed by five
+diagnostic cases per ABI; test_m151_normal_r5_controller2.py includes gallery,
+compact-menu and actual Settings-list interaction. test_m151_r5_boot.py warms
+gallery thumbnails and native Indic labels before fixed RAM/CPU sampling.
+Input source/previous protocol proofs are bound by exact source/module identity.
+Eight main workflows per ABI. Synthetic credentials and retained development
+trust only. Never put Mac administrator passwords in scripts or chat.
+
+After both runtime exits0: audit-m151-r5-queue.sh validates fourteen stopped
+images, six roots, exact state/report/preferences/identity/GPT/slot/GRUB/source/
+config/native/modules/fonts/licenses/assets and QA absence. Native probes and
+partial-write cleanup remain gates; permissions use app993/group988 vs owner996.
+Review original screenshots and record visual-review.json with hashes.
+readback-m151-r5.py double-reads/freeze all artifacts (including stages/tools).
+finish-m151-r5-compiler-after-audits.sh unmounts SDKs, verifies loop defaults/no
+audit mappers, remounts compiler root readonly and powers off. Host qemu-img check
+must report no errors. Final verify/accept/report/close/publication recipes run
+only when their gates exist. Publication reads all archive members back; private
+keys excluded. Physical ARM64/current ThinkPad and Alpha/production stay pending.

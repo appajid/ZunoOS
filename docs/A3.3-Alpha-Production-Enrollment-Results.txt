@@ -1,0 +1,40 @@
+ZunoOS A3.3 — managed Alpha production key enrollment
+24 November 2026
+
+Production enrollment
+---------------------
+The public enrollment record is verified for managed Alpha. The manifest
+on Macintosh HD2 matched the SHA-256 supplied separately by Appaji Ambarisha
+Darbha from the offline enrollment terminal. It also matched the original
+managed Alpha request, including its enrollment nonce and architecture list.
+
+Manifest SHA-256
+189ee654bab36148aa6c57502290cc6ce54235b9250d795d1ad2dd3be06b76f5
+
+The release evidence includes the approved public certificates, revocation
+lists, detached proofs, and SHA-256 pins for the update, rescue, and
+bootstrap trust roots and signing leaves. The private storage volume was
+unmounted during verification. The host tools and both guests used only
+the public export.
+
+QEMU verification
+-----------------
+x86-64 and ARM64 passed with the actual managed Alpha public export.
+The verifier checked the manifest pin and exact public file digests, three
+distinct signing chains, current CRLs, code-signing purpose, six distinct
+public keys, and possession of the three corresponding signing keys.
+Both guests ran with networking disabled and no host filesystem shares.
+
+Each guest rejected all six invalid cases. These were a wrong manifest
+pin, wrong request nonce, wrong channel, substitution of the update signer
+for bootstrap, a missing rescue CRL, and an altered manifest.
+
+Result location and scope
+-------------------------
+/Volumes/Macintosh HD2/ZunoOS/releases/A3.3-alpha-production-enrollment-r1
+
+The record qualifies the public production authorities in QEMU installer
+stage snapshots. Sealing these pins into fresh managed Alpha media and
+testing the installed update slots and rescue path on both architectures
+remain separate release gates. Production backup commissioning and
+physical ARM64 testing remain pending.

@@ -1,0 +1,23 @@
+ZunoOS A3.2 — bounded installer packaging and atomic-publication checkpoint
+Bounded checkpoint verified; canonical evidence/a3.2-r2/verified-results.json.
+Full A3 remains open. Preserve every historical image and use new HD2 profiles.
+Rust backend creates NEW.img.partial privately and publishes the held inode to
+NEW.img only after clean state/map/loop completion and file/directory sync.
+No replacement of existing final/partial/header artifacts; C++ frontend reports
+those conflicts before requesting credentials. Publication is Linux linkat
+AT_EMPTY_PATH with no unsafe pathname fallback. Test both ABIs and held-inode,
+replacement/race/refusal contracts. Directory durability after publication is a
+separate final sync; an error there may leave a complete final image to inspect.
+Package binaries/source-template pin/inventory separately from QA hooks and
+credentials. Verify membership and refusal of tampered/incomplete/wrong-arch
+packages as engineering checks, not production signatures (A3.3 remains open).
+Use real QEMU installer runs per ABI: two paused external-tool checkpoints
+(before format, before adding recovery key), retain stable image snapshots;
+then actual VM power cut after state sync but before final publication. This is
+one actual power-cut timing per ABI, not exhaustive outage timing qualification.
+Retry same destination must refuse preserved partial/header artifacts; a fresh
+name must install successfully using unmodified packaged tools. Verify new
+ordinary/cold desktop boots with keyboard controls, identity/data/key/root/GPT
+state and private artifact exclusion. No normal desktop payload change planned.
+Broader update/rollback/interruption, production trust, A2 sleep/input/pointer,
+physical ARM64/current ThinkPad and Alpha/Beta admission remain separate/open.

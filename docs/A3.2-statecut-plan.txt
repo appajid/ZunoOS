@@ -1,0 +1,17 @@
+21 November 2026 — mounted encrypted-state guest-stop checkpoint (bounded checkpoint verified)
+Reuse exact qualified product tools/templates on fresh a32state-r1 profiles.
+A QA-only chpasswd wrapper forwards stdin/arguments to the real tool. After it
+returns successfully, verify encrypted state remains mounted and completion is
+absent; emit gate then block without sync/unmount or returning to installer.
+Host QMP quits the VM at that gate. This is a controlled guest stop, not physical
+power removal; host/QEMU caches can flush writes. No persistence of every pending
+file is assumed. No backup/final/completion receipt should exist.
+Preserve original partial unchanged. Independently inspect two keyslots/keys,
+filesystem journal flags and read-only fsck observations. Copy original to a new
+analysis image; mount only the copy for normal journal replay (no generic fsck
+repair), unmount and require clean read-only fsck. Never force-boot or resume it.
+Fresh separate-stage retry refuses old name, creates a new install and must pass
+ordinary/cold desktop and state/root/GPT/readback checks on both ABIs.
+Other cut timings, mid-key/header writes, teardown/post-link failures, A/B updates/
+rollback, trust, A2 input/sleep and physical ARM64/current ThinkPad remain open.
+No product growth planned; USB unchanged. Preserve all original identities.

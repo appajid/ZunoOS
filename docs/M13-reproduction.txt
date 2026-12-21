@@ -1,0 +1,120 @@
+ZunoOS M13 reproduction and evidence map
+
+Read AGENTS.md, docs/storage.md, M13-plan.md and M13-driver-fix.txt first.
+Verify Macintosh HD2 with scripts/start-storage-builder.py --check-storage.
+Use fresh versioned output identities and mode 0600 writable raw clones. Never
+rerun historical hardcoded recipes against accepted images. Preserve all prior
+bytes, backing paths, failed attempts and private M12 header backups.
+
+Accepted bounded profiles are ARM64 m13-r20 and x86-64 m13-r20. Qualification requires
+evidence/m13-final/verified-results.json; names and partial logs are not passes.
+Physical ARM64 and physical M13 ThinkPad coverage remain pending. USB unchanged.
+
+Start the retained compiler with scripts/start-storage-builder.py. It is the
+explicit internal SSD exception; bulk fixtures and archives use Macintosh HD2.
+M12 Linux 7.3.4 supplies the installed source disk, vmlinuz and exact native
+SquashFS slots. Its kernel/RAUC/Debian sources and provenance remain in the M12
+publication. M13 references unchanged corresponding inputs plus its own patches.
+
+Tests/m13/probe is dependency-free Rust, built in the retained per-ABI SDKs with
+locked/offline cargo test and release build. Both ABIs ran two unit tests. The
+unchanged binaries are reused by exact source/build SHA comparisons, size/ELF
+checks and the per-architecture qualify-m13-memory-budget probe recipes. Cargo.lock
+is included. ARM uses 4 KiB maximum ELF alignment and separate code segments.
+
+Graphics source patch: tests/m13/virtgpu-s3.patch. The final graphics build uses
+separate external module source trees against the retained architecture configs,
+Module.symvers and signing certificates. build-m13-virtgpu-r2.sh plus its explicit
+finish recipe record the successful build, including SDK /proc for objtool.
+qualify-m13-driver.py verifies the CMS signature, sole graphics source-file change
+and deployed hashes. Original kernel sources and M12 modules remain untouched.
+
+Q35 LPC patch: tests/m13/lpc-qemu-s3.patch. build-m13-lpc-r3.sh builds the scoped
+vendor-register/SCI restore callbacks against the existing built-in MFD core.
+The guard requires QEMU DMI manufacturer and bridge ID 0x2918. It never replays
+the sleep-enable trigger. Sign after ELF inspection, because objcopy can rewrite
+and remove an appended module signature. qualify-m13-lpc-r3.py independently
+verifies final CMS signatures using the public certificate. Private keys stay
+internal and must not enter an archive. Public signed outputs are under
+build/m13-gpu-r2-{arm64,amd64} and build/m13-lpc-r3-amd64. Older unsigned/module
+inspection pilots are retained, never accepted as signed final binaries.
+
+The native resume unit is config/hardware/zuno-resume-native.service. It retains
+Rust recover/complete and the existing security/resource limits, excluding the
+unconditional legacy USB diagnostic exporter and its nonexistent path grants.
+The only writable service path is /run/zuno-controls. This does not qualify real
+network reconnection; both QEMU ABIs test its no-interface path.
+
+Create fresh stage/raw clones before adapting prepare-m13-r20.sh for both architectures. Outputs and inspection directories are versioned.
+Both preload the signed graphics module; x86 additionally preloads the signed
+LPC module. Extraction compares exact module bytes and hook order: encrypted
+00-zuno-m12 unlock before 01-zuno-m13 before udev cleanup. The runtime observer
+compares actual loaded build-ID notes; x86 must also bind the LPC bridge.
+The vmlinuz/native root slots remain identical, but effective modules change.
+Production package/A-B integration and module unload/reload remain release gates.
+
+tests/m13/initramfs-bottom-memory-budget mounts a 2 MiB-bounded tmpfs over the
+existing inbox, mounts the read-only host share underneath, invokes existing
+mounted-root cp/chmod/rmdir through chroot, and copies only agent, probe, build-ID
+note, native unit and bounded journal/memory policies. It unmounts the share before desktop startup and binds the
+observer/native policy over existing root files. Tools do not persist in state.
+The shared agent source is tests/m13/agent-memory-budget.sh, with the exact LPC
+note identity checked only on x86.
+ARM uses virtual serial control; x86 uses raw/clocal ttyS1 and EOF reopen.
+These are fixed-command QA controllers, not production management interfaces.
+
+Before the final x86 soak, test_m13_sleep_closure.py runs from a separate fresh
+sleep-diagnostic.img and evidence/m13-r16-sleep. Three real S3/QMP-wake cycles
+must retain lock/PAM/input/Settings, restore PM control 0x0604 to 0x0001 after each
+wake, pass the native recovery unit and power off cleanly. It cannot substitute
+for the full soak. Then M13_PROFILE=<fresh-profile> with
+test_m13_reliability_native_resume.py ARCH boots another fresh runtime image
+three times. First boot runs >=30 minutes, seven quiet CPU windows, real 600 MiB
+pressure, contained 96 MiB cgroup OOM, three broker recoveries, three Settings
+recoveries and repeated native GUI/PAM/IPC/private-file workflows. x86 repeats
+three genuine sleep/wake cycles with resumed lock/desktop screenshots. ARM has
+no supported board wake contract; deep sleep remains unqualified. VM pause is
+never counted. Host runners and immutable tools retain source identities.
+
+run-m13-final-v7-audits.sh waits for stopped per-architecture runtime success.
+Independent read-only disk/state/image auditors check exact user-tree changes,
+recent-file encoding, group/mode/owner, original identity, filesystem consistency,
+GPT CRCs/identities, original firmware/full root A, empty B, healthy boot state
+and initrd readback. DM_DISABLE_UDEV=1 and explicit mapper nodes apply only to
+this custom-init compiler without a udev daemon. Leave no loop/mapper/semaphore.
+
+m13-final-v7-preverify.py performs two reads/freeze of completed immutable inputs,
+ARM runtime, sleep diagnostic and public modules. run-m13-final-v7-readback.sh
+and m13-final-v7-readback.py verify remaining runtime artifacts after all audits.
+finish-m13-final-v7-compiler.sh checks success, default 2000 loop queue settings,
+SDK mount cleanup, sync and root read-only remount, then powers off. Check the
+closed compiler QCOW container afterwards. m13-final-v7-acceptance.py requires
+actual runtime/resource/audit/signature/source/readback/visual/shutdown evidence.
+write-m13-final-report.py derives final report numbers from accepted JSON.
+publish-m13.py excludes private keys, local configuration, build/cache/git/target
+paths, reads back every source archive member and verifies all published files.
+Random identity/bit-for-bit installation reproducibility and production-security
+certification are not claimed. See attempt-index.json for retained failures.
+
+Memory-policy diagnosis and reproduction
+R16 failed the unchanged 16 MiB growth guard. R17 passed functional checks but
+its x86 late median was 266.578125 MiB, above the fixed 265.65625 MiB ceiling.
+Neither is accepted. R18/R19 are short diagnostic profiles only. Their zoneinfo
+captures show per-CPU free-page lists retaining tens of MiB with default policy;
+setting vm.percpu_pagelist_high_fraction=256 bounds that cache to about 1/256 of
+each memory zone, divided across CPUs. Batch size is unchanged. R20 applies the
+setting in its QA initramfs before desktop startup and verifies the live value.
+No drop_caches command, metric adjustment or budget increase is used. This is a
+low-memory QEMU profile policy, not a universal physical-hardware recommendation.
+Both full architecture suites must pass again; the diagnostic is insufficient.
+config/hardware/zuno-memory-budget.conf records the intended integration policy.
+
+config/hardware/zuno-journal-budget.conf retains volatile logging with 4 MiB total,
+1 MiB files and four files. The hook binds it over the existing m9.conf before
+PID 1. This reduces retained history; complete host serial evidence is kept.
+The earlier logging change alone did not meet the x86 memory guard. Do not
+attribute the full variation to journald or claim a proven application leak fix.
+
+MemAvailable-based figures reflect allocator-reserve policy as well as live
+allocations. Do not interpret the change as proof of reduced application heap
+or a universal minimum RAM requirement. Broader throughput remains unmeasured.

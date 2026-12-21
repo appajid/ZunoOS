@@ -1,62 +1,63 @@
-# M8 hardware readiness assessment
+# M8 physical hardware status
 
-13 November 2026. Status: waiting for physical target identification and access.
-This document records verified static findings, not physical test results.
+14 November 2026. **Partially verified on x86-64; M8 remains incomplete.**
 
-The accessible development host is a Mac Studio Mac14,13 with an Apple M2 Max,
-32 GiB RAM and macOS/Darwin. Its macOS graphics, networking or audio behavior
-cannot count as ZunoOS test results. No identified ZunoOS physical test endpoint
-or external serial console was found in the project. The existing SSH entry is
-for a different project and was not contacted. No disk was written and no machine
-was rebooted or suspended during this assessment.
-
-The x86-64 candidate is a user-reported Lenovo 3259T2Q, x64-based system,
-Intel Core i3 family, 8 GiB RAM, Legacy BIOS and Windows 10. Lenovo identifies
-Type 3259 as the ThinkPad Edge E530 family. The laptop is on the same Wi-Fi as
-the Mac, and a spare USB drive is available. Its capacity, exact CPU, graphics,
-network/audio controllers and remote-access endpoint remain uncollected. These
-are inventory facts, not ZunoOS compatibility results. An identified ARM64
-ZunoOS test target remains outstanding.
-
-Reference: [Lenovo Type 3259 support](https://pcsupport.lenovo.com/in/en/products/laptops-and-netbooks/thinkpad-edge-laptops/thinkpad-edge-e530/3259/downloads/).
+The physical target is the Lenovo ThinkPad Edge E530 / 3259T2Q, i3-2328M,
+8 GiB RAM, Intel HD Graphics 3000, Intel Wireless-N 2230 and Conexant CX20590
+analog audio. It boots the experimental SanDisk USB via Legacy BIOS. The Mac
+Studio is the development host, not a physical ARM64 ZunoOS test result.
 
 ## Current verification matrix
 
-| Gate | Physical x86-64 | Physical ARM64 |
+| Gate | ThinkPad x86-64 | Physical ARM64 |
 | --- | --- | --- |
-| Assigned model and access | ThinkPad Edge E530 / 3259T2Q candidate; access pending | Unassigned |
-| Booting ZunoOS | Unverified | Unverified |
-| Graphics and real input | Unverified | Unverified |
-| Network transfer and reconnect | Unverified | Unverified |
-| Audible playback / loopback | Unverified | Unverified |
-| Suspend and resume | Unverified | Unverified |
-| Physical memory / boot performance | Unmeasured | Unmeasured |
+| Display/input | i915 LVDS 1366x768, software rendering; user-observed pointer/display; Settings Fn+F10 maximize/restore, including after wake | Unassigned; unverified |
+| Wi-Fi | Interface-bound digest/DNS/reconnect; five physical S3/Wi-Fi cycles verified | Unverified |
+| Ethernet | Untested; no cable available. Not a failure. Wi-Fi satisfies the tested networking path | Unverified |
+| Audio output | Identified analog device; audible stereo before and after wake, saved user yes and completed test signal | Unverified |
+| Audio capture | Unverified; not inferred from playback | Unverified |
+| Suspend | Five kernel-proven connected S3/Wi-Fi cycles, plus a separate post-wake display/input/audio check | Unverified |
+| File workflow | Create, custom text, rename and actual Trash persistence verified on USB after reboot | Unverified |
+| Measurements | Three supervised cold-boot logs, nine settled RAM samples, selected process PSS and CPU intervals verified | Unmeasured |
+| Boot reliability | One user-reported missed detection across all testing; same-port reseat restored it. Current metadata/reads pass; cause unproven | Unverified |
 
-## Static findings verified in this repository
+The latest audio command records -30 dB although the user reported level 2,
+normally -20 dB. Preserve this discrepancy; accept observed stereo audibility,
+not a specific -20 dB setting for that session. Function-row mapping is known:
+plain F10 emits a media key; Fn+F10 delivers F10 and maximizes Settings.
 
-- The test harness directly supplies the kernel and initramfs to QEMU and uses
-  root=/dev/vda. Existing artifacts are not a verified bootable USB/EFI image.
-- The session unit waits for QEMU-specific keyboard/tablet aliases and card0.
-  The input udev rules match QEMU USB device names.
-- Weston selects Virtual-1 at 1024x768. The native shell rejects other desktop
-  output dimensions and allocates a fixed-size background. Physical display
-  discovery and bounded adaptive output handling need a separate hardware profile.
-- The reviewed M6 package inventories lack the network/audio administration and
-  EFI bootloader packages listed in evidence/m8-readiness/assessment.json.
-  This is a package inventory finding, not proof that every possible kernel or
-  library interface is absent. A complete tested network/audio path is unverified.
-- No physical-device network transfer, audio observation or suspend/resume
-  evidence exists. VM results remain valid only for their documented VM profiles.
+First desktop frame over the three-boot cohort: 11.00–11.24 seconds after kernel
+start (median 11.055), excluding firmware/bootloader. Median MemTotal minus
+MemAvailable over nine samples: 348.27 MiB. Selected four-process PSS totals:
+30.97–34.95 MiB; these are not total OS PSS. Do not infer blanket resource-budget
+compliance, unattended boot reliability or performance on other machines.
 
-No device-specific kernel/firmware package has been selected or installed, and
-no untested hardware fix is claimed. The M6 desktop base and optional M7 profile
-remain unchanged. M7's unmet Wine PSS target remains open separately.
+No observation after one wake is silently applied to every prior network cycle.
+GPU acceleration, display hotplug/multiple displays, audio capture/calibration
+and broad Windows compatibility remain outside these physical pass claims.
+M7's unmet aggregate Wine PSS target remains open separately.
 
-## Next executable step
+## Evidence and remaining scope
 
-Collect the exact laptop CPU and controller IDs plus network/console access.
-Then assign a physical ARM64 target. For each, establish a removable test-media
-identifier and independent recovery/wake path before image writing or suspend.
-See M8-design.md for the boot preparation sequence, five suspend/resume cycles,
-peripheral acceptance gates and footprint measurement protocol. Physical test
-results will be published only after ZunoOS runs on the named devices.
+- Earlier Wi-Fi setup investigation and fix: ThinkPad-Round5-Findings.txt.
+- Five sleep/Wi-Fi cycles: ThinkPad-Round6-Findings.txt.
+- File/Trash and three cold boots: ThinkPad-Round8-Findings.txt.
+- Post-wake display/input/audio: ThinkPad-Round9-Findings.txt and
+  evidence/m8-thinkpad-round9/assessment.json.
+- Full hardware protocol: M8-design.md. Preview software scope:
+  Desktop-Preview-Verification.txt.
+
+The user clarified that missed USB detection occurred only once across all tests.
+Retain it as an isolated observation with an unproven cause; monitor for recurrence
+without requiring repeats of completed tests. Physical ARM64 stays
+pending because no device is available; continue current ARM64 QEMU checks. Ethernet stays explicitly untested until a cable is available; the
+network protocol permits Ethernet or Wi-Fi evidence. No full M8 acceptance or
+desktop release date is claimed. No USB rewrite was needed for this review.
+
+USB investigation: the issued boot header matches, ten sampled-read passes
+and non-repairing FAT checks pass. No USB rewrite/repair was applied. Mac
+absence immediately after prior safe eject is expected and is not independent
+evidence of a Mac detection fault. The ThinkPad cause remains unproven; see
+USB-Detection-Investigation.txt. Current ARM64 QEMU desktop checks (17), unit
+tests (5 recovery/setup + 2 controls), socket checks (8) and independent saved
+result audit pass. These remain virtual results, not physical ARM64 acceptance.

@@ -1,0 +1,106 @@
+ZunoOS M12 — Linux 7.3.4, verified QEMU installer and encrypted user state
+
+M12 Linux 7.3.4 QEMU installer/encrypted-state qualification verified
+
+Scope: x86-64 BIOS and ARM64 EFI, native-only desktop, single virtio disk.
+Physical ARM64 and physical M12 ThinkPad installation remain pending. USB unchanged.
+This is an offline regular-file installer prototype, not a production/physical installer release.
+
+Delivered and verified
+- Seven installation refusal cases and two independent installs per architecture.
+- Five native Rust component tests per ABI, plus independent GPT/header/table CRC checks.
+- Fourteen real-source RAUC status parser checks per ABI, including corrupt-status rejection.
+- Fresh disk, partition, EFI/boot filesystem, LUKS and machine identities per install.
+- Encrypted startup with user and recovery keys; three wrong keys deny desktop startup.
+- Controlled power interruption at the unlock prompt, followed by a successful same-disk boot.
+- Newly provisioned login password unlocks the actual native PAM desktop lock.
+- Signed update boots slot B; intentionally failed B returns to healthy A.
+- A deliberately modified CMS update signature is rejected on each new kernel.
+- Native GUI creates a new document before update/fallback; complete user-tree paths/types/content hashes and mode/owner/group fields are compared afterwards.
+- Independent stopped-disk audits preserve the native user tree, machine-id and shadow.
+- Destroyed LUKS header restored on a disposable clone; recovery key opens the exact saved data.
+
+Kernel: 7.3.4-zuno-m12; official signed upstream 7.3.4, custom QEMU configuration.
+7.4-rc2 remains experimental; no 7.4 LTS designation or ZunoOS speedup is assumed.
+Memory and footprint observations (two vCPUs, 1 GiB configured, 1024x768; not minimum RAM claims)
+amd64: settled median 233.66 MiB; native A/B control 219.18 MiB; delta +14.48 MiB; maximum quiet CPU 0.42%; Rust installer 444,856 bytes.
+arm64: settled median 167.71 MiB; native A/B control 168.89 MiB; delta -1.19 MiB; maximum quiet CPU 0.08%; Rust installer 399,640 bytes.
+
+Compressed system payloads and virtual disk size:
+amd64: compressed root 399.75 MiB; delta versus native M10 A/B -0.39 MiB; template 2756 MiB virtual. Allocated bytes are recorded separately.
+arm64: compressed root 388.96 MiB; delta versus native M10 A/B -12.90 MiB; template 2756 MiB virtual. Allocated bytes are recorded separately.
+
+Single normal-boot observations (kernel monotonic; exclude firmware time):
+amd64: desktop ready 49.684s; first frame callback 49.707s. Automatically supplied test unlock key; no physical boot-speed claim.
+arm64: desktop ready 6.092s; first frame callback 6.095s. Automatically supplied test unlock key; no physical boot-speed claim.
+
+The C++ desktop bytes match the accepted M11 build. The installer lives on the
+separate live fixture and is excluded from installed system slots. Wine and
+translation are omitted from this small native-only installation profile.
+Earlier M11 Windows editor results still belong to their separate profiles.
+Idle budgets: <=32 MiB RAM growth and <=3% CPU; own helper <=512 KiB.
+RAM is MemTotal minus MemAvailable. Three settled samples and six quiet CPU
+windows per new system are compared with a fresh native M10 A/B control.
+Test-agent differences, external HD2 I/O and HVF ARM versus TCG x64 prevent
+cross-architecture or physical speed claims. Startup/unlock observations and
+commands are retained in serial/QEMU records; no controlled boot-speed promise.
+
+Encryption and recovery
+LUKS2, AES-XTS-plain64 with a 512-bit combined XTS key; separate user/recovery
+keyslots, Argon2id capped at 64 MiB/two threads, calibrated around 1000 ms.
+Actual KDF costs are retained in audited metadata. These are prototype bounds,
+not a general passphrase-strength or resistance guarantee. Test credentials
+are synthetic. Secrets enter protected file descriptors, not command arguments.
+The root-owned pin and source SHA256 are checked before creating a new target.
+The copied disk is read back before fresh identities, formatting and encryption.
+The destination and source remain pinned by open descriptors; existing files,
+block devices and symlinks cannot become destructive installer targets.
+Boot is prompted in initramfs while udev is active, before machine-id/shadow are bound from encrypted
+state. Three incorrect unlocks reset only that authentication trial before
+poweroff, preserving the healthy A/B slot for a subsequent correct attempt.
+Root login stays locked; provisioning seed credentials are removed.
+Header backups stay outside the installed disk: created mode 0600, frozen 0400
+after verification, and excluded from the public source/evidence archive.
+Protect recovery material and backups separately. Restoring an old header can
+restore old key access. A recovery test cannot recreate a lost passphrase.
+
+Fixes and rejected attempts
+All earlier candidates remain preserved with original paths and rejection notes.
+Fixed duplicate boot volume IDs, root-owned source pinning, FD protection and
+target descriptor pinning; loaded loop/crypt drivers in the custom live system;
+removed an inherited observer competing for the test port; removed the FAT
+formatting utility dependency by changing validated FAT32 volume IDs directly.
+Restored the EFI FAT codepage module and moved encrypted unlock ahead of initramfs udev cleanup.
+Paused A/B trial consumption during human key entry, rearming it only after successful unlock.
+Backported the upstream RAUC dm-verity status parser fix for the newer kernel; the old updater rejected valid V - status.
+Set the native state group to the session app group before boot, preserving exact file metadata thereafter.
+The reference RAM test initially inherited a read-only master mode; a separate
+writable control clone corrected the test setup. The untouched failed copy and
+failed queue record are preserved; successful functional ARM tests were retained.
+Early syntax/build failures and incomplete install attempts were not counted.
+Detailed runtime failures and any further corrections are recorded in evidence/m12-k734r2.
+
+Limits and remaining release gates
+User state is encrypted; system slots, bootloader and GRUB environment are not.
+There is no Secure Boot/verified-boot chain or disk-sector authentication.
+Boot modification can capture a later unlock password. No TPM sealing,
+hibernation/swap encryption, key rotation/revocation, multiuser provisioning,
+dual boot, in-place migration or general physical deployment is qualified.
+The prompt-interruption test does not qualify power loss during installation or update writes.
+This small kernel omits BTF metadata. An optional systemd BPF filesystem-filter
+probe is unavailable; no installed service requests RestrictFileSystems. Existing
+mount/path protections are separate. Future BPF filesystem policies need qualification.
+The single virtio layout and curated virtual drivers must be replaced/reviewed
+for reference-device installation. No hardware boot or performance claim follows
+from QEMU. ARM64 stays within its verified 4 KiB kernel/ELF profile.
+Installed QEMU roots retain fixed-command test agents for verification.
+Production images must remove those agents and replace fixture credentials/trust.
+Update signing uses retained development trust; it is not a production PKI.
+
+Artifacts and reproducibility
+Retained on Macintosh HD2 under build/m12-k734r2-{arm64,amd64}, with matching
+build/m12-k734r2-stage-* installer roots and immutable original backing paths.
+Artifact readback records full SHA256 and allocation. Source/evidence archives
+exclude project private signing keys. Random install identities intentionally vary;
+bit-for-bit reproducible installation images are not claimed.
+See M12-plan.md, M12-design.md, verified-results.json and per-case audits.

@@ -1,0 +1,81 @@
+ZunoOS A3.2 — integrated installation and recovery
+24 November 2026
+Candidate zunoos-a32-integrated-r1-engineering
+
+Engineering acceptance
+----------------------
+A3.2 passes within the documented x86-64 and ARM64 QEMU scope. The new
+candidate combines the C1 updater and desktop roots, the corrected C2
+installer layout and independent rescue environment, and the C3 boot-state
+schema guard. The earlier C1 paired template with incorrect B placement
+remains withdrawn.
+
+Integration change
+------------------
+C2's independent rescue media previously carried a template from before the
+C3 schema guard. New copies use the tested C3 guard, seed STATE_SCHEMA=1 and
+update the offline rescue installer pin to the new embedded template's
+SHA-256. The C2 base media digest, inherited tool hashes, and full A/B slot
+hashes were checked. The read-only installed-image audit verified both GPT
+copies and both full 1 GiB slots, including the unused tails. C1 ordinary
+root hashes agree with the C2 corrected layout and the new full-slot
+hashes. The prior C1 worker signature refusals, failed-health fallback and
+fresh retry carry forward by root identity. The C2 recovered B boot carries
+forward by full-slot identity. The new runtime sequence boots slot A.
+
+Fresh QEMU qualification on both architectures
+---------------------------------------------
+- Booted the rescue image independently with no host share, compiler,
+  network or host-supplied kernel and initrd. A stale template hash was
+  refused before output creation. The current pin installed to a new
+  regular file with encrypted state.
+- The rescue workflow restored the saved schema-1 environment byte for byte
+  after an explicit invalid-version change. A separate installed-image copy
+  with schema 99 refused to select a slot or prompt for a disk passphrase.
+- The ordinary restored installation accepted schema 1 and confirmed A
+  healthy. Graphical login rejected a bad password and accepted the test
+  password. Files showed “A3.2 saved note!”. Lock, unlock, logout cleanup and
+  clean shutdown passed. A read-only audit confirmed STATE_SCHEMA=1, A_OK=1
+  and A_TRY=0 after shutdown.
+- An extra argument in the original stale-pin harness caused an unrelated
+  usage refusal. That test command was corrected and rerun on the disposable
+  ARM64 VM. The accepted result requires the exact trusted-pin mismatch.
+  The ARM rescue firmware emitted inherited warnings about its optional GRUB
+  serial terminal commands. It nevertheless used the firmware console and
+  reached the rescue prompt.
+
+Footprint and QEMU observations
+-------------------------------
+The full installed system slots are byte-identical to the corrected C2
+baseline. The rescue root's used-space check matches the retained C2 media
+for each architecture. The change adds no product package or resident
+service. Rescue and desktop ran with 1 GiB RAM and two vCPUs. The rescue
+samples below are single run observations on the current host. They do not
+measure desktop idle RAM or hardware boot performance.
+
+  Architecture      Rescue root  To prompt   MemAvailable
+  x86-64 q35/TCG   102 MiB   25.229 s   844,644 KiB
+  ARM64 virt/HVF   133 MiB   12.462 s   871,072 KiB
+
+Operator recovery and evidence
+------------------------------
+Use the rescue media for the corresponding architecture and a supported ext4
+workspace. Keep the troubled installation and its matching known-good grubenv
+backup. Work on a copy and verify the backup against its recorded hash before
+restoring the saved bytes in the boot-state partition. Verify the restored
+schema and slot flags, then cold boot the copy. The tested workflow restores
+the original saved state. It does not translate unknown schemas or mark
+arbitrary slots good.
+
+The media and exact candidate hashes are recorded in
+evidence/a3.2-integrated-r1/verified-results.json. Media reside under
+Macintosh HD2/ZunoOS/build/a32-integrated-r1/{amd64,arm64}/rescue.img.
+The evidence package includes serial records, desktop frames, stopped boot
+state, full-slot audit and the scripts used for reproduction.
+
+Release admission
+-----------------
+The A3.2 engineering result covers tested virtual disk install and recovery.
+The whole-release checker still blocks QEMU Alpha, x86 Beta and dual
+architecture Beta. Managed signing and remaining readiness gates are tracked
+separately. Physical ARM64 testing remains pending.

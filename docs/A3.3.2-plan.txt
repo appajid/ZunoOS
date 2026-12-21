@@ -1,0 +1,11 @@
+A3.3.2 isolated qualification — in progress
+Implement small on-demand C++ prototype for pinned-role CMS/index and RAUC bundle
+admission; actual isolated RSA test PKI/CRLs, public-only fixtures in test roots.
+Existing development signing keys and shipping roots remain unchanged. Native
+SDK probes precede fresh ARM64/x86-64 QEMU profiles. Exercise real signatures,
+tamper/foreign-domain/arch/version/hooks/purpose/time/revocation/metadata refusals;
+actual negative RAUC install refusals must leave slots/state unchanged. Positive
+small fixtures are verify-only, never install fake OS payloads. Current-account
+GUI/key/file regression and independent full state/slot/GPT/readbacks required.
+This is bounded qualification, not managed custody/rotation or Alpha/Beta.
+Physical ARM64 pending; USB unchanged. No private key goes to target/build/export.

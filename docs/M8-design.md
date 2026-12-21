@@ -1,7 +1,8 @@
 # M8 physical hardware verification
 
-Status: awaiting identified physical test targets and access. No M8 hardware
-result has been verified. The ARM64 development host runs macOS, not ZunoOS.
+Status: partial x86-64 physical verification; see M8-readiness.md and round 3
+findings. The ARM64 physical target remains unassigned. The ARM64 development
+host runs macOS, not ZunoOS.
 QEMU evidence from M0–M7 remains virtual-device evidence only.
 
 ## Required targets and boot preparation

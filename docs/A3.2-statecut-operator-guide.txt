@@ -1,0 +1,20 @@
+Mounted encrypted-state interruption — operator guidance
+Keep an interrupted NEW.img.partial unchanged. Do not rename, resume, force-boot
+or overwrite it. Valid encryption keys, a clean filesystem or visible identity
+files do not prove that installation completed. Use a fresh destination for retry.
+Preserve matching artifacts and private credentials separately and securely.
+
+This checkpoint stops a VM after the real password tool returns while encrypted
+state is still mounted, before the installer finishes account cleanup, writes
+backup/completion metadata or publishes a final name. No sync/unmount is added
+at the QA gate. QEMU quit/host caches may flush writes; this is not physical
+host/controller/USB power-loss certification, nor all possible timing coverage.
+
+Only a new analysis copy may be mounted for normal ext4 journal replay. Do not
+repair or replay the original and do not use the analysis copy as an installation.
+Pending files can be absent or transitional after an interruption. Record the
+observed flags, recovery and contents rather than assuming all staged writes
+survived. A clean replayed filesystem still is not a completed OS install.
+The supported retry here starts with a new image/name using original tools.
+Other write/cut/post-link and update/rollback/trust gates remain open. Physical
+ARM64/current ThinkPad and Alpha/Beta qualification pending; USB unchanged.

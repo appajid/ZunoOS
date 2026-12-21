@@ -1,0 +1,60 @@
+ZunoOS Managed Alpha 1.3.0 QEMU candidate — operator guide
+24 November 2026
+
+Scope
+-----
+Internal QEMU evaluation on x86-64 and ARM64. The candidate exposes the
+native desktop and apps. Windows and macOS application compatibility,
+mobile, physical installation, and physical hardware support are outside
+this package. Physical ARM64 remains pending. Review the readiness report
+before sharing the candidate or treating it as admitted.
+The dock still shows a Windows entry. The matching Windows runtime is
+outside the candidate's support scope.
+
+Identify and verify media
+--------------------------
+Use media/amd64/ for x86-64 or media/arm64/ for ARM64. The rescue .img boots
+independently. The update .raucb is an update for installed Managed Alpha
+of the matching architecture. Confirm the package SHA256SUMS before use.
+Distribution authentication also requires the detached release-index.cms,
+validated by the release verifier with separately obtained enrolled public
+trust. The package status report records whether that signature is present.
+
+Provision a new disposable virtual disk
+----------------------------------------
+Use a new QEMU workspace. In a Linux builder, create a new regular image
+file of at least 8 GiB with ext4 label ZUNOWORK. Attach the packaged rescue
+image as the first read-only virtio disk and the new workspace as the
+second writable virtio disk. Configure 1 GiB of RAM, two virtual CPUs,
+serial console, and networking disabled. Use q35 on x86-64. Use virt with
+an AArch64 UEFI code image and a fresh variables copy on ARM64.
+
+In the rescue console, choose amd64 or arm64 as ARCH. Read the already
+embedded pin and run the normal provisioning entry point:
+
+  arch=$(cat /etc/zunoos/rescue-arch)
+  pin=$(cut -d' ' -f2 /etc/zunoos/install-source.pin)
+  zuno-provision /payload/install-template.img /work/installed.img "$arch" "$pin" --create-new-image
+
+Choose separate disk unlock, recovery, and desktop login credentials at
+the protected prompts. Keep the recovery header and unlock material
+private. The installer creates a new virtual disk file in the ext4
+workspace. Shut down rescue cleanly, export installed.img from the
+workspace using a Linux VM, and use it as the first virtio disk for a
+normal desktop boot. Use virtio GPU, USB keyboard, and USB tablet.
+
+Updating and recovery
+----------------------
+Only stage the matching signed file through the Managed Alpha updater.
+Keep the last working slot and the independent rescue image. Preserve
+your encrypted state and recovery material before an update. If an
+update fails verification, keep the existing healthy slot and capture
+the non-secret refusal marker. If the VM fails to boot, use the
+independent rescue environment and preserve the original virtual disk.
+
+Reporting
+---------
+Record the candidate ID, architecture, package media SHA-256, test
+steps, and the non-secret error or serial log. Remove credentials and
+account data before sharing logs. Use the release readiness report for
+the exact tested scope and incomplete gates.

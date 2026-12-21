@@ -1,0 +1,42 @@
+ZunoOS A3.3 — Managed Alpha production backup commissioned
+24 November 2026
+
+Backup verification
+-------------------
+Appaji Ambarisha Darbha holds the production signing and recovery roles.
+Seagate holds the original encrypted signing image. ZUNOEVID holds the
+production backup, and LaCie holds the separate encrypted recovery identity.
+
+The custodian's independently recorded backup digest matched the 92,880-byte
+file on ZUNOEVID, the public backup record, and the signed recovery receipt.
+The host confirmed the CMS AuthEnvelopedData envelope uses AES-256-GCM.
+ZUNOEVID initially mounted writable. It was safely remounted read-only, and
+the backup digest matched again before and after recovery.
+
+Backup SHA-256
+36018a89d9b36ffd3a77c3b9ec7f4b4ad964f5234ad2063d612e2b252230af9d
+
+Recovery recipient certificate DER SHA-256
+8a752facd416b313f6de4caa4d6d681d0fbaf97e3022875d08ec99b0e51ec7e0
+
+Offline recovery
+----------------
+The custodian ran the offline recovery test with the original Seagate signer
+disconnected. The signed receipt records the read-only mount, authenticated
+archive recovery, an altered-ciphertext refusal, and matches between all six
+recovered production keys and their enrolled certificates. The kit operated
+on the decrypted archive in memory and exported three detached production
+signatures over the exact public receipt.
+
+Independent verification used the enrolled update, rescue, and bootstrap
+certificates and CRLs. All three signatures authenticated the receipt and
+rejected an altered receipt. During follow-up checks, the Mac observed
+ZUNOEVID mounted read-only and the Seagate drive absent. The encrypted
+recovery image on LaCie was safely detached after verification.
+
+Saved results
+-------------
+The public receipt, signatures, public trust material, and verification
+results are on Macintosh HD2 under releases/A3.3-production-backup-verified-r1.
+The production backup ciphertext stays on ZUNOEVID. Physical ARM64 testing
+remains pending.

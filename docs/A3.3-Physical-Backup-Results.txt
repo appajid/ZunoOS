@@ -1,0 +1,61 @@
+ZunoOS A3.3 — physical backup and offline recovery
+24 November 2026
+
+Result
+------
+Physical disconnect and reconnect of Macintosh HD2 passed. The original
+signing CA and code-signing leaf were recovered from the saved encrypted
+backup using a new, separately booted, network-disabled ARM64 QEMU guest.
+
+Physical backup drive
+---------------------
+The signer used fresh test identities and exported a 21,195-byte AES-256-GCM
+CMS AuthEnvelopedData archive to Macintosh HD2. The backup was flushed to
+disk. The signing guest stopped, and the temporary export medium was removed
+before the drive was safely ejected. Safe eject left the USB device present
+in the macOS USB registry.
+
+The Mac observed the USB device disappear and then detected the same USB
+identity on a new attachment. The original APFS volume UUID was confirmed.
+The automatic observer stopped while the APFS-to-USB mapping was still
+settling. A follow-up check mapped the remounted volume's physical store
+to its new USB attachment and read the ciphertext from that volume.
+Its SHA-256 matched the signing guest's record. The recorded times bound
+the sequence from backup preparation (2026-11-24 11:26:13 IST) through the follow-up
+verification (2026-11-24 11:33:28 IST). The exact disconnect time was unavailable.
+The observer now records removal immediately and retries the physical-store
+lookup while macOS is still presenting the remounted drive.
+
+Backup SHA-256
+975d52739d802ab94bdd65ddde48835be1ace23696c1707a3efb56bab9cd5e30
+
+Offline recovery
+----------------
+The recovery guest received read-only copies of the remounted ciphertext
+and the separate encrypted recovery token. Its boot inputs, token, and
+temporary workspace were independent of Macintosh HD2 during the disconnect.
+The guest reported loopback-only networking and no host filesystem shares.
+It authenticated the backup, matched the exact archive hash, verified the
+restored CA and leaf against their public certificates, and used the restored
+leaf to sign a fresh challenge. Independent verification accepted both the
+original signing challenge and the recovered signing challenge. Altering
+either challenge caused refusal.
+
+The guest rejected a tampered authentication tag, a wrong recovery unlock,
+a different recovery recipient, and a wrong signing unlock. The saved
+ciphertext retained the same bytes through recovery and final read-back.
+
+Custody and scope
+-----------------
+Appaji Ambarisha Darbha remains the sole signing and backup/recovery custodian.
+The exercise used disposable test keys. The three public keys all differed
+from those in the earlier custody rehearsal. The test unlocks and the separate recovery token were discarded after verification.
+The retained encrypted file records the test. Production key enrollment
+and production backup commissioning remain pending. Physical ARM64 testing
+also remains pending. The platform used for recovery was ARM64 QEMU.
+
+Encrypted test backup
+/Volumes/Macintosh HD2/ZunoOS/private/a33-physical-custody-r1/test-signing-backup.cms
+
+Verification package
+/Volumes/Macintosh HD2/ZunoOS/releases/A3.3-physical-custody-r1

@@ -1,0 +1,21 @@
+ZunoOS A3.2-publish operator guide — 22 November 2026
+
+An installer error does not always mean no final image exists. If the message
+says 'published image directory sync failed; inspect final path', preserve the
+final .img, .img.partial and matching private .luks-header together. Do not boot
+or resume the ambiguous artifact, remove one link, overwrite it, or retry the
+same name. An internal completion marker alone is not a successful receipt.
+
+This checkpoint independently inspects the stopped ambiguous image read-only,
+checking two keys, header metadata/UUID, clean filesystem, expected identity and
+internal marker, root lock and unchanged Root A/GPT. Those bounded observations
+do not establish real storage durability or make that image a released installer.
+A fresh destination with normal tools is separately installed and boot-tested.
+
+Use only new virtual regular-image destinations. No physical disk installation
+or USB update is authorized by this guide. Keep private credentials and header
+backups private and outside automatic cloud syncing; preserve prior fixtures.
+Google Drive was temporarily quit for the tests. Do not restart syncing against
+active test fixtures; resolve sync selection separately before restarting it.
+
+Physical ARM64/current-build ThinkPad and Alpha/Beta admission remain pending.

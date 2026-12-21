@@ -1,0 +1,39 @@
+ZunoOS Managed Alpha 1.3.0 QEMU RC1
+Production-signed release index verification
+24 November 2026
+
+Offline production signature
+The custodian's detached CMS matched the reported SHA-256. The macOS host
+verified the exact frozen release index against the independently enrolled
+bootstrap Code Signing certificate, its CA and its CRL. The private key disk
+image was detached before the QEMU runs. The guests received the public CMS
+and read-only access to the RC1 package and enrolled public trust.
+
+Frozen release index SHA-256
+c2c9f99a726ea624666dc2ba85c7b20274604ac1a4b9a2593dfe6a69b1e82c23
+Production CMS SHA-256
+d3fed4f56a194fb85dd34c177305fbce1f23443050445e0be908236eb08457fc
+Enrolled public manifest SHA-256
+189ee654bab36148aa6c57502290cc6ce54235b9250d795d1ad2dd3be06b76f5
+
+x86-64 QEMU (amd64) and ARM64 QEMU (arm64)
+Both guests authenticated the production signature and rejected a copy of
+the index with one newline appended. Each checked its own RAUC update bundle,
+rescue image and all shared indexed artifacts. The two guests together covered
+all 33 indexed artifacts. Both used 768 MiB of configured guest RAM and
+no virtual network interface. x86-64 used TCG and ARM64 used HVF.
+The harness configuration is recorded here for reproducibility. Desktop
+boot speed and memory footprint were outside this signature check.
+
+Package and evidence
+The verified public signature was attached as release-index.cms under
+releases/Managed-Alpha-1.3.0-QEMU-RC1 on Macintosh HD2. The host then verified
+the archived signature, package structure, and the sizes and SHA-256 hashes
+of all 33 artifacts. The original index and checksum projection were
+preserved. The companion evidence includes the public CMS, frozen index,
+serial logs, machine-readable results and reproduction scripts.
+
+Release status
+The production index signature requirement has passed. The existing seven
+QEMU Alpha admission gates remain open, including the broader trust and
+updates gate. RC1 remains for internal review. Physical ARM64 stays pending.

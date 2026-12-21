@@ -1,0 +1,72 @@
+ZunoOS M14.7 reproduction — development fixtures only
+
+Connect the configured Macintosh HD2, verify its UUID with
+python3 scripts/start-storage-builder.py --check-storage. Use isolated writable
+m147-r5 profiles cloned from accepted m146-r4 installed/stage images. Never edit
+accepted masters, earlier attempted profiles, USB or original backing paths.
+The compiler retains both architecture SDKs and signed M13 drivers. Keys remain
+private and are not included in source/evidence publication.
+
+Source plan: docs/M14.7-plan.txt. Ordinary images omit automated observers and
+seven dedicated QA ELF executables. They retain manual hardware diagnostics.
+No product C++/Rust code is recompiled or changed for this separation milestone.
+
+Start the retained compiler with interactive stdin (tty=true). Record unchanged
+compiler loop defaults. Run build-m147-r5-queue.sh in the compiler and
+assemble-m147-r5-host.py on macOS. Build queue removes explicit QA paths from
+fresh stage copies, builds v1/v2/badboot payloads and dev-signed bundles, creates
+the separately named observer-initrd.img, and waits for host case clones. Case
+preparation uses the diagnostic initrd only on five explicit diagnostic clones.
+normal-plain and normal-flag retain normal initrd; the latter adds zuno.qa=1 only.
+
+Run qualify-m147-r5-queue.py on macOS with QEMU/HVF access. It snapshots runtime
+inputs, runs two ordinary boots then five diagnostic workflows per ABI. Build
+ARM64, assemble/qualify ARM64, then build/qualify x86-64. Do not overlap target
+runtime with build/audit/bulk hashes. Source/recipes must not change after launch.
+On failure preserve the complete profile/evidence and use fresh revision names.
+Do not resume by deleting evidence or reusing a partly qualified mutable case.
+
+Ordinary tests attach no QA/bundle share. GUI saves custom text, exercises
+Settings/maximize/restore/file grant, wrong/correct PAM unlock and native power
+off. Serial/protocol absence is combined with independent root/initrd absence
+and boot-config checks; silence alone is not accepted as proof of isolation.
+
+Diagnostic boot hook runs only with zuno.qa=1 in the separate initrd. Original
+normal initrd remains byte-identical; the appended archive has exactly hook and
+ORDER. It verifies six external tool checksums, unmounts the read-only 9p tools
+share, and runs the observer from 2MiB RAM tmpfs via a transient /run unit.
+Deep tests retain M14.6 bus/lifecycle/private endpoint/GUI/recovery/update/
+fallback/signature-refusal behavior. Diagnostic RAM/CPU are labeled accordingly;
+no clean-boot RAM measurement or ordinary candidate-B qualification is inferred.
+
+After both runtime.exit values are zero run audit-m147-r5-queue.sh in compiler.
+Audits are read-only and cover all seven stopped cases per ABI, state/GPT/slots/
+GRUB, three payload versions, removed QA references, retained native components,
+external compiled-source provenance and diagnostic appendix bytes. Review all
+original screenshots and record hashes. Run readback-m147-r5.py on macOS for two
+complete reads/freeze. Finish compiler using finish-m147-r5-compiler-after-audits.sh,
+then check its stopped qcow2 with qemu-img check and record result. Acceptance
+requires all gates; report script may run only after accept-m147-r5.py succeeds.
+Publish source/evidence locally using publish-m147-r5.py and verify every archive
+member and output readback. Keep physical ARM64/current ThinkPad M14 pending.
+
+R5 reproduction note: ARM build inputs are unchanged cloned outputs from the
+completed R3 build; scripts/build-m147-r5-queue.sh skips their rebuild. R5 host
+assembly preserves that already assembled ARM master and creates fresh cases.
+See input-clones.json; all new ARM cases rerun the complete suite. x86 payload
+build and assembly follow the full pipeline. See retained-attempt notes in plan.
+
+Signature rejection must query stage-status if its asynchronous caller returned
+pending=75 before the worker rejected the signature. Require exact failed status
+and explicit signature-verification error; never treat elapsed time as refusal.
+
+Controlled pending follow-up: scripts/run-m147-pending-r1.py waits for all core
+audits, snapshots/checks external tools, then clones the clean audited ARM64
+recovery case. tests/m147-pending-r1/agent.sh adds only explicit worker stop/resume
+commands to external tools-pending. The controller waits for actual pending=75
+after the original caller window, resumes work and queries final failed status.
+Run audit-m147-pending-r1-queue.sh in the still-running compiler after its runtime
+exit0. Accept only after follow-up disk/state/GPT/slots/GRUB checks pass. Include
+its raw disk/tools in final artifact readbacks. Run verify-m147-r5-adoption.py and
+readback-m147-r5.py only after this follow-up and audits finish, then compiler
+shutdown/container check/acceptance/publication.

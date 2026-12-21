@@ -1,0 +1,49 @@
+ZunoOS A2.4 — bounded provisioning contract
+
+Scope is the single ZunoOS desktop account, with a fixed internal UID and service
+identity. The operator chooses disk unlock, independent recovery and desktop
+login credentials during a fresh OFFLINE regular-file installation. This is not
+a graphical first-boot wizard, username/multiuser manager, in-place conversion
+of a personal disk, password-change service or a physical-device installer.
+
+The C++ zuno-provision front end requires root and an interactive terminal.
+Each entry is hidden and confirmed. All three must be different, 16..128 printable
+English keyboard bytes. Short, overlong, mismatched, unsupported or reused input
+is refused before creating the target. EOF or handled interrupt cancels setup;
+the terminal settings are restored. SIGKILL cannot execute cleanup callbacks.
+The Rust low-level installer independently restricts desktop passwords to that
+same typeable range and rejects reused credentials, including callers bypassing
+the interactive front end. Existing disk-key descriptor bounds remain separate.
+
+Confirmed values pass through sealed anonymous memory descriptors 3/4/5; no
+credential is placed in an argument, environment variable or ordinary scratch
+file by the front end. Fixed-size C++ buffers and Rust secret buffers are wiped;
+core size is zero and the credential-owning processes are nondumpable. This is
+not a claim of protection against a privileged debugger/kernel, memory forensics,
+unmanaged copied data or all effects of forced termination. The existing Rust
+installer uses private temporary RAM scratch for recovery/key operations and
+removes it before successful return. No persistent provisioning daemon exists.
+
+The Rust installer retains trusted-source pin/hash, exact supported geometry,
+architecture, canonical parent, exclusive regular .img destination, no existing
+or symlink target, sufficient-space, readback, fresh GUID/identity, locked root,
+per-install shadow and independent LUKS recovery-key behavior. Partial failures
+retain identifiable partial outputs rather than overwriting existing data.
+The header backup is private and must be retained by the operator separately;
+it contains encryption metadata and is excluded from public archives.
+
+A source template has no installed identity or usable account password. User
+and app data directories start empty; nonsecret schema and internal boot-health
+metadata must survive preparation. Removing that metadata is NOT sanitization:
+it invalidates boot health. The desktop payload has locked account seeds and
+contains none of the previous three shared fixture-password strings. Historical
+fixture images remain retained for reproduction and are not new deployable
+candidates. QA credentials are generated separately, private and omitted from
+source/evidence publication; they are not product defaults.
+
+The installed image is a development engineering candidate. User-created keys
+do not establish production signing/verified boot, general hardware support,
+ordinary physical installation/recovery, multiuser isolation or Alpha/Beta
+admission. Physical ARM64 remains pending; no physical USB writes are part of
+this milestone. Sleep/authorization and other release-readiness gates must be
+assessed separately against the current candidate.

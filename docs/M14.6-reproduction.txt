@@ -1,0 +1,53 @@
+M14.6 bounded QEMU reproduction — acceptance only after verified-results.json
+
+Read AGENTS.md and docs/storage.md. Validate Macintosh HD2 via the storage
+launcher. Never use an internal bulk fallback or alter accepted masters. Preserve
+all rejected fixtures/backing paths; new raw writable copies must be mode0600.
+The accepted native reference is M14.5-r5. R4 input-clones.json records the fresh
+APFS copies through retained pilots, not a claim that those pilots were accepted.
+
+Start the retained compiler interactively with scripts/start-storage-builder.py.
+Observe default compiler queue values with m146-r4-compiler-queues.py --baseline.
+Run build-m146-r4-queue.sh: build architecture-all policy package qa3 from
+config/session-bus-policy/session-bus-r4.conf; compile the small C++ QA owner
+client separately in each SDK src-m146-r4/out-m146-r4; install policy and QA
+files on fresh stage clones; generate signed native-only v1/v2/badboot payloads.
+All seventeen inherited native ELFs, kernel, initrd, drivers and updater stay
+unchanged. New QA-only ELF <=64KiB, 4KiB alignment, W^X/NX/RELRO.
+
+Host assemble-m146-r4-host.py writes slot A into each new master and marks ready
+only after fsync. Qualify-m146-r4-queue.py captures runtime inputs after ARM64
+readiness, then runs five actual workflows. Compiler waits for that ABI's
+runtime.exit0 before building x86-64; x86 is then assembled and qualified. No
+build/audit/bulk reads overlap accepted VM runtime. Fixed resource gates are
+predeclared in M14.6-plan.txt and enforced against accepted M14.5 results.
+
+Guest observer tests/m146/agent-r4.sh retains M14.5 lifecycle and M14.4 isolation
+helpers. Bus-policy-r4.sh checks discovery at /org/a11y/bus and status properties
+at /org/a11y/status, explicit policy refusals and bus PID stability. Persistent
+notify-owner-r4.cpp clients under UID993/996 verify own replace/close and exact
+AccessDenied for cross-connection replacement/closing through public/unique
+service names. Existing ownership code is retained, not newly implemented.
+Timeout/unknown-method is never accepted as an authorization refusal. Successful
+clients close their notices. The deliberate compositor kill is not suspend.
+
+After both runtime.exit files equal0 and build queue completes, run
+ audit-m146-r4-queue.sh inside the compiler for stopped encrypted state/user tree,
+ GPT, slots, GRUB, payload, inherited ELF and source checks; all mounts read-only.
+ audit-m146-r4-package.py on Mac (provides ar); do not assume compiler has ar.
+ audit-m146-r4-owner-elf.py for new QA client's size/architecture/protection gates.
+Review actual PNGs and bind original hashes in visual-review.json. Readback script
+reads each artifact fully twice and freezes it. Finisher cleans mappings/mounts,
+checks default compiler queues, remounts root read-only and powers off. Check its
+QCOW with qemu-img check. Only accept-m146-r4.py creates final acceptance when
+all actual gates exist. Report and closure scripts require that acceptance.
+
+Publish on HD2 using publish-m146-r4.py: read every archive member fully and
+verify each published file twice; exclude private keys and retain manifests.
+R1 receive-policy, R2 wrong-object-path and R3 connection-ownership observer
+pilots are retained/unaccepted. Their failed matrix/resource results do not
+transfer to R4. Cold read-only chroot diagnostic timeouts are not successes.
+Initial compiler console failure/journal replay and final clean shutdown are
+separately documented. Production trust/QA removal, physical ARM64/current
+ThinkPad M14 pending; USB unchanged. No production/hardware/mobile/macOS or new
+Windows/suspend qualification is implied.

@@ -1,0 +1,24 @@
+ZunoOS A3.2-abcut operator guide — 22 November 2026
+
+These are disposable current-account QEMU image checks with development trust and
+QA-only instrumentation, not production/Alpha/Beta installers or a GUI update flow.
+
+After an interrupted update, do not treat a pending receipt as ready or boot an
+incomplete inactive candidate. Preserve the original disk image and hashes. Work
+only on an exact separately named copy. A read-only view with journal replay disabled
+can omit recently committed metadata; absence of a receipt there is not proof that
+it was never created. Use ordinary journal replay only on a separately verified
+analysis/recovery copy, record the result, and do not generic-repair the original.
+
+The tested product behavior selects A after this mid-B-write stop, reports the old
+update interrupted/not-ready, then allows a fresh full signed update request. It
+does not resume the old copy at an offset. Check current account, saved file and
+permissions after recovery, successful update, cold boot and rollback. Operator
+rollback uses existing privileged RAUC CLI, not a new Settings function.
+
+Only the precise 16MiB/flushed-B boundary is covered here. Physical power/cache loss
+and other timings remain unqualified. Keep original cut, resume and journal-view
+identities distinct: original never booted/repaired; journal view not boot-qualified;
+resume qualified only through documented case flow. Preserve all earlier fixtures
+and private backups; exclude credentials/headers/keys from automatic syncing and
+archives. Google Drive remains closed; physical USB/hardware unchanged.

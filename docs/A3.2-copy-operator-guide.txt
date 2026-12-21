@@ -1,0 +1,14 @@
+ZunoOS copy interruption — operator guidance
+An interrupted copy is unpublished work. Preserve NEW.img.partial; do not rename,
+resume, force-boot or overwrite it. The same target name must refuse reuse.
+Choose a fresh name and enough free space for a complete retry. An unchanged
+partial checksum demonstrates preservation, not that partial work is bootable or
+can be resumed. A late partial from other timings can contain complete internal
+data; the suffix is not a cryptographic prevention of manual boot.
+
+This checkpoint covers a controlled guest stop after 16 MiB actual source writes.
+It does not certify physical power loss, device caches, all write timings, later
+encryption/header errors or A/B rollback. Cut-stage fixtures may be unclean.
+Successful retry/desktop images have separate checks; do not substitute fixtures.
+Only regular-file virtual installs qualify here. Physical ARM64/current ThinkPad,
+production signing and Alpha/Beta admission remain pending. USB unchanged.

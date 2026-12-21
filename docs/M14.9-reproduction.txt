@@ -1,0 +1,46 @@
+ZunoOS M14.9 reproduction — development fixtures only
+
+Read AGENTS.md/storage.md and verify HD2 with start-storage-builder.py
+--check-storage. Never reuse accepted names or edit old backing paths. Preserve
+all rejected attempts if a runtime check fails; revise paths and rerun fresh.
+
+clone-m149-r1.py creates candidate/fallback mode0600 HD2 disks from accepted
+M14.8 update/badboot images and checks their complete initial hashes against the
+accepted artifact-readback manifest. verify-m149-r1-inputs.py checks 105 relevant
+product/configuration files and inherited proof hashes against the verified
+M14.8 source publication. No product rebuild or new payload is involved.
+
+Start retained compiler interactively via start-storage-builder.py, record
+m149-r1-compiler-queues.py --baseline, start prepare-m149-r1-queue.sh. It waits
+for all clone hashes, prepares ARM boot/state then waits for ARM runtime0 before
+preparing x86. Boot config uses the root's normal initrd with no QA flag; copied
+diagnostic initrd and only an empty QA mountpoint are removed from the copies.
+B-first/A-fallback counters reset explicitly; credentials/user tree/receipt are
+preserved and snapshotted. Candidates were staged during M14.8 diagnostic runs.
+
+Run qualify-m149-r1.py on macOS with QEMU/HVF access. It hashes runtime inputs,
+waits for prepared flags and runs five normal workflows per ABI sequentially:
+candidate-first/cold/recovery, fallback-first/cold. Three candidate boots share
+one disk; two fallback workflows share another. First flow saves custom text,
+all reopen it through native search/preview. System, refresh/no-polling and GUI
+shutdown run each time; first flows add Settings/grant/PAM. No host shares or
+observer are attached. No preparation/audit/bulk hashes during target runtime.
+
+After both ABI runtime flags are0, audit-m149-queue-r2.sh runs four read-only
+state/GPT/slot/boot audits in compiler. A/B contents must match accepted M14.8
+payload hashes, only the new user file and exact native recent metadata are allowed, and receipt/identity/
+credentials stay identical. Review every changed original screenshot and match
+any reused exact pixels to previously reviewed original hashes. Record images
+in visual-review.json. readback-m149-r1.py reads each image completely twice and
+freezes it. Finish with finish-m149-r1-compiler.sh, then qemu-img check the stopped
+compiler container without repair and save log/exit. Run accept-m149-r2.py only
+after all gates pass, then report-m149-final.py, close-m149-final-docs.py and
+publish-m149-final.py. Verify every archive member and published output twice.
+
+Keep physical ARM64/current ThinkPad pending, USB unchanged. This is not fully
+uninstrumented A-side installation, physical power-loss durability or a new
+performance benchmark. M14.8 diagnostic RAM/CPU values are inherited references.
+
+Audit correction: preserve R1 failed audit/exit1. See M14.9-audit-correction.txt.
+Use R2 state/disk/queue recipes, audit-inputs-r2 and reference-integrity-r2.
+The original waiting finalizer was stopped before acceptance; use finalize-m149-r2.py.

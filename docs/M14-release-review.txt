@@ -1,0 +1,269 @@
+ZunoOS desktop release review
+
+Release decision remains pending. M14.1 is the first bounded integration step:
+normal system-slot driver/resource policy packaging and signed-update regression
+on x86-64 and ARM64 QEMU. Its results are accepted only when the M14.1 evidence
+index exists and all gates pass. This is not a production OS or hardware release.
+
+Support matrix
+x86-64 Q35 BIOS/TCG: M13 native desktop reliability verified; M14.1 integration
+qualification is separate. ARM64 virt EFI/HVF: same bounded desktop scope, 4 KiB
+pages/ELF; virtual deep-suspend/wake unavailable and unqualified.
+ThinkPad 3259T2Q Intel x64: earlier USB display/input/Wi-Fi/stereo/sleep checks
+were user-assisted and apply to that older image. Current kernel/native-only
+M14 candidates have not been tested on it. Ethernet coverage remains pending.
+Physical ARM64: pending, no reference device available.
+
+Windows compatibility belongs to the separate M11 profiles: curated native x64
+and ARM64 editor workflows through Wine. Translation did not meet all acceptance
+gates and is excluded. M14.1's native-only roots do not include Wine and do not
+requalify Windows applications. General Windows compatibility and macOS app
+support are not established.
+
+Release blockers
+Production credentials/key custody and verified boot; removal of privileged QA
+agents; supported hardware driver closure and physical testing; combined Windows
+integration/compatibility decisions; recovery media and operator guidance; longer
+soaks and representative workloads; full login-session runtime lifecycle and UI
+layout refinements. M13 remains a 30-minute bounded qualification, not leak-free
+or field-reliability certification. Suspend lock-before-sleep behavior also needs
+explicit production policy qualification. No USB rewrite is part of this review.
+
+See M13-results.txt, M13-security-ownership.txt, M12-results.txt and M11-results.txt.
+M14.1 results and exact support changes will be recorded separately.
+
+Disk-contention boundary discovered during M14.1
+One x86 update exceeded the unchanged 180-second installation cap during heavy
+concurrent external-drive verification. That run is retained and rejected. The
+controlled retry defers bulk verification and audits until VM workflows finish;
+its limits and functional gates are unchanged. Heavy-contention update behaviour
+remains a release-review item. A client timeout is not evidence of a completed
+upgrade; preserve the failed fixture separately and use a fresh clone for another
+qualification run. The old healthy slot and user data need independent verification.
+
+M14.1 completed the bounded QEMU normal-slot/update integration gate. See the
+verified M14.1 report for measurements and exact accepted candidate identities.
+This closes the temporary driver-override/reload gap for these QA profiles, not
+production package removal, hardware qualification, trust or compatibility gates.
+The overall desktop release decision remains pending.
+
+M14.2 closes the bounded slow-install lifecycle correctness gate in QEMU. It
+does not qualify heavy-I/O throughput, arbitrary power loss, GUI updates or
+production trust. See M14.2-results.txt. Overall M14 release review remains open.
+
+M14.3 closes the bounded service-account runtime-mode/endpoint-isolation gate
+in QEMU with actual GUI/restart/refusal and signed migration checks. Session and
+Settings runtime folders are private0700, with only the display socket bound into
+Settings. This does not certify same-UID isolation, session/a11y bus separation
+or full login-session lifecycle (RuntimeDirectoryPreserve=yes remains). See
+M14.3-results.txt. The inherited compositor teardown diagnostic remains tracked
+separately (known-diagnostics.json); successful restart recovery is not a fix for
+that warning. Overall production M14 release review stays open.
+
+M14.4 closes the inherited compositor layer-finalization warning for the bounded
+QEMU workflows. Existing close-fade view and deferred callback ownership are
+fixed; the diagnostic remains enabled. Active/minimized/near-close/locked
+restart, private runtime, wrong-password denial, signed upgrade/fallback and
+resource gates pass on x86-64/ARM64. The original system module is retained,
+with a separately versioned private patched module explicitly mapped. This
+does not close full session lifetime, production trust/QA removal, longer-soak
+or physical ARM64/current ThinkPad gates. See M14.4-results.txt; overall M14
+production release review remains open.
+
+
+M14.5 bounded service runtime lifecycle verified in ten QEMU workflows on
+x86-64 and ARM64. Canonical HD2 profiles:build/m145-r5-{arm64,amd64} and stages.
+Acceptance:evidence/m14.5-r5/verified-results.json. Preserve immutable masters,
+case disks, bundles, manifests and original backing paths. R1 QA preflight and
+R2/R3/R4 post-unlock input/controller diagnostics remain unaccepted and retained.
+The architecture-independent zuno-session-lifecycle0.14.5+qa1 package separates
+private protected lock state from disposable compositor runtime. Its active
+exited guard has no resident PID. Full stop/failure removes server/app runtime;
+explicit compositor restart preserves server runtime. Locked stop and intentional
+SIGKILL/manual start retain lock state; unprivileged guard stop is denied and
+wrong password fails before correct PAM unlock. All seventeen inherited project
+ELFs, M14.4 plugin, kernel, drivers, initrd and updater remain unchanged.
+Private-runtime/GUI/restart/resource/update/fallback/refusal and independent
+state/GPT/slot/payload/source/package audits pass. Two complete artifact reads,
+clean compiler shutdown and container check precede acceptance. No new idle
+daemon. Guard lifetime is not full login-manager/PAM-session lifetime compliance;
+same-UID/bus limits remain. Production trust/QA removal, overall M14, physical
+ARM64/current ThinkPad M14 tests pending. USB unchanged. No new Windows/macOS,
+mobile, hardware or physical suspend qualification. See docs/M14.5-results.txt
+and HD2 releases/M14.5 for precise scope and publication readback.
+
+
+M14.6 bounded desktop bus policy verified on x86-64/ARM64 in ten QEMU workflows.
+Canonical HD2 profiles:build/m146-r4-{arm64,amd64} and stages. Acceptance:
+evidence/m14.6-r4/verified-results.json. Preserve masters, cases, bundles, source,
+readbacks and original paths. R1 receive-policy, R2 discovery-path and R3
+connection-ownership observer pilots remain unaccepted and retained.
+Config-only zuno-session-bus-policy0.14.6+qa3 explicitly allows four standard
+notification methods/Peer.Ping and accessibility discovery, refusing extra
+controls/monitor/environment/reload/name requests. Existing notification server
+connection ownership is retained and reverified, not newly implemented. A small
+new C++ QA-only held-connection client is the explicit native exception; all
+seventeen inherited ELFs, kernel, drivers, initrd and updater remain M14.5-identical.
+No new resident service. Eleven matrices/ABI verify normal access, exact typed
+cross-connection ownership denials, and explicit bus-policy refusals through
+lifecycle/slot changes. Inherited GUI/runtime/locked kill/PAM/resource/recovery/
+update/fallback/signature-refusal workflows and independent disk/component/source
+checks pass; two full artifact reads/freeze and clean compiler check precede
+acceptance. Same-UID isolation, complete traffic confidentiality, full login
+lifetime, production trust/QA removal and overall M14 remain open. Physical ARM64/
+current ThinkPad M14 pending; USB unchanged. No new Windows/macOS/mobile/hardware/
+physical suspend qualification. See M14.6-results.txt and HD2 releases/M14.6.
+
+
+M14.7 automated QA payload separation verified on x86-64/ARM64 in fourteen main QEMU
+workflows: four ordinary desktop boots plus ten explicit diagnostic workflows.
+An additional controlled ARM64 pending/signature-refusal workflow verifies
+explicit terminal status after the original caller window; separate external QA
+tools only, no product change or additional performance claim.
+Canonical HD2 build/m147-r5-{arm64,amd64} and stages; acceptance:
+evidence/m14.7-r5/verified-results.json. Preserve every master/case/bundle/source
+and original backing path. R1 required test-share mount failed ordinary boot;
+R2 harness path mix-up refused before target launch. Both remain unaccepted,
+partial artifacts retained. Some R1 build/status records and its runtime-input manifest were overwritten by R2;
+original failed-boot serial/controller evidence remains. R3 input-readiness controller pilot remains unaccepted. R4 pending-signature final-status controller gap also remains unaccepted.
+R5 requests final status explicitly and reruns fresh cases; R5 is the verified set.
+Normal roots omit automated agents, boot-evidence units and seven dedicated QA
+ELFs. Eleven retained project ELFs, production policy, kernel, drivers and normal
+initrd remain M14.6-identical. Manual hardware diagnostics/keytrace remain.
+Normal fstab no longer requires the host QA bundle share. Ordinary normal-initrd
+boots with and without zuno.qa=1 exercise desktop/Settings/file grant/save/PAM/
+native shutdown without QA shares or observer protocol. Diagnostic-only initrd
+appends a conditional hook/ORDER, copies checksum-verified tools to bounded RAM,
+unmounts tool share and creates a transient /run observer. Bundle share is an
+explicit diagnostic-only mount. Full inherited GUI/lifecycle/bus/ownership/
+recovery/update/fallback/signature refusal checks pass. Resource measurements
+are instrumented diagnostic results, not ordinary-boot RAM. Root does not grow;
+no new product native code or idle daemon. Read-only state/GPT/slot/boot/payload/
+absence/component/source checks, reviewed screenshots, two complete artifact
+reads/freeze and clean compiler/container verification precede acceptance.
+Development trust, synthetic credentials/+qa package labels, uninstrumented
+candidate-B qualification, full login lifetime, same-UID/traffic confidentiality
+limits and overall M14 production release remain open. Physical ARM64/current
+ThinkPad M14 pending; USB unchanged. No new Windows/macOS/mobile/physical suspend
+qualification. See docs/M14.7-results.txt and HD2 releases/M14.7.
+
+
+M14.8 native System snapshots verified on x86-64/ARM64 in fourteen fresh QEMU
+workflows. Canonical HD2 build/m148-r1-{arm64,amd64} and matching stages;
+evidence/m14.8-r1/verified-results.json. Preserve all masters/cases/backing paths.
+C++ Home/F12 System page shows architecture/kernel/version/booted slot, explicit
+memory snapshot and last update-request state through the existing Rust controls
+broker. No polling/new resident daemon; request state is not restart approval.
+Four native ELF paths intentionally changed (three desktop roles and controls),
+plus sample copy and two hash manifests. Seven retained project ELFs, kernel,
+drivers, updater, normal initrd and existing policies remain M14.7-identical.
+Native protocol/UI/error/draft/palette preflights and actual GUI/peer boundaries
+pass on both ABIs. Ordinary boots remain independent of test observers/shares;
+separate diagnostic regression coverage and bounded external RAM tools retained.
+Root/native size, ELF protections, diagnostic RAM/CPU budgets, stopped-disk and
+compiled-source audits, reviewed screenshots, full double artifact reads/freeze,
+clean compiler shutdown/container check and local publication readback verified.
+See docs/M14.8-results.txt and reproduction. Overall M14 production release,
+production credentials/trust, uninstrumented candidate-B migration and full login
+lifetime remain open. Physical ARM64/current ThinkPad M14 pending; USB unchanged.
+No new Windows/macOS/mobile/physical suspend qualification.
+
+
+M14.9 observer-free candidate boot and persistence verified on x86-64/ARM64.
+Canonical HD2 build/m149-r1-{arm64,amd64}/candidate.img and fallback.img;
+acceptance evidence/m14.9-r1/verified-results.json. Preserve both linked reboot
+chains, full initial clone provenance and all earlier masters/backing paths.
+Ten ordinary normal-initrd workflows attach no host shares or observer: healthy
+B first/save/cold/recovery-key boots, unhealthy B -> healthy A fallback/save and
+A cold reboot per ABI. Actual GUI text reopens, slot/version/request snapshots,
+no polling, Settings/window/grant/PAM and native shutdown checks pass.
+Candidates were staged during accepted M14.8 diagnostic runs; this closes bounded
+observer-free candidate boot/recovery/persistence coverage, not fully ordinary
+A-side installation/migration. Only cloned boot/trial configuration and empty
+QA mountpoint change before runtime. Initial audit expectation omitted the normal .recent-files metadata created by
+native preview. Preserve R1 failed audit/log/exit1; separate R2 recipes validate
+its exact bytes/mode/owner and rerun all stopped-disk audits. Runtime profiles
+and frozen runtime inputs remain unchanged and accepted; audit-inputs-r2 hashes
+the corrected gate. See docs/M14.9-audit-correction.txt.
+No product source, root, native executable,
+normal initrd, kernel, driver, policy or dependency change. Zero product growth;
+no new daemon. System retains its M14.8 development label. Prior native/resource
+proofs inherited through exact payload identity, not a new performance benchmark.
+Read-only complete user-tree/credential/identity/receipt/GPT/slot/normal-boot
+checks, original screenshot review, two complete image reads/freeze and clean
+compiler/container check precede acceptance. See docs/M14.9-results.txt and
+reproduction; local source/evidence publication releases/M14.9.
+Overall production release/trust/credentials/verified boot, full login lifetime,
+same-UID/traffic confidentiality and uninstrumented A-side installation remain
+open. Physical ARM64/current ThinkPad M14 pending; USB unchanged. No new Windows,
+macOS, mobile, hardware/suspend, physical power-loss or speed qualification.
+
+
+M14.10 private System report export verified on x86-64/ARM64 in sixteen QEMU
+workflows. Canonical HD2 build/m1410-r2-{arm64,amd64} and matching stages;
+evidence/m14.10-r2/verified-results.json. Preserve all masters, case disks,
+normal-plain two-boot persistence chains, tools, bundles and original paths.
+R1 cold controller incorrectly expected open count1 after restored state; real
+readonly grant produced count2 correctly. Preserve failed R1 profiles/logs. R2
+requires restore with no grant plus a fresh count2, and reruns fresh disks;
+product source unchanged, no budget raised. Canonical runtime/acceptance is R2.
+System Save report [S]/pointer writes whitelisted <=2KiB private text snapshots
+in Personal with fixed 001..128 names, no overwrite or symlink following.
+Invalid/pending snapshots refuse export; Files draft/location preserved. Real
+partial-write failure cleanup, modes/ownership, exact contents/privacy,
+exhaustion, keyboard/pointer and cold reopening verified. No new daemon or
+dependency. Four native paths change (C++ three roles, Rust profile marker),
+sample copy/two hash manifests; seven other project ELFs, kernel, drivers,
+normal initrd, updater/security policy unchanged. ARM preflight R1 and fresh
+x86 R2 match final source; x86 R1 copied a transient log label and remains an
+unaccepted pre-payload preflight, retained with provenance note.
+Ordinary boots attach no QA share/observer; separate diagnostic regressions
+retain GUI/PAM/endpoint/lifecycle/bus/ownership/recovery/update/fallback/refusal.
+Diagnostic resources sampled after export, within fixed budgets; no new clean-
+boot RAM or boot-speed/hardware benchmark. Exact stopped-disk/report/recent/
+state/GPT/slot/boot/payload/source/ELF checks, reviewed screenshots, two full
+artifact reads/freeze, clean compiler/container and local publication verified.
+See docs/M14.10-results.txt/reproduction and HD2 releases/M14.10. Physical ARM64/
+current ThinkPad M14 pending; USB unchanged. Production trust/credentials/
+verified boot/full login lifecycle/ordinary A-side install and general same-UID
+isolation remain open. No new Windows/macOS/mobile/physical suspend claim.
+
+
+A1 desktop release admission and ordinary baseline — 19 November 2026
+Canonical evidence: evidence/a1-r2/verified-results.json. Current guest payload
+remains accepted M15.2; new HD2 build/a1-r2-{arm64,amd64} are frozen ordinary
+state copies, not new root builds. Four GUI/cold-persistence workflows passed;
+12 host admission tests and three focused ARM cold-start input rechecks passed.
+Independent serial/command/controller/PNG/readback-record audit, actual visual
+review and accepted-master identity checks passed. No new resident service or
+OS bytes; no fresh RAM/boot-speed measurement. Preserve R1 failed cold-input
+run, logs/screenshots and build/a1-r1-* separately. Its cause remains unproven;
+R2 adds an explicit initial input-response barrier, not an OS input fix. Three
+focused rechecks used the original sequence successfully; this does not close
+general startup/reliability qualification.
+Original roadmap M15 remains deferred mobile experiments; local M15.1/M15.2
+are historical desktop labels. Readiness uses A1..A6/B1..B2. Current admission
+correctly blocks qemu-alpha (8 core gates incomplete), x86-beta (10), dual-beta
+(11). Fixture credentials/trust, full login/session, ordinary install/recovery,
+longer soak/accessibility, compatibility scope, supply chain/operator guidance
+and hardware/Alpha feedback gates remain. Next bounded scope: docs/A2-plan.txt.
+Physical ARM64/current ThinkPad pending; USB unchanged. See A1-results.txt and
+Release-Readiness-Checklist.txt. Publication has a separate checksum/member
+readback proof at evidence/a1-r2/publication-verification.json when completed.
+
+
+A2.1 backend checkpoint — 20 November 2026
+Native C++ session owner and lifetime contract verified in real-PAM x86-64 and
+ARM64 QEMU. Sixteen current test groups per ABI, native before/after regressions,
+original-GUI lock/unlock/maximize regression and clean final guest shutdowns.
+Helper 22,600 ARM / 18,656 x86 bytes; median PSS 992/1059 KiB; observed idle ticks0.
+Diagnostic-only: installed payload unchanged; full A2 remains OPEN. No new initial
+login UI, multiuser provisioning, process/grant integration or Alpha/Beta approval.
+Canonical evidence/a2.1-r4 (native + ARM + independent audits), a2.1-r6 (final x86);
+final build/a21-r6-arm64 and a21-r9-amd64. Preserve ALL build/a21-* and evidence/
+a2.1-* pilots/backings/source snapshots, including unclean rejected x86 GUI runs.
+Pointer priming corrected in final harness; inherited OS startup observation stays
+open. See A2.1-results.txt/reproduction/contract for limits and recovered pilot.
+Physical ARM64/current ThinkPad pending; USB unchanged. Next A2 desktop integration
+then ordinary lifecycle qualification and A2.4 credentials. Original roadmap M15
+mobile remains deferred. Publication HD2/releases/A2.1 has separate readback proof.

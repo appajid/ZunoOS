@@ -1,0 +1,39 @@
+ZunoOS M8 — post-wake verification and current status
+14 November 2026
+
+Latest ThinkPad session: d0011da5-0113-49e1-84ef-fc7f1da74d8d
+PASS: real ACPI S3 entry/exit, with connected Wi-Fi baseline and recovery Ready.
+An earlier offline attempt was correctly rejected before actual suspend.
+PASS: post-wake F10 delivered at monotonic 152.948333 seconds; Settings
+maximized to 1366x768 and restored to 800x680. User observed normal display
+and working pointer. These observations are correlated with post-wake app logs.
+PASS: identified analog card 0/device 0 completed its left/right signal test;
+the saved response is yes, and the user reported both channels audible.
+
+Audio level detail: saved command/mixer evidence records -30 dB (level 1),
+whereas the user reported choosing level 2 (normally -20 dB). Both records
+are retained. Post-wake stereo playback is verified, but -20 dB is not claimed
+for this session. No failed systemd units appear in the manual snapshots.
+
+Current verified ThinkPad scope
+- Native display, keyboard/pointer and Settings window controls.
+- Five physical S3/Wi-Fi cycles with post-wake DNS and known-file digest checks.
+- This separate post-wake display/input/audio check; not inferred for every
+  earlier network cycle.
+- Custom-text file, rename and actual Trash persistence across reboot.
+- Three supervised cold-boot logs: first-frame median 11.055 seconds, excluding
+  firmware/bootloader; median sampled system memory estimate 348.27 MiB.
+
+Open or unverified
+- Intermittent USB detection on ThinkPad and Mac; cause unresolved. Three
+  successful supervised boots do not establish unattended boot reliability.
+- Ethernet is untested because no cable is available; this is not a failed
+  Ethernet result. The protocol allows networking evidence through Wi-Fi.
+- Real ARM64 hardware remains unassigned and unverified.
+- Microphone/capture, loudness calibration, GPU acceleration and other device
+  paths remain outside the current verified scope. M7 Wine PSS target remains
+  open separately.
+
+M8 is partially verified on x86-64 and remains incomplete overall.
+USB inspection was read-only; no image update, repair or reformat was applied.
+Evidence: evidence/m8-thinkpad-round9/assessment.json and hashed original logs.

@@ -1,0 +1,41 @@
+ZunoOS M14.8 — native on-demand System information
+
+Fresh m148-r1 profiles/stages on verified Macintosh HD2 from frozen M14.7 R5.
+Preserve every earlier profile/path. No USB rewrite; physical ARM64/current M14
+ThinkPad pending. Native-only QEMU; no new Windows/macOS/mobile qualification.
+
+Small C++ System page + bounded Rust SYSTEM snapshot on existing socket-activated
+controls broker. Explicit open/refresh only, no polling/database/new resident
+service. Show development milestone, architecture, observed kernel, booted system
+version/slot, available/total memory snapshot, and last recorded update request.
+Do not label a receipt as up-to-date, health confirmation or restart approval.
+No update-install GUI, network fetch, production key/credential/boot trust change.
+
+Protocol versioned, fixed fields/order, <=1024 bytes, strict numeric/range/token
+validation. Fixed bounded read paths; no arbitrary file, command or argument.
+No machine identity, credentials or request ID returned. Existing UID996-only
+broker and socket0600 remain; root/UID993 refusal reverified. Invalid/partial/
+oversized/malformed response never retains a valid snapshot. Navigation preserves
+unsaved Files draft; clear pending power confirmation. F12, Home pointer entry,
+Refresh/Back via keyboard and pointer; both palettes covered. Existing UI flows
+and private endpoint/lock/lifecycle/bus/owner/update/fallback/refusal regressions.
+
+Explicit native exceptions: monolithic C++ executable at shell/picker/Settings
+(and sample bundle) plus Rust controls broker. Seven other /usr/lib/zunoos ELF
+paths remain M14.7-identical. Kernel, normal initrd, drivers, updater, compositor,
+bus/guard/private-runtime policy unchanged. QA stays outside normal root/initrd;
+new tiny external controls probe only in explicit diagnostic boot tools.
+
+Fixed gates: gzip root growth<=256KiB vs M14.7 per ABI; changed C++/Rust binaries
+<=64KiB growth each; ARM4KiB LOAD/W^X/NX/RELRO; QA client<=32KiB/tools<=2MiB.
+Diagnostic RAM median<=M14.7+16MiB (3 samples), six30-second quiet CPU<=3%.
+No timeout/budget increases, cache dropping or build/audit/bulk read during target
+runtime. Build/assemble/qualify ARM then x86:2CPUs/1GiB/noNIC/1024x768/rawHD2;
+ARM EFI/HVF/4KiB, x86 Q35 BIOS/TCG. Resources diagnostic, not ordinary-boot RSS.
+
+Unit/boundary tests in both SDKs, actual ordinary no-agent GUI and diagnostic
+QEMU workflows per ABI, reviewed images, read-only encrypted state/GPT/slot/GRUB/
+payload/native/source/QA-absence audits, two full artifact reads/freeze, clean
+compiler shutdown/check and local source/evidence publication precede acceptance.
+Production trust, fixture labels/credentials, uninstrumented B migration, full
+login lifetime/same-UID isolation/traffic confidentiality/physical gates remain.

@@ -1,0 +1,42 @@
+Input/status feature reproduction — incremental development fixture
+
+Do not run the fixed-name recipes over existing verified SDK/profile/evidence
+paths. Preserve them; copy the recipes with fresh, consistently renamed suffixes.
+
+Prerequisites: validated HD2 UUID/storage aliases, retained compiler VM and
+arm64/amd64 M4 SDKs, M14.10 installed masters, and the verified wallpaper-library
+v1 squashfs roots. This archive is incremental project source and evidence;
+it does not contain the Debian SDKs, full third-party source or boot-disk bases.
+Target kernel/libweston stay pinned to existing profile versions (7.3.4, 14.0.2).
+
+Compiler-only dependencies: matching libjpeg and Pango development headers.
+Do not install developer packages into the target. The five font files, OFL
+notice and prepared wallpapers are supplied as checksum-recorded source assets.
+
+Recipes:
+- scripts/build-input-module-v3.sh and test-input-headless-v3.py: real headless
+  Weston endpoint/permissions/persistence/stale-restart tests on both ABIs.
+- scripts/build-input-module-v4.sh and test-input-layouts-v4.sh: final C++ UI,
+  module, six real maps, Pango glyph/cluster and US lock-keyboard tests.
+- Check final module bytes equal the headless-tested module; create native-r4
+  exit markers only after all relevant commands actually pass.
+- scripts/build-input-qemu-v4.sh: replace native roles/sample manifests, install
+  module/fonts/license/config, rebuild font cache and squashfs on HD2.
+- scripts/assemble-input-qemu-v4.py: clone baseline disk, write/read back slot A.
+- scripts/test_input_qemu_v4.py then test_input_keyboard_followup_v4.py: two
+  ordinary functional/persistence boots plus a third keyboard-only selection
+  boot, per architecture. No QA share/observer. Do not build/audit/hash bulk
+  files concurrently with target runtime checks.
+- scripts/audit-input-state-v4.sh, audit-input-root-v4.py and
+  audit-input-sources-v4.py: stopped-disk read-only state/component/source checks.
+- Review screenshots before creating visual-review.json. Record current source
+  and recipe identities before running tests. Report generation must check them.
+
+See runtime-inputs.json, keyboard-followup-input.json, compiled-source-provenance,
+per-boot commands/results and local-publication-readback for the exact performed
+run. Retained preflight sources/logs are historical, not alternate accepted roots.
+
+User change: keyboard icon -> select language -> return to Files to type.
+English US is default. The optional Indic choices are InScript, not transliteration.
+The extra custom Telugu source, Bluetooth pairing, full M15.1 regression/RAM/CPU/
+boot qualification and physical ARM64 remain pending. USB is unchanged.

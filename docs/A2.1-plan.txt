@@ -1,0 +1,53 @@
+ZunoOS A2.1 — session-owner backend checkpoint, 20 November 2026
+
+A2 has explicit subdivisions in A2-plan.txt. Start with an executable lifetime
+contract and native PAM session owner; do not replace the working GUI with an
+unqualified security path. This checkpoint does not complete full desktop A2.
+
+Contract: one root-owned, fixed-zuno-account PAM handle per authenticated client
+connection; authenticate + account checks, credential establishment, open session,
+Active -> Locked -> Active using separate authentication-only checks without
+opening another session, End/EOF/TERM/INT/HUP/QUIT
+close session, delete credentials and end handle exactly once. Partial PAM
+credential/session failures must unwind attempted operations, not only successes.
+Duplicate ownership uses a root-owned no-follow file lock; malformed/overlong/
+NUL requests, unauthorized peers and untrusted lock paths refuse admission.
+Authentication reads use absolute deadlines. Idle ownership blocks on kernel
+socket/signal events, with no periodic timer. Caller-owned secret buffers are explicitly wiped; provider-owned memory is
+not covered by that claim. Core dumps are disabled.
+
+C++20 follows existing PAM helper; no new runtime package/framework is required.
+This is a backend prototype, not an initial login UI, multiuser provisioning,
+logind integration or a same-UID security boundary. SIGKILL cannot execute PAM
+cleanup; EOF/released file locks alone are not certification of external PAM
+resource cleanup. The desktop must lock and revoke stale grants after owner
+loss before eventual integration; those contracts remain next A2 work.
+
+Build both native ABIs in retained SDKs. Unit fault injection covers every PAM
+phase, partial setup cleanup, failed unlock retaining Locked, one open per
+lifetime and idempotent cleanup. Run the real helper against real libpam and
+fixed fixture pam_unix on x86-64 and ARM64 QEMU diagnostic profiles; negative
+PAM module injection exercises partial session failure and close failure. Test
+malformed frames, unauthorized UID, duplicate ownership, normal end, EOF,
+SIGTERM and supervisor loss. No passwords in logs or production credential claim.
+
+Bulk build/case/archives on Macintosh HD2; source/text evidence internal; compiler
+VM retains documented SSD exception. Preserve A1/M15.2 inputs, no USB write.
+No target installed root, kernel, GUI, Rust service or dependency change in this
+checkpoint: prospective helper disk<=64KiB; deployed growth zero. Measure actual
+helper PSS in diagnostic scope where possible; do not reuse observer RAM as a
+new ordinary desktop benchmark. Native GUI/root integration, full account/session
+release gate, production trust and physical ARM64 remain pending.
+
+R5 qualification amendment: retain R4 failed partial-open run and old binary as a
+negative control. Real PAM cleanup refusal after partial open must stay nonzero;
+callbacks are still required. Add a denied-unlock-then-END regression: R4 should
+fail and R5 should pass, proving separation of unlock authentication from the
+login handle's cached dispatch state. Freeze all native SDK source snapshots and
+binary hashes, observe original account/PAM binds restored before GUI checks.
+
+Final revision note: R5 isolated the unlock transaction; R6 additionally keeps a
+failed unlock status out of the original login handle's pam_end status. R6 is the
+qualified native revision for both ABIs. Final ARM GUI evidence is a2.1-r4; final
+x86 GUI evidence is a2.1-r6 using the R9 host/diagnostic fixture. Native bytes are
+unchanged by that fixture correction. See A2.1-results.txt for all retained pilots.

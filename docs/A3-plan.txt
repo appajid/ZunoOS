@@ -1,0 +1,307 @@
+ZunoOS A3 — installation/recovery and trust
+The original release-readiness roadmap requires separate, evidenced increments.
+A3.1: qualify exact existing encrypted installs' failure and header recovery
+       on regular-file QEMU copies; publish bounded operator instructions.
+A3.2: review the ordinary installer packaging/admission and interrupted-install/
+       recovery/update matrix against the exact candidate; separate test fixtures.
+A3.3: design and implement explicitly scoped release trust/key custody, signing
+       and verification/rotation/refusal policies; retain development profiles.
+Further hardware verified-boot and platform recovery need identified devices.
+No increment alone grants Alpha/Beta admission. A2 sleep/authorization and
+candidate-wide readiness remain independent open gates; physical ARM64 pending.
+
+
+A3.1 encrypted-image recovery checkpoint — 20 November 2026
+Verified eight bounded QEMU workflows across x86-64/ARM64: wrong-key and complete
+header/keyslot-loss refusal, matching-backup restoration boot and disk-key cold
+boot. Four read-only decrypted-state audits, two headerless/boot-filesystem
+checks, six Root A readbacks/GPT checks and exact ciphertext preservation before
+boot pass. No new product binaries/packages/services; normal root growth zero.
+Final positives: build/a31-r1-arm64/recovered.img and build/a31-r2-amd64/recovered.img.
+Negative cases remain build/a31-r1-{arm64,amd64}/wrong-keys.img and damaged.img,
+all frozen 0444. R1 x86 recovered.img is an UNCLEAN/INCOMPLETE GUI pilot, not a
+runtime pass: first Files dock click lacked acknowledgement; ACPI fallback did
+not stop it, QEMU SIGTERM was used. Preserve that pilot and all original paths.
+R2 x86 was freshly restored again and passed existing keyboard controls with
+Home-paint/fade readiness. No OS pointer fix or pointer reliability is claimed;
+the cold-input observation/root cause remains open. Recovery tooling ran in the
+retained ARM64 Linux compiler, and both target OS architectures booted in QEMU;
+no standalone x86/physical recovery environment is qualified. Canonical evidence:
+evidence/a3.1-r1/verified-results.json, with explicit R2 positive references.
+Report/guide/source/evidence publication: HD2/releases/A3.1 with separate member
+readback receipt; private header backups/credentials/keys omitted. Sources and
+backups unchanged; physical USB untouched. Next A3.2 installer packaging and
+interruption/recovery matrix, then trust/custody increments. A2 sleep/authorization,
+input reliability, production trust and Alpha/Beta admission remain OPEN.
+Physical ARM64/current-build ThinkPad pending. Do not overwrite accepted fixtures.
+
+
+A3.2 bounded installer packaging/atomic publication — 20 November 2026
+Verified eight QEMU workflows across x86-64/ARM64: late prepublication stop,
+artifact-preserving refusal/fresh retry and ordinary/cold keyboard desktop boots.
+Earlier two checkpoints per ABI are paused snapshots, not actual power cuts.
+C++ preflight refuses partial/header conflicts; Rust writes private .partial and
+exclusively publishes the held inode after clean finalization. No desktop root
+change or new resident service. Ten native Rust tests/ABI, HD2 publication probes,
+terminal/package negatives, stopped-state/fsck/key/header audits, Root A/GPT and
+full immutable artifact readbacks pass. Final profiles: HD2 build/a32-r2-*;
+canonical evidence/a3.2-r2/verified-results.json. Preserve all partials, snapshots,
+failed R1 c_char build, auditor probe and compiler terminal-recovery evidence.
+The idle compiler terminal pilot was SIGTERM-stopped before audits, journal replayed;
+final root check ran mounted read-only and final container check stopped/clean.
+Tools packages remain unsigned engineering inventories; private credentials,
+headers and keys excluded from HD2/releases/A3.2 source/evidence publication.
+Full A3 remains OPEN: next expand the interruption/update/rollback matrix, then
+separately scope A3.3 trust/custody. A2 sleep/authorization and pointer/input gates,
+physical ARM64/current ThinkPad and Alpha/Beta admission remain OPEN. USB unchanged.
+See docs/A3.2-results.txt and A3.2-remaining-matrix.txt; no hardware power-loss claim.
+
+
+A3.2-space low-space / copying ENOSPC checkpoint — 20 November 2026
+Verified bounded failure/refusal/fresh retry and ordinary/cold desktop tests on
+x86-64/ARM64 QEMU. C++ space refusal now precedes password prompts; independent
+Rust space refusal precedes source hashing and secret consumption. A real capped
+ext4 target returned kernel ENOSPC during copying after simulated competing
+allocation. No final/header was published, private partial was preserved and
+same-name reuse refused; fresh retries with ordinary tools succeeded. Principal
+images/state/key/header/fsck/Root A/GPT/readback audits pass. Desktop root unchanged,
+no new resident service; frontend grows 4 KiB per ABI, backend file sizes unchanged.
+HD2 profiles build/a32space-r1-*; evidence/a3.2-space-r1/verified-results.json;
+local report/tools/source/evidence releases/A3.2-space. Preserve all fixtures and
+older A3.2 identities. QA hooks stay out of packages/normal root; private credentials,
+headers and keys excluded. This tests exhaustion, not power cuts. Full A3 remains
+open: actual copy cuts, key/header/state/post-link errors, update/rollback and trust
+need further increments. A2 input/sleep/authorization, physical ARM64/current
+ThinkPad and Alpha/Beta admission remain open. USB unchanged.
+
+
+A3.2-copy controlled mid-copy VM stop — 21 November 2026
+Verified eight QEMU workflows on x86-64/ARM64: actual guest stop after 16 MiB
+real writes to a partial image, same-name refusal/fresh retry and ordinary/cold
+keyboard desktop boots. Final/header/complete receipt absent at cut; full partial
+SHA preserved through retry/readback. Four read-only state/fsck/key/header audits,
+partial-prefix/privacy audits and four Root A/GPT checks pass. Exact A3.2-space
+product tools/packages reused; no product/root/service growth. QA-only gate is
+absent from fresh retry/normal root/packages. No physical cache power-loss claim.
+New HD2 profiles build/a32copy-r1-*; evidence/a3.2-copy-r1/verified-results.json;
+report/source/evidence releases/A3.2-copy. Preserve cut stages (may be unclean),
+partials and all previous identities. Private credentials/headers/keys excluded.
+Other encryption/key/header/state/post-link failures, update/rollback, production
+trust, A2 input/sleep, physical ARM64/current ThinkPad and Alpha/Beta remain open.
+USB unchanged. See A3.2-copy-results.txt for bounded scope.
+
+
+A3.2-crypt key/header command-failure checkpoint — 21 November 2026
+Verified ten QEMU workflows across x86-64/ARM64: injected recovery-key-add and
+header-backup command failures, fresh retry and ordinary/cold keyboard desktops.
+Failure cleanup/refusal, private partial preservation, no final/header and exact
+retained hashes pass. Independent failure-state audits show disk-only/unformatted
+state for failed key addition and two-key/clean prepared state/no completion for
+failed header backup. Successful key/header/state/fsck/identity/data audits, eight
+Root A/GPT checks and eight principal-file readbacks pass. Product binaries/root/
+services unchanged; native/package qualifications inherited, no new runs claimed.
+New HD2 profiles build/a32crypt-r1-*; evidence/a3.2-crypt-r1/verified-results.json;
+local report/source/evidence releases/A3.2-crypt. Preserve all prior identities and
+new partials. QA wrappers absent from retry/normal root/packages. Private QA
+credentials, headers and signing keys excluded. These are pre-command nonzero
+exits, not actual storage faults or cuts. Encrypted-state power cuts, mid-write/
+cleanup/post-link failures, update/rollback, trust, A2 input/sleep, physical ARM64/
+current ThinkPad and Alpha/Beta admission remain open. USB unchanged.
+
+
+A3.2-statecut mounted encrypted-state guest stop — 21 November 2026
+Verified eight QEMU workflows across x86-64/ARM64: controlled guest stop after
+real password tool returns with encrypted state mounted, same-name refusal/fresh
+retry and ordinary/cold keyboard desktops. Original partial hashes unchanged;
+final/header/completion absent at cut. Only fresh analysis copies undergo normal
+ext4 mount/journal replay, with clean post-unmount fsck/no recovery flag and no
+generic repair command. Observed flags/transitional files recorded in report.
+Four successful-state/key/header/fsck audits, eight Root A/GPT checks and eight
+file readbacks pass. Exact qualified product tools/root/packages unchanged;
+native/package qualifications inherited. Cut/analysis fixtures are not boot or
+resume candidates. No physical cache power-loss or all-timing guarantee.
+HD2 build/a32state-r1-*; evidence/a3.2-statecut-r1/verified-results.json; local
+report/source/evidence releases/A3.2-statecut. Preserve original partials, clones
+and all older identities; private QA values/headers/keys excluded. Other key/
+header/backup/cleanup/post-link errors, update/rollback, trust, A2 input/sleep,
+physical ARM64/current ThinkPad and Alpha/Beta remain open. USB unchanged.
+
+
+A3.2-publish post-link directory-sync error checkpoint — 22 November 2026
+Verified eight QEMU workflows across x86-64/ARM64: injected post-link directory
+fsync EIO, same-name refusal/fresh retry and ordinary/cold keyboard desktops.
+Error retains final+partial as two names for one inode and matching private
+backup, with internal completion marker but no command success receipt. Original
+ambiguous image remains unbooted; full hashes unchanged. Six read-only state/key/
+header/fsck audits, six Root A/GPT checks and six distinct image readbacks pass.
+Qualified product binaries/packages/root unchanged; zero growth/new resident
+services; native/package qualification inherited. Fault is synthetic EIO followed
+by clean sync/shutdown, not real storage/power-loss durability. R1 prepublication
+pilots safely refused extra Google Drive upload links; retained unchanged. R2
+uses fresh HD2 build/a32pub-r2-* with Drive temporarily quit; canonical evidence
+is evidence/a3.2-publish-r2/verified-results.json; local publication releases/A3.2-publish.
+Preserve ambiguous hardlinks, backups and all prior fixtures. Private QA values,
+headers and signing keys excluded from publication. Craft clean-room inspection
+limit recorded; no Craft binary finding claimed. Other publication/cleanup/write
+failures, update/rollback, trust/custody, A2 input/sleep, current ThinkPad/physical
+ARM64 and Alpha/Beta remain open; full A3 not closed; USB unchanged.
+
+
+A3.2-cleanup publication cleanup error checkpoint — 22 November 2026
+Verified ten QEMU workflows across x86-64/ARM64: injected partial-unlink EACCES
+and final cleanup-directory-fsync EIO, same-name refusal for both/fresh retry,
+ordinary/cold keyboard desktops. Unlink failure retains final+partial as two names
+for one inode; final sync failure retains final alone after real partial unlink.
+Both retain matching private backups/internal completion markers but no command
+success receipt. Ambiguous originals unbooted; full image/backup hashes unchanged.
+Eight read-only state/key/header/fsck audits, eight Root A/GPT checks and eight
+image readbacks pass. Product binaries/packages/root unchanged; zero growth/new
+resident services; native/package qualification inherited. Faults are synthetic
+returns followed by clean sync/shutdown, not real hardware crash durability.
+HD2 build/a32cleanup-r1-*; canonical evidence/a3.2-cleanup-r1/verified-results.json;
+local publication releases/A3.2-cleanup. Preserve all originals, partial aliases,
+private backups and older fixtures; private QA values/headers/keys excluded from
+archives. Google Drive remains temporarily closed. Attached apps/settings spec is
+reference only; user says ignore its completed milestone claims; verified repo
+evidence controls status. Other write/header/storage failures, candidate-specific
+A/B update interruption/rollback, startup recovery/trust, A2 input/sleep, current
+ThinkPad/physical ARM64 and Alpha/Beta remain open. Full A3 not closed; USB unchanged.
+
+
+A3.2-ab current-account update/rollback controls — 22 November 2026
+Verified six QEMU case workflows across x86-64/ARM64, twenty boot attempts:
+eighteen healthy plus two intentional candidate-health failures. Signed A->B,
+cold B, operator RAUC-CLI rollback B->A/cold A, and real failed-builtin B health ->
+automatic GRUB fallback A/cold A pass with account/shadow/full user-tree content,
+mode and ownership preserved. Six read-only key/header/state/fsck audits, six
+slot/GPT checks and six whole-image reads pass. Full slot A unchanged from QA
+control; B payload matches good or intentionally bad signed root. Root/kernel/
+native binaries unchanged except QA observer/unit and version/bad manifest data;
+default shipping roots/services unchanged. QA root delta recorded separately.
+Development trust and fixed-command observer only; no new end-user update/rollback
+GUI, new provisioning run, interruption, hardware or production trust claim.
+HD2 build/a32ab-r1-*; evidence/a3.2-ab-r1/verified-results.json; local publication
+releases/A3.2-ab. Preserve all roots, signed bundles, case images, original source
+and private backup paths. Do not promote badhealth fixtures. Private credentials/
+headers/keys excluded. Google Drive remains closed; USB unchanged. Next proposed
+candidate-specific interrupted update/rollback matrix; A3.3 trust/custody, A2
+sleep/input/authorization, current ThinkPad/physical ARM64 and Alpha/Beta remain
+open; full A3 not closed. Attached document milestone claims remain ignored.
+
+
+A3.2-abcut mid-inactive-slot-write interruption — 22 November 2026
+Verified four QEMU workflows across x86-64/ARM64: twelve healthy starts and two
+actual VM stops after exactly16MiB real inactive B writes plus QA fdatasync,
+before ready/activation. Original cut images frozen/unbooted/full hashes unchanged;
+only verified separate copies recover. Original readonly-noload views can omit
+committed receipt metadata; initial auditor assumption corrected with failed source/
+log retained. Separate analysis-clone normal journal replay reveals pending,
+clears recovery flag and fsck0; recovered A refuses interrupted status as ready.
+Fresh full signed retry uses a new request ID, B/cold B, operator rollback A/cold A
+pass with current identity/shadow/user-tree contents, mode and ownership preserved.
+Two original inspections, two analysis replay and two clean recovered state audits,
+six slot/GPT checks and six full-image reads pass. A unchanged; cut/analysis B have
+only partial payload, retried B exact prior signed v2. Product native/kernel/default
+root/services unchanged; test-only library/dropin/observer delta separately recorded.
+HD2 build/a32abcut-r1-*; evidence/a3.2-abcut-r1/verified-results.json; local publication
+releases/A3.2-abcut. Preserve original cut/resume/journal-view identities, QA roots,
+signed bundle and private backup sources; private values/headers/keys excluded.
+No physical power/cache-loss, other cut timing, GUI rollback or production trust
+claim. Next other interruption boundaries; full A3/A2 input-sleep-authorization,
+current ThinkPad/physical ARM64 and Alpha/Beta remain open; USB unchanged; Google
+Drive closed. Attached document milestone claims still ignored per user.
+
+
+A3.2-abready post-ready/activation interruption — 22 November 2026
+Verified four QEMU workflows across x86-64/ARM64, ten healthy starts and two real
+VM stops after full signed update, ready receipt, B activation and explicit QA
+sync but before first B boot. Originals frozen/unbooted/hash unchanged; exact
+separate recovery clones boot B/cold B, operator rollback A/cold A. Current
+identity/shadow/full user tree/ownership preserved; unchanged ready receipt.
+Two original readonly-noload and two clean recovered state/key audits, four full
+image reads and four GPT/slot checks pass. Complete B exists at cut and remains
+unchanged after boot/rollback; complete A matches prepared QA input. Only QA
+observer differs; shipping/native/kernel/services unchanged, no product fix.
+HD2 build/a32abready-r1-*; canonical evidence/a3.2-abready-r1/verified-results.json;
+local publication releases/A3.2-abready. Preserve originals, recovered copies,
+roots/bundles/private backups and all older fixtures. No physical power/cache-loss,
+activation-write cut, all-boundary, production trust or Alpha/Beta claim. Physical
+ARM64/current-build hardware and A2 input/sleep/authorization remain pending; USB
+unchanged; Google Drive remains closed. Next other interruption windows.
+
+
+A3.2-abrollback post-rollback-selection interruption — 22 November 2026
+Verified four QEMU workflows on x86-64/ARM64, eight healthy starts and two real
+VM stops after healthy updated B selects A via privileged RAUC CLI, stops RAUC
+and explicitly syncs, before A reboot. Originals frozen/unbooted/hash unchanged;
+exact recovery clones boot A directly and guest reboot A, no second rollback/reinstall.
+Identity/shadow/full user tree/ownership unchanged, same ready receipt, current
+keys work/old keys refused. Two original readonly and two clean recovered state
+and key audits, four full image reads and four GPT/whole-slot checks pass.
+Entire A matches prepared fixed input and stays unchanged across recovery; complete new signed QA B remains
+unchanged across recovery. Rust updater completion-race fix is the explicit native exception in A/B; B
+also changes the QA observer. Kernel/other native/default roots/services unchanged.
+Fixed Rust source: updates-a32abrollback-r2; preserve updates-m142-r4 for historical
+reproduction. Use corrected R2 candidates for future qualification; do not relabel
+old accepted bytes as fixed. Both ABIs pass 13 unit tests including a deterministic old-order regression;
+R1 x86 failure/pilots preserved; fresh corrected R2 workflows qualify the fix. Engineering development
+trust only. HD2 build/a32abrollback-r2-*; canonical evidence/a3.2-abrollback-r2/
+verified-results.json; local publication releases/A3.2-abrollback. Preserve all
+originals, recovered copies, roots/bundles and private backups/old fixtures.
+No during-activation-write, physical power/cache-loss, arbitrary schema downgrade,
+full A3 or Alpha/Beta claim. Other trial/health/write interruption windows,
+production trust/A2 input-sleep-authorization/current hardware remain open.
+Physical ARM64 pending; USB unchanged; Google Drive remains closed.
+
+
+A3.2-abtrial authenticated B trial interruption — 22 November 2026
+Verified both QEMU architectures: four workflows, twelve healthy starts plus two
+unconfirmed B attempts, real stops after successful B unlock/synced trial1 before
+health Mark. Original ORDER B A/B_TRY1, no B confirmation; exact recovery clones
+automatically boot A before fresh signed retry B, guest reboot B, operator rollback
+A and guest reboot A. Identity/shadow/files/mode/ownership unchanged; both keys
+work/old keys refuse; final clean fsck0. Two original readonly and two final state
+key audits, four whole reads and four GPT/whole-slot checks pass; originals frozen
+unbooted after cut/hash unchanged, slots unchanged. Install receipt remains ready
+at cut (installation completed); fresh retry uses different request ID. Exact
+accepted corrected A3.2-abrollback-r2 roots/updater/signed bundle reused; zero new
+OS bytes/services/native changes or tests rerun. Prior13 native tests/ABI inherited.
+HD2 build/a32abtrial-r1-*; evidence/a3.2-abtrial-r1/verified-results.json; local
+publication releases/A3.2-abtrial. Preserve all inputs/originals/recovery copies.
+Not physical/cache loss/during-env-write/schema-downgrade/full A3/Alpha/Beta.
+Next A3.2 closure review and bounded blockers, A3.3 trust, remaining A2/A4, A5
+internal Alpha, A6 hardening/current x86 hardware, B1 closed Beta. ARM may remain
+QEMU-only for x86-beta; physical ARM64/dual-beta pending. USB unchanged; Drive closed.
+
+
+A3.2 closure review — 22 November 2026
+Review complete; full A3.2 remains OPEN. Thirteen prior bounded result records
+match published copies; report/source review only, no new QEMU/runtime/native
+build or footprint change. Finite blockers: C1 integrated corrected candidate,
+package/QA separation and affected negative controls; C2 independently bootable
+per-ABI install/rescue and operator qualification; C3 specified boot-state/env
+failure recovery and schema1 contract. Details: A3.2-Closure-Review-2026-11-22.txt,
+evidence/a3.2-closure-r1. Existing checker blocks all tracks for the labelled
+engineering dossier (9/11/12 whole-candidate required gates); none promoted.
+Next recommended A3.3.1 trust/custody/verification contract to inform C1/C2;
+C1..C3 verification still required before A3.2 closure. No keys created/rotated.
+Continue remaining A2/A4, A5 internal Alpha, A6 hardening/current ThinkPad, B1
+closed Beta. ARM can stay QEMU-only for x86-beta; physical ARM/dual-beta pending.
+Preserve every prior image/source/backing/private backup. USB unchanged; no
+physical/cache-loss, arbitrary-schema or Alpha/Beta admission claim.
+
+
+A3.3.1 trust contract —22 November2026
+Design/source review and artifact consistency complete; runtime trust OPEN.
+Contract: docs/A3.3.1-Trust-Contract.txt; machine policy config/release-trust/
+contract-v1.json;20 acceptance cases PLANNED on both ABIs, none executed.
+Retained RAUC1.13 base/options checked against versioned official docs. Separate
+Dev/qualification/Alpha/Beta/rescue identities, offline custody, authenticated
+index/bundle admission, purpose/time/CRL/version policy, active/fallback/rescue
+rotation convergence and boot/physical limits specified. Real fingerprints and
+custodians unbound; no keys created/read/rotated, no OS/keyring/LUKS/USB changes,
+new service, QEMU/native/crypto test or footprint claim. Next A3.3.2 disposable
+PKI and real verify/refusal qualification on both QEMU ABIs, then A3.3.3 custody/
+rotation. Full A3.3/A3.2 C1..C3/A2/A4/Alpha/Beta remain OPEN; physical ARM pending.
+Canonical evidence/a3.3.1-r1; local engineering publication releases/A3.3.1.
+Preserve current development profiles/keys and all old artifacts.

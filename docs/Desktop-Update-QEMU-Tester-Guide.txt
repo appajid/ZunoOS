@@ -1,0 +1,57 @@
+ZunoOS desktop update • engineering QEMU build • 7 December 2026
+
+Use the build with “Choose update file” in System details. The original signed
+1.3.10 installer and 1.3.11 release image predate this screen. The current
+test starts from an isolated engineering copy of 1.3.10 and installs the
+original production-signed 1.3.11 bundle. Use a fresh writable QEMU overlay
+for each rehearsal. Keep the previous disk powered off.
+
+1. On the Mac, verify the signed package using the enrollment digest and
+   release verifier in the 1.3.11 tester guide. For the guest's architecture,
+   select media/amd64 or media/arm64. Expose the folder containing the bundle
+   when launching the QEMU desktop. For example, append these QEMU arguments
+   to the ordinary boot command, substituting arm64 for amd64 as appropriate.
+
+   -virtfs 'local,path=/Volumes/Seagate/ZunoOS-managed-alpha-1.3.11-qemu-r1/media/amd64,mount_tag=zuno-updates,security_model=none,readonly=on'
+
+   The picker reads the top level of this named folder on demand. It accepts
+   up to eight regular .raucb files. Use a filename beginning with an ASCII
+   letter or digit, with at most 64 ASCII letters, digits, dots, underscores
+   and hyphens. You may instead copy the bundle to a dedicated host folder
+   and share that folder. Use the verified copy for the matching architecture.
+
+2. Unlock the virtual disk, sign in normally and press F12 for System details.
+   Select “Choose update file” or press U. Select the bundle with the pointer,
+   or use the arrow keys and Enter. Review the filename. Escape cancels the
+   review. Select “Install signed update” to confirm.
+
+3. Select “Check progress” to refresh. Allow the signature, payload and
+   inactive-slot checks to finish. If the update is refused or fails, stay on
+   the current slot and check the bundle against its signed release index.
+   If completion cannot be verified, keep the current boot and preserve the
+   logs. The status shown by the earlier System details screen records the
+   last request and may belong to a previous boot.
+
+4. Once the picker reports “Update verified”, select “Open power menu”, choose
+   Restart and confirm. You can also shut down and start the VM again. On the
+   next boot unlock, sign in, and verify 1.3.11 and slot B in F12 System details.
+   No guest shell or administrator console is part of the desktop procedure.
+
+The QEMU qualification uses keyboard selection, cancellation, confirmation,
+manual status refresh, orderly shutdown and cold boot. The host folder is
+read-only and the VMs run offline. Physical media import, a network update
+catalogue and physical ARM64 are outside this qualification.
+
+First update to 1.3.12 • revised clean installer
+
+The revised installer puts “Choose update file” into the initial 1.3.10
+desktop on slot A. The original 1.3.12 release package still contains the
+earlier installer. The signing and test status for the revised installer is
+recorded on Macintosh HD2 in build/first-picker-1312-r1.
+
+The QEMU fixture attaches the matching 1.3.12 media directory read-only at
+startup. Sign in, open System details (F12), choose “Choose update file” (U),
+and select managed-alpha-update.raucb. Confirm “Install signed update”.
+Use “Check progress” until “Update verified” appears, then restart from the
+power menu. After unlocking and signing in, open System details and confirm
+that it displays “1.3.12 | slot B”.

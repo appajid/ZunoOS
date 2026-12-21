@@ -1,0 +1,84 @@
+ZunoOS M14.3 — verified service-account runtime isolation
+2026-11-16T22:05:26.726963+05:30
+
+M14.3 is complete only for the bounded QEMU scope below. Overall M14 production
+release remains open. Physical ARM64/current ThinkPad pending; USB unchanged.
+
+Changes
+Private mode0700 desktop/lock directories for UID996 and Settings runtime for
+UID993. Settings receives one mandatory display-socket bind in its own mount
+namespace. Its service follows compositor restart, so a new namespace binds the
+current socket. No new idle daemon, no directory-wide share or UID elevation.
+The read-only socket bind still allows bidirectional Wayland IPC.
+
+The config-only zuno-session-isolation 0.14.3+qa1 package is Architecture:all.
+All fifteen inherited native project ELFs (including the Rust updater), kernel,
+normal initrd and signed drivers remain unchanged from accepted baselines. New Rust probe
+and fixed-command observer are explicit QA fixtures, not production features.
+
+Verification
+Five actual workflows per architecture: normal runtime isolation/restart/refusal,
+recovery-key boot, signed upgrade, unhealthy-B fallback, modified signature
+rejection. Actual GUI Settings/maximize/reopen, trusted picker file grant, PAM
+unlock, encrypted persistence, full saved user tree, identity, slot/GPT/boot state
+and signed payload components checked. Separate read-only audits and two full
+logical reads of every retained candidate artifact precede acceptance.
+
+The denial matrix requires kernel EACCES, with existing source paths verified.
+App UID and an unrelated UID sharing the app primary group cannot traverse the
+desktop runtime. App UID reaches its bound socket; the unrelated UID is
+denied there too. Restart changes process/socket identity and rebinds correctly.
+Removing the mandatory source socket refuses startup; restoring it recovers GUI.
+
+Measurements (native-only, 2 CPUs/1 GiB,1024x768,no NIC, HD2 raw storage)
+ARM: virt EFI/HVF,4KiB kernel/ELF; x86-64:Q35 BIOS/TCG. These are observations,
+not native hardware or guaranteed boot/installation latency comparisons. RAM
+is MemTotal minus MemAvailable, three samples after workflows; CPU uses six
+30-second quiet windows excluding idle/iowait. No cache dropping.
+
+arm64:
+  idle RAM samples MiB: 154.059, 154.891, 154.105
+  RAM median: 154.105 MiB
+  maximum quiet CPU: 0.067%
+  compressed root: 408276992 bytes (+4096 vs M14.2)
+  Rust QA probe: 14304 bytes,4KiB/W^X/NX/RELRO checked
+  canonical HD2 profile: build/m143-r3-arm64
+
+amd64:
+  idle RAM samples MiB: 216.668, 217.398, 217.703
+  RAM median: 217.398 MiB
+  maximum quiet CPU: 0.416%
+  compressed root: 419721216 bytes (+4096 vs M14.2)
+  Rust QA probe: 14384 bytes,4KiB/W^X/NX/RELRO checked
+  canonical HD2 profile: build/m143-r3-amd64
+
+Fixed gates: RAM <=M14.2 median+16MiB; CPU<=3%; root growth<=4MiB;
+probe<=256KiB. No budget changes.
+
+Retained attempts and limits
+R1 rejected the 313616-byte Rust std QA helper before target runtime. Its files
+are retained. R2 reduces the helper; its GUI focus-controller error is separately
+retained. R3
+corrects focus and rebuilds with explicit unsafe scope and warnings denied; both
+ABI helpers remain byte-identical. No rejected run is counted as accepted.
+Existing M14.2 slow/pending/interrupted-update qualification is inherited only
+because updater bytes are identical; it is not rerun heavy-I/O qualification.
+Shared session/a11y buses retain their separate explicit IPC policies. Same-UID
+clients are not mutually isolated. RuntimeDirectoryPreserve=yes is retained;
+full login-session lifetime compliance is not claimed. QA controls, synthetic
+credentials and development signing trust remain. No Secure Boot, production
+trust, new Windows/macOS, mobile or physical suspend qualification. Existing
+no-BTF optional BPF and SquashFS ACL/layout warnings stay disclosed.
+Compositor teardown logs BUG:finalizing a layer with views still on it during
+session restart. It also occurs in accepted M14.2 ARM module-reload evidence.
+Both new runtime workflows recover successfully; this warning is not fixed or
+suppressed. See known-diagnostics.json. Longer compositor teardown work remains
+a separate release-review item; no blanket bug-free claim is made.
+
+Primary design references (actual runtime evidence is the acceptance basis):
+https://specifications.freedesktop.org/basedir/latest/
+https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html
+
+Evidence: evidence/m14.3-r3/verified-results.json with bound hashes, per-case
+serial/JSON/PNG, independent audits, compiled-source provenance and complete
+artifact readback. Reproduction:docs/M14.3-reproduction.txt.

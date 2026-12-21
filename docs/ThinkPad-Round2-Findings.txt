@@ -1,0 +1,73 @@
+ZunoOS ThinkPad round 2 — 13 November 2026
+
+Evidence boot ID: 3811c69a-e753-4c4f-af72-8956af4aed39.
+Three FAT logs were copied with hashes. A read-only 3 GiB copy of the USB Linux
+partition was made to inspect retained logs and ALSA state. No USB writes were
+performed during evidence collection. Linux partition copy SHA256:
+ba9852d3a39cc3dc0d0bfd4dc6ebac4cc10da4f1b0c2f3d02362b915be0a5fab
+
+Confirmed Wi-Fi results: two successful debian.org DNS queries on wlp3s0;
+two interface-bound transfers with the expected fixture SHA256. User reports the
+second followed disconnect/reconnect. This supports initial Wi-Fi connection,
+DNS and that reconnect workflow on the named ThinkPad. It does not certify
+Ethernet, roaming, all access-point security modes or suspend recovery. The
+previous missing regulatory.db warning is absent from these collected logs.
+
+Audio: speaker-test returned success, but the user heard no sound and answered
+no for card 0/device 0. Saved shutdown state shows Conexant CX20590 Master and
+Speaker Playback Volume both 15/74, -59.00 dB; both switches true/unmuted.
+Headphone Jack is false. That state is consistent with the test's raw 20% volume
+commands. Controls DURING the tone were not captured, so this is a concrete test
+configuration defect and plausible cause of silence, not proof that physical
+speaker routing/driver behavior is otherwise correct.
+
+Fix prepared: explicit -30 dB initial test, optional -20 dB retest, Master muted
+while slave routing is prepared, mixer contents recorded before/after and at
+test level, bounded playback, and explicit log-save failures. GUI volume requests
+and reads now use ALSA -M mapping rather than raw percentages. No speculative
+codec model override, pin retasking or kernel change was applied.
+ALSA reference: https://github.com/alsa-project/alsa-utils/blob/master/amixer/amixer.1
+
+F10: both F10 and Fn+F10 failed per user observation. Neither returned FAT nor
+copied Linux logs contain a keytrace file or KEYTRACE menu event. The deployed
+menu matched the expected preview menu before this fix. No root cause can be
+inferred from the missing capture, and no blame is assigned to a particular
+step. Revised menu records request/start/save stages and boot ID; it retries
+exporting retained audio/key traces at poweroff and clearly reports save errors.
+A repeat capture must show KEYTRACE_SAVED, not merely return after 25 seconds.
+
+First launcher frame: 17.805895 s from kernel monotonic clock; systemd reports
+11.589 s kernel + 6.065 s userspace = 17.654 s, excluding BIOS/bootloader.
+UI interaction started around 30 s, before memory samples at 78-88 s, so the
+samples are not a clean idle benchmark. Do not compare them as an idle regression.
+
+Next gates: virtual tests of the correction, targeted deployment preserving
+existing user data/evidence, physical audio retest and saved F10 trace, then
+Ethernet and supervised suspend. M8 remains incomplete; ARM64 physical target
+still unassigned.
+
+CORRECTION VERIFICATION
+Rebuilt the mapped-volume Rust broker and passed its unit tests on both targets.
+Read-only corrected image audits pass on x86-64 and ARM64. Both complete QEMU
+workflows pass, including native desktop regressions, mapped volume control,
+explicit -30 dB diagnostic playback, saved F10 capture and clean poweroff. The
+x86-64 Windows lifecycle regression also passes. Independent FAT log extraction
+shows AUDIO_TEST_END, both channels [-30.00dB] [on], KEYTRACE_REQUESTED,
+KEYTRACE_STARTED, KEYTRACE_SAVED, and key 68 press/release on each architecture.
+No physical audibility claim is made from the virtual sound device.
+
+A targeted update was prepared in a COPY of the returned USB root. Before/after
+hashes confirm the personal document tree, all 1,114 Windows-state entries and
+all three prior hardware logs are unchanged. Root filesystem checking passes.
+The original read-only backup remains available. Deployment outcome is recorded
+separately in evidence/m8-thinkpad-round2/update-result.json when complete.
+Only four diagnostic scripts and the volume broker change; the desktop, kernel,
+packages, bootloader and user data are retained.
+
+DEPLOYMENT VERIFIED — 13 November 2026
+The complete 3,221,225,472-byte updated Linux partition was written and read back.
+SHA256 matches the prepared, data-preserving partition:
+53cdcb6ce39bb1e2a93bd98c7348af38721c76482b0a5a5db886c7845e65dfc5
+The bootloader region and FAT evidence partition separately matched their
+pre-update hashes. The USB was ejected and the temporary mount guard stopped.
+Physical audible playback and F10 capture must still be retested.

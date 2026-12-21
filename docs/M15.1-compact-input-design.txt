@@ -1,0 +1,49 @@
+Compact input selection — user-requested UI revision
+
+The top-right keyboard icon opens a small anchored selection menu over the
+current app. It never changes the desktop page or clears an editor's focus,
+name, text, query or folder. Escape/outside click dismiss it; selection closes
+it. Alt+K opens/closes it. Arrows/Home/End/Enter select an item. The final item
+opens Keyboard Settings in the existing System Settings application.
+
+System Settings retains its existing app account (uid993) and sandbox. Keyboard
+is a small selection list within that window, with General/back navigation.
+The private compositor socket and private preference remain available only to
+the desktop owner uid996. A narrow session-bus interface allows the Settings
+app to Get/Select one of six fixed layout IDs through the launcher. No paths,
+file descriptors, arbitrary commands, network requests or system privileges are
+accepted. No new daemon; one extra bus connection in the existing launcher.
+
+The Keyboard service has a separate bus connection/name from notifications.
+This matters because D-Bus destination policies also consider names owned by
+the receiving connection. An initial shared-connection preflight was rejected;
+separate connections preserve the existing notification-method boundary.
+
+Get has no arguments; Select takes one uint32 in 0..5. Responses are (uint32,
+bool durable, bool open_keyboard_settings). There is at most one pending request,
+a 250ms selection rate gate, and locked-session refusal. Existing private-socket
+client timeout bounds backend work; Settings has a seven-second reply bound.
+The bus limit and server message limit match at 16KiB so a malformed but broker-
+accepted larger call is rejected by signature without disconnecting the server.
+Native tests include an 8KiB invalid call followed by a successful Get.
+
+Native policy probes use numeric identities in SDK-only policy copies (996,
+993, 0); production names are independently checked against the retained target
+passwd file. All other production policy rules are unchanged. Root and app
+ownership/unknown-method/interface/alias/range/signature refusals, pending/rate
+bounds, lock/refusal/recovery are explicitly tested.
+
+Resource gates retained: native product growth <=64KiB over M14.10 and root
+growth <=256KiB over the prior input feature. Existing fonts, wallpaper assets,
+compositor module, Rust services, kernel and package database are retained.
+No whole-system RAM, CPU or boot-speed benchmark is claimed for this revision.
+
+Earlier menu preflights and their SDK/source/log/image identities are retained.
+R4 root profiles m151-compact-v1-* are pre-runtime preflights, not accepted.
+Final candidate: m151-compact-v2-* from SDK src/out-m151-input-menu-v5. Physical
+ARM64 remains pending; USB unchanged. Full M15.1 regression/release work remains
+separate from this bounded UI correction.
+
+R5 real QEMU caught Weston Alt+K force-kill binding intercept. Retained failed ARM pilot; R6 removes client Alt+K, opens through keyboard icon, and tests keyboard navigation inside popup. New roots compact-v3 and qemu-r6 evidence.
+
+Final bounded feature result: docs/M15.1-compact-input-results.txt; SDK source v6, ARM compact-v4/x86 compact-v3; runtime qemu-r6c2 (final controllers4/6). All earlier final labels are superseded by that report. Physical ARM64 pending.

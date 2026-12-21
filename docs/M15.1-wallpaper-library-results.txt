@@ -1,0 +1,49 @@
+ZunoOS wallpaper library — verified feature results
+2026-11-19T02:57:27.238318+05:30
+
+Seven supplied photos plus the three earlier wallpapers are available in the
+native wallpaper library. Open File > Wallpaper library (F6), or Appearance >
+Wallpaper library. Click a thumbnail to apply; arrow keys browse and Enter
+applies. Esc returns to Appearance. Selection is saved automatically and used
+on both the desktop and the lock screen. Light/Dark remains independent.
+
+Verified on x86-64 and ARM64:
+- Strict native C++ build; all ten full images/thumbnails decoded successfully.
+- Mouse selection, keyboard first/last selection, saved preference and reopening.
+- Light/Dark gallery rendering at 800/1024 pixels wide.
+- Invalid, truncated, wrong-dimension, symlink and FIFO image refusal.
+- Two real QEMU cold boots per architecture, no QA observer/share: all ten
+  mouse selections, keyboard selection, lock/unlock, ordinary poweroff, and
+  the selected Taj Mahal image restored on the second boot.
+- Independent read-only decrypted audit: .wallpaper is byte 9, uid 996,
+  mode 0600, one link. Inherited private note is unchanged.
+- All 20 installed JPEG assets match the prepared source bytes. Existing
+  package database, kernel and eight retained project ELFs are unchanged.
+  Three C++ desktop roles and the sample app use the new verified product.
+
+Footprint:
+- All ten wallpapers plus ten thumbnails: 1,847,719 bytes.
+- Only one full-size 1280x720 image remains cached (3,686,400 pixel-buffer bytes).
+- All ten 160x90 thumbnails use 576,000 pixel-buffer bytes combined.
+- These buffer sizes are calculated allocations, not whole-process/OS memory
+  measurements; transient JPEG decoder memory is additional.
+- Compressed root growth: ARM64 1,806,336 bytes;
+  x86-64 1,810,432 bytes over M14.10.
+- Existing runtime JPEG library reused; no target package was added.
+- x86 SDK initially lacked JPEG development headers. That failed attempt is
+  preserved; the matching compiler-only package was installed and tests rerun.
+
+Storage:
+Originals: /Volumes/Macintosh HD2/ZunoOS/wallpaper-sources/user-library-v1
+Test profiles: /Volumes/Macintosh HD2/ZunoOS/build/m151-wallpaper-library-v1-*
+Original Downloads files were not modified. Display derivatives use a centre
+crop to 16:9; the full-resolution originals are preserved separately.
+
+Limits:
+This is wallpaper-feature verification, not closure of the broader M15.1 UI
+milestone. Full milestone regression/resource acceptance remains pending.
+Physical ARM64 and current physical-hardware qualification remain pending.
+The USB is unchanged. No public Alpha/Beta or compatibility claim is made.
+
+Compiler SDK mounts/loops/mappers were cleaned up, compiler root remounted
+read-only and powered off. The stopped compiler container check found no errors.

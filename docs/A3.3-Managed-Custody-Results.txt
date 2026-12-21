@@ -1,0 +1,70 @@
+ZunoOS A3.3 — managed custody setup and isolated recovery verification
+24 November 2026
+
+Custodian assignment
+---------------------
+Appaji Ambarisha Darbha accepted both the signing and backup/recovery roles.
+The operating procedure is in ZunoOS-Signing-and-Backup-Custody-Runbook.txt.
+This is a single-person assignment. The fixture automation exercised separate
+technical roles with disposable credentials.
+
+Offline backup and recovery
+---------------------------
+Three independent ARM64 Debian QEMU 11.1.2 guests performed recovery identity
+setup, signing, and recovery. They booted fresh snapshots with the network
+disabled, reported only loopback, and used no host filesystem shares.
+The guests used OpenSSL 3.5.7. The Mac used OpenSSL 3.6.5 to independently
+verify the two public detached CMS signatures.
+
+The recovery setup guest generated an independent RSA-4096 encrypted recovery
+key and certificate. The signing guest received only that public certificate.
+It made an RSA-4096 test CA and code-signing leaf with independent unlocks
+and encrypted PKCS#8 files. The signing guest signed an approval challenge,
+then encrypted the four key and certificate files in a CMS AuthEnvelopedData
+archive using AES-256-GCM. The 21,195-byte ciphertext was flushed on Macintosh
+HD2, reopened, and matched to the signing guest's SHA-256. The host confirmed
+the envelope type and cipher by parsing the saved file. Macintosh HD2 was
+identified as a separate external USB device.
+
+The fresh recovery guest received a read-only image made from the bytes
+reopened on Macintosh HD2 and a separate read-only recovery token. The
+original signing guest was stopped and its export medium removed. Recovery
+authenticated the archive, checked its exact digest and filenames, verified
+both restored private keys against their certificate public keys, and used
+the recovered leaf to sign a distinct challenge. Verification on the Mac
+accepted both original signatures and refused each altered challenge.
+Recovery also refused a tampered authentication tag, the wrong recovery
+unlock, the wrong recipient identity, and the wrong signing unlock.
+The saved backup had the same bytes after the recovery run.
+
+Backup SHA-256
+d7af2c2c2478dfba0807e41aff53a2322b22459280640d02f9133e8576ac9072
+
+Fix made during qualification
+------------------------------
+The first attempt gave the console log and recovery-token disk the same
+temporary pathname, truncating the test disk before the guest booted.
+The runner now uses separate file names with exclusive creation and
+checks the virtual disk capacity before handling secrets. The recorded
+results come from a fresh successful run after that correction.
+
+Saved results and scope
+-----------------------
+Test backup
+/Volumes/Macintosh HD2/ZunoOS/private/a33-managed-custody-r1/test-signing-backup.cms
+
+Verification package
+/Volumes/Macintosh HD2/ZunoOS/releases/A3.3-managed-custody-r1
+
+The package contains the runbook, public certificates, signed challenges,
+sanitized logs, hashes, and reproduction scripts. It contains no recovery
+token, unlock material, or backup ciphertext. The disposable unlocks and
+token were discarded after the successful test. The retained encrypted
+file serves as evidence of this rehearsal.
+
+Macintosh HD2 remained connected to the Mac. The offline checks apply to
+the guests and signing media separation. Physical unplug/reconnect and
+production backup storage are unqualified. No production keys were created
+or enrolled, and this custody tooling adds no ZunoOS runtime components.
+Physical ARM64 remains pending. This rehearsal did not boot an x86-64 guest
+or repeat installed slot and rescue testing.

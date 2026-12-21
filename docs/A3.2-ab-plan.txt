@@ -1,0 +1,18 @@
+22 November 2026 — bounded A/B update and rollback controls (bounded controls verified)
+Fresh HD2 copies of accepted A3.2-cleanup current-account normal images; preserve
+original bytes, account identity and saved note. Build QA-only roots from exact
+A2.2R8 current desktop root, adding only a fixed-command observer/unit; v2 changes
+only version text, badhealth additionally invalidates builtin Settings manifest.
+No native binary/kernel change. Existing development signing keys only; no new
+keys or production-trust claim. Ship/default root unchanged; quantify QA-root delta.
+Per ABI: healthy A control; signed A->B update, cold B, operator-requested B->A
+rollback through RAUC CLI and cold A; separately signed invalid-builtin candidate
+must fail actual health and automatically fall back to A. New credentials, private
+identity and full user-tree ownership/hash preservation; GUI note open, lock and
+logout checks; readonly stopped-state/header/fsck/GPT and exact slot hashes.
+NIC none, 1GiB/two CPUs, ARM HVF/x86 TCG. QA observer fixed commands only, bundles
+readonly 9p mounted at inbox, updater reboot only after ready/idle. No arbitrary
+QA shell, physical device or VM interruption in this control checkpoint.
+Production signing, interruption matrix, A2 sleep/input, physical ARM64/current
+ThinkPad and Alpha/Beta remain open; USB unchanged. Attached document milestone
+claims remain ignored in favor of repository verified evidence.

@@ -1,0 +1,79 @@
+ZunoOS A2.4 — reproduction map (acceptance requires final verified-results)
+
+Read AGENTS.md and docs/storage.md first. Bulk artifacts use Macintosh HD2;
+only the retained active compiler disk and private/source configuration stay on
+the internal SSD. Always start the compiler with start-storage-builder.py and
+use new profile names for every rerun. Never overwrite accepted masters or pilots.
+
+Native candidate: build-a24-r2.sh in the retained compiler builds C++ frontend
+and Rust installer in separate native ARM64/x86-64 SDKs. Six Rust tests per ABI
+include desktop credential boundaries. frontend-pty-r2.py exercises short,
+overlong, unsupported and interrupted input on actual PTYs; frontend-pty-core-r2
+also checks zero core limit. Both require restored ECHO and no destination or
+credential echo. audit-a24-tools-r3.py uses SDK readelf and checks source/binary
+identity, PIE, immediate RELRO and non-executable stack. Root evidence is the
+unchanged A2.2/A2.3 payload independently extracted/scanned by audit-a24-root-r2.
+Native accepted source snapshots are retained in evidence/a2.4-r2/frozen-sdk-*.
+
+R1 cancellation failed because signal() restarted the blocking read. Preserve
+its logs/binaries. R2 fixes sigaction behavior and process core/dump protection;
+its tool tests pass, but its disk profiles are rejected due to seed preparation.
+That preparation removed /state/user/persistence-token, required along with
+schema 1 by the retained boot-health service. R2 ARM installation passed, but
+ordinary boot correctly failed health/recovery; R2 x86 installation was stopped
+as obsolete, its partial output retained. Never label R2 disks as accepted.
+The missing host readelf audit was separately corrected to use the SDK tool;
+this did not change compiled product bytes.
+
+Final disk candidates: fresh build/a24-r3-{arm64,amd64}. APFS-clone corrected
+source templates from R2, pristine retained M12 installer-stage roots, copy R2
+native tools/kernel/initrd byte identically, and run prepare-a24-r3.py. It restores
+only the NONSECRET internal health marker, keeps schema 1 and empty zuno-user/
+zuno-app storage, installs the interactive setup into disposable installer roots,
+then checks detached loops, remounts compiler root read-only and powers off.
+Host-compute full template SHA256; write base-image.sha256 and template-pins.json;
+freeze template 0444. R3 preparation sources replace R2 only for fresh candidates.
+
+test-a24-install-r3.py ARCH boots the matching live installer in QEMU with real
+serial tty input. It exercises mismatch, short, reused, EOF, nonterminal and
+existing-target guards, terminal restoration, then complete fresh installation.
+Each install requires hidden confirmation of disk, recovery and desktop secrets,
+trusted source SHA pin, exclusive target, copy readback, fresh GPT/identity,
+new two-slot LUKS state, PAM password and private header backup. No physical
+block device or personal disk is accepted. Keep installed.luks-header private.
+
+QA-only credentials are generated per architecture into ignored mode-0600
+config/a24-credentials.local.json. No password is supplied via argv/environment
+or public archives. To reproduce, generate your own distinct 32-byte printable
+values for disk/recovery/login and supply that private local configuration; do
+not use personal passwords in automation. Synthetic inputs are not OS defaults.
+Historical R2/R3 attempts share their private per-architecture QA inputs solely
+for comparison; installed UUIDs/hashes are independently generated each time.
+
+After each successful final install, freeze installed.img 0444 and APFS-clone a
+fresh writable normal.img. run-a24-desktop-r3.py ARCH normal rejects both previous
+shared disk keys before new disk-key unlock and rejects the previous desktop
+password. It exercises new PAM login, note creation, native Settings maximize/
+picker read, lock/wrong unlock/correct unlock and three extra complete session
+cycles, then logout/new login/clean poweroff. Run ARCH cold on the SAME normal
+disk: unlock with the new recovery key and reopen the exact saved note. Do not
+infer success from a frame alone: healthy slot A and clean final poweroff matter.
+
+After target VMs exit, boot the compiler to run audit-a24-state-r3.py ARCH
+installed|normal. The auditor opens encrypted data read-only with the recovery
+key, independently tests both new keys/old-key refusals, e2fsck -fn, new identity/
+locked root/shadow seed removal, empty factory data, exact note/recent data and monotonic app counter 5. Mount ro,noload; detach every loop/map.
+Verify primary/backup GPT CRCs/new IDs/geometry and complete Root A SHA ranges
+with audit-a24-images-r3.py. New case identity is Root A plus state/GPT/key audits,
+not a newly claimed full raw-case checksum. Freeze normal disks 0444, cleanly
+power off compiler and check its stopped QCOW. verify-a24-r3.py evaluates all
+final gates, including no accepted-run health/crash/cleanup failures or secrets
+in serial/evidence. Review actual final screenshots, then document and accept.
+
+The small provisioning tools belong to the offline installer environment; they
+add no normal desktop package, daemon or root-image bytes. No new RAM/minimum-RAM,
+boot-speed, physical hardware or whole-system zero-idle claim follows. This
+bounded console flow is not a graphical account wizard, multiuser system or
+physical installer. Production trust, current-candidate sleep/authorization,
+other installation/recovery gates and Alpha/Beta admission remain separate.
+Physical ARM64 and current-build ThinkPad remain pending; USB unchanged.

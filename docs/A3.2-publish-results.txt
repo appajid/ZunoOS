@@ -1,0 +1,72 @@
+ZunoOS A3.2-publish — post-link directory-sync error
+22 November 2026
+STATUS: VERIFIED bounded checkpoint; evidence/a3.2-publish-r2/verified-results.json.
+Eight QEMU workflows, six read-only state/key/header/fsck audits, six Root A/GPT
+checks and six distinct principal-image full reads passed.
+
+Scope
+A bounded engineering checkpoint on x86-64 and ARM64 QEMU, 1 GiB RAM and two
+virtual CPUs; ARM64 HVF, x86-64 TCG, networking disabled. Target kernel remains
+7.3.4-zuno-m12 (ARM64 4 KiB). Bulk fixtures reside on Macintosh HD2.
+Canonical new candidates: build/a32pub-r2-{arm64,amd64}.
+Evidence: evidence/a3.2-publish-r2. Local publication: releases/A3.2-publish.
+
+Fault and expected behavior
+A QA-only fsync interposer forwards normal file and prepublication directory
+syncs. It returns EIO, without calling the real fsync, only when published.img
+and published.img.partial already name the same regular inode with two links.
+This exercises the error after exclusive final publication but before partial
+unlink. It is a synthetic syscall return, not a real disk failure or power cut.
+The normal installer performs the surrounding copy, encryption, two-key setup,
+identity preparation, private header backup, internal completion-marker write,
+sync/unmount/mapper/loop cleanup and state_finalized phase.
+The expected error is: published image directory sync failed; inspect final path.
+There must be NO M12_INSTALL_COMPLETE success receipt. Unlike earlier failure
+cases, the final name DOES exist. Both names and the private backup must remain.
+
+Verification gates
+Native small-file hook probes on both ABIs; fault/refusal/fresh retry/ordinary
+and cold desktop paths; read-only audits of ambiguous final and successful retry
+and desktop state; full principal-file SHA reads, unchanged ambiguous image,
+two-link topology, six unchanged Root A/GPT primary/backup checks; stopped and
+clean compiler container; screenshots and private-data archive exclusion.
+An internal installation-complete marker is required and audited, but is distinct
+from a successful command receipt. The ambiguous original is never booted or
+resumed. Only a fresh, normally completed retry is used for desktop qualification.
+The desktop exercises wrong/shared-login refusal, new login, file save/reopen
+across reboot, lock/unlock and logout/application cleanup using keyboard controls.
+No pointer reliability fix is claimed.
+
+Earlier attempt and correction
+R1 tests on both architectures safely refused before publication because Google
+Drive added an upload-staging hardlink to each partial image. The intended fault
+was not reached. All R1 images, private backups and logs remain preserved as
+rejected prepublication pilots. User authorized temporarily quitting Google Drive;
+the quit was confirmed in the UI, and fresh R2 files were confirmed single-link.
+The installer safety check remains unchanged.
+The R2 orchestration launcher initially referenced the old R1 desktop qualifier.
+It only waited for a nonexistent old receipt; no desktop VM started. That idle
+wait was stopped and the corrected R2 qualifier used directly. Pre-fix launcher
+source/logs are retained; completed fault/retry installer results are unchanged. No cloud-side deletion was done;
+whether private synthetic test backups uploaded is unverified. Keep development
+fixtures and private backups out of future automatic sync selections.
+
+Footprint and inherited coverage
+Product C++/Rust binaries, package contents and source match qualified A3.2-space.
+Desktop Root A is unchanged: product/root growth zero; zero new resident services.
+The QA hook exists only in fault stages and SDK probes, not packages, retry stage
+or shipping desktop root. Ten Rust tests per ABI and package/terminal negatives
+are inherited qualifications, not newly executed tests in this checkpoint.
+No new memory or boot-speed benchmark is claimed. Existing 1 GiB QEMU workflows
+are bounded functional checks, not general performance or hardware certification.
+
+Limits and remaining work
+The fault-stage exit trap syncs and cleanly shuts down after the injected error.
+Later flushes mean this is not evidence of physical post-error crash durability.
+Other unlink/cleanup/final-directory-sync timings, real/mid-write/header storage
+errors, candidate A/B update/rollback and production trust/custody remain open.
+A2 sleep/authorization and pointer/input gates also remain open. Full A3 and
+Alpha/Beta admission are not closed. Physical ARM64 and current-build ThinkPad
+checks remain pending; USB unchanged. Packages use engineering/development trust.
+Craft Anything was consulted in clean-room; no target-open/native inspection tool
+was exposed, so no Craft binary finding or runtime verification is claimed.

@@ -1,0 +1,14 @@
+21 November 2026 — bounded post-link publication error checkpoint (in progress)
+Reuse exact qualified product tools/templates. QA-only fsync interposer delegates
+normal calls, but returns EIO for the publication directory when published.img
+and published.img.partial already name the same regular inode with link count2.
+This targets post-link directory-sync failure, before partial unlink. Verify
+hook on tiny native fixtures first; no product binary changes or new unit runs.
+Real surrounding install steps execute. Expect error/no completion receipt but
+final+partial+private header retained. Refuse overwrite through both entry points,
+preserve full content and hardlink topology, then install a fresh name with
+normal tools and run ordinary/cold desktop. Independently inspect ambiguous final
+before any boot decision; tests do not boot it, only the fresh successful retry.
+Fault is an injected return code, not real hardware I/O loss/durability proof.
+Other pre/post-link/cleanup/mid-write/update/rollback/trust and hardware gates
+remain open. Physical ARM64/current ThinkPad pending; USB unchanged.

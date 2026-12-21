@@ -1,0 +1,39 @@
+ZunoOS A3.3.1 — design review results,22 November2026
+STATUS: VERIFIED CONTRACT CONSISTENCY ONLY; RUNTIME TRUST GATE OPEN
+
+Deliverables: docs/A3.3.1-Trust-Contract.txt, config/release-trust/contract-v1.json,
+evidence/a3.3.1-r1/acceptance-matrix.json. Twenty acceptance scenarios are PLANNED
+for both ABIs, not executed. Source/config/provenance review and cross-document
+consistency checks passed. Primary RAUC1.13 references were checked; latest1.15
+options were not assumed to work on the retained1.13 patched base.
+
+Observed gaps: current engineering keyring path and verity format do not by
+themselves establish explicit codesign/CRL/floor settings, release-domain
+separation, signed installer indexes, managed custody or firmware boot trust.
+The existing kernel-status backport does not qualify new crypto policies.
+No private key contents were inspected or assigned; no keys/certificates were
+created, imported, rotated, revoked or signed. No current RAUC configuration,
+source binary/root/service, disk credentials/header backup, USB or OS image
+changed. No QEMU/native/cryptographic/runtime tests or new measurements ran.
+No runtime policy validator was implemented; the review script only checks
+consistency of the design artifacts and pending acceptance state.
+
+Decisions: separate development/qualification/Alpha/Beta/rescue trust roles,
+offline encrypted root custody, no release key share into builders, independently
+bound public anchors, RAUC/CMS mechanisms and on-demand verification. Verify
+signatures before trusting an artifact index or taking install side effects.
+Pin purpose/clock/CRL/version/architecture/role policy; fail closed on ambiguity.
+Preserve healthy boot availability and data; no signature-bypass rescue. Treat
+fallback and external old-bundle admission separately. Rotation/revocation must
+cover active/fallback/rescue, with explicit limits for snapshots and untrusted
+physical boot. LUKS/PAM keys are not release-signing keys. No hardware antirollback
+or verified-boot claim is created. Owner/backup roles and real anchors remain
+unbound, so managed signing is intentionally not ready.
+
+Next: A3.3.2 isolated disposable PKI and actual verification/refusal qualification
+on both native ABIs in QEMU; no production key needed. A3.3.3 then binds and
+qualifies custody/bootstrap/rotation/incident recovery. A3.2 C1/C2 consume those
+results and C3 remains open, alongside A2/A4 and Alpha hardening/Beta gates.
+Physical ARM64/current hardware pending; x86-beta may keep ARM QEMU-only. Existing
+readiness checker gate statuses are not promoted by this design. Preserve all
+prior masters/profiles/backups/key paths; Google Drive remains closed.

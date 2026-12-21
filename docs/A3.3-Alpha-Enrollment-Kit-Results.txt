@@ -1,0 +1,32 @@
+ZunoOS A3.3 — managed Alpha enrollment kit and QEMU rehearsal
+24 November 2026
+
+Verified in this checkpoint
+---------------------------
+The offline kit generates independent RSA-4096 CA and code-signing leaf
+pairs for update, rescue, and bootstrap. Its managed Alpha path prompts at
+the custodian's terminal. It stores encrypted PKCS#8 keys and CA databases
+locally and exports only certificates, CRLs, a nonce-bound public manifest,
+and three detached proof-of-possession signatures. The kit includes a fresh
+managed Alpha enrollment request for this ceremony.
+
+A disposable qualification request ran through the same key generation and
+public proof workflow. Network-disabled x86-64 and ARM64 QEMU guests booted
+retained ZunoOS installer stage snapshots with OpenSSL 3.5.7. Both verified
+the pinned manifest, the three distinct public chains and current CRLs,
+code-signing purpose, possession of their corresponding signing keys, and
+six distinct public keys. Both rejected an incorrect manifest pin, incorrect
+nonce, wrong channel, an update signer substituting for bootstrap, a missing
+rescue CRL, and an altered manifest. The host import also requires a fixed
+public-only file layout with bounded certificates, CRLs, and detached CMS.
+There is no new ZunoOS resident component.
+
+Production enrollment status
+----------------------------
+Waiting for the custodian to run the offline kit and provide the public
+export and independently reported SHA-256. Qualification keys and public
+proofs are a separate trust domain. No production keys were generated or
+enrolled in the rehearsal. The QEMU work exercised enrollment verification
+from public inputs in installer stage snapshots. Managed boot media and the
+installed update and rescue policy require their own candidate verification.
+Physical ARM64 remains pending.

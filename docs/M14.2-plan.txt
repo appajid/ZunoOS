@@ -1,0 +1,34 @@
+ZunoOS M14.2: honest update lifecycle under slow storage
+Scope: native-only QEMU development profiles, x86-64/ARM64, HD2 bulk storage.
+Physical ARM64/ThinkPad tests remain pending; USB unchanged. M14 release open.
+
+Observed bug: 180-second timeout kills the RAUC client, not necessarily its
+service; the helper reports failure and unlinks the staging path prematurely.
+Fix: one on-demand systemd worker owns the lock, staging path and RAUC client
+until actual completion. The caller has a 180-second notification window, then
+returns distinct pending status (75). No automatic reboot on pending. Concurrent
+request is refused. Terminal receipts are atomic and tied to a fresh request ID.
+Only actual successful completion is ready. Crash/reboot does not imply success.
+No new idle daemon; worker bounded to 64 MiB/16 tasks, fixed executable arguments.
+The worker has no installation wall-clock kill: slow or indefinitely unavailable
+storage remains pending/interrupted, not successful. This changes the old hard
+client timeout into a notification window, not a throughput qualification.
+
+Predeclared checks: existing health/signature/device guards unchanged; typed
+receipt parser tests, both ABI ELF <=512 KiB and 4 KiB/W^X/NX/RELRO gates.
+Normal slot/update integration, private files, signed upgrade, bad-boot fallback,
+signature refusal, deliberately stopped RAUC service spanning caller deadline,
+concurrent-call refusal, later true completion and reboot verification on both
+architectures. Failure/interruption receipts must never mean ready. Real external
+read contention is measured separately, without a promise of universal deadlines.
+Memory gate remains M14.1 median+16 MiB, quiet CPU <=3%, root growth <=4 MiB.
+Read-only independent disk audits and immutable artifact readbacks before closure.
+Preserve all earlier inputs and failed attempts at original paths.
+
+Pre-runtime review addendum: worker-query transport errors must refuse new work;
+only typed loaded/inactive or exact not-found/inactive states permit admission.
+The final R4 adds a fifth Rust test for this fail-closed parser. Earlier R1-R3
+preflights remain unaccepted and preserved. All resource/success gates remain.
+Resource sampling uses the dedicated normal-user run (three memory readings,
+six 30-second CPU windows per ABI). Other functional cases run the same state/
+identity/module checks without redundant quiet-CPU waits; no soak claim is made.

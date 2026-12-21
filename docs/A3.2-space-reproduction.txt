@@ -1,0 +1,41 @@
+ZunoOS A3.2 space failure reproduction
+Preserve earlier profiles and use new names for a reproduction; current paths
+are fixed, exclusive retained fixtures, not overwrite targets. Bulk profiles are
+build/a32space-r1-{arm64,amd64} on Macintosh HD2. Evidence is a3.2-space-r1.
+Read AGENTS.md and docs/storage.md; start the guarded compiler with a persistent
+terminal. Build script build-a32space-r1.sh uses offline native SDKs, existing
+10 Rust tests per ABI and current C++20 frontend. Frontend PTY and conflict tests
+live in tests/a32space; tool-audit checks exact compiled sources/binaries/ELF.
+
+Clone pristine M12 stage images and paired immutable A3.2 R2 templates/kernel/
+initrd to the new profiles. prepare-a32space-r1.py creates a new sparse 3,200 MiB
+ext4 container and two new stages per ABI. Failure stage has QA-only df/hash
+wrappers and a write observer, while retry stage has original external tools.
+No QA hooks are placed in the tools package or normal desktop root.
+
+Run test-a32space-r1.py ARCH failure. Guest reserves all but 32 MiB on its own
+new capped filesystem, verifies frontend and backend refusal without prompts or
+hashing, then deletes only its test filler. Next, df captures real available
+space and allocates a new filler before returning the earlier value. The actual
+source copy hits real kernel ENOSPC, as the write observer confirms without
+altering return codes or printing buffers. Verify no final/header, preserved
+partial, same-name refusal, terminal restoration, no scratch/loop leak and clean
+shutdown. Test code removes only its own filler and preserves failed partial.
+
+Run test-a32space-r1.py ARCH retry: an independent stage and fresh HD2 destination
+must install with ordinary tools. Host full container hashes before/after verify
+no mutation to the failed target. Freeze factory installed.img, clone normal.img,
+and run run-a32space-desktop-r1.py ARCH normal then cold. Cold uses recovery key.
+Keyboard controls avoid claiming closure of the inherited pointer/input gate.
+
+Read-only Linux audits: audit-a32space-failure-r1.py (clean capped ext4, exact
+retained tree, private sparse failed partial/prefix/full digest), and
+ audit-a32space-state-r1.py (factory/normal keys, matching backup metadata,
+identity/shadow/root lock, exact note/recent data and empty app data, fsck).
+Host audit-a32space-images-r1.py reads full Root A and verifies GPT identities/
+CRCs. verify-a32space-artifacts-r1.py reads the three principal images per ABI
+in full, freezes retained stages and requires unchanged failed-container digest.
+Stages are preserved/frozen, not independently fsck-qualified by that receipt.
+Finally cleanly stop compiler, check its stopped qcow container, and publish only
+after explicit acceptance. Do not archive .local credentials, private headers
+or signing keys. Engineering hash inventories are not production signatures.
