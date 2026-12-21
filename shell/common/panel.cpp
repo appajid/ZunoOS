@@ -31,4 +31,22 @@ void makePanel(QWidget *w, Edge edge, int exclusive, bool fullWidth, const char 
 #endif
 }
 
+void makeOverlay(QWidget *w, const char *ns) {
+    w->setAttribute(Qt::WA_TranslucentBackground);
+    w->setWindowFlag(Qt::FramelessWindowHint);
+    w->winId();
+#ifdef ZUNO_LAYER_SHELL
+    using LS = LayerShellQt::Window;
+    if (auto *ls = LS::get(w->windowHandle())) {
+        ls->setAnchors(LS::Anchors(LS::AnchorTop | LS::AnchorBottom | LS::AnchorLeft | LS::AnchorRight));
+        ls->setLayer(LS::LayerOverlay);
+        ls->setExclusiveZone(-1);
+        ls->setKeyboardInteractivity(LS::KeyboardInteractivityExclusive);
+        ls->setScope(QString::fromLatin1(ns));
+    }
+#else
+    Q_UNUSED(ns);
+#endif
+}
+
 }  // namespace zuno

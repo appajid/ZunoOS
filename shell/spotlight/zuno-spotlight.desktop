@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Launchpad
+Comment=Show all apps
+Exec=zuno-spotlight --launchpad
+Icon=appgrid
+NoDisplay=true

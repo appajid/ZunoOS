@@ -28,12 +28,15 @@ A compact desktop operating system for x86-64 and ARM64 with a modern, macOS-lik
 ## Phase 2 · Desktop
 
 - [x] Menu bar and Dock in Qt 6 (`shell/`), checked on labwc in a headless session.
-- [ ] Spotlight with Launchpad, Control Centre, notifications.
+- [x] Spotlight (apps, files without an index, calculator) and Launchpad (`zuno-spotlight`).
+- [ ] Control Centre, notifications.
 - [ ] Login and lock screen with greetd.
 - [x] macOS-like window theme (`config/theme/ZunoOS`), Inter typeface, ZunoOS wallpapers. Left-hand window buttons need Debian 13's labwc 0.8.
 - [ ] Standard apps from the [list](Architecture.md#5-bundled-apps-and-utilities).
 
 ## Phase 3 · Install, setup and ZunoOS apps
+
+- [ ] App Center lists GenOffice as the office suite (x86-64 first).
 
 - [ ] Graphical Installer and Setup Assistant.
 - [ ] Settings with Software Update, and Recovery.

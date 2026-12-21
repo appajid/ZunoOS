@@ -1,5 +1,6 @@
 # Started by labwc for every ZunoOS session.
 zuno-wallpaper &
 zuno-menubar &
+zuno-spotlight --daemon &
 zuno-dock &
 lxqt-policykit-agent &

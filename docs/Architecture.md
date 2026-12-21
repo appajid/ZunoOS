@@ -115,6 +115,8 @@ Firefox ESR is also preinstalled, as the specification expects for a consumer re
 
 Web browser (preinstalled), Mail, Calendar, Contacts, Notes, Clock, Font Manager, Character Map, Disk Utility, Backup, Camera, Voice Recorder. Each is a light Qt app from Debian or Flathub, picked when App Center is built. Backup and Disk Utility also appear inside Recovery.
 
+**Office suite: GenOffice** (Docs, Sheets, Slides, PDF; Apache 2.0, by Genspark). It is offered in App Center, not preinstalled, because it is built on Electron and is several hundred megabytes. Its Linux packages (.deb, AppImage) exist for x86-64 only, from version 0.10.63; on ARM64 it is listed once an ARM64 Linux build exists. ZunoOS does not include or offer LibreOffice.
+
 ### Tier 3 · Creative apps
 
 Pagenor, Imagenor, Vectnor, Docnor, Fontnor and RamshaMail install separately and are versioned on their own. None ships in the base image.

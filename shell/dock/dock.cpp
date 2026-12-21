@@ -108,7 +108,10 @@ void Dock::rebuild() {
         it.windows << t;
         running << it;
     }
-    items = pinned;
+    items.clear();
+    if (auto lp = findApp("zuno-spotlight"))   // Launchpad, always first
+        items << Item{.kind = Kind::Launchpad, .app = *lp};
+    items << pinned;
     if (!running.isEmpty()) {
         items << Item{.kind = Kind::Separator};
         items << running;
@@ -287,6 +290,10 @@ void Dock::activate(Item &it) {
         if (auto fm = findApp("pcmanfm-qt")) fm->launch({"trash:///"});
         return;
     }
+    if (it.kind == Kind::Launchpad) {
+        it.app.launch();
+        return;
+    }
     if (it.windows.isEmpty()) {
         if (it.app.launch()) {
             it.bounceStart = clock.elapsed();
@@ -308,6 +315,7 @@ void Dock::showMenu(int index, const QPoint &globalPos) {
     Item it = items[index];
     if (it.kind == Kind::Separator) return;
     QMenu menu(this);
+    if (it.kind == Kind::Launchpad) return;
     if (it.kind == Kind::Trash) {
         menu.addAction(tr("Open"), this, [this, index] { activate(items[index]); });
         menu.exec(globalPos);

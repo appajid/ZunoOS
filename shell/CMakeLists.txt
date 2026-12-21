@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
-find_package(Qt6 6.4 REQUIRED COMPONENTS Widgets DBus Svg WaylandClient)
+find_package(Qt6 6.4 REQUIRED COMPONENTS Widgets DBus Svg WaylandClient Network)
 # Debian 13 ships LayerShellQt 6.3. Without it (development hosts) the
 # panels run as normal windows that labwc places with window rules.
 find_package(LayerShellQt CONFIG QUIET)
@@ -32,5 +32,13 @@ target_link_libraries(zuno-menubar PRIVATE zunoshell)
 add_executable(zuno-dock dock/main.cpp dock/dock.cpp)
 target_link_libraries(zuno-dock PRIVATE zunoshell)
 
-install(TARGETS zuno-menubar zuno-dock RUNTIME DESTINATION bin)
+add_executable(zuno-spotlight spotlight/main.cpp spotlight/spotlight.cpp spotlight/filesearch.cpp spotlight/calc.cpp)
+target_link_libraries(zuno-spotlight PRIVATE zunoshell Qt6::Network)
+
+add_executable(test-calc tests/test_calc.cpp spotlight/calc.cpp)
+target_include_directories(test-calc PRIVATE spotlight)
+target_link_libraries(test-calc PRIVATE Qt6::Core)
+
+install(TARGETS zuno-menubar zuno-dock zuno-spotlight RUNTIME DESTINATION bin)
+install(FILES spotlight/zuno-spotlight.desktop DESTINATION share/applications)
 install(FILES dock/dock.conf DESTINATION /etc/xdg/zunoos)

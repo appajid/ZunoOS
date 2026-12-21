@@ -29,7 +29,7 @@ protected:
     void resizeEvent(QResizeEvent *) override;
 
 private:
-    enum class Kind { App, Separator, Trash };
+    enum class Kind { App, Launchpad, Separator, Trash };
     struct Item {
         Kind kind = Kind::App;
         App app;

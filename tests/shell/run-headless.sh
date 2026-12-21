@@ -12,15 +12,24 @@ export XDG_RUNTIME_DIR=$home/run; mkdir -p "$XDG_RUNTIME_DIR" "$out"; chmod 700 
 mkdir -p "$XDG_CONFIG_HOME/labwc" "$XDG_DATA_HOME/themes" "$home/bin" "$home/Pictures" "$XDG_CONFIG_HOME/zunoos"
 cp "$src"/config/labwc/* "$XDG_CONFIG_HOME/labwc/"
 cp -r "$src/config/theme/ZunoOS" "$XDG_DATA_HOME/themes/"
-cp "$build"/zuno-menubar "$build"/zuno-dock "$src"/config/session/zuno-* "$home/bin/"
+cp "$build"/zuno-menubar "$build"/zuno-dock "$build"/zuno-spotlight "$src"/config/session/zuno-* "$home/bin/"
 echo "${ZUNO_WALLPAPER:-$src/../wallpaper.jpg}" > "$XDG_CONFIG_HOME/zunoos/wallpaper"
 cp "$src/shell/dock/dock.conf" "$XDG_CONFIG_HOME/zunoos/dock.conf"
+mkdir -p "$XDG_DATA_HOME/applications"; cp "$src/shell/spotlight/zuno-spotlight.desktop" "$XDG_DATA_HOME/applications/"
+# Show only ZunoOS's apps, not everything installed on the development host.
+mkdir -p "$home/sys/applications"
+for id in ${ZUNO_APPS:-pcmanfm-qt qterminal featherpad}; do
+  [ -f /usr/share/applications/$id.desktop ] && ln -s /usr/share/applications/$id.desktop "$home/sys/applications/"
+done
+for d in icons themes mime fonts; do ln -s /usr/share/$d "$home/sys/$d"; done
+export XDG_DATA_DIRS=$home/sys
 export PATH=$home/bin:$PATH
 # Development fallback placement: reserve space and pin the two panels.
 dockh=128; reserved=70
 sed -i "s|</core>|</core><margin top=\"28\" bottom=\"$reserved\" />\
 <windowRules>\
 <windowRule identifier=\"zuno-menubar\" serverDecoration=\"no\" skipTaskbar=\"yes\" skipWindowSwitcher=\"yes\" fixedPosition=\"yes\" ignoreFocusRequest=\"yes\"><action name=\"MoveTo\" x=\"0\" y=\"0\" /></windowRule>\
+<windowRule identifier=\"zuno-spotlight\" serverDecoration=\"no\" skipTaskbar=\"yes\" skipWindowSwitcher=\"yes\"><action name=\"MoveTo\" x=\"0\" y=\"0\" /></windowRule>\
 <windowRule identifier=\"zuno-dock\" serverDecoration=\"no\" skipTaskbar=\"yes\" skipWindowSwitcher=\"yes\" fixedPosition=\"yes\" ignoreFocusRequest=\"yes\"><action name=\"MoveTo\" x=\"0\" y=\"$((H-dockh))\" /></windowRule>\
 </windowRules>|" "$XDG_CONFIG_HOME/labwc/rc.xml"
 sed -i '/lxqt-policykit-agent/d' "$XDG_CONFIG_HOME/labwc/autostart"
