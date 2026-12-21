@@ -13,3 +13,20 @@ __pycache__/
 /app-runtime/target/
 
 /desktop-runtime/target/
+
+/updates/target/
+
+# Local storage aliases and private development signing material.
+/build
+/cache
+/.local-private/
+/config/storage.local.json
+
+# Private per-run provisioning credentials, never a product default.
+/config/a24-credentials.local.json
+
+# Every machine-local config file: QA credentials and storage paths.
+/config/*.local.json
+
+# macOS folder metadata.
+.DS_Store
