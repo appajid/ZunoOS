@@ -1,0 +1,23 @@
+[Unit]
+Description=ZunoOS bounded desktop message bus
+Before=zuno-session.service
+[Service]
+User=zuno
+Group=zuno-app
+RuntimeDirectory=zuno-bus
+RuntimeDirectoryMode=0750
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/zuno-bus/bus
+Environment=GSETTINGS_BACKEND=memory
+ExecStart=/usr/bin/dbus-daemon --nofork --nopidfile --config-file=/etc/zunoos/session-bus.conf
+StandardOutput=journal+console
+StandardError=journal+console
+Restart=on-failure
+MemoryMax=32M
+TasksMax=32
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX
+[Install]
+WantedBy=multi-user.target

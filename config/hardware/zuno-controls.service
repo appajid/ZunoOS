@@ -1,0 +1,20 @@
+[Unit]
+Description=ZunoOS trusted desktop control broker
+Requires=zuno-controls.socket
+[Service]
+ExecStart=/usr/lib/zunoos/zuno-controls
+RuntimeDirectory=zuno-controls
+RuntimeDirectoryPreserve=yes
+RuntimeDirectoryMode=0755
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+ReadWritePaths=/run/zuno-controls
+MemoryMax=32M
+TasksMax=32

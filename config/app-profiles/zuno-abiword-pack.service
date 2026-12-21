@@ -1,0 +1,10 @@
+[Unit]
+Description=Mount the installed AbiWord word processor
+RequiresMountsFor=/state
+StopWhenUnneeded=yes
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+RuntimeDirectory=zuno-native/abiword
+ExecStart=/usr/bin/mount -t squashfs -o loop,ro,nodev,nosuid /state/zuno-native/abiword.squashfs /run/zuno-native/abiword
+ExecStop=/usr/bin/umount /run/zuno-native/abiword

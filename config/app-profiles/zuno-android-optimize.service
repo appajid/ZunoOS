@@ -1,0 +1,18 @@
+[Unit]
+Description=Compile frequently used Android desktop packages
+After=zuno-android-settings.service
+PartOf=zuno-android-settings.service zuno-session.service
+ConditionArchitecture=x86-64
+ConditionVirtualization=qemu
+
+[Service]
+Type=oneshot
+ExecCondition=/usr/lib/zunoos/zuno-session-resources admit
+ExecStart=/usr/lib/zunoos/prepare-android-art
+TimeoutStartSec=25min
+RuntimeDirectory=zuno-android-optimize
+RuntimeDirectoryMode=0700
+Nice=10
+UMask=0077
+StandardOutput=journal+console
+StandardError=journal+console

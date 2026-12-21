@@ -1,0 +1,21 @@
+[Unit]
+Description=ZunoOS require a locked desktop before system sleep
+Before=sleep.target
+StopWhenUnneeded=yes
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+RuntimeDirectory=zuno-sleep
+RuntimeDirectoryMode=0755
+ExecStart=/bin/sh -ec 'exec /usr/lib/zunoos/zuno-sleep-guard "$$(/usr/bin/systemctl show --property=MainPID --value zuno-session.service)"'
+TimeoutStartSec=12
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_UNIX
+StandardOutput=journal+console
+StandardError=journal+console
+
+[Install]
+RequiredBy=sleep.target

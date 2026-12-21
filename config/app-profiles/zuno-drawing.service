@@ -1,0 +1,23 @@
+[Unit]
+Description=Drawing image editor
+Requires=zuno-session.service zuno-drawing-pack.service
+After=zuno-session.service zuno-drawing-pack.service
+PartOf=zuno-session.service
+RequiresMountsFor=/state
+ConditionPathExists=/state/zuno-native/drawing.squashfs
+[Service]
+Type=exec
+User=zuno
+Group=zuno
+ExecCondition=+/usr/lib/zunoos/zuno-session-resources admit
+ExtensionDirectories=/run/zuno-native/drawing
+Environment=HOME=/state/zuno-user XDG_RUNTIME_DIR=/run/zuno WAYLAND_DISPLAY=wayland-0 GDK_BACKEND=wayland GSETTINGS_BACKEND=keyfile
+WorkingDirectory=/state/zuno-user
+ExecStart=/usr/bin/dbus-run-session -- /usr/bin/drawing
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/state/zuno-user
+RestrictAddressFamilies=AF_UNIX
+UMask=0077

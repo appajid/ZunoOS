@@ -1,0 +1,13 @@
+[Unit]
+Description=ZunoOS desktop login admission socket
+Before=zuno-session.service
+[Socket]
+ListenStream=/run/zuno-login/socket
+SocketUser=zuno
+SocketGroup=zuno
+SocketMode=0600
+DirectoryMode=0755
+Accept=yes
+MaxConnections=4
+[Install]
+WantedBy=sockets.target

@@ -1,0 +1,31 @@
+{
+  "source": "Debian fonts-noto-core 20201225-2 (official Debian snapshot 20261103T000000Z)",
+  "upstream": "https://github.com/notofonts/noto-fonts",
+  "license": "SIL Open Font License 1.1; full notice in COPYRIGHT",
+  "files": {
+    "NotoSansTelugu-Regular.ttf": {
+      "bytes": 194732,
+      "sha256": "cb3165071121b1e80c55a041d0c1f79b3bbc68e4b0eab37b0d881958dfc3ed7a"
+    },
+    "NotoSansMalayalam-Regular.ttf": {
+      "bytes": 110568,
+      "sha256": "5433f4a642b4325aa169a55c4c6b8d1c4a45c4e08bcd9cbe72888229709a8f2d"
+    },
+    "NotoSansKannada-Regular.ttf": {
+      "bytes": 152168,
+      "sha256": "892b841b0b87ca3c2702bdc78d3031c8220f53e8f5f496ec5e37ccf0ca03ddf7"
+    },
+    "NotoSansDevanagari-Regular.ttf": {
+      "bytes": 229336,
+      "sha256": "79a470365ccb210fa3c7d8d8ff2e005ef9d983cfd067f735a0caf7e15070ca9f"
+    },
+    "NotoSansTamil-Regular.ttf": {
+      "bytes": 72608,
+      "sha256": "a7bb7f92f165479af2f0556c4fd669b74c5959f464f603e18389b532f4d07a71"
+    },
+    "COPYRIGHT": {
+      "bytes": 5208,
+      "sha256": "075f91382875da1c4b491f1facf2586f55448705133264d98ce15cab6211b125"
+    }
+  }
+}

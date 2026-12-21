@@ -1,0 +1,14 @@
+--- a/quickstep/src/com/android/quickstep/SystemUiProxy.java
++++ b/quickstep/src/com/android/quickstep/SystemUiProxy.java
+@@ -1000,7 +1000,10 @@
+         if (mRecentTasks != null
+                 && mContext.getPackageManager().hasSystemFeature(PackageManager.FEATURE_PC)) {
+             try {
+-                return new ArrayList<>(Arrays.asList(mRecentTasks.getRunningTasks(numTasks)));
++                ActivityManager.RunningTaskInfo[] tasks = mRecentTasks.getRunningTasks(numTasks);
++                if (tasks != null) {
++                    return new ArrayList<>(Arrays.asList(tasks));
++                }
+             } catch (RemoteException e) {
+                 Log.w(TAG, "Failed call getRunningTasks", e);
+             }

@@ -1,0 +1,21 @@
+[Unit]
+Description=ZunoOS connection-owned desktop login
+[Service]
+ExecStart=/usr/lib/zunoos/zuno-session-owner --desktop
+ExecStopPost=/usr/lib/zunoos/zuno-session-resources recover
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal+console
+User=root
+UMask=0022
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX
+ReadWritePaths=/run/zuno-login
+MemoryMax=32M
+TasksMax=16
+LimitCORE=0
+TimeoutStopSec=75
+KillMode=mixed

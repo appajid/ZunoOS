@@ -1,0 +1,10 @@
+[Unit]
+Description=ZunoOS read-only QEMU update folder
+RequiresMountsFor=/state
+
+[Mount]
+What=zuno-updates
+Where=/state/inbox
+Type=9p
+Options=ro,trans=virtio,version=9p2000.L,nosuid,nodev,noexec,msize=1048576
+TimeoutSec=10

@@ -1,0 +1,10 @@
+[Unit]
+Description=Verify and mount the optional Windows application profile
+RequiresMountsFor=/state
+StopWhenUnneeded=yes
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+RuntimeDirectory=zuno-windows-pack
+ExecStart=/usr/lib/zunoos/mount-app-pack windows
+ExecStop=/usr/bin/umount /run/zuno-windows-pack

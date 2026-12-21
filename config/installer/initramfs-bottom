@@ -1,0 +1,33 @@
+#!/bin/sh
+PREREQ=""
+case "${1:-}" in prereqs) echo "$PREREQ";exit 0;;esac
+case " $(cat /proc/cmdline) " in *' zuno.m12=1 '*) ;;*)exit 0;;esac
+. /scripts/functions
+slot=
+for item in $(cat /proc/cmdline);do
+ case "$item" in rauc.slot=*) [ -z "$slot" ] || panic 'Duplicate system slot';slot=${item#rauc.slot=};;esac
+done
+case "$slot" in A|B);;*)panic 'Invalid system slot';;esac
+# Must execute before init-bottom/udev stops the daemon and moves /dev.
+trial(){
+ mkdir -p /run/zuno-boot-state
+ mount -t ext2 /dev/vda3 /run/zuno-boot-state || panic 'Boot state unavailable'
+ /sbin/grub-editenv /run/zuno-boot-state/grub/grubenv set "${slot}_TRY=$1" || panic 'Boot trial write failed'
+ sync;umount /run/zuno-boot-state || panic 'Boot state unmount failed'
+ echo "M12_BOOT_TRIAL slot=$slot try=$1" > /dev/console
+}
+modprobe dm_crypt
+# Human key entry, including an interrupted prompt, must not consume OS health.
+trial 0
+if ! /sbin/cryptsetup open --tries 3 --timeout 90 /dev/vda6 zuno-state < /dev/console > /dev/console 2>&1;then
+ echo M12_UNLOCK_FAILED_NO_DESKTOP > /dev/console
+ poweroff -f
+ panic 'Encrypted state unlock failed'
+fi
+# Failures after authentication still consume the candidate's health attempt.
+trial 1
+mount -t ext4 -o noatime /dev/mapper/zuno-state "$rootmnt/state" || panic 'Encrypted state mount failed'
+[ -f "$rootmnt/state/installation-complete" ] || panic 'Incomplete installation'
+mount -o bind "$rootmnt/state/identity/machine-id" "$rootmnt/etc/machine-id" || panic 'Identity mount failed'
+mount -o bind "$rootmnt/state/identity/shadow" "$rootmnt/etc/shadow" || panic 'Credential mount failed'
+echo M12_ENCRYPTED_STATE_UNLOCKED > /dev/console

@@ -1,0 +1,145 @@
+#!/bin/sh
+set -eu
+task=$1
+package=com.farmerbb.notepad
+digest=9184fd374c00d5b1246d0073750e13a9fd759c68fe8e4ba1b73be0c5d2e9b2d0
+registry=/state/zuno-apk-registry
+case "$task" in
+    install)
+        # Read user-selected bytes as the desktop UID into a bounded, private snapshot.
+        file=/run/zuno-apk-install/notepad.apk
+        runuser -u zuno -- dd if=/run/zuno-apk-inbox/installer.apk bs=2339701 count=1 iflag=fullblock,nofollow,nonblock status=none >"$file"
+        echo "$digest  $file" | sha256sum -c -
+        ;;
+    launch|remove-keep|remove-delete) test -f "$registry/notepad" ;;
+    settings) ;;
+    *) exit 64 ;;
+esac
+unit=zuno-android-settings.service
+echo "ZUNO_APK_START task=$task"
+initial_state=$(systemctl is-active "$unit" || :)
+systemctl start "$unit"
+pid=$(systemctl show -p MainPID --value "$unit")
+test "$pid" -gt 1
+until [ -f /run/zuno-android/user/ready ]; do
+    if [ "$task" = launch ] && [ -f /run/zuno-android/app-ready ]; then break; fi
+    kill -0 "$pid" 2>/dev/null || exit 1
+    sleep 0.5
+done
+# A background Waydroid session can freeze between package installation and
+# the icon click. Thaw it before querying Package Manager for the pinned APK.
+bus=unix:path=/run/zuno-android/system-bus
+container=id.waydro.Container
+iface=id.waydro.ContainerManager
+thaw() {
+    busctl --address="$bus" --timeout=30 call "$container" /ContainerManager "$iface" Unfreeze
+    echo ZUNO_ANDROID_CONTAINER_THAWED
+}
+if [ "$task" = launch ] && [ "$initial_state" = inactive ] && [ -f /run/zuno-android/app-ready ] &&
+   [ "$(nsenter -t "$pid" -m -n -- lxc-info -P /var/lib/waydroid/lxc -n waydroid -sH 2>/dev/null || :)" = RUNNING ]; then
+    echo ZUNO_ANDROID_COLD_CONTAINER_RUNNING
+else
+    thaw
+fi
+echo "ZUNO_APK_RUNTIME_READY task=$task"
+android() {
+    timeout -k 5 100 nsenter -t "$pid" -m -n -- lxc-attach -P /var/lib/waydroid/lxc -n waydroid -- /system/bin/env PATH=/system/bin:/system/xbin "$@"
+}
+desktop_launch() {
+    timeout 90 nsenter -t "$pid" -m -n -- runuser -u zuno -- env HOME=/var/lib/waydroid/user XDG_DATA_HOME=/var/lib/waydroid/user \
+        XDG_RUNTIME_DIR=/run/zuno WAYLAND_DISPLAY=wayland-0 DBUS_SYSTEM_BUS_ADDRESS=unix:path=/run/zuno-android/system-bus \
+        sh -ec 'DBUS_SESSION_BUS_ADDRESS=$(cat /run/zuno-android/user/session-bus); export DBUS_SESSION_BUS_ADDRESS; exec waydroid app launch "$1"' sh "$1"
+}
+case "$task" in
+    remove-keep|remove-delete)
+        # Android owns package registration and private storage. Preserve retained
+        # data through reinstalls of the same signed APK with the -k option.
+        if android cmd package list packages --user 0 | grep -Fxq "package:$package"; then
+            if [ "$task" = remove-keep ]; then
+                android cmd package uninstall -k "$package" | grep -Fx Success
+            else
+                android cmd package uninstall "$package" | grep -Fx Success
+            fi
+        fi
+        packages=$(android cmd package list packages --user 0)
+        if printf '%s\n' "$packages" | grep -Fxq "package:$package"; then exit 1; fi
+        if [ "$task" = remove-delete ]; then android test ! -e "/data/user/0/$package"; fi
+        rm -f "$registry/notepad"
+        echo "ZUNO_APK_REMOVED $task"
+        if [ "$initial_state" = inactive ]; then systemctl stop "$unit"; fi
+        exit 0 ;;
+esac
+if [ "$task" = settings ]; then
+    desktop_launch com.android.settings
+    exit
+fi
+verify_installed() {
+    android sh -ec '
+    pkg=$1
+    installed=$(cmd package path --user 0 "$pkg")
+    case "$installed" in package:/data/app/*/base.apk) ;; *) exit 65 ;; esac
+    actual=$(sha256sum "${installed#package:}")
+    [ "${actual%% *}" = "$2" ] || exit 65
+    resolved=$(cmd package resolve-activity --brief --user 0 -a android.intent.action.MAIN -c android.intent.category.LAUNCHER "$pkg")
+    [ "$(printf "%s\n" "$resolved" | tail -1)" = "$pkg/.MainActivity" ]
+    ' sh "$package" "$digest"
+}
+
+# Package Manager can commit the install before the client receives its reply.
+# Reconcile the actual user-0 package without submitting a second installation.
+install_rc=0
+if [ "$task" = install ]; then
+    # A descendant can keep a command-substitution pipe open past timeout.
+    # The service owns this private runtime directory. Read a finite snapshot
+    # after the client exits, then verify the package independently below.
+    reply=$file.reply
+    echo ZUNO_APK_INSTALL_REQUEST
+    android cmd package install -r --user 0 -S 2339700 <"$file" >"$reply" || install_rc=$?
+    echo "ZUNO_APK_INSTALL_RETURN rc=$install_rc"
+    if [ "$install_rc" -ne 0 ] || ! head -c 4096 "$reply" | grep -Fxq Success; then
+        echo "ZUNO_APK_INSTALL_UNCONFIRMED rc=$install_rc"
+        thaw
+    fi
+fi
+verify_rc=0
+verify_installed || verify_rc=$?
+if [ "$task" = install ] && [ "$verify_rc" -ne 0 ] && [ "$verify_rc" -ne 65 ]; then
+    echo "ZUNO_APK_VERIFY_RETRY rc=$verify_rc"
+    sleep 2
+    thaw
+    verify_rc=0
+    verify_installed || verify_rc=$?
+fi
+if [ "$verify_rc" -ne 0 ]; then
+    echo "ZUNO_APK_VERIFY_FAILED rc=$verify_rc"
+    if [ "$verify_rc" -eq 65 ]; then rm -f "$registry/notepad"; fi
+    exit "$verify_rc"
+fi
+if [ "$task" = install ]; then
+    install -d -m700 "$registry"
+    printf '%s\n' "$digest" > "$registry/notepad.new"
+    mv "$registry/notepad.new" "$registry/notepad"
+    echo ZUNO_APK_INSTALLED
+else
+    . /usr/lib/zunoos/android-window-layout
+    prepare_window_density
+    echo ZUNO_APK_OPENING_WINDOW
+    desktop_launch "$package"
+    task_id=
+    for attempt in $(seq 1 60); do
+        task_id=$(android dumpsys activity activities | sed -n '/topResumedActivity=.*com[.]farmerbb[.]notepad\//s/.* t\([0-9][0-9]*\)}.*/\1/p' | head -1)
+        [ -z "$task_id" ] || break
+        sleep 1
+    done
+    test -n "$task_id"
+    apply_window_layout "$task_id"
+    echo ZUNO_APK_LAUNCHED
+fi
+
+# Optional desktop-only maintenance. Older images have no optimization unit.
+if [ -r /usr/lib/zunoos/android-art-id ]; then
+    read -r art_id < /usr/lib/zunoos/android-art-id
+    marker="$registry/art-$art_id"
+    if [ "$task" = install ]; then rm -f "$marker"; fi
+    if [ ! -f "$marker" ]; then systemctl start --no-block zuno-android-optimize.service || :; fi
+fi

@@ -1,0 +1,8 @@
+#!/bin/sh
+[ "${SERVICE_RESULT:-success}" != success ] || exit 0
+export HOME=/var/lib/zuno-notepad WINEPREFIX=/var/lib/zuno-notepad/prefix WINEARCH=win64
+export WAYLAND_DISPLAY=/run/zuno-notepad/wayland-0 XDG_RUNTIME_DIR=/run/zuno-notepad
+export WINEDEBUG=-all,err+all WINEDLLOVERRIDES=mscoree,mshtml,winemenubuilder.exe=d
+/usr/bin/timeout 40 /usr/lib/wine/wine64 wineboot.exe --init || :
+find -L /usr/lib/*/wine -xtype l 2>/dev/null | head -35
+echo APP_WINE_DIAGNOSTIC_END

@@ -1,0 +1,34 @@
+[Unit]
+Description=ZunoOS optional portable editor %i
+Requires=zuno-session.service
+After=zuno-session.service
+[Service]
+Type=simple
+User=zuno-notepad
+Group=zuno-notepad
+SupplementaryGroups=zuno-app
+RuntimeDirectory=zuno-notepad
+RuntimeDirectoryMode=0700
+StateDirectory=zuno-notepad
+StateDirectoryMode=0700
+CacheDirectory=zuno-notepad
+CacheDirectoryMode=0700
+UMask=0077
+ExecStart=/usr/lib/zunoos/zuno-compat %i
+PrivateTmp=yes
+PrivateNetwork=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+MemoryMax=512M
+TasksMax=128
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+InaccessiblePaths=/var/lib/zuno-user /var/lib/zuno-documents -/var/lib/zuno-app -/var/lib/zuno-platform -/var/lib/zuno-windows
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+TimeoutStopSec=10
+StandardOutput=journal+console
+StandardError=journal+console

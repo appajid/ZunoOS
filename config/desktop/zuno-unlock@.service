@@ -1,0 +1,19 @@
+[Unit]
+Description=ZunoOS one-request authentication
+[Service]
+ExecStart=/usr/lib/zunoos/zuno-unlock
+StandardInput=socket
+StandardOutput=socket
+StandardError=null
+User=root
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=64M
+TasksMax=2
+TimeoutStartSec=8
+RuntimeMaxSec=8
+LimitCORE=0

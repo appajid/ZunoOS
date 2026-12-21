@@ -1,0 +1,10 @@
+[Unit]
+Description=Mount the installed Geany code editor
+RequiresMountsFor=/state
+StopWhenUnneeded=yes
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+RuntimeDirectory=zuno-native/geany
+ExecStart=/usr/bin/mount -t squashfs -o loop,ro,nodev,nosuid /state/zuno-native/geany.squashfs /run/zuno-native/geany
+ExecStop=/usr/bin/umount /run/zuno-native/geany

@@ -1,0 +1,10 @@
+[Unit]
+Description=Verify and mount the optional Android application profile
+RequiresMountsFor=/state
+StopWhenUnneeded=yes
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+RuntimeDirectory=zuno-android-pack
+ExecStart=/usr/lib/zunoos/mount-app-pack android
+ExecStop=/usr/bin/umount /run/zuno-android-pack

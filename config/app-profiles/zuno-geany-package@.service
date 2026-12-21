@@ -1,0 +1,11 @@
+[Unit]
+Description=Manage optional Geany code editor package (%i)
+Requires=zuno-session.service
+After=zuno-session.service
+PartOf=zuno-session.service
+RequiresMountsFor=/state
+[Service]
+Type=oneshot
+ExecCondition=+/usr/lib/zunoos/zuno-session-resources admit
+ExecStart=/usr/lib/zunoos/native-mousepad %i geany
+UMask=0077

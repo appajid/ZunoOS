@@ -1,0 +1,21 @@
+[Unit]
+Description=Android Settings on the ZunoOS desktop
+PartOf=zuno-session.service
+Requires=zuno-session.service zuno-android-pack.service
+After=zuno-session.service zuno-android-pack.service
+RequiresMountsFor=/state
+[Service]
+Type=simple
+ExecCondition=+/usr/lib/zunoos/zuno-session-resources admit
+ExecStart=/usr/lib/zunoos/start-android-settings
+ExtensionDirectories=/run/zuno-android-pack
+PrivateMounts=yes
+PrivateNetwork=yes
+Delegate=yes
+RuntimeDirectory=zuno-android
+BindPaths=/state/zuno-android:/var/lib/waydroid
+Environment=DBUS_SYSTEM_BUS_ADDRESS=unix:path=/run/zuno-android/system-bus
+TimeoutStopSec=25
+KillMode=mixed
+StandardError=journal+console
+StandardOutput=journal+console

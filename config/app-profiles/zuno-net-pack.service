@@ -1,0 +1,10 @@
+[Unit]
+Description=Mount the installed Net puzzle
+RequiresMountsFor=/state
+StopWhenUnneeded=yes
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+RuntimeDirectory=zuno-puzzles/net
+ExecStart=/usr/bin/mount -t squashfs -o loop,ro,nodev,nosuid /state/zuno-native/net.squashfs /run/zuno-puzzles/net
+ExecStop=/usr/bin/umount /run/zuno-puzzles/net

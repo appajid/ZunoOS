@@ -1,0 +1,250 @@
+{
+  "preparation": "macOS sips, centre cover, JPEG 82; thumbnails JPEG 75",
+  "originals": [
+    {
+      "id": 0,
+      "original": "ZunoOS_Wallpaper_1_4K.png",
+      "bytes": 4084121,
+      "sha256": "329e6eb5850e044094b362d9ae530fe7d1602c12a2b8a2793827777b4a6241a2"
+    },
+    {
+      "id": 1,
+      "original": "ZunoOS_Wallpaper_2_4K.png",
+      "bytes": 4533624,
+      "sha256": "f727ff822ca6d86f9d5858a17a4f1036557b9d5f5b4913e34e1d22c800dcfd78"
+    },
+    {
+      "id": 2,
+      "original": "ZunoOS_Wallpaper_3_4K.png",
+      "bytes": 2404304,
+      "sha256": "9b72b952df6abe0b8c98291a0e57caaad3630c3d50310c3033aa7826620becd4"
+    },
+    {
+      "id": 3,
+      "original": "beautiful-domestic-cat-laying-fence.jpg",
+      "bytes": 3435928,
+      "sha256": "8cd2f1423ad3f1dd9a7abeb9883711092f40722eea4f44ec5322f270361eb9b7"
+    },
+    {
+      "id": 4,
+      "original": "bridge-with-city.jpg",
+      "bytes": 9107569,
+      "sha256": "6c4b4381e85cbd619bfee3d3ac9b58b1fb6776dd2610491cf79d5f3e5754acf6"
+    },
+    {
+      "id": 5,
+      "original": "building-decorated-indian-republic-day.jpg",
+      "bytes": 10840703,
+      "sha256": "94454f1cf84ab0bb975bc79a1c41f2e2b559ec5a7e5c91c7419234ac9147bb46"
+    },
+    {
+      "id": 6,
+      "original": "fuji-mountain-with-milky-way-night.jpg",
+      "bytes": 8398208,
+      "sha256": "173b2f8e1c5c79e997e886a3b0f8eadf997a0572d662544d17d8bb06779fb2de"
+    },
+    {
+      "id": 7,
+      "original": "india-republic-day-celebration-digital-art-with-flowers.jpg",
+      "bytes": 7520145,
+      "sha256": "85ffbf91cc820e935b34a9ba151420be41ce6e1e733c6f143ee60525d8e5297a"
+    },
+    {
+      "id": 8,
+      "original": "indian-city-buildings-scene.jpg",
+      "bytes": 12166189,
+      "sha256": "dfc591e183e453ee61928577e70cbf251d1c03fba308b9d17a5b712990cb77a9"
+    },
+    {
+      "id": 9,
+      "original": "taj-mahal-sunrise-misty-morning-agra.jpg",
+      "bytes": 13065566,
+      "sha256": "a9aee712050a3599fdce3739e350a6f0af2d196428960748deac8ae5c24de515"
+    }
+  ],
+  "assets": [
+    {
+      "file": "0.jpg",
+      "bytes": 71416,
+      "sha256": "f35fe60adf1e2743d947907319e599697f315745de41ec6cd1a66ee852c4ff34",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "0-thumb.jpg",
+      "bytes": 3544,
+      "sha256": "7ff82eb62f55c6d91e258880dd0b15f5fc8c432499e8c60a06576f3ca44bd825",
+      "dimensions": [
+        160,
+        90
+      ]
+    },
+    {
+      "file": "1.jpg",
+      "bytes": 70582,
+      "sha256": "ce1ba7802f2fd950c0703210579bc854923528e5e7fc0ee7c2d23c8ef19d44cb",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "1-thumb.jpg",
+      "bytes": 3637,
+      "sha256": "ae070a9ee6938698431f275c9616ce5dfc5c1063d3ad137f5f78a5e99e7be9ae",
+      "dimensions": [
+        160,
+        90
+      ]
+    },
+    {
+      "file": "2.jpg",
+      "bytes": 284226,
+      "sha256": "d54641e7158d166b2d147bf8adc8e9f4c4ba20eaaf8f2893a99b691ba91dece8",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "2-thumb.jpg",
+      "bytes": 8217,
+      "sha256": "bd160fb0efa2e5c279c6585679a3ce88f2d0f7e828da156fc7f21fe972dafade",
+      "dimensions": [
+        160,
+        90
+      ]
+    },
+    {
+      "file": "3.jpg",
+      "bytes": 84938,
+      "sha256": "e1afcac0210902ca118ae35e332f0376b5d76ab6d41c778534eb39bf88b706f4",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "3-thumb.jpg",
+      "bytes": 7797,
+      "sha256": "be7c9688f1867e54f1e3921d639000ff102c845e33e253e6d3dfea4f64a3dc7c",
+      "dimensions": [
+        160,
+        90
+      ]
+    },
+    {
+      "file": "4.jpg",
+      "bytes": 146650,
+      "sha256": "f83067bcca5ddbd15b0ae74973b2d64b3a052d78102722bb2002508d71005380",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "4-thumb.jpg",
+      "bytes": 11349,
+      "sha256": "01aa8e50348ca4a5389ce9b3b4b4604e374ed664b8f391cb88341fb62e7eea93",
+      "dimensions": [
+        160,
+        90
+      ]
+    },
+    {
+      "file": "5.jpg",
+      "bytes": 204860,
+      "sha256": "c6e06e3c86b77893ebdb2ed76efb3e2b6ae671edbee9f225cd08ea3e09f37db7",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "5-thumb.jpg",
+      "bytes": 7248,
+      "sha256": "5f63dbe6c63ea293af106398a131a3c987d09ebddd3db8200c3e1024e17abba4",
+      "dimensions": [
+        160,
+        90
+      ]
+    },
+    {
+      "file": "6.jpg",
+      "bytes": 266856,
+      "sha256": "38aabd1f82eb5fabf35a0156619139c61754fcf50c928c6bb0c1ff7002d0c270",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "6-thumb.jpg",
+      "bytes": 10091,
+      "sha256": "82d84e91b0d01dbb8d5eb012d4d40f815820971a8e62d97227379f5461046719",
+      "dimensions": [
+        160,
+        90
+      ]
+    },
+    {
+      "file": "7.jpg",
+      "bytes": 200305,
+      "sha256": "3a415ab001fe608f900d3991d4315620cc6857b0090c4aa446b9180c3bcfea47",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "7-thumb.jpg",
+      "bytes": 16111,
+      "sha256": "c98aaedf28779bbfc4da54539557053bc622ae28ebb19073207921a5403aa5f1",
+      "dimensions": [
+        160,
+        90
+      ]
+    },
+    {
+      "file": "8.jpg",
+      "bytes": 284842,
+      "sha256": "3a2eddf3242882f37f8adf7d86f9967ff8349d3c1b21104979c3f69074fd2cbe",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "8-thumb.jpg",
+      "bytes": 9542,
+      "sha256": "2936485f0d3b5288776ea76d64a102641ef77f4c144fa9d94a56868c2feeb792",
+      "dimensions": [
+        160,
+        90
+      ]
+    },
+    {
+      "file": "9.jpg",
+      "bytes": 151318,
+      "sha256": "6dcb3f62596d04adb0da39f275da10fb88f74126bc464bf554169ecf7326ee66",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "9-thumb.jpg",
+      "bytes": 4190,
+      "sha256": "25b2199658911f766d354ad6795e611d4288a9f499f43503851049f81238458f",
+      "dimensions": [
+        160,
+        90
+      ]
+    }
+  ],
+  "total_bytes": 1847719,
+  "runtime_full_image_bytes": 3686400,
+  "runtime_all_thumbnail_bytes": 576000
+}

@@ -1,0 +1,16 @@
+[Unit]
+Description=ZunoOS protected lock-state lifetime
+Before=zuno-session.service
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=zuno
+Group=zuno-app
+RuntimeDirectory=zuno-lock
+RuntimeDirectoryMode=0700
+ExecStart=/usr/bin/true
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+CapabilityBoundingSet=

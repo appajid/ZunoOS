@@ -1,0 +1,10 @@
+[Unit]
+Description=Mount the installed Drawing image editor
+RequiresMountsFor=/state
+StopWhenUnneeded=yes
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+RuntimeDirectory=zuno-native/drawing
+ExecStart=/usr/bin/mount -t squashfs -o loop,ro,nodev,nosuid /state/zuno-native/drawing.squashfs /run/zuno-native/drawing
+ExecStop=/usr/bin/umount /run/zuno-native/drawing

@@ -1,0 +1,40 @@
+#!/bin/sh
+# ART owns cache creation and validates compiled code against the installed package.
+set -eu
+pid=$(systemctl show -p MainPID --value zuno-android-settings.service)
+test "$pid" -gt 1
+android() {
+    nsenter -t "$pid" -m -n -- lxc-attach -P /var/lib/waydroid/lxc -n waydroid -- /system/bin/env PATH=/system/bin:/system/xbin "$@"
+}
+# Run on an already active desktop session after the app window is available.
+for attempt in $(seq 1 120); do
+    if [ "$(android getprop sys.boot_completed 2>/dev/null)" = 1 ]; then break; fi
+    sleep 2
+done
+test "$(android getprop sys.boot_completed)" = 1
+cache_usage() {
+    echo "ZUNO_ANDROID_ART_STORAGE $1"
+    android du -sk /data/dalvik-cache /data/app || echo "ART directory accounting unavailable"
+}
+cache_usage before
+packages='com.android.systemui com.android.launcher3 com.farmerbb.notepad'
+if [ -f /usr/lib/zunoos/android-art-boot-packages ]; then
+    packages="$packages $(cat /usr/lib/zunoos/android-art-boot-packages)"
+fi
+for package in $packages; do
+    result=$(android cmd package compile -m speed "$package")
+    printf '%s\n' "$result" | grep -Fx Success >/dev/null
+    echo "ZUNO_ANDROID_ART_PACKAGE $package"
+done
+status=/run/zuno-android-optimize/dexopt
+android dumpsys package dexopt > "$status"
+for package in $packages; do
+    awk -v pkg="$package" '
+        $1 ~ /^\[.*\]$/ { selected = ($1 == "[" pkg "]") }
+        selected && $1 == "x86_64:" && $2 == "[status=speed]" { found=1 }
+        END { exit !found }' "$status"
+done
+cache_usage after
+read -r art_id < /usr/lib/zunoos/android-art-id
+touch "/state/zuno-apk-registry/art-$art_id"
+echo ZUNO_ANDROID_ART_READY

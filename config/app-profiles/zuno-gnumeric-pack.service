@@ -1,0 +1,10 @@
+[Unit]
+Description=Mount the installed Gnumeric spreadsheet
+RequiresMountsFor=/state
+StopWhenUnneeded=yes
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+RuntimeDirectory=zuno-native/gnumeric
+ExecStart=/usr/bin/mount -t squashfs -o loop,ro,nodev,nosuid /state/zuno-native/gnumeric.squashfs /run/zuno-native/gnumeric
+ExecStop=/usr/bin/umount /run/zuno-native/gnumeric

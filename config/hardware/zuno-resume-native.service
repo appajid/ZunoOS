@@ -1,0 +1,16 @@
+[Unit]
+Description=ZunoOS bounded native network recovery after resume
+After=zuno-wifi-sleep.service systemd-suspend.service systemd-hibernate.service systemd-hybrid-sleep.service systemd-suspend-then-hibernate.service
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/zunoos/zuno-wifi-recovery recover
+ExecStartPost=/usr/lib/zunoos/zuno-wifi-recovery complete
+TimeoutStartSec=150
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/run/zuno-controls
+StandardOutput=journal+console
+StandardError=journal+console
+MemoryMax=64M
+TasksMax=32

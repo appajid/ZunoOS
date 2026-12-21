@@ -1,0 +1,28 @@
+#!/bin/sh
+# Mount authenticated blocks from a pack whose tree and data share read-only media.
+set -eu
+source=$1
+target=$2
+pin=$3
+read -r total blocks salt digest < "$pin"
+offset=$((blocks * 4096))
+name=zuno-pack-$$
+device=$source
+loop=
+mapped=
+cleanup() {
+    if [ -n "$mapped" ]; then veritysetup close --deferred "$name"; fi
+    if [ -n "$loop" ]; then losetup -d "$loop"; fi
+}
+trap cleanup EXIT
+if [ -f "$source" ]; then
+    loop=$(losetup --find --show -r "$source")
+    device=$loop
+fi
+test "$(blockdev --getsize64 "$device")" = "$total"
+test "$(blockdev --getro "$device")" = 1
+veritysetup open --no-superblock --format=1 --hash=sha256 --data-block-size=4096 \
+    --hash-block-size=4096 --data-blocks="$blocks" --hash-offset="$offset" --salt="$salt" \
+    "$device" "$name" "$device" "$digest"
+mapped=1
+mount -t squashfs -o ro,nodev,nosuid "/dev/mapper/$name" "$target"

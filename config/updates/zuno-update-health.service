@@ -1,0 +1,17 @@
+[Unit]
+Description=ZunoOS candidate boot health and RAUC confirmation
+OnFailure=reboot.target
+After=zuno-session.service zuno-platform.service state.mount boot\x2dstate.mount
+Wants=zuno-session.service zuno-platform.service
+RequiresMountsFor=/state /boot-state
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/zunoos/zuno-update health
+TimeoutStartSec=90
+MemoryMax=64M
+TasksMax=16
+StandardOutput=journal+console
+StandardError=journal+console
+[Install]
+WantedBy=multi-user.target

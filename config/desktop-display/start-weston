@@ -1,0 +1,22 @@
+#!/bin/sh
+# Weston starts as the session user. Only the QEMU Virtual-1 2x profile
+# needs an override. Respect an explicitly configured output on every boot.
+set -eu
+config=/etc/xdg/weston/weston.ini
+for connector in /sys/class/drm/card*-Virtual-1; do
+    [ -r "$connector/modes" ] || continue
+    IFS= read -r preferred < "$connector/modes" || continue
+    [ "$preferred" = 2048x1536 ] || continue
+    [ "$(cat "$connector/status")" = connected ] || continue
+    if grep -Eq '^[[:space:]]*\[output\][[:space:]]*$' "$config"; then break; fi
+    umask 077
+    generated=$(mktemp "${XDG_RUNTIME_DIR:?}/weston-output.XXXXXX")
+    trap 'rm -f "$generated"' EXIT
+    cat "$config" > "$generated"
+    printf '\n[output]\nname=Virtual-1\nmode=2048x1536\nscale=2\n' >> "$generated"
+    config="$XDG_RUNTIME_DIR/weston-qemu-output.ini"
+    mv -f "$generated" "$config"
+    trap - EXIT
+    break
+done
+exec /usr/bin/weston --config="$config" "$@"

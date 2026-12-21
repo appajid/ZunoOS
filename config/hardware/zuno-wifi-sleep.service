@@ -1,0 +1,17 @@
+[Unit]
+Description=ZunoOS Wi-Fi sleep baseline
+Before=sleep.target
+StopWhenUnneeded=yes
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/zunoos/zuno-wifi-recovery prepare
+ExecStop=/usr/lib/zunoos/zuno-wifi-recovery queue
+TimeoutStartSec=30
+TimeoutStopSec=15
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/run/zuno-controls
+[Install]
+WantedBy=sleep.target

@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "status": "design-only-not-enforced",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "mechanism": {
+    "bundle": "RAUC verity CMS/X509",
+    "artifact_index": "proposed detached CMS exact stored bytes; not implemented",
+    "rauc_base": "1.13-3+deb13u1+zuno1",
+    "initial_key_profile": "RSA4096/SHA256",
+    "current_images_modified": false
+  },
+  "domains": {
+    "development": {
+      "managed": false,
+      "preserve_existing": true
+    },
+    "qualification": {
+      "managed": false,
+      "disposable_only": true
+    },
+    "alpha": {
+      "managed": true,
+      "trusts": [
+        "alpha-update-ca"
+      ],
+      "rescue_anchor": "alpha-rescue-ca"
+    },
+    "beta": {
+      "managed": true,
+      "trusts": [
+        "beta-update-ca"
+      ],
+      "rescue_anchor": "beta-rescue-ca"
+    }
+  },
+  "real_public_fingerprints": {},
+  "custody": {
+    "owner": null,
+    "backup_owner": null,
+    "private_keys_in_build_or_archive": false,
+    "offline_encrypted_root": true,
+    "managed_signing_ready": false
+  },
+  "proposed_rauc": {
+    "bundle-formats": "verity",
+    "check-purpose": "codesign",
+    "check-crl": true,
+    "allow-partial-chain": false,
+    "use-bundle-signing-time": false
+  },
+  "admission": {
+    "development_in_managed_keyring": false,
+    "qualification_in_managed_keyring": false,
+    "ignore_compatible": false,
+    "ignore_version_limit": false,
+    "no_verify": false,
+    "unknown_fields": "reject",
+    "duplicate_fields": "reject",
+    "invalid_clock": "refuse-new-admission",
+    "expired_or_missing_CRL": "refuse-new-admission",
+    "unverified_hooks": "forbidden",
+    "credential_prompt_before_authentication": false,
+    "custom_bundle_hooks": "reject-initial-release-profile"
+  },
+  "limits": {
+    "index_bytes": 262144,
+    "public_certificate_CRL_bytes": 262144,
+    "public_anchor_count": 8,
+    "hash_buffer_bytes": 1048576,
+    "new_resident_services": 0,
+    "existing_worker_limits_changed": false
+  },
+  "rollback": {
+    "state_schema": 1,
+    "external_bundle_floor_required": true,
+    "automatic_last_good_distinct": true,
+    "hardware_antirollback_claim": false,
+    "verified_boot_claim": false,
+    "rotation_requires_active_fallback_rescue_convergence": true
+  },
+  "phase_state": {
+    "A3_3_1": "design review",
+    "A3_3_2_runtime_crypto": "pending",
+    "A3_3_3_custody_rotation": "pending",
+    "C1": "open",
+    "C2": "open",
+    "C3": "open",
+    "Alpha_Beta_approved": false,
+    "physical_ARM64": "pending"
+  }
+}

@@ -1,0 +1,32 @@
+[Unit]
+Description=ZunoOS minimal graphical session
+Requires=seatd.service
+After=seatd.service systemd-udev-trigger.service systemd-user-sessions.service
+Conflicts=getty@tty1.service
+
+[Service]
+Type=simple
+User=zuno
+Group=video
+RuntimeDirectory=zuno
+RuntimeDirectoryMode=0700
+StateDirectory=zuno-user
+StateDirectoryMode=0700
+ReadWritePaths=/var/lib/zuno-user
+CacheDirectory=zuno
+CacheDirectoryMode=0700
+Environment=XDG_RUNTIME_DIR=/run/zuno
+Environment=XDG_CACHE_HOME=/var/cache/zuno
+Environment=LIBSEAT_BACKEND=seatd
+ExecStartPre=+/usr/lib/zunoos/hardware-drm-wait
+ExecStart=/usr/bin/weston --config=/etc/xdg/weston/weston.ini --socket=wayland-0
+Restart=no
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+StandardOutput=journal+console
+StandardError=journal+console
+
+[Install]
+WantedBy=multi-user.target

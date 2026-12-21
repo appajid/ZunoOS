@@ -1,0 +1,12 @@
+[Unit]
+Description=ZunoOS requested Wi-Fi connection
+After=systemd-networkd.service
+[Service]
+EnvironmentFile=/run/zuno-controls/wifi.env
+ExecStart=/usr/sbin/wpa_supplicant -i${ZUNO_WIFI_INTERFACE} -c/run/zuno-controls/wifi.conf
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_PACKET AF_INET AF_INET6
+Restart=on-failure

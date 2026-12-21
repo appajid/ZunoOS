@@ -1,0 +1,6 @@
+<node name="/org/zunoos/Keyboard1">
+ <interface name="org.zunoos.Keyboard1">
+  <method name="Get"><arg name="selected" type="u" direction="out"/><arg name="durable" type="b" direction="out"/><arg name="open_keyboard_settings" type="b" direction="out"/></method>
+  <method name="Select"><arg name="selected" type="u" direction="in"/><arg name="selected" type="u" direction="out"/><arg name="durable" type="b" direction="out"/><arg name="open_keyboard_settings" type="b" direction="out"/></method>
+ </interface>
+</node>

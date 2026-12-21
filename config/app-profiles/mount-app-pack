@@ -1,0 +1,40 @@
+#!/bin/sh
+set -eu
+case "$1" in
+    windows) serial=zuno-winprofile ;;
+    android) serial=zuno-droidprofile ;;
+    *) exit 64 ;;
+esac
+profile=$1
+pins="/usr/lib/zunoos/$profile-pack.pin"
+source=/state/compat-media/$profile.squashfs
+if [ -f "$source" ] && [ ! -L "$source" ]; then
+    test "$(stat -c %u:%a /state/compat-media)" = 0:700
+    test "$(stat -c %u:%a "$source")" = 0:400
+    bytes=$(stat -c %s "$source")
+    options=ro,nodev,nosuid,loop
+else
+    source=/dev/disk/by-id/virtio-$serial
+    test -b "$source"
+    test "$(blockdev --getro "$source")" = 1
+    bytes=$(blockdev --getsize64 "$source")
+    options=ro,nodev,nosuid
+fi
+verity="/usr/lib/zunoos/$profile-pack.verity"
+if [ -f "/usr/lib/zunoos/$profile-pack-$bytes.verity" ]; then
+    verity="/usr/lib/zunoos/$profile-pack-$bytes.verity"
+fi
+if [ -f "$verity" ] && [ "$(cut -d' ' -f1 "$verity")" = "$bytes" ]; then
+    exec /usr/lib/zunoos/mount-verity-pack "$source" "/run/zuno-$profile-pack" "$verity"
+fi
+# Reject foreign sizes before reading the media, then require an exact
+# digest/size pair from the read-only OS root. Older single-pin images work too.
+awk -v n="$bytes" '$2==n && NF==2 {found=1} END {exit !found}' "$pins"
+ranges="/usr/lib/zunoos/$profile-pack.ranges"
+if [ -r "$ranges" ] && /usr/lib/zunoos/verify-pack-ranges "$source" "$bytes" "$pins" "$ranges"; then
+    echo "ZUNO_PACK_RANGES_VERIFIED $profile"
+else
+    actual=$(sha256sum "$source")
+    awk -v hash="${actual%% *}" -v n="$bytes" 'NF==2 && ":"$1==":"hash && $2==n {found=1} END {exit !found}' "$pins"
+fi
+exec mount -t squashfs -o "$options" "$source" "/run/zuno-$profile-pack"

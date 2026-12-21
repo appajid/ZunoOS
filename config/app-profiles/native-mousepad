@@ -1,0 +1,37 @@
+#!/bin/sh
+# Manage only the named, root-pinned native apps on encrypted state.
+set -eu
+store=/state/zuno-native
+app=${2:-mousepad}
+case "$app" in
+mousepad) media=zuno-native-editor ;;
+net) media=zuno-net-puzzle ;;
+gnumeric|abiword|drawing|geany|xarchiver) media=zuno-$app ;;
+*) exit 64 ;;
+esac
+file=$store/$app.squashfs
+install -d -m 0755 -o root -g root "$store"
+exec 9>"$store/.operation"
+flock -x 9
+case "$1" in
+install)
+    read -r digest bytes < "/usr/lib/zunoos/$app.pin"
+    if [ -f "$file" ]; then echo "$digest  $file" | sha256sum -c -; exit; fi
+    medium=/dev/disk/by-id/virtio-$media
+    test -b "$medium" && test "$(blockdev --getro "$medium")" = 1 && test "$(blockdev --getsize64 "$medium")" = "$bytes" || exit 1
+    pending=$(mktemp "$store/.$app.XXXXXX")
+    trap 'rm -f -- "$pending"' EXIT
+    cp "$medium" "$pending"
+    echo "$digest  $pending" | sha256sum -c -
+    chmod 0444 "$pending"
+    sync -f "$pending"
+    mv "$pending" "$file"
+    sync -f "$store"
+    ;;
+remove)
+    if systemctl is-active --quiet "zuno-$app.service"; then echo "Close $app first"; exit 1; fi
+    rm -f -- "$file"
+    sync -f "$store"
+    ;;
+*) exit 64 ;;
+esac

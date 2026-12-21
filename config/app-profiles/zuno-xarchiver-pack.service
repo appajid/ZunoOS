@@ -1,0 +1,10 @@
+[Unit]
+Description=Mount the installed Xarchiver archive manager
+RequiresMountsFor=/state
+StopWhenUnneeded=yes
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+RuntimeDirectory=zuno-native/xarchiver
+ExecStart=/usr/bin/mount -t squashfs -o loop,ro,nodev,nosuid /state/zuno-native/xarchiver.squashfs /run/zuno-native/xarchiver
+ExecStop=/usr/bin/umount /run/zuno-native/xarchiver

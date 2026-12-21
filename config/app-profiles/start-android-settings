@@ -1,0 +1,181 @@
+#!/bin/sh
+set -eu
+# The container and its buses run only for the signed-in graphical session.
+work=/var/lib/waydroid
+runtime=/run/zuno-android
+install -d -m700 -o zuno -g zuno "$runtime/user" "$work/user"
+rm -f "$runtime/framework-ready" "$runtime/app-ready" "$runtime/user/ready"
+dbus-daemon --system --nopidfile --fork --address="$DBUS_SYSTEM_BUS_ADDRESS"
+# A completed ART installation identifies this authenticated Android pack and policy.
+# Keep the usual initializer for new, changed, or incomplete installations.
+art_id=
+if [ -r /usr/lib/zunoos/android-art-id ]; then read -r art_id < /usr/lib/zunoos/android-art-id; fi
+if [ -n "$art_id" ] && [ -f "/state/zuno-apk-registry/art-$art_id" ] &&
+   [ -s "$work/waydroid.cfg" ] && [ -s "$work/lxc/waydroid/config" ] &&
+   [ -s "$work/waydroid_base.prop" ]; then
+    echo ZUNO_ANDROID_PREPARED_CONFIG
+else
+    waydroid init -i /usr/share/waydroid-extra/images
+fi
+if ! grep -Fxq 'ro.hardware.egl=swiftshader' "$work/waydroid_base.prop" || ! grep -Fxq 'ro.hardware.gralloc=default' "$work/waydroid_base.prop"; then
+    python3 - "$work/waydroid.cfg" <<'CONFIG'
+import configparser
+from pathlib import Path
+import sys
+path = Path(sys.argv[1])
+config = configparser.ConfigParser(interpolation=None)
+config.read(path)
+if not config.has_section("properties"):
+    config.add_section("properties")
+config["properties"].update({"ro.hardware.gralloc": "default", "ro.hardware.egl": "swiftshader",
+                             "persist.waydroid.multi_windows": "true"})
+with path.open("w") as file:
+    config.write(file)
+CONFIG
+    waydroid init -f -i /usr/share/waydroid-extra/images
+fi
+grep -Fx 'ro.hardware.egl=swiftshader' "$work/waydroid_base.prop"
+grep -Fx 'ro.hardware.gralloc=default' "$work/waydroid_base.prop"
+# Within the service's delegated cgroup, LXC creates a private cgroup namespace.
+# Android creates per-UID process groups inside its own subtree.
+lxc_config="$work/lxc/waydroid/config"
+if grep -q '^lxc.mount.auto = cgroup:ro ' "$lxc_config"; then
+    sed -i 's/^lxc.mount.auto = cgroup:ro /lxc.mount.auto = cgroup:rw /' "$lxc_config"
+fi
+grep -Fxq 'lxc.cgroup.relative = 1' "$lxc_config" || printf '\nlxc.cgroup.relative = 1\n' >> "$lxc_config"
+# Cross-architecture QEMU spends much longer dispatching Android services.
+# Apply Android's finite emulator deadlines only inside this service's mount namespace.
+tcg=0
+if [ "$(uname -m)" = x86_64 ] && [ "$(systemd-detect-virt --vm || :)" = qemu ]; then
+    tcg=1
+    grep -Ev '^(ro.hw_timeout_multiplier|debug.sf.nobootanimation)=' "$work/waydroid_base.prop" > "$runtime/base.prop"
+    printf 'ro.hw_timeout_multiplier=15\ndebug.sf.nobootanimation=1\n' >> "$runtime/base.prop"
+    if [ -r /usr/lib/zunoos/android-window-layout ] &&
+       . /usr/lib/zunoos/android-window-layout && desktop_layout; then
+        printf 'ro.zygote.disable_gl_preload=true\nro.zuno.desktop_wallpaper=1\n' >> "$runtime/base.prop"
+    fi
+    chmod 644 "$runtime/base.prop"
+    mount --bind "$runtime/base.prop" "$work/waydroid_base.prop"
+fi
+if [ "$tcg" = 1 ] && [ -d /run/zuno-apk-launch ] && [ -x /usr/lib/zunoos/android-launch-readahead ]; then
+    /usr/lib/zunoos/android-launch-readahead &
+fi
+waydroid container start &
+manager=$!
+readiness_pid=
+user_session=
+cleanup() {
+    if [ -n "$readiness_pid" ]; then
+        kill "$readiness_pid" 2>/dev/null || :
+        wait "$readiness_pid" 2>/dev/null || :
+    fi
+    # The session bus and container manager must still be alive during Stop.
+    # systemd sends SIGTERM to the main process first with KillMode=mixed.
+    if [ -n "$user_session" ]; then
+        timeout 14 busctl --address="$DBUS_SYSTEM_BUS_ADDRESS" call id.waydro.Container /ContainerManager id.waydro.ContainerManager Stop b true >/dev/null 2>&1 || :
+        kill -TERM "$user_session" 2>/dev/null || :
+    fi
+    kill -TERM "$manager" 2>/dev/null || :
+    wait "$manager" || :
+}
+trap cleanup EXIT
+trap 'exit 0' INT TERM
+for attempt in $(seq 1 30); do
+    busctl --address="$DBUS_SYSTEM_BUS_ADDRESS" status id.waydro.Container >/dev/null 2>&1 && break
+    sleep 1
+done
+# Boot-completed alone can precede BOOT_COMPLETED receiver dispatch on TCG.
+silent=0
+if [ -d /run/zuno-apk-install ] || [ -d /run/zuno-apk-launch ]; then silent=1; fi
+if [ "$tcg" = 1 ]; then
+    (
+        android() {
+            limit=$1
+            shift
+            timeout "$limit" lxc-attach -P "$work/lxc" -n waydroid -- /system/bin/env PATH=/system/bin:/system/xbin "$@"
+        }
+        if [ "$silent" = 1 ]; then
+            # The installer and returning app need an unlocked user and the package and
+            # window services. Other packages can finish their boot receivers
+            # while the worker verifies the installed APK and opens its window.
+            # Android logs user 0 entering RUNNING_UNLOCKED as [0,3]. Wait on
+            # that event between binder checks. The direct state query also
+            # handles an already-unlocked user or a missed log record.
+            while ! android 120 sh -c '
+                observed=0
+                until [ "$(cmd activity get-started-user-state 0 2>/dev/null)" = RUNNING_UNLOCKED ]; do
+                    if timeout 8 logcat -b events -v raw -m 1 -e "^\[0,3\]$" -s am_user_state_changed:I >/dev/null 2>&1; then
+                        observed=1
+                    fi
+                    sleep 0.25
+                done
+                service check package | grep -q ": found" &&
+                service check window | grep -q ": found" &&
+                service check waydroidplatform | grep -q ": found" || exit 1
+                echo "ZUNO_ANDROID_UNLOCK_VERIFIED event=$observed"' 2>/dev/null; do sleep 0.5; done
+            if [ -d /run/zuno-apk-install ]; then
+                # A busy broadcast queue can outlive the entire startup deadline.
+                # Probe the actual user and PM lookup needed for installation.
+                until android 30 sh -c '
+                    [ "$(cmd activity get-current-user)" = 0 ] &&
+                    cmd package path --user 0 android | grep -q "^package:"
+                ' 2>/dev/null; do sleep 1; done
+                echo ZUNO_ANDROID_INSTALL_SERVICES_READY
+                touch "$runtime/framework-ready"
+                exit 0
+            fi
+            touch "$runtime/app-ready"
+            echo ZUNO_ANDROID_APP_SERVICES_READY
+            while [ "$(android 8 getprop sys.boot_completed 2>/dev/null || :)" != 1 ]; do sleep 1; done
+        else
+            while [ "$(android 8 getprop sys.boot_completed 2>/dev/null || :)" != 1 ]; do sleep 2; done
+            while ! android 90 cmd activity wait-for-broadcast-idle >/dev/null 2>&1 ||
+                  [ "$(android 8 cmd activity get-current-user 2>/dev/null || :)" != 0 ]; do sleep 2; done
+        fi
+        while [ "$silent" = 0 ] && ! android 15 dumpsys activity activities 2>/dev/null |
+              grep -Eq '(mResumedActivity|topResumedActivity).*com.android.settings/'; do sleep 2; done
+        touch "$runtime/framework-ready"
+    ) &
+    readiness_pid=$!
+fi
+runuser -u zuno -- env HOME="$work/user" XDG_DATA_HOME="$work/user" XDG_RUNTIME_DIR=/run/zuno WAYLAND_DISPLAY=wayland-0 \
+    ZUNO_ANDROID_SILENT="$silent" ZUNO_ANDROID_TCG="$tcg" DBUS_SYSTEM_BUS_ADDRESS="$DBUS_SYSTEM_BUS_ADDRESS" dbus-run-session -- sh -ec '
+        printf "%s\n" "$DBUS_SESSION_BUS_ADDRESS" > /run/zuno-android/user/session-bus
+        if [ "$ZUNO_ANDROID_TCG" = 1 ] && [ "$ZUNO_ANDROID_SILENT" = 0 ]; then
+            waydroid app launch com.android.settings &
+        else
+            waydroid session start &
+        fi
+        session=$!
+        trap "kill $session 2>/dev/null || :" EXIT
+        # Allow the first ART/package-manager startup on a software-emulated CPU.
+        # The positive boot property ends this wait immediately on faster systems.
+        deadline=$(( $(date +%s) + 720 ))
+        while [ "$(date +%s)" -lt "$deadline" ]; do
+            kill -0 "$session" || exit 1
+            if [ "$ZUNO_ANDROID_TCG" = 1 ]; then
+                if [ -e /run/zuno-android/framework-ready ]; then
+                    touch /run/zuno-android/user/ready
+                    if [ "$ZUNO_ANDROID_SILENT" = 1 ]; then echo ZUNO_ANDROID_READY; else echo ZUNO_ANDROID_SETTINGS_REQUESTED; fi
+                    wait "$session"
+                    exit
+                fi
+            elif
+                [ "$(timeout 8 waydroid prop get sys.boot_completed 2>/dev/null)" = 1 ] &&
+                timeout 8 waydroid app list 2>/dev/null | grep -Fxq "packageName: com.android.settings"; then
+                if [ "$ZUNO_ANDROID_SILENT" = 0 ]; then
+                    timeout 15 waydroid app launch com.android.settings
+                    echo ZUNO_ANDROID_SETTINGS_REQUESTED
+                else
+                    echo ZUNO_ANDROID_READY
+                fi
+                touch /run/zuno-android/user/ready
+                wait "$session"
+                exit
+            fi
+            sleep 2
+        done
+        echo "Android startup deadline reached silent=$ZUNO_ANDROID_SILENT tcg=$ZUNO_ANDROID_TCG" >&2
+        exit 1' &
+user_session=$!
+wait "$user_session"

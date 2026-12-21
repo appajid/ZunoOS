@@ -1,0 +1,11 @@
+[Unit]
+Description=Stage selected ZunoOS update
+Requires=state-inbox.mount
+After=state-inbox.mount
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/zunoos/zuno-update stage %i
+SuccessExitStatus=75
+StandardOutput=journal+console
+StandardError=journal+console

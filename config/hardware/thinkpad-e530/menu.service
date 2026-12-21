@@ -1,0 +1,17 @@
+[Unit]
+Description=ZunoOS M8 fixed diagnostic menu on tty2
+After=systemd-user-sessions.service
+Conflicts=getty@tty2.service
+[Service]
+Type=simple
+ExecStart=/usr/lib/zunoos/hardware-menu
+StandardInput=tty-force
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/tty2
+TTYReset=yes
+TTYVHangup=yes
+Restart=on-failure
+RestartSec=2
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,36 @@
+[Unit]
+Description=ZunoOS optional Windows app: %i
+After=zuno-app-runtime.service
+Requires=zuno-session.service
+[Service]
+Type=simple
+User=zuno-windows
+Group=zuno-windows
+SupplementaryGroups=zuno-app
+RuntimeDirectory=zuno-windows
+RuntimeDirectoryMode=0700
+StateDirectory=zuno-windows
+StateDirectoryMode=0700
+CacheDirectory=zuno-windows
+CacheDirectoryMode=0700
+Environment=XDG_CACHE_HOME=/var/cache/zuno-windows
+Environment=HOME=/var/lib/zuno-windows
+UMask=0077
+ExecStart=/usr/lib/zunoos/windows-desktop %i
+PrivateTmp=yes
+PrivateNetwork=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateDevices=yes
+MemoryMax=512M
+TasksMax=128
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+InaccessiblePaths=/var/lib/zuno-user /var/lib/zuno-documents -/var/lib/zuno-app -/var/lib/zuno-platform
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+StandardOutput=journal+console
+StandardError=journal+console
+TimeoutStopSec=10

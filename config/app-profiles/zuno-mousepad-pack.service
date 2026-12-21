@@ -1,0 +1,10 @@
+[Unit]
+Description=Mount the installed Mousepad application
+RequiresMountsFor=/state
+StopWhenUnneeded=yes
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+RuntimeDirectory=mousepad
+ExecStart=/usr/bin/mount -t squashfs -o loop,ro,nodev,nosuid /state/zuno-native/mousepad.squashfs /run/mousepad
+ExecStop=/usr/bin/umount /run/mousepad

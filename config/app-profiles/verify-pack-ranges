@@ -1,0 +1,26 @@
+#!/bin/bash
+# All four ranges cover the media in order, including the final partial block.
+set -euo pipefail
+source=$1
+bytes=$2
+pins=$3
+manifest=$4
+mapfile -t entries < "$manifest"
+[[ ${#entries[@]} == 5 && ${entries[0]} == *" $bytes" ]]
+grep -Fxq "${entries[0]}" "$pins"
+span=$((bytes / 4 / 4096 * 4096))
+((span > 0))
+pids=()
+for i in 0 1 2 3; do
+    start=$((i * span))
+    length=$span
+    if ((i == 3)); then length=$((bytes - start)); fi
+    (
+        hash=$(dd if="$source" bs=256K iflag=skip_bytes,count_bytes skip="$start" count="$length" status=none | sha256sum)
+        [[ ${hash%% *} == "${entries[i+1]}" ]]
+    ) &
+    pids+=("$!")
+done
+status=0
+for pid in "${pids[@]}"; do wait "$pid" || status=1; done
+exit "$status"

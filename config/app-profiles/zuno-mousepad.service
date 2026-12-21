@@ -1,0 +1,23 @@
+[Unit]
+Description=Mousepad native text editor
+Requires=zuno-session.service zuno-mousepad-pack.service
+After=zuno-session.service zuno-mousepad-pack.service
+PartOf=zuno-session.service
+RequiresMountsFor=/state
+ConditionPathExists=/state/zuno-native/mousepad.squashfs
+[Service]
+Type=exec
+User=zuno
+Group=zuno
+ExecCondition=+/usr/lib/zunoos/zuno-session-resources admit
+ExtensionDirectories=/run/mousepad
+Environment=HOME=/state/zuno-user XDG_RUNTIME_DIR=/run/zuno WAYLAND_DISPLAY=wayland-0 GDK_BACKEND=wayland GSETTINGS_BACKEND=keyfile
+WorkingDirectory=/state/zuno-user
+ExecStart=/usr/bin/dbus-run-session -- /usr/bin/mousepad --disable-server
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/state/zuno-user
+RestrictAddressFamilies=AF_UNIX
+UMask=0077

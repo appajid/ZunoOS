@@ -1,0 +1,74 @@
+#!/bin/sh
+# Sourced by the qualified app launcher. Android reports task geometry in display pixels.
+device_profile() {
+    profile=$(cat /usr/lib/zunoos/device-form-factor)
+    # A board image can declare its chassis through the standard Linux machine
+    # metadata even when it shares the same userspace as a desktop image.
+    if [ -r /sys/firmware/devicetree/base/chassis-type ]; then
+        chassis=$(tr -d '\000' </sys/firmware/devicetree/base/chassis-type)
+        case "$chassis" in handset|phone) profile=phone ;; esac
+    fi
+    if [ -r /etc/machine-info ] && grep -Eq '^CHASSIS="?(handset|phone)"?$' /etc/machine-info; then profile=phone; fi
+    printf '%s\n' "$profile"
+}
+desktop_layout() {
+    case "$(device_profile)" in desktop|tablet) return 0 ;; *) return 1 ;; esac
+}
+window_bounds() {
+    dimensions=$(android wm size | sed -n 's/^.* size: \([0-9]*x[0-9]*\)$/\1/p' | tail -1)
+    width=${dimensions%x*}
+    height=${dimensions#*x}
+    case "$width:$height" in *[!0-9:]*|:*|*:) return 1 ;; esac
+    # Keep the desktop window inside the display, including its caption.
+    # On portrait tablets use the available width for a landscape canvas.
+    pad=12
+    usable_w=$((width-2*pad))
+    usable_h=$((height-2*pad))
+    if [ "$usable_h" -ge "$usable_w" ]; then usable_h=$((usable_w*3/4)); fi
+    top=$(((height-usable_h)/2))
+    right=$((width-pad))
+    bottom=$((top+usable_h))
+}
+prepare_window_density() {
+    marker=/state/zuno-apk-registry/desktop-density
+    if ! desktop_layout && [ ! -f "$marker" ]; then return 0; fi
+    density=$(android wm density)
+    original=$(printf '%s\n' "$density" | sed -n 's/^Physical density: //p')
+    override=$(printf '%s\n' "$density" | sed -n 's/^Override density: //p')
+    effective=${override:-$original}
+    case "$effective" in ''|*[!0-9]*) return 1 ;; esac
+    if ! desktop_layout; then
+        if read -r applied previous < "$marker" && [ "$override" = "$applied" ]; then
+            android wm density "$previous"
+        fi
+        rm -f "$marker"
+        return 0
+    fi
+    window_bounds
+    # Keep 620 dp on the short side to allow a 600 dp layout with small insets.
+    ceiling=$((usable_h*160/620))
+    if [ "$effective" -gt "$ceiling" ]; then
+        target=$((ceiling/10*10))
+        test "$target" -ge 72
+        previous=${override:-reset}
+        if [ -f "$marker" ]; then
+            read -r applied saved < "$marker"
+            if [ "$override" = "$applied" ]; then previous=$saved; fi
+        fi
+        printf '%s %s\n' "$target" "$previous" > "$marker.new"
+        mv "$marker.new" "$marker"
+        android wm density "$target"
+        echo "ZUNO_ANDROID_DESKTOP_DENSITY dpi=$target"
+    fi
+}
+apply_window_layout() {
+    desktop_layout || return 0
+    window_bounds
+    task_id=${1:-}
+    if [ -z "$task_id" ]; then
+        task_id=$(android dumpsys activity activities | sed -n '/topResumedActivity=.*com[.]farmerbb[.]notepad\//s/.* t\([0-9][0-9]*\)}.*/\1/p' | head -1)
+    fi
+    test -n "$task_id"
+    android am task resize "$task_id" "$pad" "$top" "$right" "$bottom"
+    echo "ZUNO_ANDROID_TABLET task=$task_id display=$dimensions bounds=$pad,$top,$right,$bottom"
+}

@@ -1,0 +1,37 @@
+#!/bin/sh
+# R3 QEMU boot pair. All pins come from the host-authenticated release inventory.
+set -efu
+export LC_ALL=C
+reject() {
+    echo "ZUNO_ROOT REFUSED reason=$1" >/dev/console
+    exit 1
+}
+[ "$#" = 3 ] && [ "$2" = squashfs ] && [ "$3" = -r ] || reject root-policy
+root=$1
+slot=
+for arg in $(cat /proc/cmdline); do
+    case "$arg" in
+        rauc.slot=A|rauc.slot=B)
+            [ -z "$slot" ] || reject duplicate-slot
+            slot=${arg#rauc.slot=} ;;
+        rauc.slot=*) reject invalid-slot ;;
+    esac
+done
+case "$slot:$root" in
+    A:/dev/vda4) size=1073741824; expected=@A_SHA@ ;;
+    B:/dev/vda5) size=@B_SIZE@; expected=@B_SHA@ ;;
+    *) reject slot-device ;;
+esac
+[ -b "$root" ] || reject device
+[ -x /scripts/zuno-hash ] && [ -x /scripts/zuno-read ] || reject missing-verifier
+echo "ZUNO_ROOT BEGIN slot=$slot bytes=$size" >/dev/console
+# A short read cannot match the authenticated digest. An I/O failure must
+# also propagate even if the digest utility itself completed successfully.
+ok=/run/zuno-root-read-$$
+[ ! -e "$ok" ] || reject verifier-error
+result=$(
+    { /scripts/zuno-read -c "$size" "$root" && : > "$ok"; } | /scripts/zuno-hash
+) || reject verifier-error
+[ -f "$ok" ] || reject verifier-error
+[ "$result" = "$expected  -" ] || reject digest
+echo "ZUNO_ROOT VERIFIED slot=$slot bytes=$size sha256=$expected" >/dev/console

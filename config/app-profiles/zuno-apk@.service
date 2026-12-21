@@ -1,0 +1,17 @@
+[Unit]
+Description=Android app %i
+Requires=zuno-session.service
+After=zuno-session.service
+PartOf=zuno-session.service
+RequiresMountsFor=/state
+
+[Service]
+Type=oneshot
+ExecCondition=+/usr/lib/zunoos/zuno-session-resources admit
+RuntimeDirectory=zuno-apk-%i
+RuntimeDirectoryMode=0700
+ExecStart=/usr/lib/zunoos/android-app %i
+TimeoutStartSec=18min
+UMask=0077
+StandardOutput=journal+console
+StandardError=journal+console

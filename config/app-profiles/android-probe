@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+android=/usr/lib/waydroid
+stage=/run/zuno-android/source
+python3 /run/rc2-qa/adjust-waydroid.py "$android" "$stage"
+for relative in tools/helpers/lxc.py tools/actions/container_manager.py; do
+   mount --bind "$stage/$relative" "$android/$relative"
+done
+exec /bin/sh /run/rc2-qa/start-android-settings
