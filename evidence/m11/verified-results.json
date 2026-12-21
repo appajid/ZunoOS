@@ -1,0 +1,316 @@
+{
+  "status": "M11 bounded desktop compatibility milestone verified in x86-64 and ARM64 QEMU",
+  "date": "2026-11-15",
+  "results": {
+    "arm64": {
+      "native_assertions": 401,
+      "windows_panel_assertions": 36,
+      "rust_tests": 9,
+      "native_boots": 3,
+      "native_gui_checkpoints": 270,
+      "native_resources": {
+        "arch": "arm64",
+        "idle_ram_mib": [
+          166.44140625,
+          166.37109375,
+          166.3671875,
+          163.16015625,
+          163.0390625,
+          162.7890625,
+          159.20703125,
+          159.140625,
+          159.13671875
+        ],
+        "median_mib": 163.0390625,
+        "m110_median_mib": 167.203125,
+        "delta_mib": -4.1640625,
+        "idle_cpu_percent": [
+          0.0,
+          0.09970089730807577,
+          0.099601593625498,
+          0.09970089730807577,
+          0.19940179461615154,
+          0.09970089730807577
+        ],
+        "first_frame_monotonic_s": [
+          37.50629,
+          2.045646,
+          12.090509
+        ],
+        "first_sample_uptimes_s": [
+          72.51,
+          62.17,
+          107.98
+        ],
+        "frame_seconds_by_bootlog": {
+          "fdcb3767-81f9-4e32-b204-0a573e03405e-boot-9rnbhQ.log": 37.50629,
+          "80a1a0a0-21ab-4a73-9aca-4ca5eac4ca0c-boot-BubuMd.log": 2.045646,
+          "696dab48-590c-4baf-8e99-3bd76f77fb36-boot-WFI6Nc.log": 12.090509
+        },
+        "all_samples_after_first_frame": true,
+        "native_90_file_scan_max_us": 630,
+        "scope": "QEMU on external USB APFS Macintosh HD2 under build/test I/O; observations are not controlled boot-speed benchmarks; standard-discovery broker measured separately"
+      },
+      "editor_runs": [
+        {
+          "run": 6,
+          "gui_checkpoints": 16,
+          "cpu_percent": [
+            0.783725195931299,
+            0.5339562823293843
+          ],
+          "max_whole_guest_mib": 260.48046875,
+          "max_compat_pss_mib": 104.8203125,
+          "saved_sha256": "ba6f7cbc82ac00187a3140bf3768409f10b46c0ac18bae6fc5acff71f86c1604",
+          "zero_processes_after_stop_and_remove": true
+        },
+        {
+          "run": 7,
+          "gui_checkpoints": 16,
+          "cpu_percent": [
+            0.8154435014145448,
+            0.649458784346378
+          ],
+          "max_whole_guest_mib": 252.328125,
+          "max_compat_pss_mib": 102.787109375,
+          "saved_sha256": "ba6f7cbc82ac00187a3140bf3768409f10b46c0ac18bae6fc5acff71f86c1604",
+          "zero_processes_after_stop_and_remove": true
+        }
+      ],
+      "own_elf": {
+        "zuno-settings": {
+          "bytes": 168416,
+          "sha256": "70b5620871d6ff623dc9b206cc72f631a3a99e214582224c5bc5d1e5492c6a57",
+          "pie_or_shared": true,
+          "no_writable_executable_load": true,
+          "non_executable_stack": true,
+          "relro": true,
+          "max_load_alignment": 4096
+        },
+        "zuno-controls": {
+          "bytes": 358672,
+          "sha256": "ffb8c4f3d9623e4a5fea3992a79f485b69296574a58caea8ebbb3491d5c49ec4",
+          "pie_or_shared": true,
+          "no_writable_executable_load": true,
+          "non_executable_stack": true,
+          "relro": true,
+          "max_load_alignment": 4096
+        },
+        "zuno-compat": {
+          "bytes": 379160,
+          "sha256": "1e6f1ed04e10db980bc04dfb7a30830e015735065f74569cb09bcc78c8cbcb30",
+          "pie_or_shared": true,
+          "no_writable_executable_load": true,
+          "non_executable_stack": true,
+          "relro": true,
+          "max_load_alignment": 4096
+        },
+        "wine-ntdll.so": {
+          "bytes": 516872,
+          "sha256": "43e61b197949f30f4729cf97e9158d5db9f1bb492536a5b32f021b3105f0eb3e",
+          "pie_or_shared": true,
+          "no_writable_executable_load": true,
+          "non_executable_stack": true,
+          "relro": true,
+          "max_load_alignment": 4096
+        }
+      }
+    },
+    "amd64": {
+      "native_assertions": 401,
+      "windows_panel_assertions": 36,
+      "rust_tests": 9,
+      "native_boots": 3,
+      "native_gui_checkpoints": 270,
+      "native_resources": {
+        "arch": "amd64",
+        "idle_ram_mib": [
+          218.29296875,
+          218.2890625,
+          218.28515625,
+          224.078125,
+          224.09765625,
+          224.0859375,
+          215.55859375,
+          215.75,
+          215.765625
+        ],
+        "median_mib": 218.2890625,
+        "m110_median_mib": 224.3515625,
+        "delta_mib": -6.0625,
+        "idle_cpu_percent": [
+          0.29910269192422734,
+          0.29880478087649404,
+          0.39800995024875624,
+          0.3988035892323031,
+          0.5964214711729622,
+          0.5976095617529881
+        ],
+        "first_frame_monotonic_s": [
+          21.746275,
+          19.907709,
+          24.857647
+        ],
+        "first_sample_uptimes_s": [
+          86.06,
+          80.8,
+          82.62
+        ],
+        "frame_seconds_by_bootlog": {
+          "89019c6f-dc52-48ed-9c57-dd72637f5262-boot-KQ3isV.log": 21.746275,
+          "5eb9432e-7c2c-4732-ae08-1c2abd674511-boot-ZCPtCA.log": 19.907709,
+          "1dc7a8f1-ca9a-42c4-a9b2-9b0b365b203b-boot-MPkxUg.log": 24.857647
+        },
+        "all_samples_after_first_frame": true,
+        "native_90_file_scan_max_us": 5324,
+        "scope": "QEMU on external USB APFS Macintosh HD2 under build/test I/O; observations are not controlled boot-speed benchmarks; standard-discovery broker measured separately"
+      },
+      "editor_runs": [
+        {
+          "run": 6,
+          "gui_checkpoints": 16,
+          "cpu_percent": [
+            2.4837273038711887,
+            2.6419626007891575
+          ],
+          "max_whole_guest_mib": 406.45703125,
+          "max_compat_pss_mib": 165.1708984375,
+          "saved_sha256": "ba6f7cbc82ac00187a3140bf3768409f10b46c0ac18bae6fc5acff71f86c1604",
+          "zero_processes_after_stop_and_remove": true
+        },
+        {
+          "run": 7,
+          "gui_checkpoints": 16,
+          "cpu_percent": [
+            2.8492962581531067,
+            2.863511659807956
+          ],
+          "max_whole_guest_mib": 394.86328125,
+          "max_compat_pss_mib": 160.2548828125,
+          "saved_sha256": "ba6f7cbc82ac00187a3140bf3768409f10b46c0ac18bae6fc5acff71f86c1604",
+          "zero_processes_after_stop_and_remove": true
+        }
+      ],
+      "own_elf": {
+        "zuno-settings": {
+          "bytes": 172600,
+          "sha256": "aa0dfd26309cde9038a882bb874a9479126a5b5a0ba85198ef23169e84ab33c1",
+          "pie_or_shared": true,
+          "no_writable_executable_load": true,
+          "non_executable_stack": true,
+          "relro": true,
+          "max_load_alignment": 4096
+        },
+        "zuno-controls": {
+          "bytes": 407984,
+          "sha256": "d87c3d905a56da255bca27595c79351372484098461b5545851fb8985133f4fe",
+          "pie_or_shared": true,
+          "no_writable_executable_load": true,
+          "non_executable_stack": true,
+          "relro": true,
+          "max_load_alignment": 4096
+        },
+        "zuno-compat": {
+          "bytes": 424376,
+          "sha256": "5299c5175c3781f42212d2f72e1e088f6deb2dc363a6df82d7683ea91836a095",
+          "pie_or_shared": true,
+          "no_writable_executable_load": true,
+          "non_executable_stack": true,
+          "relro": true,
+          "max_load_alignment": 4096
+        }
+      }
+    }
+  },
+  "translation": {
+    "evaluation_complete": true,
+    "shipped_in_default_profile": false,
+    "translation_supported": false,
+    "full_runtime": {
+      "cli_archive_roundtrip_observed": true,
+      "independent_saved_data_audit": "translation-full-state-audit.json",
+      "occupied_usr_and_etc_bytes": 1801433088,
+      "footprint_gate_passed": false,
+      "memory_limit_bytes": 805306368,
+      "observed_peak_bytes": 805306368,
+      "clean_zero_processes_after_service": "not verified; shutdown requested during cleanup"
+    },
+    "thin_runtime": {
+      "startup_passed": false,
+      "roundtrip_passed": false,
+      "disposition": "rejected",
+      "reason": "kernel32 c0000135; user32 CreateDialogParamW; no successful archive marker",
+      "base_allocated_bytes": 1053491200,
+      "interpreter_allocated_bytes": 14012416,
+      "combined_base_and_interpreter_bytes": 1067503616,
+      "final_total_occupied_gate": "not accepted: final delta and successful execution unqualified",
+      "rejected_overlays_retained": "translation-thin-rejected-retention.json",
+      "cleanup": "Runner requested diagnostics and poweroff, then bounded fallback stop; guest cleanup not qualified. Host QEMU exited; all three containers passed check and HD2 byte-copy verification."
+    },
+    "limits": [
+      "CLI evaluation only",
+      "no x64 GUI translation qualification",
+      "no 32-bit Windows qualification",
+      "physical ARM64 pending"
+    ],
+    "decision": "Native Wine/Notepad++ paths qualified separately; translation stays experimental and excluded because no tested translation profile passes all declared gates."
+  },
+  "physical_arm64": "pending",
+  "physical_m11_thinkpad_tests": "not performed",
+  "usb": "unchanged",
+  "production_os_release": false,
+  "historical_128_mib_wine_goal": "open on x86-64; distinct from declared M11 256 MiB PSS acceptance budget",
+  "report": "docs/M11-results.txt",
+  "evidence_sha256": {
+    "evidence/m11/final-queue-status.json": "2094e1b254f16a0621432df628ff09bc11d07da124a9690a764a848791578243",
+    "evidence/m11/final-elf-layout.json": "3dfc07725c9c8b917737c391a1e160799adee7f9b7e30d733aafe47320dcae0a",
+    "evidence/m11/editor-visual-review.json": "ee30a6ac7cea797cb536ae0e4de36c27160bdafd3e0ad9066544ac80ce33d3fd",
+    "evidence/m11/arm64-native-build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/m11/arm64-panel-test.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/m11/arm64-final-rust-build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/m11/arm64-serial-run6.json": "2bbd4062a285b62fef7f08e61c9c689f08bd1a6d7d99836fdf3ccaa449f277c6",
+    "evidence/m11/arm64-serial-run6-retention.json": "a8a449275b3966b6789bbe582edb97a9f0f58ef2a066dabeb46f35d7ea28c136",
+    "evidence/m11/arm64-quiet6-state-audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/m11/arm64-quiet6-state-audit.json": "2fc8fa65308ad99d8b22ce2406c3a307b4ecc03b359699da925a20418e4a52e4",
+    "evidence/m11/arm64-quiet6-resources.json": "34d5644522c7a32694004790a50d565a25092347ce345e085a0dc4b18f0c638c",
+    "evidence/m11/arm64-serial-run7.json": "5cbe94a4fac2caf14c389746e1266f9e81e92a8083f95c6fdb98602e129fa58f",
+    "evidence/m11/arm64-serial-run7-retention.json": "ef99962b80118d7b2ef769be3b0b5ffca62036c01845958f3d25571336887f3a",
+    "evidence/m11/arm64-quiet7-state-audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/m11/arm64-quiet7-state-audit.json": "d952f16d9c896dc860f9682ccacc88307d0255b090cd856b49f81f25b033f513",
+    "evidence/m11/arm64-quiet7-resources.json": "2b427e2a25e334efa2e91372de3d422c9d3763f1ffd3b4b8fccf2f23c7ea97c5",
+    "evidence/m11/final-native-regression/arm64-workflow.json": "66ea5b9824cf2d2719d5d634886c52dfd02543f02274a1dfb22d9618253a4630",
+    "evidence/m11/final-native-regression/arm64-state-audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/m11/final-native-regression/arm64-state-audit.json": "a6c7b7f2097db37ba40d0b443508edf2cb1f30c6010cec533571054d88a6a959",
+    "evidence/m11/final-native-regression/arm64-resource-observations.json": "759a7b875c584373a40166c1a79d57d3cc125bbbd8ec29517aa6d80dea42c306",
+    "evidence/m11/amd64-native-build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/m11/amd64-panel-test.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/m11/amd64-controls-r2-build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/m11/amd64-compat-r4-build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/m11/amd64-serial-run6.json": "b46e26e90217c8731c8ea253060c4554268cb4e3957826f93745c1ecb5c377c1",
+    "evidence/m11/amd64-serial-run6-retention.json": "7b6aa573355c46caef3207e7f0c9bc9f54f8d9046a07c95a31bb59118707d02b",
+    "evidence/m11/amd64-quiet6-state-audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/m11/amd64-quiet6-state-audit.json": "4c065361a24236438c98a555a709eacdac2814f424357a88c0bbda2fe19a37d7",
+    "evidence/m11/amd64-quiet6-resources.json": "0b1db4ca7045439b7e2bb9bb72e3860c914a74fee2fd7918bbb6d79da25f3042",
+    "evidence/m11/amd64-serial-run7.json": "093e656c49a8a1d06695b2c9e8f7f74c10b4b611223118c7e5c7824e9adbfd67",
+    "evidence/m11/amd64-serial-run7-retention.json": "a3331f73764c5052dd102c9938f3871ea1d5bc83bf3963582b494448e3d5f467",
+    "evidence/m11/amd64-quiet7-state-audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/m11/amd64-quiet7-state-audit.json": "8fa2060e8edcfe2c738ca9275acc0962d895cf6e0b03c02989c762b13defc6cb",
+    "evidence/m11/amd64-quiet7-resources.json": "6b4db39b1fe8aea49944e49426947b8d9d1b0636844658d7d8a45577d228025b",
+    "evidence/m11/final-native-regression/amd64-workflow.json": "0701d4354cf4650dd289b502f4c53ca68059973128264b703055993846f4b4cf",
+    "evidence/m11/final-native-regression/amd64-state-audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/m11/final-native-regression/amd64-state-audit.json": "e95df85658e752d339b9efab099091939323b1afe5b8779054f9463857dfca3c",
+    "evidence/m11/final-native-regression/amd64-resource-observations.json": "8126b4fa6a3c085b6aae12b8d2f608dfd25412fe67efb34cf14940e46b64f24a",
+    "evidence/m11/translation-r2-observations.json": "6209e31699ff497c90fa711d01359ce5a70ec199e8cc85211decb6646f104f24",
+    "evidence/m11/translation-full-state-audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/m11/translation-full-state-audit.json": "df6f6dbaa3de7461b4f027ecee1729f0ca98aa3aca4d8b768d02b65ec226e4d6",
+    "evidence/m11/translation-r2-retention.json": "c19ea90ca80c12d621004af51f1336cf43486fe10f98742811f043ee35e283e6",
+    "evidence/m11/translation-thin-rejection.json": "cd67810430808808fbdd1f1fb3eb38349b2e286c3df9093c16bb6741f1c5d2e2",
+    "evidence/m11/translation-qualification.json": "3386a7ad54f75f9aba23dce86e009c3f6ea4d9b4e76df2006ae59c473388faaa",
+    "evidence/m11/artifact-readback.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/m11/artifact-readback.json": "44607cd6b7857a8b8daff4d2940a3c9a61e82c384a37237d2beb0a3d8a88ca68",
+    "evidence/m11/compiler-container-check.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/m11/compiler-loop-final-restored.json": "8f9223fc9f8f72245107ce3133afbea22555c3a96c68cb40151b041ea5ba8cbf",
+    "evidence/m11/compiler-shutdown.json": "91a2c2bf501713b1720365f2dbe177c69e97b8158e5755225c8a76204a2018b7",
+    "evidence/m11/production-inputs.json": "29438a2f2072c575e67ca82a542dbf706acf3ab16e3ee89b2deaac9cc5f0906c"
+  }
+}

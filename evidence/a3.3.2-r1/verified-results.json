@@ -1,0 +1,72 @@
+{
+  "status": "verified bounded A3.3.2 isolated trust qualification",
+  "architectures": {
+    "arm64": {
+      "native_preflight_checks": 53,
+      "QEMU_checks": 67,
+      "positive_authentication_checks": 5,
+      "refusal_checks": 62,
+      "actual_RAUC_install_refusals": 11,
+      "healthy_A_boots": 2,
+      "QA_root_growth_bytes": 151552,
+      "verifier_bytes": 59592,
+      "verifier_sha256": "826ae941ce1c27a1741c63ebb8310644d2bb7c498a8b987b436c3c6cf84f22f9",
+      "QA_observer_peak_bytes": 67100672,
+      "state_audit": "passed",
+      "slot_and_GPT_audit": "passed"
+    },
+    "amd64": {
+      "native_preflight_checks": 53,
+      "QEMU_checks": 67,
+      "positive_authentication_checks": 5,
+      "refusal_checks": 62,
+      "actual_RAUC_install_refusals": 11,
+      "healthy_A_boots": 2,
+      "QA_root_growth_bytes": 155648,
+      "verifier_bytes": 53264,
+      "verifier_sha256": "eef6e45ff83e6985cc2e611af01da75b6da9be26e1e0b8d2c427e30ad31517e6",
+      "QA_observer_peak_bytes": 67072000,
+      "state_audit": "passed",
+      "slot_and_GPT_audit": "passed"
+    }
+  },
+  "coverage": {
+    "T01": "verified isolated prototype scope; not integrated release",
+    "T02": "verified isolated prototype scope; not integrated release",
+    "T03": "verified isolated prototype scope; not integrated release",
+    "T04": "verified isolated prototype scope; not integrated release",
+    "T05": "verified isolated prototype scope; not integrated release",
+    "T06": "verified isolated prototype scope; not integrated release",
+    "T07": "verified isolated prototype scope; not integrated release",
+    "T08": "verified isolated prototype scope; not integrated release",
+    "T09": "verified isolated prototype scope; not integrated release",
+    "T10": "verified isolated prototype scope; not integrated release",
+    "T11": "verified isolated prototype scope; not integrated release",
+    "T12": "verified isolated prototype scope; not integrated release",
+    "T13": "verified isolated prototype scope; not integrated release",
+    "T14": "pending integrated worker/concurrency admission",
+    "T15": "pending custody/rotation/C1/C2",
+    "T16": "pending custody/rotation/C1/C2",
+    "T17": "pending custody/rotation/C1/C2",
+    "T18": "pending custody/rotation/C1/C2",
+    "T19": "verified this qualification export/QA scope only",
+    "T20": "verified this qualification export/QA scope only"
+  },
+  "new_resident_services": 0,
+  "default_shipping_growth_bytes": 0,
+  "private_test_keys_only": true,
+  "production_keys_created": false,
+  "shipping_trust_changed": false,
+  "positive_fake_payloads_installed": false,
+  "physical_ARM64": "pending",
+  "USB": "unchanged",
+  "Alpha_Beta_approved": false,
+  "A3_3_gate_closed": false,
+  "T14_integrated_admission": "pending C1 integration; prior lifecycle evidence inherited, not requalified",
+  "limits": [
+    "qualification-only small fixtures; not a release installer or managed updater",
+    "fixed local floor/source inventory and clock window are QA policy; no trusted-time or hardware antirollback guarantee",
+    "both-slot and rescue trust rollover/custody remains open",
+    "QA observer cgroup peak covers its test children, not the separate RAUC service or idle-system RAM/boot benchmark"
+  ]
+}

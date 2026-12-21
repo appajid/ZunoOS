@@ -1,0 +1,176 @@
+{
+  "status": "compact input feature verified",
+  "date": "2026-11-19T11:33:36.982661+05:30",
+  "scope": "compact input menu and System Settings keyboard section only; not full M15.1 or release acceptance",
+  "profiles": {
+    "arm64": "build/m151-compact-v4-arm64",
+    "amd64": "build/m151-compact-v3-amd64"
+  },
+  "results": {
+    "arm64": {
+      "product": {
+        "bytes": 214296,
+        "sha256": "860cf1da34df3e930affad9814292437ede32fd62378988f77d5ddf7062c15fd"
+      },
+      "root_audit": {
+        "result": "verified",
+        "retained_project_ELFs": {
+          "usr/lib/zunoos/compositor/desktop-shell.so": "ae34a1945c24748c0a9e389b34e508afc9145ad5afc462fcabcc7f3fb76c5bcb",
+          "usr/lib/zunoos/compositor/keyboard.so": "60263ba94ad767c418e23a16a8e8797925da920b34ba7ae557f842be25e3ff34",
+          "usr/lib/zunoos/libzuno-accessibility.so": "232c756919c409d656c36f81e75ebd0ed05a2be2164920c3f351fecfe277f6dd",
+          "usr/lib/zunoos/zuno-accessibility-broker": "87debc457e97456546dc4300dcecf366f9bc1df03c2bcb0ecfc701471bdb862b",
+          "usr/lib/zunoos/zuno-controls": "4b25f555f360ab5e78803abce29d556861975043302c7a096075cc3979236d50",
+          "usr/lib/zunoos/zuno-keytrace": "36050ce1e0fd0486cde5469b5441a0dad4cba9950d185d9792adb26aa5f545fb",
+          "usr/lib/zunoos/zuno-unlock": "b5382b8b8d52ba88d231024b05598e79487368a4461670d486f0710dc2c64199",
+          "usr/lib/zunoos/zuno-update": "c42cc35a6b31ef1d86e960aa307b8e01f3de136ba6e1bfaf884cfe8a511195a1",
+          "usr/lib/zunoos/zuno-wifi-recovery": "2a9d3722d1f156dad81b039461544e828662e7607fc1c45e69806582328f7980"
+        },
+        "updated_CPP_roles": {
+          "usr/lib/zunoos/settings/zuno-settings": "860cf1da34df3e930affad9814292437ede32fd62378988f77d5ddf7062c15fd",
+          "usr/lib/zunoos/zuno-picker": "860cf1da34df3e930affad9814292437ede32fd62378988f77d5ddf7062c15fd",
+          "usr/lib/zunoos/zuno-shell": "860cf1da34df3e930affad9814292437ede32fd62378988f77d5ddf7062c15fd"
+        },
+        "package_database_kernel_XKB_fonts_wallpapers_unchanged": true,
+        "target_UID_mapping": {
+          "zuno": 996,
+          "zuno-app": 993,
+          "root": 0
+        },
+        "only_three_narrow_policy_additions": [
+          {
+            "own": "org.zunoos.Keyboard1"
+          },
+          {
+            "send_destination": "org.zunoos.Keyboard1",
+            "send_interface": "org.zunoos.Keyboard1",
+            "send_member": "Get"
+          },
+          {
+            "send_destination": "org.zunoos.Keyboard1",
+            "send_interface": "org.zunoos.Keyboard1",
+            "send_member": "Select"
+          }
+        ],
+        "root_bytes": 410472448,
+        "root_growth_over_input_v1_bytes": 4096,
+        "native_growth_over_M14_10_bytes": 33472,
+        "no_QA_observer_in_root": true
+      },
+      "private_state": {
+        "result": "verified",
+        "read_only_decrypted_audit": true,
+        "selection": 5,
+        "selected_layout": "Malayalam InScript",
+        "uid": 996,
+        "gid": 988,
+        "mode": "0600",
+        "preference_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+        "notes": {
+          "compact-note.txt": {
+            "utf8_text": "hello draft క్కक्क",
+            "bytes": 30,
+            "sha256": "39403fa5c8bfbef34ca568a8386b9f99870e9a826e094f34aa746f68b6e1f6c8",
+            "uid": 996,
+            "mode": "0600"
+          },
+          "settings-note.txt": {
+            "utf8_text": "settings ക",
+            "bytes": 12,
+            "sha256": "0b1d3325e89a25544ed8d8ff3a2ade73b91d6ec002957aaeddd06ac7d1d87933",
+            "uid": 996,
+            "mode": "0600"
+          }
+        },
+        "quick_menu_and_Settings_preserve_editor_focus": true,
+        "inherited_private_note_preserved": true
+      },
+      "completed_feature_workflows": 2,
+      "retained_additional_partial_boots": 2
+    },
+    "amd64": {
+      "product": {
+        "bytes": 222584,
+        "sha256": "e1f717a4e8e4caa8e764c7207fe2cab4e85634e4753f955f70a35e9120fd2416"
+      },
+      "root_audit": {
+        "result": "verified",
+        "retained_project_ELFs": {
+          "usr/lib/zunoos/compositor/desktop-shell.so": "3606db8460a01add743dfdd1ce6f5355fa5655b046c1bffed2c479ebb708099f",
+          "usr/lib/zunoos/compositor/keyboard.so": "77e092c25cd36c089d6146f5564621ab1716f6b0952e2aa1f01f04fea2951c6a",
+          "usr/lib/zunoos/libzuno-accessibility.so": "9025d8377254a1b42a1e4f6bed46668edefa54bd4199399cd393f5c40595c638",
+          "usr/lib/zunoos/zuno-accessibility-broker": "6e0886eb5f86a624567dc77dceedc4f957aef3d7322f0802875459ad7cac358d",
+          "usr/lib/zunoos/zuno-controls": "ea10da569da56a7442c3c0d7ad2bccc930a1c3944c54c075d49cd7eb692ecf9d",
+          "usr/lib/zunoos/zuno-keytrace": "70f104123d7c195f188aa9f908103dc3db390ac73f5de06d84c95aa27c3cf848",
+          "usr/lib/zunoos/zuno-unlock": "cdad5536122b7c23f757b48ed55a4bb4b58ba3613299b2d6866174b35fe6625b",
+          "usr/lib/zunoos/zuno-update": "09f2d6f1f5b009ffdbdad6c7ddb4eea52ca9e04e54a66ccd7f3bbdf5110ce5a9",
+          "usr/lib/zunoos/zuno-wifi-recovery": "6afd9168bdc149ac13ae2830b2283c42ce0acfe59175664537caceac25943211"
+        },
+        "updated_CPP_roles": {
+          "usr/lib/zunoos/settings/zuno-settings": "e1f717a4e8e4caa8e764c7207fe2cab4e85634e4753f955f70a35e9120fd2416",
+          "usr/lib/zunoos/zuno-picker": "e1f717a4e8e4caa8e764c7207fe2cab4e85634e4753f955f70a35e9120fd2416",
+          "usr/lib/zunoos/zuno-shell": "e1f717a4e8e4caa8e764c7207fe2cab4e85634e4753f955f70a35e9120fd2416"
+        },
+        "package_database_kernel_XKB_fonts_wallpapers_unchanged": true,
+        "target_UID_mapping": {
+          "zuno": 996,
+          "zuno-app": 993,
+          "root": 0
+        },
+        "only_three_narrow_policy_additions": [
+          {
+            "own": "org.zunoos.Keyboard1"
+          },
+          {
+            "send_destination": "org.zunoos.Keyboard1",
+            "send_interface": "org.zunoos.Keyboard1",
+            "send_member": "Get"
+          },
+          {
+            "send_destination": "org.zunoos.Keyboard1",
+            "send_interface": "org.zunoos.Keyboard1",
+            "send_member": "Select"
+          }
+        ],
+        "root_bytes": 421924864,
+        "root_growth_over_input_v1_bytes": 4096,
+        "native_growth_over_M14_10_bytes": 33504,
+        "no_QA_observer_in_root": true
+      },
+      "private_state": {
+        "result": "verified",
+        "read_only_decrypted_audit": true,
+        "selection": 5,
+        "selected_layout": "Malayalam InScript",
+        "uid": 996,
+        "gid": 988,
+        "mode": "0600",
+        "preference_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+        "notes": {
+          "compact-note.txt": {
+            "utf8_text": "hello draft క్కक्क",
+            "bytes": 30,
+            "sha256": "39403fa5c8bfbef34ca568a8386b9f99870e9a826e094f34aa746f68b6e1f6c8",
+            "uid": 996,
+            "mode": "0600"
+          },
+          "settings-note.txt": {
+            "utf8_text": "settings ക",
+            "bytes": 12,
+            "sha256": "0b1d3325e89a25544ed8d8ff3a2ade73b91d6ec002957aaeddd06ac7d1d87933",
+            "uid": 996,
+            "mode": "0600"
+          }
+        },
+        "quick_menu_and_Settings_preserve_editor_focus": true,
+        "inherited_private_note_preserved": true
+      },
+      "completed_feature_workflows": 2,
+      "retained_additional_partial_boots": 0
+    }
+  },
+  "new_daemon": false,
+  "new_runtime_package": false,
+  "physical_ARM64": "pending",
+  "USB": "unchanged",
+  "whole_system_RAM_CPU_boot_benchmark": "not measured by this feature run"
+}

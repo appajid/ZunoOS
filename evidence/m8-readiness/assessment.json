@@ -1,5 +1,5 @@
 {
-  "status": "not_verified_on_physical_hardware",
+  "status": "partial_x86_64_physical_verification_M8_incomplete",
   "host_observation": {
     "machine": "Mac Studio Mac14,13",
     "cpu": "Apple M2 Max",
@@ -9,111 +9,143 @@
   },
   "targets": {
     "x86-64": {
-      "identified": false,
-      "access": "candidate_identified_by_user; endpoint_and_boot_media_pending",
-      "graphics": "unverified",
-      "input": "unverified",
-      "networking": "unverified",
-      "audio": "unverified",
-      "suspend": "unverified",
-      "memory": "unmeasured",
+      "identified": true,
+      "access": "user-supervised USB physical tests; logs reviewed on Mac",
+      "graphics": "i915 LVDS 1366x768 observed; software rendering",
+      "input": "basic physical pointer/keyboard/window controls, including dedicated post-wake F10 maximize/restore, verified with user observations and logs",
+      "networking": "Wi-Fi DNS and bound digest transfer verified; Ethernet pending",
+      "audio": "analog stereo post-wake completed and audible; recorded -30 dB differs from user-reported level 2; capture unverified",
+      "suspend": "five connected S3/Wi-Fi cycles plus a separate post-wake display/input/audio check verified",
+      "memory": "three cold-boot cohort verified; median sampled MemTotal-minus-MemAvailable 348.27 MiB; selected PSS 30.97-34.95 MiB",
       "candidate": {
         "manufacturer": "Lenovo",
         "reported_model": "3259T2Q",
         "family": "ThinkPad Edge E530, Type 3259",
         "family_source": "https://pcsupport.lenovo.com/in/en/products/laptops-and-netbooks/thinkpad-edge-laptops/thinkpad-edge-e530/3259/downloads/",
         "architecture": "x86-64 (user-reported x64-based system)",
-        "cpu_family": "Intel Core i3 (exact SKU pending)",
+        "cpu_family": "Intel Core i3-2328M",
         "ram_gib": 8,
         "boot_mode": "Legacy BIOS (user-reported)",
         "current_os": "Windows 10",
         "network": "Same Wi-Fi as Mac (user-reported)",
         "usb_available": true,
-        "usb_capacity_gb": null,
-        "graphics_controller": null,
-        "network_controller": null,
-        "audio_controller": null,
+        "usb_capacity_gb": 61.5,
+        "graphics_controller": "Intel HD Graphics 3000 / 8086:0116",
+        "network_controller": [
+          "Intel Wireless-N 2230 / 8086:0888",
+          "Realtek Ethernet / 10ec:8168"
+        ],
+        "audio_controller": "snd_hda_intel; Conexant CX20590 analog card 0/device 0",
         "access_endpoint": null,
-        "zunoos_boot_verified": false
-      }
+        "zunoos_boot_verified": true,
+        "cpu": "Intel Core i3-2328M @ 2.20GHz",
+        "inventory_sha256": "6501c334ba48f2d736d8b09594645f811e05a2755539f83021c3694da15101c8"
+      },
+      "files": "custom text, rename and actual Trash persistence verified on stored files",
+      "boot_reliability": "ThinkPad detection miss after USB left inserted across shutdown; reseat restores; boot header exact-match, 10 sampled read passes and FAT check clean; cause unproven. Mac absence following explicit safe eject is not independent fault evidence.",
+      "Ethernet": "untested; user has no cable"
     },
     "ARM64": {
       "identified": false,
-      "access": "not_assigned",
+      "access": "no physical device available; keep pending; continue QEMU checks",
       "graphics": "unverified",
       "input": "unverified",
       "networking": "unverified",
       "audio": "unverified",
       "suspend": "unverified",
-      "memory": "unmeasured"
+      "memory": "unmeasured",
+      "latest_QEMU": "current image: 17 desktop checks, 7 unit tests, 8 socket checks and independent result audit passed; not physical hardware"
     }
-  },
-  "static_findings": [
-    "Current boot harness uses direct kernel/initrd and root=/dev/vda; no physical boot-media path is verified",
-    "Session waits for QEMU-specific keyboard/tablet device aliases and DRM card0",
-    "Desktop config selects Virtual-1 at 1024x768; native shell rejects other desktop output sizes",
-    "Reviewed M6 package inventories lack the selected network/audio administration and EFI bootloader packages listed below; package presence/absence is not a functional test",
-    "No physical suspend/resume, audible playback, network transfer or real-input evidence exists"
-  ],
-  "package_presence": {
-    "amd64": {
-      "network-manager": false,
-      "systemd-networkd": false,
-      "iwd": false,
-      "wpasupplicant": false,
-      "alsa-utils": false,
-      "pipewire": false,
-      "wireplumber": false,
-      "grub-efi-amd64": false,
-      "grub-efi-arm64": false,
-      "systemd-boot": false,
-      "efibootmgr": false
-    },
-    "arm64": {
-      "network-manager": false,
-      "systemd-networkd": false,
-      "iwd": false,
-      "wpasupplicant": false,
-      "alsa-utils": false,
-      "pipewire": false,
-      "wireplumber": false,
-      "grub-efi-amd64": false,
-      "grub-efi-arm64": false,
-      "systemd-boot": false,
-      "efibootmgr": false
-    }
-  },
-  "source_sha256": {
-    "config/graphics/zuno-session.service": "91691e8dd6df8a1da96666beab55f5a4d2d715936365c931ca9f7a1f4539b56e",
-    "config/graphics/70-zuno-graphics.rules": "83299b9a7a0ce3198f13f562856c25d14a24f47b8765f0e5011b60ab5f93d7bb",
-    "config/graphics/modules.conf": "84241de234d55cee28b7a5f8159655d2a9baa2761e302019b44330998f4de766",
-    "config/desktop/weston.ini": "cae8e2132b61a0d2069f203208e0ce0bd1141b95b5f6b8237e94743436a89229",
-    "desktop-native/session.cpp": "590f985fe369a766f81d7c13c5063852f46e96a405434fafea9c2ae98bcc8dba",
-    "scripts/build-rootfs.sh": "f467e6e6b517d053b55393c7bcec07382380e783cdf80302ff5d1a7f2dea8fc6",
-    "scripts/test_desktop.py": "5b93cee16443af2627ce444d26f00566f0c134a87e78089107f39fe30a5c8e77",
-    "evidence/m6/amd64-packages.tsv": "e384b59cb95288a52ee4766f4d3334edace97084f771a972fdc16aec63301ea1",
-    "evidence/m6/arm64-packages.tsv": "702e78b26374971fadf88403e62e23e4d13d7a75959dae220f8a3678027f0454"
   },
   "private_identifiers_recorded": false,
-  "assessment_date": "2026-11-13",
-  "source_commit": "408602303b734287bcbebb366d2dc4aea256ded3",
+  "assessment_date": "2026-11-14",
   "user_device_information": {
     "manufacturer": "Lenovo",
     "reported_model": "3259T2Q",
     "family": "ThinkPad Edge E530, Type 3259",
     "family_source": "https://pcsupport.lenovo.com/in/en/products/laptops-and-netbooks/thinkpad-edge-laptops/thinkpad-edge-e530/3259/downloads/",
     "architecture": "x86-64 (user-reported x64-based system)",
-    "cpu_family": "Intel Core i3 (exact SKU pending)",
+    "cpu_family": "Intel Core i3-2328M",
     "ram_gib": 8,
     "boot_mode": "Legacy BIOS (user-reported)",
     "current_os": "Windows 10",
     "network": "Same Wi-Fi as Mac (user-reported)",
     "usb_available": true,
-    "usb_capacity_gb": null,
-    "graphics_controller": null,
-    "network_controller": null,
-    "audio_controller": null,
+    "usb_capacity_gb": 61.5,
+    "graphics_controller": "Intel HD Graphics 3000 / 8086:0116",
+    "network_controller": [
+      "Intel Wireless-N 2230 / 8086:0888",
+      "Realtek Ethernet / 10ec:8168"
+    ],
+    "audio_controller": "snd_hda_intel; Conexant CX20590 analog card 0/device 0",
     "access_endpoint": null,
-    "zunoos_boot_verified": false
-  }
+    "zunoos_boot_verified": true,
+    "cpu": "Intel Core i3-2328M @ 2.20GHz",
+    "inventory_sha256": "6501c334ba48f2d736d8b09594645f811e05a2755539f83021c3694da15101c8"
+  },
+  "selected_usb": {
+    "volume": "ZUNOEVID",
+    "observed_partition_bytes": 536870912,
+    "observed_parent": "disk7",
+    "observation_only": false,
+    "selection_confirmed_by_user": true,
+    "erase_authorized": true,
+    "must_reidentify_before_write": true,
+    "update_authorized": true
+  },
+  "historical_M6_static_review": {
+    "static_findings": [
+      "Current boot harness uses direct kernel/initrd and root=/dev/vda; no physical boot-media path is verified",
+      "Session waits for QEMU-specific keyboard/tablet device aliases and DRM card0",
+      "Desktop config selects Virtual-1 at 1024x768; native shell rejects other desktop output sizes",
+      "Reviewed M6 package inventories lack the selected network/audio administration and EFI bootloader packages listed below; package presence/absence is not a functional test",
+      "No physical suspend/resume, audible playback, network transfer or real-input evidence exists"
+    ],
+    "package_presence": {
+      "amd64": {
+        "network-manager": false,
+        "systemd-networkd": false,
+        "iwd": false,
+        "wpasupplicant": false,
+        "alsa-utils": false,
+        "pipewire": false,
+        "wireplumber": false,
+        "grub-efi-amd64": false,
+        "grub-efi-arm64": false,
+        "systemd-boot": false,
+        "efibootmgr": false
+      },
+      "arm64": {
+        "network-manager": false,
+        "systemd-networkd": false,
+        "iwd": false,
+        "wpasupplicant": false,
+        "alsa-utils": false,
+        "pipewire": false,
+        "wireplumber": false,
+        "grub-efi-amd64": false,
+        "grub-efi-arm64": false,
+        "systemd-boot": false,
+        "efibootmgr": false
+      }
+    },
+    "source_sha256": {
+      "config/graphics/zuno-session.service": "91691e8dd6df8a1da96666beab55f5a4d2d715936365c931ca9f7a1f4539b56e",
+      "config/graphics/70-zuno-graphics.rules": "83299b9a7a0ce3198f13f562856c25d14a24f47b8765f0e5011b60ab5f93d7bb",
+      "config/graphics/modules.conf": "84241de234d55cee28b7a5f8159655d2a9baa2761e302019b44330998f4de766",
+      "config/desktop/weston.ini": "cae8e2132b61a0d2069f203208e0ce0bd1141b95b5f6b8237e94743436a89229",
+      "desktop-native/session.cpp": "590f985fe369a766f81d7c13c5063852f46e96a405434fafea9c2ae98bcc8dba",
+      "scripts/build-rootfs.sh": "f467e6e6b517d053b55393c7bcec07382380e783cdf80302ff5d1a7f2dea8fc6",
+      "scripts/test_desktop.py": "5b93cee16443af2627ce444d26f00566f0c134a87e78089107f39fe30a5c8e77",
+      "evidence/m6/amd64-packages.tsv": "e384b59cb95288a52ee4766f4d3334edace97084f771a972fdc16aec63301ea1",
+      "evidence/m6/arm64-packages.tsv": "702e78b26374971fadf88403e62e23e4d13d7a75959dae220f8a3678027f0454"
+    },
+    "source_commit": "408602303b734287bcbebb366d2dc4aea256ded3",
+    "scope": "Original M6 readiness review; not current hardware-image contents or pass status"
+  },
+  "current_evidence": [
+    "docs/M8-readiness.md",
+    "docs/USB-Detection-Investigation.txt",
+    "evidence/m8-usb-investigation/assessment.json"
+  ]
 }

@@ -1,0 +1,17 @@
+{
+  "result": "all six schema cases passed",
+  "cases": 6,
+  "architectures": {
+    "amd64": [
+      "schema1 accepted",
+      "legacy accepted",
+      "unknown rejected"
+    ],
+    "arm64": [
+      "schema1 accepted",
+      "legacy accepted",
+      "unknown rejected"
+    ]
+  },
+  "physical_ARM64": "pending"
+}

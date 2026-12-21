@@ -1,0 +1,79 @@
+{
+  "status": "verified bounded A3.2-statecut mounted encrypted-state guest stop",
+  "date": "2026-11-21",
+  "architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "observed_journal_results": {
+    "arm64": {
+      "original_needs_recovery": true,
+      "original_readonly_fsck_exit": 0,
+      "clone_recovery_log": true,
+      "clone_post_fsck_exit": 0,
+      "staging_identity_present": true,
+      "temporary_accounts_present": true,
+      "seed_files_present": true
+    },
+    "amd64": {
+      "original_needs_recovery": true,
+      "original_readonly_fsck_exit": 0,
+      "clone_recovery_log": true,
+      "clone_post_fsck_exit": 0,
+      "staging_identity_present": true,
+      "temporary_accounts_present": true,
+      "seed_files_present": true
+    }
+  },
+  "physical_power_loss_tested": false,
+  "Alpha_Beta_approved": false,
+  "full_A3_gate_closed": false,
+  "physical_ARM64": "pending",
+  "current_ThinkPad": "pending",
+  "USB": "unchanged",
+  "product_growth_bytes": 0,
+  "document_sha256": {
+    "AGENTS.md": "2acdf2adfaf23b8092c0010816d44aa58809b5d7065b88c1511606d17b8209c6",
+    "README.md": "08232750bf0c3ebefc144a7c870f629e307f74e2c34db40ca1da763b4e9eaf1f",
+    "docs/milestones.md": "8a48ab7bef0b5dbd1b310ac19dacda01e01957268cf7234ff17a60d5f59028ac",
+    "docs/Release-Readiness-Checklist.txt": "8c4e50a75d9258086c564951aef249bbec051b4bb7330ac522054a650bcbdf3f",
+    "docs/A3-plan.txt": "1eb0ec28998676e660bfde96a83bb1031de445542b830679932e6019d8b871f1",
+    "docs/A3.2-remaining-matrix.txt": "45fb22258284710f4ef7bc302001a1f2758df2783caf1bfe77db88303ebd4e8b",
+    "docs/A3.2-statecut-results.txt": "2f1f2e27974a59cbc6ed38136df7214d28b05b04764e1969a979c9326c7b8fc0",
+    "docs/A3.2-statecut-plan.txt": "e10f98f73765fae463e154994ac2fcefbe30b843b145acc9510498755d17329f",
+    "docs/A3.2-statecut-operator-guide.txt": "03b9b070447013751053232491e57bfe2b1e927ddf0d9540ba10fe20ba786b45",
+    "docs/A3.2-statecut-reproduction.txt": "c0e9b8de2c10d6e0f9c946da0fbcab570e33514b8862e22655c8937e4d92e421"
+  },
+  "evidence_sha256": {
+    "evidence/a3.2-statecut-r1/arm64-normal-runtime.json": "de15c0ce27e9bcfe058d6d8d6bf4221149e2b3c839b94cfcd438756cb1e19fb1",
+    "evidence/a3.2-statecut-r1/input-identity.json": "1b5674aa064b6874c49ba2d9bf84e57552cc67b48f6c9b34179069b17f493b92",
+    "evidence/a3.2-statecut-r1/amd64-artifact-verification.json": "5ed8b270a36e5775642f08f4c5c4d80a44ad3cc6515e97ba0efad48bcad10578",
+    "evidence/a3.2-statecut-r1/arm64-replay-audit.json": "81da09cf5ac6ae4ec21620bf439e14bf1208aff65d81bc32d994bf01d1631bf6",
+    "evidence/a3.2-statecut-r1/amd64-normal-state.json": "d35d0e5a2abc744271528f3fa030b03eb6149601bdcac97767a89944afc96e2f",
+    "evidence/a3.2-statecut-r1/arm64-normal-state.json": "52be469e3ad543550f02e6766d2a13e9da1afbda2ac61e53a5fda3bf54b88c50",
+    "evidence/a3.2-statecut-r1/amd64-retry-runtime.json": "33fa1325fc8cc82a8fd0b126564e7a8dad2a6030943daa9f27f155349c9097ff",
+    "evidence/a3.2-statecut-r1/amd64-replay-audit.json": "9312c55437cbef0b5a6f148d33be23b75d1029ce68f087370c404c87197dd136",
+    "evidence/a3.2-statecut-r1/compiler-final-clean.json": "601e46c8e73633ba095d8654263603e5a13e344237622d3322a98c62ecfefd95",
+    "evidence/a3.2-statecut-r1/source-identity.json": "14f3b7f679478b67f6cb6701cefabaf057e0808ce2d8d4ab4ea7a0385861a84a",
+    "evidence/a3.2-statecut-r1/package-identity.json": "83e2536380d81a7bf3f09d3a28197afd23a3e298ccfa81c520c0cf0ed02348c0",
+    "evidence/a3.2-statecut-r1/arm64-installed-state.json": "9f0bd3ac8a87e8d9c39105a16e0c8943734f5ccb2d90ac4b9c20072d6d566f25",
+    "evidence/a3.2-statecut-r1/arm64-cold-runtime.json": "2ae84679f31142ec44db9fd6c59ed754871ee6bbf4519247f92f7d3b92ecd396",
+    "evidence/a3.2-statecut-r1/amd64-normal-runtime.json": "1d6832331caf5479c16f7db243b28f058c7eda412277bd5229b2106a774e9670",
+    "evidence/a3.2-statecut-r1/arm64-artifact-verification.json": "b49ada057f4a356d8748ab1250d4c3a0d4c30910160864bd152aefddbcb0c828",
+    "evidence/a3.2-statecut-r1/artifact-verification.json": "364ae57b74c818f166053348f36d0e5e66f7da7b049e0885c523bb0b97612b0a",
+    "evidence/a3.2-statecut-r1/package-pins.json": "587ffc4e51c08c9f5b3edb7bcc08afc1f9e08c8495b828ccae0cb292cc0f9c5a",
+    "evidence/a3.2-statecut-r1/arm64-cut-runtime.json": "d6276fb7c5a00f9ba763793d2ef9641c00ca144bb2c71de7c2568a8c0290e86a",
+    "evidence/a3.2-statecut-r1/amd64-normal-gpt.json": "3c0c5f7a3a854624e4195f69e5311794c03edc9f818ebf0f3af3a4a0ad441a77",
+    "evidence/a3.2-statecut-r1/amd64-installed-gpt.json": "3c0c5f7a3a854624e4195f69e5311794c03edc9f818ebf0f3af3a4a0ad441a77",
+    "evidence/a3.2-statecut-r1/amd64-cold-runtime.json": "8960a5d05581ac633069c3898911c587df20abf4c622422bbfad2e2e08de9022",
+    "evidence/a3.2-statecut-r1/visual-inspection.json": "e56d0d7a4914da6a621d00bce897bd4a89b4c5d6a6d740591125616dacb00193",
+    "evidence/a3.2-statecut-r1/image-identity.json": "fd8727acfac521ec6d4278b384f5f9fc0e06406afd6a5646cc0b999efa04add6",
+    "evidence/a3.2-statecut-r1/amd64-cut-runtime.json": "2421c5b3a119aa076d8954a3a359fd48537673daf40c345984b834c9fa950ece",
+    "evidence/a3.2-statecut-r1/arm64-retry-runtime.json": "ed74988c47349347d66cc10108c7c99f4ce45e690a99ab4594676fd3ace77bbb",
+    "evidence/a3.2-statecut-r1/footprint.json": "7ee572c6c0ead93c84a1c3f3f16923b8c705e83363d3c29856d6e25ee7c0f713",
+    "evidence/a3.2-statecut-r1/amd64-installed-state.json": "ee15112630f135e60acc0d639b985858b84527f920ccee8b83e449862719dd5f",
+    "evidence/a3.2-statecut-r1/arm64-normal-gpt.json": "14dfcf06c72c8e29cc9c44295ce52ac7345d084d2ccdc1a0867fc7c1bf88b355",
+    "evidence/a3.2-statecut-r1/stage-preparation.json": "98cd011725b38d43fdbb3c57b2921c7484680d22828fb727b5179019f0b1f527",
+    "evidence/a3.2-statecut-r1/arm64-installed-gpt.json": "14dfcf06c72c8e29cc9c44295ce52ac7345d084d2ccdc1a0867fc7c1bf88b355"
+  }
+}

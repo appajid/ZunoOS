@@ -1,0 +1,174 @@
+{
+  "status": "verified bounded A3.2-abtrial authenticated trial interruption automatic fallback retry rollback",
+  "architectures": {
+    "arm64": {
+      "runtime": {
+        "result": "verified",
+        "arch": "arm64",
+        "cases": {
+          "cut": {
+            "boot_slots": [
+              "A"
+            ],
+            "healthy_starts": 1,
+            "identity_shadow_and_user_tree_preserved": true,
+            "fixed_updater_and_unchanged_kernel_verified": true,
+            "RAUC_worker_idle_at_checks": true,
+            "GUI_note_lock_logout_pass": true
+          },
+          "resume": {
+            "boot_slots": [
+              "A",
+              "B",
+              "B",
+              "A",
+              "A"
+            ],
+            "healthy_starts": 5,
+            "identity_shadow_and_user_tree_preserved": true,
+            "fixed_updater_and_unchanged_kernel_verified": true,
+            "RAUC_worker_idle_at_checks": true,
+            "GUI_note_lock_logout_pass": true
+          }
+        },
+        "actual_VM_stops": 1,
+        "healthy_starts": 6,
+        "unconfirmed_B_boot_attempts": 1,
+        "automatic_fallback_A_before_new_update": true,
+        "physical_power_loss": false
+      },
+      "original": {
+        "result": "verified read-only original-cut state",
+        "arch": "arm64",
+        "keyslots": 2,
+        "disk_recovery_accepted": true,
+        "matching_private_header_metadata": true,
+        "needs_recovery": true,
+        "readonly_fsck_exit": 0,
+        "original_mounted_readonly_noload": true,
+        "original_never_repaired_or_booted": true,
+        "identity_shadow_note_unchanged": true,
+        "update_receipt_without_replay": [
+          "d6f7a11a92194b2bb7ef8bb33da938b3",
+          "A",
+          "ready"
+        ],
+        "receipt_visible_without_replay": true,
+        "staging_bytes": null,
+        "grubenv": {
+          "ORDER": "B A",
+          "A_OK": "1",
+          "A_TRY": "0",
+          "B_OK": "1",
+          "B_TRY": "1"
+        },
+        "unconfirmed_B_trial_consumed": true
+      },
+      "final_grubenv": {
+        "ORDER": "A B",
+        "A_OK": "1",
+        "A_TRY": "0",
+        "B_OK": "1",
+        "B_TRY": "0"
+      },
+      "QA_growth_bytes": 0
+    },
+    "amd64": {
+      "runtime": {
+        "result": "verified",
+        "arch": "amd64",
+        "cases": {
+          "cut": {
+            "boot_slots": [
+              "A"
+            ],
+            "healthy_starts": 1,
+            "identity_shadow_and_user_tree_preserved": true,
+            "fixed_updater_and_unchanged_kernel_verified": true,
+            "RAUC_worker_idle_at_checks": true,
+            "GUI_note_lock_logout_pass": true
+          },
+          "resume": {
+            "boot_slots": [
+              "A",
+              "B",
+              "B",
+              "A",
+              "A"
+            ],
+            "healthy_starts": 5,
+            "identity_shadow_and_user_tree_preserved": true,
+            "fixed_updater_and_unchanged_kernel_verified": true,
+            "RAUC_worker_idle_at_checks": true,
+            "GUI_note_lock_logout_pass": true
+          }
+        },
+        "actual_VM_stops": 1,
+        "healthy_starts": 6,
+        "unconfirmed_B_boot_attempts": 1,
+        "automatic_fallback_A_before_new_update": true,
+        "physical_power_loss": false
+      },
+      "original": {
+        "result": "verified read-only original-cut state",
+        "arch": "amd64",
+        "keyslots": 2,
+        "disk_recovery_accepted": true,
+        "matching_private_header_metadata": true,
+        "needs_recovery": true,
+        "readonly_fsck_exit": 0,
+        "original_mounted_readonly_noload": true,
+        "original_never_repaired_or_booted": true,
+        "identity_shadow_note_unchanged": true,
+        "update_receipt_without_replay": [
+          "4356bedb10354d34b8cae7460461b112",
+          "A",
+          "ready"
+        ],
+        "receipt_visible_without_replay": true,
+        "staging_bytes": null,
+        "grubenv": {
+          "ORDER": "B A",
+          "A_OK": "1",
+          "A_TRY": "0",
+          "B_OK": "1",
+          "B_TRY": "1"
+        },
+        "unconfirmed_B_trial_consumed": true
+      },
+      "final_grubenv": {
+        "ORDER": "A B",
+        "A_OK": "1",
+        "A_TRY": "0",
+        "B_OK": "1",
+        "B_TRY": "0"
+      },
+      "QA_growth_bytes": 0
+    }
+  },
+  "workflow_count": 4,
+  "healthy_starts": 12,
+  "unconfirmed_B_boot_attempts": 2,
+  "total_boot_selections": 14,
+  "actual_VM_stops": 2,
+  "full_image_readbacks": 4,
+  "physical_power_loss": false,
+  "all_interruption_boundaries_closed": false,
+  "Alpha_Beta_approved": false,
+  "physical_ARM64": "pending",
+  "USB": "unchanged",
+  "default_growth_bytes": 0,
+  "document_sha256": {
+    "docs/Beta-Readiness-Status-2026-11-22.txt": "10fa656a9eb778b2abc9cbc46af836a3c474dbb43e35207d1b46b2e6123b0a08",
+    "docs/A3.2-abtrial-plan.txt": "3750471b309896817773ba0a4aa48f78d034a6b8ffcffa27d9c909b231426c70",
+    "docs/A3.2-abtrial-results.txt": "7327f6e70af8e229c59e2b32eb54fc8d09a9d147b54565b892122d24fc417bde",
+    "docs/A3.2-abtrial-operator-guide.txt": "9cae47490331ad0baaaf59f6459c5064c88c869a815365c04d1e4d7faf35c7bb",
+    "docs/A3.2-abtrial-reproduction.txt": "a83fd57f6f96f2c2e7b9e4aa311659ce1f4b9e383efc00271c6a53c1caaa5c39",
+    "AGENTS.md": "dcdd9164a60747f9c64667b52551af22ce68f602d6f990b943ca330409565e53",
+    "README.md": "3170a918949bcb4353e7d78ea8fb9024cab124e8089532f3c28f56af61584f43",
+    "docs/milestones.md": "3ed9e4aa752b96991c0b84fe48465c06e5c41dda87baec8120d5aae0efae43af",
+    "docs/Release-Readiness-Checklist.txt": "0c71cf9bb677e3abe401a7516dd03b1e50ab60e239c159b4a4b2761558c5f530",
+    "docs/A3-plan.txt": "c19a093ae2ce8630dc8bfceafede196cf86b6fd42a47b2ea0e52460a52e124ce",
+    "docs/A3.2-remaining-matrix.txt": "1c282c6e9944d1748387716063d7b7172bd58429d3a005ab273ebed3d1abc4b5"
+  }
+}

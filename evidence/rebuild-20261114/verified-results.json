@@ -1,0 +1,89 @@
+{
+  "status": "verified new source-built replacements",
+  "build_id": "diag7-rebuilt-20261114",
+  "historical_identity": "Not byte-identical restorations of the deleted diag7 images",
+  "scope": "QEMU desktop, persistence, filesystem and offline failure capture only",
+  "physical_arm64": "pending",
+  "physical_usb": "unchanged",
+  "storage": "Macintosh HD2; boot timings are not SSD or physical-hardware benchmarks",
+  "architectures": {
+    "amd64": {
+      "folder": "/Volumes/Macintosh HD2/ZunoOS/build/desktop-diag7-rebuilt-20261114-amd64",
+      "primary_file": "zunoos-m8-thinkpad-bios.img",
+      "sha256": {
+        "zunoos-m8-thinkpad-bios.img": "24d639a3b209521dddc74ea57ad7e42bf9164c69cf4fd681751420a4b23c58e2",
+        "packages.tsv": "3b397a3fdc6f12b0ab8f8851ab43b004cf0baa0a7ee742686c512a8ce3362d18",
+        "build.env": "fa0aa72f746f1f4acfd933e623413deb041023fef56ead9c2a0c4052e284fd2d",
+        "source-inputs.sha256": "a28de57dcbe7b2448337f7ad6503fbf167efccae427001734c6102b1deb3f1bc"
+      },
+      "logical_primary_bytes": 4294967296,
+      "allocated_primary_bytes": 2543943680,
+      "packages": 382,
+      "native_binary_bytes": 102416,
+      "native_assertions": 28,
+      "rust_controls_tests": 2,
+      "rust_wifi_tests": 5,
+      "qemu_gui_checkpoints": 19,
+      "boots": [
+        {
+          "saved_log": "f491c09b-f2d3-46aa-b431-9bf2030f003e-boot-j0v4q6.log",
+          "guest_first_frame_seconds": 23.264137,
+          "idle_total_minus_available_mib": [
+            237.93,
+            237.91,
+            237.9
+          ]
+        },
+        {
+          "saved_log": "cfc7e90a-59f1-45c7-8151-9a9f4b909a2e-boot-1wg8uv.log",
+          "guest_first_frame_seconds": 22.241138,
+          "idle_total_minus_available_mib": [
+            215.93,
+            215.9,
+            215.89
+          ]
+        }
+      ]
+    },
+    "arm64": {
+      "folder": "/Volumes/Macintosh HD2/ZunoOS/build/desktop-diag7-rebuilt-20261114-arm64",
+      "primary_file": "rootfs.ext4",
+      "sha256": {
+        "rootfs.ext4": "27b45314a3b362ea8df604aecad1d3bd3ac113875a6fe1f462dd89595d6cf722",
+        "evidence.vfat": "9d2205898a338eaca6247172da417d5885a20150b450c214bfe9f6155501ce49",
+        "vmlinuz": "9c37ace54ef7e1919411fd912e9f34d6982ddd7f4c8ef3c8aee56f4c4d70db67",
+        "initrd.img": "e29d96c31f31d0aecbcea71ff0853bca2fcaf6caaef8c37bab480c2352686501",
+        "packages.tsv": "70be2388a612f18604747fcd939cc913aba67481cab9301fab3eb9e9471183b1",
+        "build.env": "fa0aa72f746f1f4acfd933e623413deb041023fef56ead9c2a0c4052e284fd2d"
+      },
+      "logical_primary_bytes": 3221225472,
+      "allocated_primary_bytes": 1473036288,
+      "packages": 357,
+      "native_binary_bytes": 135112,
+      "native_assertions": 28,
+      "rust_controls_tests": 2,
+      "rust_wifi_tests": 5,
+      "qemu_gui_checkpoints": 19,
+      "boots": [
+        {
+          "saved_log": "529bef85-860d-4d04-87d2-e7dceccfa0fc-boot-NLvyWF.log",
+          "guest_first_frame_seconds": 24.747705,
+          "idle_total_minus_available_mib": [
+            155.11,
+            155.04,
+            155.02
+          ]
+        },
+        {
+          "saved_log": "b0ea10fe-f3d7-49aa-a9f7-64588b3dcb04-boot-PlM8Ye.log",
+          "guest_first_frame_seconds": 10.747501,
+          "idle_total_minus_available_mib": [
+            157.82,
+            157.75,
+            157.75
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "status": "M9 accepted for disposable QEMU prototype only",
+  "date": "2026-11-14",
+  "physical_arm64": "pending; no device available",
+  "physical_usb": "unchanged by M9",
+  "accepted_cases": [
+    {
+      "arch": "amd64",
+      "case": "baseline",
+      "result": "verified",
+      "guest_result": "amd64-baseline.json",
+      "independent_audit": "amd64-baseline-audit.json"
+    },
+    {
+      "arch": "amd64",
+      "case": "bad-signature",
+      "result": "verified",
+      "guest_result": "amd64-bad-signature.json",
+      "independent_audit": "amd64-bad-signature-audit.json"
+    },
+    {
+      "arch": "amd64",
+      "case": "wrong-arch",
+      "result": "verified",
+      "guest_result": "amd64-wrong-arch.json",
+      "independent_audit": "amd64-wrong-arch-audit.json"
+    },
+    {
+      "arch": "amd64",
+      "case": "valid",
+      "result": "verified",
+      "guest_result": "amd64-valid.json",
+      "independent_audit": "amd64-valid-audit.json"
+    },
+    {
+      "arch": "amd64",
+      "case": "failed-boot",
+      "result": "verified",
+      "guest_result": "amd64-failed-boot.json",
+      "independent_audit": "amd64-failed-boot-audit.json"
+    },
+    {
+      "arch": "amd64",
+      "case": "interrupted",
+      "result": "verified",
+      "guest_result": "amd64-interrupted.json",
+      "independent_audit": "amd64-interrupted-audit.json"
+    },
+    {
+      "arch": "arm64",
+      "case": "baseline",
+      "result": "verified",
+      "guest_result": "arm64-baseline.json",
+      "independent_audit": "arm64-baseline-audit.json"
+    },
+    {
+      "arch": "arm64",
+      "case": "bad-signature",
+      "result": "verified",
+      "guest_result": "arm64-bad-signature.json",
+      "independent_audit": "arm64-bad-signature-audit.json"
+    },
+    {
+      "arch": "arm64",
+      "case": "wrong-arch",
+      "result": "verified",
+      "guest_result": "arm64-wrong-arch.json",
+      "independent_audit": "arm64-wrong-arch-audit.json"
+    },
+    {
+      "arch": "arm64",
+      "case": "valid",
+      "result": "verified",
+      "guest_result": "arm64-valid.json",
+      "independent_audit": "arm64-valid-audit.json"
+    },
+    {
+      "arch": "arm64",
+      "case": "failed-boot",
+      "result": "verified",
+      "guest_result": "arm64-failed-boot.json",
+      "independent_audit": "arm64-failed-boot-audit.json"
+    },
+    {
+      "arch": "arm64",
+      "case": "interrupted",
+      "result": "verified",
+      "guest_result": "arm64-interrupted.json",
+      "independent_audit": "arm64-interrupted-audit.json"
+    }
+  ],
+  "measurements": {
+    "arm64": {
+      "samples": [
+        {
+          "used_mib": 160.08,
+          "MemTotal": 986804,
+          "MemAvailable": 822880,
+          "Cached": 97652,
+          "Slab": 24556
+        },
+        {
+          "used_mib": 159.95,
+          "MemTotal": 986804,
+          "MemAvailable": 823016,
+          "Cached": 97652,
+          "Slab": 24556
+        },
+        {
+          "used_mib": 159.95,
+          "MemTotal": 986804,
+          "MemAvailable": 823016,
+          "Cached": 97652,
+          "Slab": 24556
+        }
+      ],
+      "health_monotonic_s": [
+        "4.357407"
+      ],
+      "first_frame_monotonic_s": [
+        "3.959420"
+      ],
+      "updater_not_resident": true,
+      "median_used_mib": 159.95
+    },
+    "amd64": {
+      "samples": [
+        {
+          "used_mib": 210.65,
+          "MemTotal": 988264,
+          "MemAvailable": 772560,
+          "Cached": 94652,
+          "Slab": 23772
+        },
+        {
+          "used_mib": 210.65,
+          "MemTotal": 988264,
+          "MemAvailable": 772560,
+          "Cached": 94652,
+          "Slab": 23772
+        },
+        {
+          "used_mib": 210.65,
+          "MemTotal": 988264,
+          "MemAvailable": 772560,
+          "Cached": 94652,
+          "Slab": 23772
+        }
+      ],
+      "health_monotonic_s": [
+        "17.363012"
+      ],
+      "first_frame_monotonic_s": [
+        "15.692935"
+      ],
+      "updater_not_resident": true,
+      "median_used_mib": 210.65
+    }
+  },
+  "artifacts": {
+    "amd64": {
+      "files": {
+        "zunoos-m9-ab.img": {
+          "sha256": "966273e7a36e9e7718a09d2e7f8035a487fc5ebbe691b7ec9cb28a5fab6bbad9",
+          "bytes": 2889875456
+        },
+        "zuno-update": {
+          "sha256": "60dce8ceefcc26cf6ce367ddf6def88799be3bd360672afb79a248a168cbcad8",
+          "bytes": 412088
+        },
+        "bundles/v2.raucb": {
+          "sha256": "41f1bcad723c8b77ce24557747165de30c4a4398d0d58d658e816cc5633ded52",
+          "bytes": 417327611
+        },
+        "bundles/badboot.raucb": {
+          "sha256": "7c6daf3a4e4217e544cf1755100110b69a18a583cc154d270bfd959d011967f0",
+          "bytes": 417327616
+        },
+        "bundles/bad-signature.raucb": {
+          "sha256": "872cabf4cdd7390a6c40fd4fcb96af8ed6ba98f3d37a0310f99a5b49de7d55ef",
+          "bytes": 417327611
+        },
+        "bundles/wrong-arch.raucb": {
+          "sha256": "d2b1bb4aff1c8d195afb897467664f95ce78d54ff165abf64b0291a57fe7db65",
+          "bytes": 419981819
+        }
+      },
+      "system_images": {
+        "v1": {
+          "sha256": "bab22ab2234524e2075dbb089439ee4fb9ae52d7144ce8143aebfbacbbe0ce7a",
+          "bytes": 416985088
+        },
+        "v2": {
+          "sha256": "0c199315cb696f7e045129c8e18aefdf52e5441f0b33de796d8b4341a34caab3",
+          "bytes": 416985088
+        },
+        "badboot": {
+          "sha256": "1b97fee494e0c449a5caec7c34ac7472eb136a6df343e37d69d4de1f2cac15be",
+          "bytes": 416985088
+        },
+        "bad_signature": "copy of trusted v2 with one CMS signature byte altered; payload unchanged"
+      }
+    },
+    "arm64": {
+      "files": {
+        "zunoos-m9-ab.img": {
+          "sha256": "a2ff0652bf4def6dab4dd2db18deb92fc145f7723a75aa19cb53c9c4241e377b",
+          "bytes": 2889875456
+        },
+        "zuno-update": {
+          "sha256": "de7dea33802c98a040bd2575b73e5e12dd5c716e0c2c02d707fdfaf6507d7387",
+          "bytes": 395544
+        },
+        "bundles/v2.raucb": {
+          "sha256": "d2b1bb4aff1c8d195afb897467664f95ce78d54ff165abf64b0291a57fe7db65",
+          "bytes": 419981819
+        },
+        "bundles/badboot.raucb": {
+          "sha256": "da0b27eddb9a168b306b68fa9fafb87d235957cb05f7a79df882c3abeedd20d4",
+          "bytes": 419981824
+        },
+        "bundles/bad-signature.raucb": {
+          "sha256": "f046fac7eb6a8175f64310a4c0227f46d4e155ffb846d88150efe7c4affc342a",
+          "bytes": 419981819
+        },
+        "bundles/wrong-arch.raucb": {
+          "sha256": "41f1bcad723c8b77ce24557747165de30c4a4398d0d58d658e816cc5633ded52",
+          "bytes": 417327611
+        }
+      },
+      "system_images": {
+        "v1": {
+          "sha256": "0334ede15fbc438e5ea33a53cf0b5cd74cd272423252a24641a5471dd08ecddf",
+          "bytes": 420225024
+        },
+        "v2": {
+          "sha256": "102740979a91f29846361d1277ec2201c71f278ab49e41497b87c1b4db6e5866",
+          "bytes": 420225024
+        },
+        "badboot": {
+          "sha256": "33339ff3c3517ae5d2a4526d6a3b7c22691e53f51bb0636317100a827023bc86",
+          "bytes": 420225024
+        },
+        "bad_signature": "copy of trusted v2 with one CMS signature byte altered; payload unchanged"
+      }
+    }
+  },
+  "provenance_note": "Per-case runner fingerprints were sampled at run end during harness iteration; guest artifacts, commands, raw serial hashes and independent disk audits define the verified scope. Rejected pilot, fixture and host-space runs are not accepted evidence."
+}

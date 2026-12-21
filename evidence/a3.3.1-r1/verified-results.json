@@ -1,0 +1,32 @@
+{
+  "status": "verified bounded A3.3.1 trust design review; runtime gate open",
+  "date": "2026-11-22",
+  "policy_schema": 1,
+  "planned_cases": 20,
+  "planned_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "runtime_cases_executed": 0,
+  "new_QEMU_runs": 0,
+  "native_builds": 0,
+  "keys_created_or_read": false,
+  "OS_changes": false,
+  "default_growth_bytes": 0,
+  "managed_custody_ready": false,
+  "A3_3_gate_closed": false,
+  "Alpha_Beta_approved": false,
+  "physical_ARM64": "pending",
+  "USB": "unchanged",
+  "document_sha256": {
+    "docs/A3.3.1-Trust-Contract.txt": "96321aed555e1631e2198c0abd84e96dee6cfd464270e7ae02c9612a6b8e0911",
+    "docs/A3.3.1-results.txt": "ee659bbf80503364c11364c038a9cefed4fcfc49b8993d00ab6ffb81451d3472",
+    "config/release-trust/contract-v1.json": "65219dca39a8c5e0a9c47d58595cc4e20f6736856752fdce32cbfedb77ad9644",
+    "AGENTS.md": "cce84a83686a72f6d9023ecad4a680f05909288dbfc09951fe85d05922a6b830",
+    "README.md": "173a7baa96c411f2d0dce9c34e11586554ed7026d0236824fd6e7ad9359a223d",
+    "docs/milestones.md": "82e47e9aa58ba878de6a78395053f8a4d9836cb2374be67ac298e08a66e0cc00",
+    "docs/A3-plan.txt": "6b934e6a07dd81d4cb33dc2dd4f136e5cce39f87e7910521fd68b798730c16ff",
+    "docs/Release-Readiness-Checklist.txt": "7e35d86419c004889f7d23abbf6c3d156d8b5567fed2d11b9a8e232c84f75280",
+    "docs/Beta-Readiness-Status-2026-11-22.txt": "d1b68f0b4a11f6c7d475b49357da1d2df387a18677833da80668fada39be63c8"
+  }
+}

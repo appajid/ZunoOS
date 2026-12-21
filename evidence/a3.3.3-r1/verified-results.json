@@ -1,0 +1,66 @@
+{
+  "status": "verified bounded A3.3.3 isolated custody and rotation rehearsal",
+  "architectures": {
+    "arm64": {
+      "native_rotation_checks": 41,
+      "native_prior_verification_regression_checks": 53,
+      "QEMU_rotation_checks": 44,
+      "QEMU_allows": 20,
+      "QEMU_refusals": 24,
+      "actual_install_refusals": 3,
+      "healthy_A_boots": 2,
+      "QEMU_baseline_checks": 8,
+      "verifier_bytes": 59744,
+      "verifier_sha256": "f65b4ef1b130a8d4aef431c062a13247df26f7e46a428ef3453de8d087f567af",
+      "QA_root_growth_bytes": 155648,
+      "QA_observer_peak_bytes": 67100672,
+      "state_slot_GPT_audits": "passed"
+    },
+    "amd64": {
+      "native_rotation_checks": 41,
+      "native_prior_verification_regression_checks": 53,
+      "QEMU_rotation_checks": 44,
+      "QEMU_allows": 20,
+      "QEMU_refusals": 24,
+      "actual_install_refusals": 3,
+      "healthy_A_boots": 2,
+      "QEMU_baseline_checks": 8,
+      "verifier_bytes": 57488,
+      "verifier_sha256": "4f3f242dff274065cf52a4f684cf6024490704eda1b34a2c2b6782ce50eccdf3",
+      "QA_root_growth_bytes": 159744,
+      "QA_observer_peak_bytes": 67080192,
+      "state_slot_GPT_audits": "passed"
+    }
+  },
+  "host_custody_rehearsal": "passed",
+  "production_keys_created": false,
+  "managed_owner_bound": false,
+  "managed_signing_ready": false,
+  "A3_3_gate_closed": false,
+  "Alpha_Beta_approved": false,
+  "new_resident_services": 0,
+  "default_shipping_growth_bytes": 0,
+  "private_keys_exported": false,
+  "physical_ARM64": "pending",
+  "USB": "unchanged",
+  "coverage": {
+    "T15": "leaf overlap/revocation and restored signing verified in active/fallback policy snapshots",
+    "T16": "independent bootstrap exact-root authorization and incomplete-policy refusal; no durable bridge implementation",
+    "T17": "stale fallback and restored old trust acceptance limits demonstrated; no antirollback claim",
+    "T18": "encrypted private backup negative/restore and restored CA/leaf target signatures; rescue-role verification only, actual rescue boot pending C2",
+    "T19": "public export scans; archival readback required",
+    "T20": "both-ABI GUI/reboot/state/footprint qualification"
+  },
+  "remaining": [
+    "named human owner and backup owner before managed keys; separate physical offline backup/restore and unlock ceremony",
+    "C1/C2 shipping-worker T14 admission, actual both-slot/rescue trust convergence and interrupted durable transition",
+    "remaining A2/A4/A5/A6/B1 release gates"
+  ],
+  "limits": [
+    "laboratory encrypted keys and random unlock file are colocated under one operator; not independent two-person custody",
+    "public-only policies temporarily bind-mounted inside disposable QEMU; original B/rescue roots not enrolled",
+    "positive miniature bundles verified/extracted only, never installed",
+    "old policy/snapshot can restore older trust; no verified boot, hardware antirollback, trusted-time or fleet-wide revocation guarantee",
+    "QA cgroup peak includes whole-slot hash page cache, excludes separate RAUC service; no idle-RAM or boot benchmark"
+  ]
+}

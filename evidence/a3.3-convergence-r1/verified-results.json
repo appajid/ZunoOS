@@ -1,0 +1,235 @@
+{
+  "result": "A3.3 signer convergence verified in QEMU",
+  "architectures": {
+    "amd64": {
+      "slots": {
+        "architecture": "amd64",
+        "actual_installations": [
+          "A to B",
+          "B to A"
+        ],
+        "cold_restart_between_installs": true,
+        "final_A_verified_after_cold_restart": true,
+        "logs": {
+          "amd64-slots-01.serial.log": "822b508e845a3361a316dd539d9ba422db84032de00d16f77a93e2a4373ee3d5",
+          "amd64-slots-02.serial.log": "df6aabf342fd2932130f92c9693f82d8ac5ffd6ef79d9cec45b90aa3c38d3f6f",
+          "amd64-slots-03.serial.log": "0ce36057107638ba48c97beb1a4bf92d4c65b26622a7f3c8e04d60c238631f69"
+        }
+      },
+      "rescue": {
+        "architecture": "amd64",
+        "network_or_host_shares": false,
+        "policies": {
+          "overlap": {
+            "signer_exit_codes": {
+              "old": 0,
+              "new": 0,
+              "update-role": 2,
+              "wrong-arch": 2
+            },
+            "logs": {
+              "amd64-rescue-overlap.serial.log": "6360e673437e465e1bda20d8e8ee9694fa11663b0655790933736cba766ecab3"
+            },
+            "media_sha256": "7354a738e9b19f7acbacf4f1e206d95a1292b52c0da616e150541bd8a6a5cc95"
+          },
+          "retired": {
+            "signer_exit_codes": {
+              "old": 2,
+              "new": 0,
+              "update-role": 2,
+              "wrong-arch": 2
+            },
+            "logs": {
+              "amd64-rescue-retired.serial.log": "2deeef6a55b4e33e9d10fba02595fcca7c621704b52828f58abf3645e9d2ee86"
+            },
+            "media_sha256": "4014e26fd3355a67f7f7b20db3681e0561a5aa43c926b6fd7a867523aee085ff"
+          }
+        }
+      },
+      "rescue_gate": {
+        "architecture": "amd64",
+        "logs": {
+          "amd64-rescue-gate.serial.log": "0ef875f5f64b04cab92e0c872c16967dcadcbc57082a56fa17218710418538f4"
+        },
+        "revoked_signer_exit": 2,
+        "empty_crl_exit": 2,
+        "restored_original_policy_allows_entry_point": true
+      },
+      "audit": {
+        "architecture": "amd64",
+        "retired_root_bytes": 421969920,
+        "retired_root_sha256": "65e0d64bd16aea7fd0c5a7425f7868d5db8b5daac8bd1128768a7c8651175bf4",
+        "signed_manifest_sha256": "3da4220f846bde6118465d49b70a059ae9f5fda9afcab3f119dfe98d2ccb0c9d",
+        "slot_payload_sha256": {
+          "A": "65e0d64bd16aea7fd0c5a7425f7868d5db8b5daac8bd1128768a7c8651175bf4",
+          "B": "65e0d64bd16aea7fd0c5a7425f7868d5db8b5daac8bd1128768a7c8651175bf4"
+        },
+        "primary_backup_GPT_valid": true,
+        "rescue_verifier_bytes": 30192,
+        "rescue_verifier_sha256": "4d8c0a75909ad1058f540e735ba1ccf4055c0b8c623d385435d51d43a0f72dc6"
+      },
+      "signing": {
+        "architecture": "amd64",
+        "files": {
+          "bundles/new.raucb": "36a7182948886d35cbf062ec1c0dee711006c01648dadba5cb88e124d42c4960",
+          "bundles/old.raucb": "35da6ad8898fccea0bc528c731c6bb6700c4e541d1cfae39edec64c155c0467b",
+          "bundles/rescue-role.raucb": "48c406a4e36f0cdf5e2a5948e2d30360d01c1aaf2d4e17dd64d420f955b6867a",
+          "bundles/rotation.raucb": "f2476e92488b3330e171bc7da323d7c32cee331b2b8eaa030a90c977eb3045e4",
+          "rescue-signatures/new.cms": "6e476811001f062ea8d918033d9bd2ad732795df0c83f393af2d8e0e3026b1d5",
+          "rescue-signatures/old.cms": "eccd54d84555624362ad88f9b5a976f1994177d176023b7334e8d574980d687b",
+          "rescue-signatures/update-role.cms": "12ac1653aa0704f2f489d1e284e126d15c1ba163ddda4e5b97c38deba56d6dbf",
+          "rescue-signatures/wrong-arch.cms": "67097aed8a426a9162ace6161846ccc5321ebf1cdd75b6b7063d7e89eed791ab"
+        },
+        "template_sha256": "bbebc059181a22ddfcc5dda7748115d0848f4ef13ad5c0bc0db2d769c0dd57fb",
+        "rescue_pin_document_sha256": "5d3dcab12db29dc4bdeb27666286c10fe1abbd321f863e539216d18f54fcf55a",
+        "private_keys_exported": false
+      },
+      "boot_state": {
+        "ORDER": "A B",
+        "A_OK": "1",
+        "A_TRY": "0",
+        "B_OK": "1",
+        "B_TRY": "0",
+        "STATE_SCHEMA": "1"
+      },
+      "boot_state_sha256": "2f02bc22ee1064890eaf403e812dc343fd2865d0b0ed4abfb00a92bad7ecf374"
+    },
+    "arm64": {
+      "slots": {
+        "architecture": "arm64",
+        "actual_installations": [
+          "A to B",
+          "B to A"
+        ],
+        "cold_restart_between_installs": true,
+        "final_A_verified_after_cold_restart": true,
+        "logs": {
+          "arm64-slots-01.serial.log": "a619fa5a823b1dcc64c2b514a6d1f6573822b21955e86ec7b4ca1c9afa0c395b",
+          "arm64-slots-02.serial.log": "a8c5801ef66f5ced3c47de8c3a94fc7b06126ee2eb02a906fa46d745aa676748",
+          "arm64-slots-03.serial.log": "21058fd8bdf9946a22ab60126c5d58c1056c1e6e5f9cbd8ea72f2a57f7818a7b"
+        }
+      },
+      "rescue": {
+        "architecture": "arm64",
+        "network_or_host_shares": false,
+        "policies": {
+          "overlap": {
+            "signer_exit_codes": {
+              "old": 0,
+              "new": 0,
+              "update-role": 2,
+              "wrong-arch": 2
+            },
+            "logs": {
+              "arm64-rescue-overlap.serial.log": "b41e0454d61c0c3b6a6f9dff94e1d09b630575fdd23b03eb25a34c4da1e9ca5e"
+            },
+            "media_sha256": "86e11082aea212ccdeab06efe4829ee116edfd70c9f087293dfdb88864a61e14"
+          },
+          "retired": {
+            "signer_exit_codes": {
+              "old": 2,
+              "new": 0,
+              "update-role": 2,
+              "wrong-arch": 2
+            },
+            "logs": {
+              "arm64-rescue-retired.serial.log": "be1d56b91c93cb20239a9b9d31c10d63e27a19960bf31ac5ef1b566659e45ff8"
+            },
+            "media_sha256": "b3de3cf7e050ff9c84f674986ae8699413f565beb24a256a602de49bf401d4dd"
+          }
+        }
+      },
+      "rescue_gate": {
+        "architecture": "arm64",
+        "logs": {
+          "arm64-rescue-gate.serial.log": "42c8034a15a8e570fd662cb06e25e2cbb06da65ef11d1f1fd50b5d4151cb2180"
+        },
+        "revoked_signer_exit": 2,
+        "empty_crl_exit": 2,
+        "restored_original_policy_allows_entry_point": true
+      },
+      "audit": {
+        "architecture": "arm64",
+        "retired_root_bytes": 410513408,
+        "retired_root_sha256": "f436c89d026056e7bcc20ea26cb70a2273bf031d4aab83dd2ccf4a806788653c",
+        "signed_manifest_sha256": "22faa2f666dfbab64a902f57f36ac17feec7326169626218b48d427fcd116ec8",
+        "slot_payload_sha256": {
+          "A": "f436c89d026056e7bcc20ea26cb70a2273bf031d4aab83dd2ccf4a806788653c",
+          "B": "f436c89d026056e7bcc20ea26cb70a2273bf031d4aab83dd2ccf4a806788653c"
+        },
+        "primary_backup_GPT_valid": true,
+        "rescue_verifier_bytes": 76976,
+        "rescue_verifier_sha256": "8051f922f95a04313228224d40b34d79849063e300418facccd7227dc3d2dda4"
+      },
+      "signing": {
+        "architecture": "arm64",
+        "files": {
+          "bundles/new.raucb": "321de85abaa03efbf571c1fd5c502e0636e581c694711f4e0894f4908584fbb2",
+          "bundles/old.raucb": "142b26ffce877fc93c78607c8d2c18829f213de4ccea734eaee810ba50503f95",
+          "bundles/rescue-role.raucb": "32977ae647a2ed5923f86869f4d45b4c3dc161dc46f4d05fd12bc1deaa560b4b",
+          "bundles/rotation.raucb": "f531b681d4a087b8f26d4899e1252e6d308b710a6e48a17905d1f3e5e347df61",
+          "rescue-signatures/new.cms": "3318fa261b0c9a3f29165c013257e72756d109d8496258d243e290f494e38485",
+          "rescue-signatures/old.cms": "fd195b59e5b715247fb5332b26d78809a146b7e58e8599426b35b4ded34ca0b2",
+          "rescue-signatures/update-role.cms": "499a5910cb0a6522c4ac3123daa69831e38af5019c72d7c5a4014171197d0b23",
+          "rescue-signatures/wrong-arch.cms": "83a1ed59dcd67ea1b3882c3b4bf72dc079631602c0567853979deba7a58ca550"
+        },
+        "template_sha256": "450a966b2b28c9fafaac40d91c9c92518b1b8821a821e505d938c87377f16767",
+        "rescue_pin_document_sha256": "0bfd97aa6938e0ce0a6786f74b73946c3f3648bf91fcf5ac014a3f2c86e18bfc",
+        "private_keys_exported": false
+      },
+      "boot_state": {
+        "ORDER": "A B",
+        "A_OK": "1",
+        "A_TRY": "0",
+        "B_OK": "1",
+        "B_TRY": "0",
+        "STATE_SCHEMA": "1"
+      },
+      "boot_state_sha256": "2f02bc22ee1064890eaf403e812dc343fd2865d0b0ed4abfb00a92bad7ecf374"
+    }
+  },
+  "key_policy": {
+    "encrypted_private_keys": 6,
+    "roles": {
+      "update": {
+        "overlap": {
+          "leaf_status": {
+            "old": "verified",
+            "new": "verified"
+          },
+          "ca_sha256": "9aa6a9b054ef79c1240fa3279ed276c070158f66b09afac2921fb1870c7e58c5",
+          "crl_sha256": "117ebf9e354c89b5541c9f806ef349856d4f36980f415476adb97c04baf11ed2"
+        },
+        "retired": {
+          "leaf_status": {
+            "old": "certificate revoked",
+            "new": "verified"
+          },
+          "ca_sha256": "9aa6a9b054ef79c1240fa3279ed276c070158f66b09afac2921fb1870c7e58c5",
+          "crl_sha256": "a423800e3089dbf841e21259cc88e9c13c85e95bd5f5ccc07b3978429f4a5e85"
+        }
+      },
+      "rescue": {
+        "overlap": {
+          "leaf_status": {
+            "old": "verified",
+            "new": "verified"
+          },
+          "ca_sha256": "13f3dd19563a04c2b5caea624fd3c7644566813be4a79c09ebc3de11d64d0064",
+          "crl_sha256": "e4a19b0ffb9f041095d21269f2216be2f3f86718029b09d30dc03925927f1590"
+        },
+        "retired": {
+          "leaf_status": {
+            "old": "certificate revoked",
+            "new": "verified"
+          },
+          "ca_sha256": "13f3dd19563a04c2b5caea624fd3c7644566813be4a79c09ebc3de11d64d0064",
+          "crl_sha256": "78dd1532cdd68a4a039b48442eea9b97a73c976d2ca99e415ff1bc3d475d3290"
+        }
+      }
+    }
+  },
+  "physical_ARM64": "pending",
+  "managed_custody": "pending",
+  "authenticated_CA_replacement": "pending"
+}

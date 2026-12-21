@@ -1,0 +1,33 @@
+{
+  "status": "verified bounded A3.2 closure evidence review; release gate open",
+  "date": "2026-11-22",
+  "evidence_checkpoint_count": 13,
+  "admission_tracks_blocked": [
+    "qemu-alpha",
+    "x86-beta",
+    "dual-beta"
+  ],
+  "remaining_packages": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "A3_2_gate_closed": false,
+  "Alpha_Beta_approved": false,
+  "new_QEMU_runs": 0,
+  "native_builds": 0,
+  "OS_changes": false,
+  "default_growth_bytes": 0,
+  "physical_ARM64": "pending",
+  "USB": "unchanged",
+  "document_sha256": {
+    "docs/A3.2-Closure-Review-2026-11-22.txt": "66f1999c2f7450b3da1c9e9fbca7f55d5d241cf0d6460ebcc52ea53fc3c4ad0b",
+    "AGENTS.md": "c544f60d4b3c2919e12996d71ec66a53c63171f3d54d0648c072607f64f11f62",
+    "README.md": "bf30991c2876c879f1657a2e114e9d5aaa71bf44d27886e45805a4a67953f969",
+    "docs/milestones.md": "9dbe6827c65612f20b851b391b3c36225bb7dd137e6149e527e90629468fff4b",
+    "docs/A3-plan.txt": "7237a108484d921548a941bdf41423298e27d53689fe3bb7d821c1189edd5989",
+    "docs/A3.2-remaining-matrix.txt": "9f4d415bbb8bc416ebcd94cf6e82b5bfe462867cf387a34f4a81c705adf3bce4",
+    "docs/Release-Readiness-Checklist.txt": "98dc3d1fa6e8ba7a05aa9fc8bc67aa847eee646314008bbc55786f6328865241",
+    "docs/Beta-Readiness-Status-2026-11-22.txt": "f9a8a2458d4e0b8ae9763bf2ea21f571aa38d2261278068582a8be249d5c6071"
+  }
+}

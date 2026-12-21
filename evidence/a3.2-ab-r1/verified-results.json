@@ -1,0 +1,204 @@
+{
+  "status": "verified bounded A3.2-ab current-account update rollback controls",
+  "date": "2026-11-22",
+  "architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "observed": {
+    "arm64": {
+      "runtime": {
+        "control": {
+          "boot_slots": [
+            "A"
+          ],
+          "healthy_boots": 1,
+          "identity_shadow_and_user_tree_unchanged": true,
+          "updater_and_kernel_unchanged": true,
+          "RAUC_worker_idle_after_health": true,
+          "GUI_note_lock_logout_pass": true
+        },
+        "update": {
+          "boot_slots": [
+            "A",
+            "B",
+            "B",
+            "A",
+            "A"
+          ],
+          "healthy_boots": 5,
+          "identity_shadow_and_user_tree_unchanged": true,
+          "updater_and_kernel_unchanged": true,
+          "RAUC_worker_idle_after_health": true,
+          "GUI_note_lock_logout_pass": true
+        },
+        "badhealth": {
+          "boot_slots": [
+            "A",
+            "B",
+            "A",
+            "A"
+          ],
+          "healthy_boots": 3,
+          "identity_shadow_and_user_tree_unchanged": true,
+          "updater_and_kernel_unchanged": true,
+          "RAUC_worker_idle_after_health": true,
+          "GUI_note_lock_logout_pass": true
+        }
+      },
+      "grubenv": {
+        "control": {
+          "ORDER": "A B",
+          "A_OK": "1",
+          "A_TRY": "0",
+          "B_OK": "0",
+          "B_TRY": "0"
+        },
+        "update": {
+          "ORDER": "A B",
+          "A_OK": "1",
+          "A_TRY": "0",
+          "B_OK": "1",
+          "B_TRY": "0"
+        },
+        "badhealth": {
+          "ORDER": "B A",
+          "A_OK": "1",
+          "A_TRY": "0",
+          "B_OK": "1",
+          "B_TRY": "1"
+        }
+      },
+      "source_identity_and_user_tree_preserved": true
+    },
+    "amd64": {
+      "runtime": {
+        "control": {
+          "boot_slots": [
+            "A"
+          ],
+          "healthy_boots": 1,
+          "identity_shadow_and_user_tree_unchanged": true,
+          "updater_and_kernel_unchanged": true,
+          "RAUC_worker_idle_after_health": true,
+          "GUI_note_lock_logout_pass": true
+        },
+        "update": {
+          "boot_slots": [
+            "A",
+            "B",
+            "B",
+            "A",
+            "A"
+          ],
+          "healthy_boots": 5,
+          "identity_shadow_and_user_tree_unchanged": true,
+          "updater_and_kernel_unchanged": true,
+          "RAUC_worker_idle_after_health": true,
+          "GUI_note_lock_logout_pass": true
+        },
+        "badhealth": {
+          "boot_slots": [
+            "A",
+            "B",
+            "A",
+            "A"
+          ],
+          "healthy_boots": 3,
+          "identity_shadow_and_user_tree_unchanged": true,
+          "updater_and_kernel_unchanged": true,
+          "RAUC_worker_idle_after_health": true,
+          "GUI_note_lock_logout_pass": true
+        }
+      },
+      "grubenv": {
+        "control": {
+          "ORDER": "A B",
+          "A_OK": "1",
+          "A_TRY": "0",
+          "B_OK": "0",
+          "B_TRY": "0"
+        },
+        "update": {
+          "ORDER": "A B",
+          "A_OK": "1",
+          "A_TRY": "0",
+          "B_OK": "1",
+          "B_TRY": "0"
+        },
+        "badhealth": {
+          "ORDER": "B A",
+          "A_OK": "1",
+          "A_TRY": "0",
+          "B_OK": "1",
+          "B_TRY": "1"
+        }
+      },
+      "source_identity_and_user_tree_preserved": true
+    }
+  },
+  "QEMU_case_workflows": 6,
+  "boot_attempts": 20,
+  "healthy_boots": 18,
+  "intentional_health_failures": 2,
+  "read_only_state_audits": 6,
+  "slot_GPT_checks": 6,
+  "whole_image_readbacks": 6,
+  "interruption_tested": false,
+  "operator_rollback_interface": "existing privileged RAUC CLI via QA observer; no GUI feature",
+  "production_trust": false,
+  "Alpha_Beta_approved": false,
+  "full_A3_gate_closed": false,
+  "physical_ARM64": "pending",
+  "current_ThinkPad": "pending",
+  "USB": "unchanged",
+  "default_root_growth_bytes": 0,
+  "document_sha256": {
+    "AGENTS.md": "e0ff062f5367a9cdb40f85bffbf78dbaabf44cf8dff3acb5805db933d97859ab",
+    "README.md": "2cf8a42b7a3bc2f6fb3c647f2215443bc1b6e34d3a994941b2bcd2e5dcc1508e",
+    "docs/milestones.md": "665091d070d8c3c1533a2b0a9d9efd339a346dfc723e34ba76f5d1df97847584",
+    "docs/Release-Readiness-Checklist.txt": "14f8e6b7f65777acc3617e81be076cf5bd71244bec58646cf57befe9d7c39ecd",
+    "docs/A3-plan.txt": "cd5a209d118169cce7a2317281b61788a8f99a19d5063bc99b541732dc2e2404",
+    "docs/A3.2-remaining-matrix.txt": "6bef31f909799de2ed7aca38069881faa6f1b9956699b8cabf7578cfa086f5d9",
+    "docs/A3.2-ab-results.txt": "896b3288b3280baea9394a77c8692a1e3c7dcf9d03f32cfb8f2ada80134c633c",
+    "docs/A3.2-ab-plan.txt": "1c788a6c8525265dbc538b0ad39ac5567ebb686c93ac6222d3a4e6cbfab32c64",
+    "docs/A3.2-ab-operator-guide.txt": "984eaa8de3379ba803741d50c6e9531574f94a32b55f730d9a49f29282d68ec8",
+    "docs/A3.2-ab-reproduction.txt": "ddf52ac3c26a968348197db23faa193497a280c6d06e60f85738b51cbccaacfb"
+  },
+  "evidence_sha256": {
+    "evidence/a3.2-ab-r1/input-identity.json": "9f43ed26a0fb7a13fe2324fea3394a2b8b4c9623faa05afda073a0ae45abf80a",
+    "evidence/a3.2-ab-r1/arm64-control-state.json": "0c8c0f1971d49a01f22a1f8c8da43f1ff5a16d9cf63429f821f2df2262f40c64",
+    "evidence/a3.2-ab-r1/amd64-artifact-verification.json": "16931216d2c5c37d544c6d3683936e903185867839781e4c1193797f75bb5ee3",
+    "evidence/a3.2-ab-r1/arm64-badhealth-state.json": "b4b4399cdecd792af8b8ad23953b81c3625c6b4f898715d3b32ff11d1432bf5f",
+    "evidence/a3.2-ab-r1/amd64-update-gpt.json": "99c90546b2f19efae455be0f0479bf6d54932c8b10d99c77060e15c3008a1481",
+    "evidence/a3.2-ab-r1/amd64-update-runtime.json": "e5e2076f9a86b80e57add024cefeb9a93a86e9a989a3985aeb04820aac4a449a",
+    "evidence/a3.2-ab-r1/amd64-visual-inspection.json": "4cd7240299146ae493f1a431346a847138b98a6b70a40f19d6eed013d9bd0103",
+    "evidence/a3.2-ab-r1/amd64-badhealth-gpt.json": "99c90546b2f19efae455be0f0479bf6d54932c8b10d99c77060e15c3008a1481",
+    "evidence/a3.2-ab-r1/arm64-control-gpt.json": "449d39d143ce759051c427ac225d8bcdbea3f9b89ae1a572cd99c8d4291f1558",
+    "evidence/a3.2-ab-r1/compiler-final-clean.json": "601e46c8e73633ba095d8654263603e5a13e344237622d3322a98c62ecfefd95",
+    "evidence/a3.2-ab-r1/source-identity.json": "6ef53d05d91d409aeae8520553e0fa1af4c1e15c356ebdf5edc42e07fb31d45e",
+    "evidence/a3.2-ab-r1/amd64-payloads.json": "ab376513e014a452f15b129f064a78e7b1d0f9518329b5a6c56f9baba2e25287",
+    "evidence/a3.2-ab-r1/amd64-update-state.json": "cfb5171cfdeef7b5f659de16ccd95aaf7f346efd39d02a91a04544054a3d8587",
+    "evidence/a3.2-ab-r1/arm64-artifact-verification.json": "414c2dcbb5514dececf8c7eace423c31aca662a568ae0b552912f3b05e37e43d",
+    "evidence/a3.2-ab-r1/arm64-update-runtime.json": "481907f8b5dbe4552b32ba4c05faed0a111b5b8945f2e04415c8419fb2933fcd",
+    "evidence/a3.2-ab-r1/arm64-badhealth-runtime.json": "b10523777ef56c87eaa37e6fbbbbd546ff2f322d9b368fda73bbcb91df6a1857",
+    "evidence/a3.2-ab-r1/artifact-verification.json": "20938f7810217f71f0c5bd473909665b6a2f0f543f17cfa3e5a7ea68e4a5c918",
+    "evidence/a3.2-ab-r1/amd64-runtime-verification.json": "b5893d9b888ca8a331e2b46b9f06c610cf7db5140fb13cd29bee7efcf1757e7c",
+    "evidence/a3.2-ab-r1/arm64-payloads.json": "9dcc6d051012344483fb536787b59d331e4aab39b777b0d0af32ca0e23663519",
+    "evidence/a3.2-ab-r1/amd64-control-runtime.json": "5d175895b3c648cc0ebb63f44de40939ce818ee1721bd7713a20434635d74ce6",
+    "evidence/a3.2-ab-r1/arm64-update-state.json": "1f16625b8bf051072385b031d515499d3c88ea48cd59b45cf526d72e5c0f4d7e",
+    "evidence/a3.2-ab-r1/amd64-badhealth-state.json": "bf916f1065e815ef789557746dd298543482f1363b9b96b935fdd063836ccddd",
+    "evidence/a3.2-ab-r1/amd64-control-state.json": "8bff173394ec74936354162f482fd92114ebbbbf6fec65332b2cbe1c410a5e7e",
+    "evidence/a3.2-ab-r1/arm64-runtime-verification.json": "94663c1e7bd48c5e620ae2790331e49f3634ba5c6b03690528fc437305049ff3",
+    "evidence/a3.2-ab-r1/visual-inspection.json": "8605b799b828f00d74787f25da96e68a0a4d4ce2a39748547e8a8269247d120a",
+    "evidence/a3.2-ab-r1/image-identity.json": "f8287ab0032b3db1f60594f736b2cca42d219de7118a6c48de9a2c2c468e0142",
+    "evidence/a3.2-ab-r1/arm64-badhealth-gpt.json": "449d39d143ce759051c427ac225d8bcdbea3f9b89ae1a572cd99c8d4291f1558",
+    "evidence/a3.2-ab-r1/arm64-update-gpt.json": "449d39d143ce759051c427ac225d8bcdbea3f9b89ae1a572cd99c8d4291f1558",
+    "evidence/a3.2-ab-r1/footprint.json": "1ff0b37ad273e8abbd1db23a7ea5ae93ec4fb2040784c7eaad81d3917a2ad29d",
+    "evidence/a3.2-ab-r1/craft-inspection-limits.json": "a934d32629019e7a03347b61cf9aed0a9effc61585829318b9af020f96a1b4f9",
+    "evidence/a3.2-ab-r1/amd64-badhealth-runtime.json": "9d8541a620458f93726c96d21817bd492a60c9a1ab65039dd6b25c41758cd091",
+    "evidence/a3.2-ab-r1/amd64-control-gpt.json": "99c90546b2f19efae455be0f0479bf6d54932c8b10d99c77060e15c3008a1481",
+    "evidence/a3.2-ab-r1/arm64-visual-inspection.json": "6469a1de26278901638a58701b85b143736fa8608ca41877418a0aaaccfb0382",
+    "evidence/a3.2-ab-r1/arm64-control-runtime.json": "fc34fe5005170d6c7810d2240c4a480b5a2d4a1121447d09ba6e8c8a82a28a38"
+  }
+}

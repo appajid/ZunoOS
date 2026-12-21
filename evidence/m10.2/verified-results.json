@@ -1,0 +1,249 @@
+{
+  "status": "M10.2 verified in QEMU; M10 remains open",
+  "date": "2026-11-14",
+  "physical_arm64": "pending",
+  "usb": "unchanged",
+  "profiles": "mutable M8-derived desktop fixtures; not integrated with signed M9 slots",
+  "results": {
+    "arm64": {
+      "search_scan_us": [
+        841,
+        652,
+        272,
+        279,
+        396,
+        476,
+        290,
+        154,
+        164,
+        376,
+        174,
+        363,
+        163,
+        118,
+        142,
+        129,
+        117,
+        123,
+        65,
+        64,
+        134,
+        122,
+        127,
+        302
+      ],
+      "search_scan_max_us": 841,
+      "idle_ram_delta_median_mib": 0.98,
+      "native_growth_bytes": 8,
+      "gui_checks": 30,
+      "boots": 2,
+      "filesystem_checks": 28,
+      "search_navigation_checks": 28,
+      "native_bytes": 135120,
+      "prior_m8_native_bytes": 135112,
+      "native_sha256": "62e32ee59683309e94eef6083eca688a805ee1b992ce88265d7f09d38aa16521",
+      "idle_ram_mib_samples": [
+        156.34,
+        156.27,
+        156.26,
+        158.86,
+        158.54,
+        158.48
+      ],
+      "idle_ram_median_mib": 157.41,
+      "idle_cpu_busy_percent": [
+        0.1,
+        0.1,
+        0.1,
+        0.0
+      ],
+      "first_frame_monotonic_s": [
+        56.221353,
+        2.485457
+      ],
+      "selected_process_pss": [
+        {
+          "name": "name=weston",
+          "mib": 16.0859375
+        },
+        {
+          "name": "name=zuno-shell",
+          "mib": 10.2490234375
+        },
+        {
+          "name": "name=zuno-platform",
+          "mib": 0.7373046875
+        },
+        {
+          "name": "name=zuno-app-runtime",
+          "mib": 0.515625
+        },
+        {
+          "name": "name=weston",
+          "mib": 16.033203125
+        },
+        {
+          "name": "name=zuno-shell",
+          "mib": 10.1376953125
+        },
+        {
+          "name": "name=zuno-platform",
+          "mib": 0.7392578125
+        },
+        {
+          "name": "name=zuno-app-runtime",
+          "mib": 0.51953125
+        }
+      ],
+      "persistence_audit": {
+        "packages_unchanged": true,
+        "baseline_helpers_unchanged": true,
+        "filtered_target_preserved": true,
+        "result": "verified",
+        "arch": "arm64",
+        "saved_file_sha256": "2cb8e9873ef50c496c0d8542f745d6f6c391dcf2f361176996c8d1f8f4ecd577",
+        "file_bytes": 27,
+        "no_overwrite_verified": true,
+        "trash_empty_after_undo": true,
+        "file_and_appearance_survive_two_boots": true,
+        "visible_entries": 92,
+        "native_image_binary_sha256": "62e32ee59683309e94eef6083eca688a805ee1b992ce88265d7f09d38aa16521",
+        "boot_logs": 2,
+        "physical_arm64": "pending"
+      },
+      "serial_sha256": {
+        "arm64-boot1.serial.log": "db4d1477ad8662c39bb0b5c2b3056887477615c33fb38a3f359dae0bb0130acd",
+        "arm64-boot2.serial.log": "ea0d4b39c90faaeec9a0aed49c9486124ea50629b365189823545c032547ae3c"
+      }
+    },
+    "amd64": {
+      "search_scan_us": [
+        2537,
+        2501,
+        2209,
+        2210,
+        2257,
+        4392,
+        2791,
+        1267,
+        859,
+        5094,
+        4252,
+        4720,
+        797,
+        1346,
+        738,
+        1689,
+        1408,
+        1391,
+        1448,
+        1824,
+        1922,
+        1436,
+        1611,
+        4898
+      ],
+      "search_scan_max_us": 5094,
+      "idle_ram_delta_median_mib": -5.07,
+      "native_growth_bytes": 4128,
+      "gui_checks": 30,
+      "boots": 2,
+      "filesystem_checks": 28,
+      "search_navigation_checks": 28,
+      "native_bytes": 106544,
+      "prior_m8_native_bytes": 102416,
+      "native_sha256": "7820fe24b52595f546d3d9325a195d91ea2dea6d708164efeb9216c9ec4479e0",
+      "idle_ram_mib_samples": [
+        232.43,
+        232.39,
+        232.39,
+        211.29,
+        211.26,
+        211.26
+      ],
+      "idle_ram_median_mib": 221.84,
+      "idle_cpu_busy_percent": [
+        0.4,
+        0.3,
+        0.4,
+        0.3
+      ],
+      "first_frame_monotonic_s": [
+        22.497682,
+        20.006605
+      ],
+      "selected_process_pss": [
+        {
+          "name": "name=weston",
+          "mib": 16.169921875
+        },
+        {
+          "name": "name=zuno-shell",
+          "mib": 10.2578125
+        },
+        {
+          "name": "name=zuno-platform",
+          "mib": 0.8505859375
+        },
+        {
+          "name": "name=zuno-app-runtime",
+          "mib": 0.58984375
+        },
+        {
+          "name": "name=weston",
+          "mib": 16.1796875
+        },
+        {
+          "name": "name=zuno-shell",
+          "mib": 10.1796875
+        },
+        {
+          "name": "name=zuno-platform",
+          "mib": 0.8447265625
+        },
+        {
+          "name": "name=zuno-app-runtime",
+          "mib": 0.6181640625
+        }
+      ],
+      "persistence_audit": {
+        "packages_unchanged": true,
+        "baseline_helpers_unchanged": true,
+        "filtered_target_preserved": true,
+        "result": "verified",
+        "arch": "amd64",
+        "saved_file_sha256": "2cb8e9873ef50c496c0d8542f745d6f6c391dcf2f361176996c8d1f8f4ecd577",
+        "file_bytes": 27,
+        "no_overwrite_verified": true,
+        "trash_empty_after_undo": true,
+        "file_and_appearance_survive_two_boots": true,
+        "visible_entries": 92,
+        "native_image_binary_sha256": "7820fe24b52595f546d3d9325a195d91ea2dea6d708164efeb9216c9ec4479e0",
+        "boot_logs": 2,
+        "physical_arm64": "pending"
+      },
+      "serial_sha256": {
+        "amd64-boot1.serial.log": "a30e3cee8cf2cb7a34b8c3dcef59560115d08ce6eabf1402ed525835556d3015",
+        "amd64-boot2.serial.log": "c3f337d6a061001af262cb4a9a1c7e95815430aa1a87cca717472713d6cee837"
+      }
+    }
+  },
+  "reference": "https://flowos.veloticstudios.com/",
+  "limitations": [
+    "one-session immediate Trash undo only",
+    "activity feedback only, no external notification protocol",
+    "no authenticated screen lock",
+    "no full IME or accessibility interface certification",
+    "1024x768 QEMU workflow, additional scaling remains open",
+    "8 KiB text-preview/new-file workflow; no overwrite editor",
+    "current-folder filename filter only; ASCII case folding and exact other UTF-8 bytes",
+    "64-byte query and 32-folder capability-depth caps; no recursive search or indexer",
+    "512-entry list / 4096 directory-entry scan caps"
+  ],
+  "budgets": {
+    "native_growth_max_bytes": 16384,
+    "idle_ram_median_delta_max_mib": 32,
+    "idle_cpu_max_percent": 3,
+    "native_90_entry_search_max_us": 500000
+  }
+}

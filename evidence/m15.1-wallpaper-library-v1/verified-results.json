@@ -1,0 +1,173 @@
+{
+  "status": "wallpaper library feature verified",
+  "date": "2026-11-19T02:57:27.238318+05:30",
+  "scope": "ten-image native wallpaper picker; not M15.1 milestone acceptance or release qualification",
+  "images": 10,
+  "assets_bytes": 1847719,
+  "display_resolution": [
+    1280,
+    720
+  ],
+  "thumbnail_resolution": [
+    160,
+    90
+  ],
+  "cache_pixel_buffer_bytes": {
+    "one_selected_image": 3686400,
+    "all_ten_thumbnails": 576000
+  },
+  "memory_scope": "calculated Cairo pixel buffers only; excludes JPEG decoder scratch memory and all other process/OS memory; no whole-system RAM/CPU measurement in this feature run",
+  "results": {
+    "arm64": {
+      "native": {
+        "bytes": 201800,
+        "sha256": "8acc2109acc938376636aaa23c2408069e0162fc63fe883a4213023f28cd4012",
+        "growth_bytes": 20976
+      },
+      "qemu_cold_boots": 2,
+      "private_persistence": {
+        "result": "verified",
+        "read_only_decrypted_audit": true,
+        "selection": 9,
+        "selected_wallpaper": "Taj Mahal",
+        "uid": 996,
+        "gid": 988,
+        "mode": "0600",
+        "preference_sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+        "inherited_private_note_preserved": true
+      },
+      "root": {
+        "result": "verified",
+        "scope": "wallpaper test root only",
+        "retained_ELF": {
+          "usr/lib/zunoos/compositor/desktop-shell.so": "ae34a1945c24748c0a9e389b34e508afc9145ad5afc462fcabcc7f3fb76c5bcb",
+          "usr/lib/zunoos/libzuno-accessibility.so": "232c756919c409d656c36f81e75ebd0ed05a2be2164920c3f351fecfe277f6dd",
+          "usr/lib/zunoos/zuno-accessibility-broker": "87debc457e97456546dc4300dcecf366f9bc1df03c2bcb0ecfc701471bdb862b",
+          "usr/lib/zunoos/zuno-controls": "4b25f555f360ab5e78803abce29d556861975043302c7a096075cc3979236d50",
+          "usr/lib/zunoos/zuno-keytrace": "36050ce1e0fd0486cde5469b5441a0dad4cba9950d185d9792adb26aa5f545fb",
+          "usr/lib/zunoos/zuno-unlock": "b5382b8b8d52ba88d231024b05598e79487368a4461670d486f0710dc2c64199",
+          "usr/lib/zunoos/zuno-update": "c42cc35a6b31ef1d86e960aa307b8e01f3de136ba6e1bfaf884cfe8a511195a1",
+          "usr/lib/zunoos/zuno-wifi-recovery": "2a9d3722d1f156dad81b039461544e828662e7607fc1c45e69806582328f7980"
+        },
+        "updated_ELF": {
+          "usr/lib/zunoos/settings/zuno-settings": "8acc2109acc938376636aaa23c2408069e0162fc63fe883a4213023f28cd4012",
+          "usr/lib/zunoos/zuno-picker": "8acc2109acc938376636aaa23c2408069e0162fc63fe883a4213023f28cd4012",
+          "usr/lib/zunoos/zuno-shell": "8acc2109acc938376636aaa23c2408069e0162fc63fe883a4213023f28cd4012"
+        },
+        "assets": {
+          "3-thumb.jpg": "be7c9688f1867e54f1e3921d639000ff102c845e33e253e6d3dfea4f64a3dc7c",
+          "5-thumb.jpg": "5f63dbe6c63ea293af106398a131a3c987d09ebddd3db8200c3e1024e17abba4",
+          "8.jpg": "3a2eddf3242882f37f8adf7d86f9967ff8349d3c1b21104979c3f69074fd2cbe",
+          "8-thumb.jpg": "2936485f0d3b5288776ea76d64a102641ef77f4c144fa9d94a56868c2feeb792",
+          "9.jpg": "6dcb3f62596d04adb0da39f275da10fb88f74126bc464bf554169ecf7326ee66",
+          "2-thumb.jpg": "bd160fb0efa2e5c279c6585679a3ce88f2d0f7e828da156fc7f21fe972dafade",
+          "4-thumb.jpg": "01aa8e50348ca4a5389ce9b3b4b4604e374ed664b8f391cb88341fb62e7eea93",
+          "9-thumb.jpg": "25b2199658911f766d354ad6795e611d4288a9f499f43503851049f81238458f",
+          "1-thumb.jpg": "ae070a9ee6938698431f275c9616ce5dfc5c1063d3ad137f5f78a5e99e7be9ae",
+          "7-thumb.jpg": "c98aaedf28779bbfc4da54539557053bc622ae28ebb19073207921a5403aa5f1",
+          "4.jpg": "f83067bcca5ddbd15b0ae74973b2d64b3a052d78102722bb2002508d71005380",
+          "0-thumb.jpg": "7ff82eb62f55c6d91e258880dd0b15f5fc8c432499e8c60a06576f3ca44bd825",
+          "5.jpg": "c6e06e3c86b77893ebdb2ed76efb3e2b6ae671edbee9f225cd08ea3e09f37db7",
+          "7.jpg": "3a415ab001fe608f900d3991d4315620cc6857b0090c4aa446b9180c3bcfea47",
+          "6.jpg": "38aabd1f82eb5fabf35a0156619139c61754fcf50c928c6bb0c1ff7002d0c270",
+          "2.jpg": "d54641e7158d166b2d147bf8adc8e9f4c4ba20eaaf8f2893a99b691ba91dece8",
+          "6-thumb.jpg": "82d84e91b0d01dbb8d5eb012d4d40f815820971a8e62d97227379f5461046719",
+          "3.jpg": "e1afcac0210902ca118ae35e332f0376b5d76ab6d41c778534eb39bf88b706f4",
+          "1.jpg": "ce1ba7802f2fd950c0703210579bc854923528e5e7fc0ee7c2d23c8ef19d44cb",
+          "0.jpg": "f35fe60adf1e2743d947907319e599697f315745de41ec6cd1a66ee852c4ff34"
+        },
+        "package_database_unchanged": true,
+        "kernel_unchanged": true,
+        "root_bytes": 410087424,
+        "root_growth_bytes": 1806336,
+        "no_QA_observer_in_root": true
+      }
+    },
+    "amd64": {
+      "native": {
+        "bytes": 201912,
+        "sha256": "13447ae9088f9aa62094f27ca067e148c1ceee7d417ce6b9011eb6e380e68f46",
+        "growth_bytes": 12832
+      },
+      "qemu_cold_boots": 2,
+      "private_persistence": {
+        "result": "verified",
+        "read_only_decrypted_audit": true,
+        "selection": 9,
+        "selected_wallpaper": "Taj Mahal",
+        "uid": 996,
+        "gid": 988,
+        "mode": "0600",
+        "preference_sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+        "inherited_private_note_preserved": true
+      },
+      "root": {
+        "result": "verified",
+        "scope": "wallpaper test root only",
+        "retained_ELF": {
+          "usr/lib/zunoos/compositor/desktop-shell.so": "3606db8460a01add743dfdd1ce6f5355fa5655b046c1bffed2c479ebb708099f",
+          "usr/lib/zunoos/libzuno-accessibility.so": "9025d8377254a1b42a1e4f6bed46668edefa54bd4199399cd393f5c40595c638",
+          "usr/lib/zunoos/zuno-accessibility-broker": "6e0886eb5f86a624567dc77dceedc4f957aef3d7322f0802875459ad7cac358d",
+          "usr/lib/zunoos/zuno-controls": "ea10da569da56a7442c3c0d7ad2bccc930a1c3944c54c075d49cd7eb692ecf9d",
+          "usr/lib/zunoos/zuno-keytrace": "70f104123d7c195f188aa9f908103dc3db390ac73f5de06d84c95aa27c3cf848",
+          "usr/lib/zunoos/zuno-unlock": "cdad5536122b7c23f757b48ed55a4bb4b58ba3613299b2d6866174b35fe6625b",
+          "usr/lib/zunoos/zuno-update": "09f2d6f1f5b009ffdbdad6c7ddb4eea52ca9e04e54a66ccd7f3bbdf5110ce5a9",
+          "usr/lib/zunoos/zuno-wifi-recovery": "6afd9168bdc149ac13ae2830b2283c42ce0acfe59175664537caceac25943211"
+        },
+        "updated_ELF": {
+          "usr/lib/zunoos/settings/zuno-settings": "13447ae9088f9aa62094f27ca067e148c1ceee7d417ce6b9011eb6e380e68f46",
+          "usr/lib/zunoos/zuno-picker": "13447ae9088f9aa62094f27ca067e148c1ceee7d417ce6b9011eb6e380e68f46",
+          "usr/lib/zunoos/zuno-shell": "13447ae9088f9aa62094f27ca067e148c1ceee7d417ce6b9011eb6e380e68f46"
+        },
+        "assets": {
+          "3-thumb.jpg": "be7c9688f1867e54f1e3921d639000ff102c845e33e253e6d3dfea4f64a3dc7c",
+          "5-thumb.jpg": "5f63dbe6c63ea293af106398a131a3c987d09ebddd3db8200c3e1024e17abba4",
+          "8.jpg": "3a2eddf3242882f37f8adf7d86f9967ff8349d3c1b21104979c3f69074fd2cbe",
+          "8-thumb.jpg": "2936485f0d3b5288776ea76d64a102641ef77f4c144fa9d94a56868c2feeb792",
+          "9.jpg": "6dcb3f62596d04adb0da39f275da10fb88f74126bc464bf554169ecf7326ee66",
+          "2-thumb.jpg": "bd160fb0efa2e5c279c6585679a3ce88f2d0f7e828da156fc7f21fe972dafade",
+          "4-thumb.jpg": "01aa8e50348ca4a5389ce9b3b4b4604e374ed664b8f391cb88341fb62e7eea93",
+          "9-thumb.jpg": "25b2199658911f766d354ad6795e611d4288a9f499f43503851049f81238458f",
+          "1-thumb.jpg": "ae070a9ee6938698431f275c9616ce5dfc5c1063d3ad137f5f78a5e99e7be9ae",
+          "7-thumb.jpg": "c98aaedf28779bbfc4da54539557053bc622ae28ebb19073207921a5403aa5f1",
+          "4.jpg": "f83067bcca5ddbd15b0ae74973b2d64b3a052d78102722bb2002508d71005380",
+          "0-thumb.jpg": "7ff82eb62f55c6d91e258880dd0b15f5fc8c432499e8c60a06576f3ca44bd825",
+          "5.jpg": "c6e06e3c86b77893ebdb2ed76efb3e2b6ae671edbee9f225cd08ea3e09f37db7",
+          "7.jpg": "3a415ab001fe608f900d3991d4315620cc6857b0090c4aa446b9180c3bcfea47",
+          "6.jpg": "38aabd1f82eb5fabf35a0156619139c61754fcf50c928c6bb0c1ff7002d0c270",
+          "2.jpg": "d54641e7158d166b2d147bf8adc8e9f4c4ba20eaaf8f2893a99b691ba91dece8",
+          "6-thumb.jpg": "82d84e91b0d01dbb8d5eb012d4d40f815820971a8e62d97227379f5461046719",
+          "3.jpg": "e1afcac0210902ca118ae35e332f0376b5d76ab6d41c778534eb39bf88b706f4",
+          "1.jpg": "ce1ba7802f2fd950c0703210579bc854923528e5e7fc0ee7c2d23c8ef19d44cb",
+          "0.jpg": "f35fe60adf1e2743d947907319e599697f315745de41ec6cd1a66ee852c4ff34"
+        },
+        "package_database_unchanged": true,
+        "kernel_unchanged": true,
+        "root_bytes": 421543936,
+        "root_growth_bytes": 1810432,
+        "no_QA_observer_in_root": true
+      }
+    }
+  },
+  "evidence": {
+    "evidence/m15.1-wallpaper-library-v1/arm64-boot1.json": "5bc4b72e030183a5f364791dcfce924446ee0d917214d65d843c6fdbe17d733b",
+    "evidence/m15.1-wallpaper-library-v1/arm64-boot2.json": "1ce0f963333b347cc4079fc8969a066271b2f9d7b73acaf930eff86b626d973f",
+    "evidence/m15.1-wallpaper-library-v1/arm64-private-state-audit.json": "8237df7f75e9fec26097f2e485c45f8b60ba517dd86fd3dff0f1b742985cfc57",
+    "evidence/m15.1-wallpaper-library-v1/arm64-root-component-audit.json": "aca48c7a615fe4b298c6b2464b5e99dd49ef58543a724ed8a64e92577b31c561",
+    "evidence/m15.1-wallpaper-library-v1/amd64-boot1.json": "47ea5b2f5d8b6070c086c4d7f0deb3b01fa7a98d90f04cb54407fb8dfec4b2be",
+    "evidence/m15.1-wallpaper-library-v1/amd64-boot2.json": "7b1116a65a228af9c60eeb6c330e0f1f10093708d3ce9c639dc1ff1af7c2d4e5",
+    "evidence/m15.1-wallpaper-library-v1/amd64-private-state-audit.json": "8237df7f75e9fec26097f2e485c45f8b60ba517dd86fd3dff0f1b742985cfc57",
+    "evidence/m15.1-wallpaper-library-v1/amd64-root-component-audit.json": "b705656aa6290bd6cc43ac35ce60d9efa3d8589d3a0d2cfec22ad25427e265e3"
+  },
+  "physical_ARM64": "pending",
+  "USB": "unchanged",
+  "broader_M15_1_qualification": "pending",
+  "windows_macOS_compatibility": "not tested by this feature",
+  "production_release_approved": false,
+  "compiler_shutdown": {
+    "root_remounted_read_only": true,
+    "root_mount_options": "ro,relatime,discard,errors=remount-ro",
+    "scope": "retained custom-init compiler VM only; target/USB unchanged"
+  },
+  "compiler_container_check": "no errors"
+}
