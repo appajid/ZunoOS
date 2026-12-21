@@ -1,0 +1,3 @@
+#include <cairo/cairo.h>
+#include <cstdio>
+int main(int argc,char**argv){if(argc!=3)return 64;auto*src=cairo_image_surface_create_from_png(argv[1]);if(cairo_surface_status(src)!=CAIRO_STATUS_SUCCESS)return 1;int w=cairo_image_surface_get_width(src),h=cairo_image_surface_get_height(src);if(w<1280||h<720||w>8192||h>8192)return 2;auto*out=cairo_image_surface_create(CAIRO_FORMAT_RGB24,1280,720);auto*c=cairo_create(out);cairo_scale(c,1280./w,720./h);cairo_set_source_surface(c,src,0,0);cairo_pattern_set_filter(cairo_get_source(c),CAIRO_FILTER_BEST);cairo_paint(c);bool ok=cairo_status(c)==CAIRO_STATUS_SUCCESS&&cairo_surface_write_to_png(out,argv[2])==CAIRO_STATUS_SUCCESS;cairo_destroy(c);cairo_surface_destroy(out);cairo_surface_destroy(src);return ok?0:3;}

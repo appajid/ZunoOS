@@ -1,0 +1,56 @@
+ZunoOS C2 independent installation and recovery — engineering media
+
+Boot the matching rescue.img as the first virtio disk, an ext4 filesystem disk
+labelled ZUNOWORK as the second, with no host shares/network. ARM64 requires
+QEMU's UEFI firmware; x86-64 uses BIOS. Kernel, initrd, native tools/libraries,
+GRUB modules and the pinned ordinary template are all on rescue.img. No retained
+compiler image or SDK is needed. The console has local operator root authority.
+This is offline engineering media, not production-signed or secure-boot media.
+Do not expose its console to untrusted users.
+
+The media mounts its own payload read-only at /payload and the existing ext4
+workspace at /work. It never formats a workspace or installs to a physical disk.
+Only ext4 destinations are qualified; FAT, tmpfs, 9p and other filesystems are
+refused. Other filesystems may eventually be added with separate qualification.
+
+Fresh installation:
+  cat /etc/zunoos/install-source.pin
+  zuno-provision /payload/install-template.img /work/installed.img ARCH SHA256 --create-new-image
+For a desktop with optional application runtimes, append --desktop-storage to
+that command. It creates an 8900 MiB virtual disk with a 6656 MiB encrypted
+state partition. The default command creates a 2756 MiB disk with 512 MiB
+of encrypted state. Choose the profile when creating the image. Binding and
+copy-only recovery use the same commands for both profiles.
+Use the architecture/digest from the trusted media pin. Choose three different
+credentials at the hidden prompts (disk, recovery, desktop). No preset password
+exists. Keep installed.luks-header privately and separately. Preserve partial
+outputs on failure; use a new destination path for retry. A filename alone is
+not a success receipt. See /usr/share/zunoos/provisioning.txt for publication rules.
+
+Immediately after a successful install, while its header is intact:
+  zuno-rescue bind /work/installed.img /work/installed.luks-header /work/installed.binding
+Record the printed binding SHA256 independently. Keep the binding and private
+header backup safely. The binding is a local operator trust record, not a digital
+release signature. It contains no password or volume key. Backups from another
+installation, an older binding or an incompatible architecture are not substitutes.
+After changing LUKS keys, make a new backup and trusted binding; old headers can
+restore old key access. This tool is not a key-revocation or antirollback system.
+
+Recovery is copy-only. Keep the original damaged image untouched:
+  zuno-rescue restore /work/damaged.img /work/recovered.img /work/installed.luks-header /work/installed.binding TRUSTED_BINDING_SHA256 --restore-new-copy
+The tool checks exact backup bytes, native architecture, GPT identity/geometry,
+image size and backup UUID before creating a private recovered.img.partial.
+It copies/readbacks the damaged image, restores only the header into that held
+copy, checks all non-header bytes unchanged, syncs and exclusively publishes the
+new path. Errors retain partial evidence. Never manually promote or boot a partial.
+Wrong/missing bindings, wrong backups, existing outputs and physical devices are
+refused. Do not derive TRUSTED_BINDING_SHA256 from an untrusted damaged source.
+
+After success, unlock the recovered image with your recovery credential in a
+trusted environment and verify files/login before adopting it. The recovery
+password alone cannot reconstruct a destroyed LUKS header. There is no password
+reset, filesystem repair or boot-state repair in this command; C3 is separate.
+
+sync
+umount /work
+poweroff -f

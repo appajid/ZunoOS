@@ -1,0 +1,62 @@
+From a45cdb14df267beb8c1bd3c96448ac0b94ad977f Mon Sep 17 00:00:00 2001
+From: Jan Luebbe <jlu@pengutronix.de>
+Date: Fri, 2 Jan 2026 18:39:33 +0100
+Subject: [PATCH] src/dm: fix compatibility with new dm-verity output in since
+ v6.19-rc1
+
+In [1], the dm-verity status output was extend with the number of blocks
+corrected by FEC (which we don't use). Split the status output on spaces
+and check only the first field to fix compatibility.
+
+[1] https://git.kernel.org/linus/ae97648e14f7907f4b0e0b295eb2fdcf43806f9d
+
+Fixes: #1842
+Reported-by: Nuno Goncalves <nunojpg@gmail.com>
+Signed-off-by: Jan Luebbe <jlu@pengutronix.de>
+---
+ src/dm.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/src/dm.c b/src/dm.c
+index a137e4251..467bcf046 100644
+--- a/src/dm.c
++++ b/src/dm.c
+@@ -70,22 +70,34 @@ static const gchar* dmtype_to_str(RaucDMType dmtype)
+ 
+ static gboolean check_status(RaucDMType dmtype, const char *params, GError **error)
+ {
++	g_return_val_if_fail(params != NULL, FALSE);
+ 	g_return_val_if_fail(error == NULL || *error == NULL, FALSE);
+ 
++	g_auto(GStrv) split = g_strsplit(params, " ", -1);
++
+ 	if (dmtype == RAUC_DM_VERITY) {
+-		if (g_strcmp0(params, "V") != 0) {
++		/* https://docs.kernel.org/admin-guide/device-mapper/verity.html#status */
++		if (g_strv_length(split) < 1) {
++			g_set_error(error,
++					G_FILE_ERROR,
++					G_FILE_ERROR_FAILED,
++					"Unexpected empty dm-verity status '%s' (instead of 'V')", params);
++			return FALSE;
++		}
++		if (g_strcmp0(split[0], "V") != 0) {
+ 			g_set_error(error,
+ 					G_FILE_ERROR,
+ 					G_FILE_ERROR_FAILED,
+-					"Unexpected dm-verity status '%s' (instead of 'V')", params);
++					"Unexpected dm-verity check status '%s' (instead of 'V')", split[0]);
+ 			return FALSE;
+ 		}
+ 	} else if (dmtype == RAUC_DM_CRYPT) {
+-		if (g_strcmp0(params, "\0") != 0) {
++		/* status should be empty for dm-crypt */
++		if (g_strv_length(split) != 0) {
+ 			g_set_error(error,
+ 					G_FILE_ERROR,
+ 					G_FILE_ERROR_FAILED,
+-					"Unexpected dm-crypt status '%s' (instead of '\\0')", params);
++					"Unexpected dm-crypt status '%s' (instead of '')", params);
+ 			return FALSE;
+ 		}
+ 	} else {

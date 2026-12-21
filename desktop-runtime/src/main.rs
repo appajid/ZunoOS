@@ -1,4 +1,5 @@
 mod manifest;
+mod session_admission;
 use std::{
     env,
     fs::{self, File, OpenOptions},
@@ -14,7 +15,8 @@ use std::{
     process::Command,
     time::{Duration, Instant},
 };
-const INST: &str = "/opt/zuno/apps/org.zunoos.Settings/1";
+// Built-in Settings follows the signed OS slot; persistent user apps stay in /opt.
+const INST: &str = "/usr/lib/zunoos/settings";
 const SOCK: &str = "/run/zuno-portal/socket";
 const APP_UID: u32 = 993;
 // Linux aarch64 overrides the asm-generic O_NOFOLLOW value used by x86-64.
@@ -343,8 +345,9 @@ fn portal() -> Result<(), String> {
         s.set_write_timeout(Some(Duration::from_millis(250)))
             .map_err(|e| e.to_string())?;
         let peer = uid(&s)?;
-        let req = read_line(&mut s).unwrap_or_default();
-        if let Some(action) = shell_action(peer, &req) {
+        let wire = read_line(&mut s).unwrap_or_default();
+        let Some(req)=session_admission::request(&wire) else{let _=s.write_all(b"D");continue;};
+        if let Some(action) = shell_action(peer, req) {
             let ready = if action == "restart" {
                 system("start", "zuno-first-app.service")
             } else {
@@ -365,7 +368,7 @@ fn portal() -> Result<(), String> {
             system("start", "zuno-picker.service")?;
             pending = Some((s, Instant::now()));
             println!("M5_PICKER_REQUEST");
-        } else if peer == PICKER_UID && ["SELECT welcome.txt", "CANCEL"].contains(&req.as_str()) {
+        } else if peer == PICKER_UID && ["SELECT welcome.txt", "CANCEL"].contains(&req) {
             if let Some((mut app, _)) = pending.take() {
                 let _ = system("stop", "zuno-picker.service");
                 if req == "CANCEL" {
