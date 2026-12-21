@@ -30,3 +30,8 @@ __pycache__/
 
 # macOS folder metadata.
 .DS_Store
+
+# Rust build output.
+/updates-r6/target/
+/controls/target/
+/installer/target/

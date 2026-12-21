@@ -1,0 +1,11 @@
+#!/bin/sh
+# Copy the boot checker and the enrolled update certificate into this slot's initramfs.
+set -eu
+PREREQ=""
+case "${1:-}" in prereqs) echo "$PREREQ";exit 0;;esac
+. /usr/share/initramfs-tools/hook-functions
+copy_exec /usr/lib/zunoos/zuno-bootcheck /sbin/zuno-bootcheck
+mkdir -p "$DESTDIR/usr/lib/zunoos/trust/update"
+cp -p /usr/lib/zunoos/trust/update/leaf.pem "$DESTDIR/usr/lib/zunoos/trust/update/leaf.pem"
+manual_add_modules ext4
+manual_add_modules squashfs
