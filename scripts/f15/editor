@@ -1,0 +1,74 @@
+#!/bin/sh
+# ARM64, fixed portable editor, independent Wine drive.
+set -eu
+[ "$(id -u)" = 992 ] && [ "$(uname -m)" = aarch64 ] && [ -f /run/zuno-fex/ready ] || exit 69
+export HOME=/state/zuno-windows FEX_ROOTFS=/run/fex/root FEX_DISABLEL2CACHE=1 FEX_DYNAMICL1CACHE=1
+export PATH=/run/fex/bin:/usr/bin:/bin WINEDEBUG=fixme-all
+export WINEPREFIX="$HOME/npp-prefix" WINEARCH=win64
+# Do not share FEX server state across the two private network namespaces.
+export HOME="$WINEPREFIX/.home"
+export XDG_DATA_HOME="$HOME/.local/share" XDG_CONFIG_HOME="$HOME/.config"
+test ! -L "$WINEPREFIX" || exit 65
+export XDG_RUNTIME_DIR=/run/zuno-npp WAYLAND_DISPLAY=/run/zuno-npp/wayland-0
+export WINEDLLOVERRIDES='mscoree,mshtml,winemenubuilder.exe=d'
+unset DISPLAY
+drive="$WINEPREFIX/drive_c"
+app="$drive/editor/notepad++.exe"
+verify() {
+  printf '%s  %s\n' 5518ad65f576b993c48da1878bda83a62f7a101d246aefab472379ca8800390c "$1" | sha256sum -c -
+}
+wait_server() { timeout 45 FEX /usr/lib/wine/wineserver64 -w; }
+case "$1" in
+ remove-keep|remove-delete)
+  # Never follow a substituted drive or program directory during removal.
+  for dir in "$WINEPREFIX" "$drive" "$drive/editor"; do
+    test -d "$dir" && test ! -L "$dir" || exit 65
+  done
+  test -f "$app" && test ! -L "$app" || exit 65
+  if [ "$1" = remove-keep ]; then
+    # Preserve the whole workspace including local preferences, plugins and backups.
+    unlink "$app"
+    test ! -e "$app" && test -d "$WINEPREFIX" || exit 66
+  else
+    # Only this editor's private Wine drive. Never accept an IPC path here.
+    test "$WINEPREFIX" = /state/zuno-windows/npp-prefix
+    rm -rf --one-file-system -- "$WINEPREFIX"
+    test ! -e "$WINEPREFIX"
+  fi
+  echo "ZUNO_F15 REMOVED $1"
+  ;;
+ guided)
+  mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME"
+  test ! -e "$app"
+  payload="$XDG_RUNTIME_DIR/verified.exe"
+  dd if=/run/zuno-7zip-inbox/npp.exe of="$payload" iflag=nofollow,nonblock bs=65536 count=132 status=none
+  verify "$payload"
+  if [ ! -f "$WINEPREFIX/.zuno-wine-ready" ]; then
+    mkdir -p "$drive/windows/system32"
+    dll=/usr/x86_64-w64-mingw32/lib/zlib1.dll
+    [ -f "$dll" ] || dll=/usr/lib/x86_64-linux-gnu/wine/x86_64-windows/zlib1.dll
+    cp "$dll" "$drive/windows/system32/zlib1.dll"
+    timeout 180 FEX /usr/lib/wine/wine64 wineboot.exe --init
+    wait_server
+    sh /run/zuno-fex/compact.sh
+    touch "$WINEPREFIX/.zuno-wine-ready"
+  fi
+  rm -f "$WINEPREFIX/dosdevices/z:"
+  mkdir -p "$drive/editor" "$drive/work"
+  cp -Rn /usr/lib/zunoos/f14-editor-files/. "$drive/editor/"
+  chmod -R u+w "$drive/editor"
+  [ -e "$drive/work/note.txt" ] || printf '' >"$drive/work/note.txt"
+  tmp=$(mktemp "$drive/editor/.setup-XXXXXXXX")
+  cp "$payload" "$tmp"
+  verify "$tmp"
+  mv -T "$tmp" "$app"
+  echo 'ZUNO_F15 INSTALLED'
+  ;;
+ launch)
+  verify "$app"
+  echo 'ZUNO_F15 LAUNCH'
+  FEX /usr/lib/wine/wine64 'C:\editor\notepad++.exe' -multiInst -noPlugin -nosession 'C:\work\note.txt'
+  wait_server
+  ;;
+ *) exit 64 ;;
+esac

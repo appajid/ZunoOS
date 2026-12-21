@@ -1,0 +1,4 @@
+ZUNOOS_ENROLLMENT_V1
+channel=managed-alpha
+architectures=amd64,arm64
+nonce=092551e52eb4dde9df45c7acbbf49e97e7f41a9f47b4f60a89d6d2948f23bcd5

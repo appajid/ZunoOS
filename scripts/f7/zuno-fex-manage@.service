@@ -1,0 +1,21 @@
+[Unit]
+Description=Manage optional Windows support (%i)
+RequiresMountsFor=/state
+After=zuno-fex.service
+[Service]
+Type=oneshot
+ExecCondition=+/usr/lib/zunoos/zuno-session-resources admit
+ExecStart=/usr/lib/zunoos/fex-manage %i
+TimeoutStartSec=90
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateNetwork=yes
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+InaccessiblePaths=-/state/zuno-windows -/state/zuno-user -/state/zuno-documents -/state/identity
+StandardOutput=journal+console
+StandardError=journal+console

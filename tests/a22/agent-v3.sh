@@ -1,0 +1,116 @@
+#!/bin/sh
+set -eu
+port=/dev/virtio-ports/org.zunoos.test
+for n in $(seq 1 200);do [ ! -e "$port" ] || break;sleep .1;done
+exec 3<>"$port"
+echo A22_AGENT_READY
+owner(){
+ owners=$(systemctl list-units --state=running --plain --no-legend 'zuno-login@*.service' | awk '{print $1}')
+ [ "$(printf '%s\n' "$owners" | wc -l)" = 1 ];[ -n "$owners" ]
+ systemctl show --property=MainPID --value "$owners"
+}
+pid(){ systemctl show --property=MainPID --value "$1"; }
+while IFS= read -r cmd <&3;do
+ case "$cmd" in
+ LOCK_ACCOUNT)
+  shadow_before=$(sha256sum /etc/shadow)
+  awk -F: 'BEGIN{OFS=FS}$1=="zuno"{$2="!"$2}{print}' /etc/shadow > /run/a22-shadow
+  chmod 600 /run/a22-shadow;mount --bind /run/a22-shadow /etc/shadow
+  echo A22_ACCOUNT_LOCKED
+  ;;
+ EXPIRE_ACCOUNT)
+  shadow_before=$(sha256sum /etc/shadow)
+  awk -F: 'BEGIN{OFS=FS}$1=="zuno"{$8=1}{print}' /etc/shadow > /run/a22-shadow
+  chmod 600 /run/a22-shadow;mount --bind /run/a22-shadow /etc/shadow
+  echo A22_ACCOUNT_EXPIRED
+  ;;
+ RESTORE_ACCOUNT)
+  umount /etc/shadow;test "$(sha256sum /etc/shadow)" = "$shadow_before";rm /run/a22-shadow
+  echo A22_ACCOUNT_ORIGINAL_RESTORED
+  ;;
+ PRELOGIN)
+  test ! -e /run/zuno-login/active
+  if /usr/lib/zunoos/zuno-session-resources admit;then exit 1;fi
+  systemctl start zuno-first-app.service zuno-app.service
+  test "$(pid zuno-app.service)" = 0
+  test "$(pid zuno-portal.service)" = 0
+  printf '00000000-0000-0000-0000-000000000000\n' > /run/zuno-login/active
+  printf 'test-only stale marker\n' > /run/zuno-login/dirty
+  if /usr/lib/zunoos/zuno-session-resources admit;then exit 1;fi
+  /state/qa-tools/probe prelogin
+  rm /run/zuno-login/active /run/zuno-login/dirty
+  test "$(systemctl show --property=ActiveState --value zuno-first-app.service)" != active
+  echo A22_PRELOGIN_DENIED
+  ;;
+ BASELINE)
+  /usr/lib/zunoos/zuno-session-resources admit
+  generation=$(cat /run/zuno-login/active);printf '%s\n' "$generation" > /run/a22-old-generation;old_owner=$(owner);old_app=$(pid zuno-app.service);old_portal=$(pid zuno-portal.service);old_bus=$(pid zuno-session-bus.service)
+  echo "A22_BASELINE owner=$old_owner app=$old_app portal=$old_portal bus=$old_bus generation=$generation"
+  ;;
+ DUPLICATE)
+  /state/qa-tools/probe duplicate
+  test "$(cat /run/zuno-login/active)" = "$generation"
+  ;;
+ LOCK_IDENTITY)
+  test "$(owner)" = "$old_owner";test "$(cat /run/zuno-login/active)" = "$generation"
+  echo A22_LOCK_OWNER_UNCHANGED
+  ;;
+ ADD_CHILD) pid zuno-app.service > /run/a22-app-pid;/state/qa-tools/probe app-child;old_child=$(cat /run/a22-child-pid) ;;
+ HOLD_BUS) /state/qa-tools/probe hold-bus & bus_probe=$! ;;
+ HOLD_PORTAL) /state/qa-tools/probe hold-portal & portal_probe=$! ;;
+ HIDE_PICKER) systemctl stop zuno-picker.service;echo A22_PICKER_HIDDEN ;;
+ LOGGED_OUT)
+  test ! -e /run/zuno-login/active;test ! -e /run/zuno-login/dirty
+  for u in zuno-app.service zuno-picker.service zuno-portal.service zuno-platform.service zuno-controls.service;do test "$(pid "$u")" = 0;done
+  for old in "$old_owner" "$old_app" "$old_portal" "$old_bus" "$old_child";do test "$old" = 0 || test ! -e "/proc/$old";done
+  wait "$bus_probe";wait "$portal_probe"
+  test "$(systemctl show --property=ActiveState --value zuno-first-app.service)" != active
+  echo A22_OLD_PROCESSES_AND_CONNECTIONS_CLEARED
+  ;;
+ RELOGIN)
+  /usr/lib/zunoos/zuno-session-resources admit
+  test "$(cat /run/zuno-login/active)" != "$generation"
+  /state/qa-tools/probe stale-controls
+  /state/qa-tools/probe stale-portal
+  echo A22_FRESH_GENERATION
+  ;;
+ RESOURCE)
+  p=$(owner)
+  for n in 1 2 3;do awk '/^Pss:/{print "A22_OWNER_PSS_KIB "$2}' "/proc/$p/smaps_rollup";done
+  for n in 1 2;do awk '{print "A22_OWNER_CPU_TICKS "$14+$15}' "/proc/$p/stat";sleep 1;done
+  ;;
+ KILL_LAUNCHER)
+  found=0
+  for p in /proc/[0-9]*/comm;do
+   IFS= read -r comm < "$p" 2>/dev/null || continue
+   [ "$comm" = zuno-shell ] || continue
+   target=${p#/proc/};target=${target%/comm};kill -KILL "$target";found=$((found+1))
+  done
+  test "$found" = 1;echo A22_LAUNCHER_KILLED
+  ;;
+ KILL_OWNER) kill -KILL "$(owner)";echo A22_OWNER_KILLED ;;
+ KILL_APP) p=$(pid zuno-app.service);test "$p" -gt 0;kill -KILL "$p";echo A22_APP_KILLED ;;
+ RESTART_COMPOSITOR) systemctl restart zuno-session.service;echo A22_COMPOSITOR_RESTART_REQUESTED ;;
+ CHECK_RESET)
+  test ! -e /run/zuno-login/active;test ! -e /run/zuno-login/dirty
+  for u in zuno-app.service zuno-picker.service zuno-portal.service zuno-platform.service;do test "$(pid "$u")" = 0;done
+  if /usr/lib/zunoos/zuno-session-resources admit;then exit 1;fi
+  test "$(systemctl show --property=ActiveState --value zuno-first-app.service)" != active
+  echo A22_RESET_IS_CLOSED
+  ;;
+ MASK_CLEANUP) systemctl mask --runtime zuno-session-bus.service;echo A22_CLEANUP_FAULT_ARMED ;;
+ CHECK_FAILED)
+  test ! -e /run/zuno-login/active;test -f /run/zuno-login/dirty
+  if /usr/lib/zunoos/zuno-session-resources admit;then exit 1;fi
+  echo A22_FAILED_CLEANUP_REFUSES_ADMISSION
+  ;;
+ RECOVER)
+  systemctl unmask --runtime zuno-session-bus.service
+  for n in $(seq 1 50);do /usr/lib/zunoos/zuno-session-resources recover || true;[ -e /run/zuno-login/dirty ] || break;sleep .2;done
+  test ! -e /run/zuno-login/dirty
+  echo A22_RECOVERY_REQUESTED
+  ;;
+ SHUTDOWN) sync;systemctl poweroff;;
+ *) echo A22_UNKNOWN_COMMAND;exit 1;;
+ esac
+done

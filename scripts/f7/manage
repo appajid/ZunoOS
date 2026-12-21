@@ -1,0 +1,38 @@
+#!/bin/bash
+# No user supplied paths. The F6 importer checks the root pin, length and read-only flag.
+set -euo pipefail
+test "$(id -u)" = 0
+test "$(uname -m)" = aarch64
+mountpoint -q /state
+root=/state/zuno-runtime
+file=$root/fex-wine.squashfs
+live=/run/zuno-fex
+test ! -L "$root" && test ! -L "$file" || exit 65
+case "${1:-}" in
+ install)
+    test ! -e "$live/ready"
+    test ! -e "$live/removed"
+    media=()
+    for port in /sys/block/vd*/serial; do
+        if [ -r "$port" ] && [ "$(cat "$port")" = zuno-fex-runtime ]; then
+            device=$(basename "$(dirname "$port")")
+            media+=("/dev/$device")
+        fi
+    done
+    test "${#media[@]}" = 1 || { echo ZUNO_F7_MEDIA_REQUIRED; exit 66; }
+    /usr/lib/zunoos/fex-runtime install "${media[0]}"
+    install -d -m0755 "$live"
+    touch "$live/imported"
+    echo ZUNO_F7_INSTALL_DONE
+    ;;
+ remove)
+    test -f "$file"
+    test -e "$live/ready"
+    # Disable further starts before unlink. The read-only mounts expire at reboot.
+    mv -T "$live/ready" "$live/removed"
+    if ! unlink "$file"; then mv -T "$live/removed" "$live/ready"; exit 74; fi
+    sync -f "$root"
+    echo ZUNO_F7_REMOVE_DONE
+    ;;
+ *) exit 64 ;;
+esac

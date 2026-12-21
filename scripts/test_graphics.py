@@ -67,7 +67,7 @@ class QMP:
         self.sock.close()
 
 
-def png_from_ppm(source, target):
+def png_from_ppm(source, target, expected_size=(1024, 768)):
     # QEMU P6 screenshot; parse only header whitespace, never strip pixel bytes.
     data = source.read_bytes()
     match = re.match(rb'P6\s+(\d+)\s+(\d+)\s+255\n', data)
@@ -75,7 +75,7 @@ def png_from_ppm(source, target):
         raise ValueError('invalid screenshot header')
     w, h = map(int, match.groups())
     pixels = data[match.end():]
-    if len(pixels) != w*h*3 or (w,h) != (1024,768):
+    if len(pixels) != w*h*3 or (w,h) != expected_size:
         raise ValueError('unexpected screenshot size')
     def chunk(kind, payload):
         return struct.pack('>I',len(payload))+kind+payload+struct.pack('>I',zlib.crc32(kind+payload)&0xffffffff)

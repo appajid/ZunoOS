@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Independent read-only Linux audit of the decrypted stopped installation."""
+from pathlib import Path
+import sys,json,hashlib,stat,subprocess
+root=Path(sys.argv[1]);arch,case=sys.argv[2:];E=Path('evidence/m14.5-r2');ident=root/'identity';uid=(root/'installation-complete').read_text();mid=(ident/'machine-id').read_text().strip();assert len(mid)==32 and all(c in '0123456789abcdef' for c in mid)
+assert 'arch='+arch in uid and 'machine-id='+mid in uid
+shadow=(ident/'shadow').read_text();rows={l.split(':')[0]:l.split(':')[1] for l in shadow.splitlines()};assert rows['root'].startswith(('!','*'));assert rows['zuno'] not in ['','!','*'] and rows['zuno'].startswith('$');assert 'ZunoTest42' not in shadow
+assert (ident/'shadow').stat().st_uid==0 and stat.S_IMODE((ident/'shadow').stat().st_mode)==0o600
+note=root/'zuno-user/m12-private.txt';expected='M12 encrypted persistence café\n'.encode();assert note.read_bytes()==expected and note.stat().st_uid==996 and stat.S_IMODE(note.stat().st_mode)==0o600
+assert (root/'zuno-user/update-persistence.txt').read_bytes()==b'This native user file must survive updates and fallback.\n'
+assert not (root/'initial-shadow').exists() and not (root/'initial-passwd').exists() and not (root/'etc').exists()
+tree={}
+for p in sorted((root/'zuno-user').rglob('*')):
+ st=p.lstat();row={'mode':stat.S_IMODE(st.st_mode),'uid':st.st_uid,'gid':st.st_gid,'type':'file' if p.is_file() else 'directory' if p.is_dir() else 'other'}
+ if p.is_file():row['sha256']=hashlib.sha256(p.read_bytes()).hexdigest()
+ tree[str(p.relative_to(root/'zuno-user'))]=row
+if case in ['update','badboot','signature-rejected']:
+ expected_tree=json.loads((E/f'{arch}-{case}-user-before.json').read_text());assert tree==expected_tree,'user tree changed across update/rollback'
+ assert (root/'zuno-user/m12-user-note.txt').read_bytes()==b'Created before signed update'
+receipt = root/'rauc/update-receipt'
+if case in ['update','badboot','signature-rejected']:
+ text=receipt.read_text();parts=text.split();assert len(parts)==3
+ assert len(parts[0])==32 and all(c in '0123456789abcdef' for c in parts[0])
+ assert parts[1]=='A'
+ assert parts[2]==('pending' if case=='badboot' else 'failed' if case=='signature-rejected' else 'ready')
+ assert receipt.stat().st_uid==0 and stat.S_IMODE(receipt.stat().st_mode)==0o600
+ assert not (root/'rauc/local-candidate.raucb').exists(), 'terminal candidate not cleaned'
+else:assert not receipt.exists()
+result={'user_tree':tree,'result':'verified','arch':arch,'case':case,'machine_id':mid,'shadow_sha256':hashlib.sha256((ident/'shadow').read_bytes()).hexdigest(),'private_note_sha256':hashlib.sha256(expected).hexdigest(),'root_locked':True,'mode_uid_verified':True,'provisioning_seed_credentials_removed':True,'read_only_decrypted_audit':True}
+(E/f'{arch}-{case}-state-audit.json').write_text(json.dumps(result,indent=2)+'\n');print('M12_STATE_AUDIT_PASS',arch,case,mid)

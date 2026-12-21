@@ -1,0 +1,9 @@
+[Unit]
+Description=M10.10 synthetic QEMU test instrumentation only
+After=zuno-session.service
+[Service]
+ExecStart=/usr/lib/zunoos/m110-test-agent
+StandardOutput=journal+console
+StandardError=journal+console
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+[Unit]
+Description=Disposable M9 fixed update failure scenarios
+Requires=zuno-update-health.service
+After=zuno-update-health.service
+RequiresMountsFor=/state/inbox
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/zunoos/m9-test-agent
+TimeoutStartSec=360
+StandardOutput=journal+console
+StandardError=journal+console
+[Install]
+WantedBy=multi-user.target

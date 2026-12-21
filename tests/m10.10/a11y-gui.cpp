@@ -1,0 +1,19 @@
+#include <atspi/atspi.h>
+#include <cstdio>
+#include <cstring>
+#include <string>
+#include <cstdlib>
+#include <unistd.h>
+int checks;
+void check(bool ok,const char*s){if(!ok){fprintf(stderr,"A11Y_FAIL %s\n",s);exit(1);}++checks;}
+AtspiAccessible*find(AtspiAccessible*o,const char*name,int depth=0){if(!o||depth>4)return nullptr;GError*e=nullptr;gchar*s=atspi_accessible_get_name(o,&e);g_clear_error(&e);bool match=s&&strcmp(s,name)==0;g_free(s);if(match)return ATSPI_ACCESSIBLE(g_object_ref(o));int n=atspi_accessible_get_child_count(o,&e);g_clear_error(&e);for(int i=0;i<n&&i<128;++i){auto*c=atspi_accessible_get_child_at_index(o,i,&e);g_clear_error(&e);auto*r=find(c,name,depth+1);if(c)g_object_unref(c);if(r)return r;}return nullptr;}
+
+void activate(AtspiAccessible*o){GError*e=nullptr;auto*a=atspi_accessible_get_action_iface(o);check(a,"native action interface");check(atspi_action_do_action(a,0,&e),"native action invoked");g_clear_error(&e);g_object_unref(a);}
+AtspiAccessible* await(AtspiAccessible*d,const char*n){for(int i=0;i<200;++i){while(g_main_context_iteration(nullptr,FALSE)){};auto*r=find(d,n);if(r)return r;usleep(50000);}check(false,n);return nullptr;}
+int main(int argc,char**argv){check(argc==2,"mode");std::string mode=argv[1];check(atspi_init()==0,"AT-SPI init");auto*d=atspi_get_desktop(0);check(d,"desktop registry");GError*e=nullptr;
+if(mode=="home"){auto*b=await(d,"Notifications");check(atspi_accessible_get_role(b,&e)==ATSPI_ROLE_PUSH_BUTTON,"notification button role");g_clear_error(&e);auto*c=atspi_accessible_get_component_iface(b);check(c,"component interface");auto*r=atspi_component_get_extents(c,ATSPI_COORD_TYPE_WINDOW,&e);check(r&&r->width>0&&r->height>0,"window-relative bounds");g_free(r);g_clear_error(&e);g_object_unref(c);g_object_unref(b);}
+else if(mode=="settings"){auto*b=await(d,"Reduced motion");check(atspi_accessible_get_role(b,&e)==ATSPI_ROLE_TOGGLE_BUTTON,"toggle role");g_clear_error(&e);auto*s=atspi_accessible_get_state_set(b);bool initial=atspi_state_set_contains(s,ATSPI_STATE_CHECKED);g_object_unref(s);activate(b);bool changed=false;for(int i=0;i<200&&!changed;++i){while(g_main_context_iteration(nullptr,FALSE)){};atspi_accessible_clear_cache(b);s=atspi_accessible_get_state_set(b);changed=initial!=bool(atspi_state_set_contains(s,ATSPI_STATE_CHECKED));g_object_unref(s);if(!changed)usleep(50000);}check(changed,"IPC-backed checked-state update");activate(b);g_object_unref(b);}
+else if(mode=="lock-watch"){auto*old=await(d,"Notifications");printf("M110_A11Y_LOCK_WATCH_READY\n");fflush(stdout);auto*p=await(d,"Session password");check(atspi_accessible_get_role(p,&e)==ATSPI_ROLE_PASSWORD_TEXT,"password role");g_clear_error(&e);auto*t=atspi_accessible_get_text_iface(p);check(t,"password text interface");gchar*v=atspi_text_get_text(t,0,-1,&e);check(v&&std::string(v).empty(),"password hidden");g_free(v);g_clear_error(&e);check(atspi_text_get_character_count(t,&e)==0,"password length hidden");g_clear_error(&e);atspi_accessible_clear_cache(old);gchar*n=atspi_accessible_get_name(old,&e);check(!n||!*n||e,"old launcher node concealed");g_free(n);g_clear_error(&e);auto*a=atspi_accessible_get_action_iface(old);if(a){check(!atspi_action_do_action(a,0,&e),"retired action rejected");g_clear_error(&e);g_object_unref(a);}g_object_unref(t);g_object_unref(p);g_object_unref(old);}
+else if(mode=="file"){auto*b=await(d,"Note text");auto*t=atspi_accessible_get_text_iface(b);check(t,"document text interface");gchar*v=atspi_text_get_text(t,0,-1,&e);check(v&&std::string(v)=="é","Unicode text exposed correctly");g_free(v);g_clear_error(&e);check(atspi_text_get_character_count(t,&e)==1,"Unicode character count");g_clear_error(&e);g_object_unref(t);g_object_unref(b);}
+else return 2;
+g_object_unref(d);atspi_exit();printf("M110_A11Y_GUI_VERIFIED mode=%s checks=%d\n",mode.c_str(),checks);}

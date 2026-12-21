@@ -1,0 +1,31 @@
+#!/bin/sh
+PREREQ=""
+case "${1:-}" in prereqs) echo "$PREREQ";exit 0;;esac
+case " $(cat /proc/cmdline) " in *' zuno.qa=1 '*) ;;*)exit 0;;esac
+. /scripts/functions
+[ -f "$rootmnt/state/installation-complete" ] || panic 'M147 requires installed state'
+modprobe 9pnet_virtio
+mount -t tmpfs -o size=2M,nodev,nosuid,mode=0755 tmpfs "$rootmnt/state/inbox" || panic 'QA RAM unavailable'
+host="$rootmnt/state/inbox/host";mkdir -p "$host"
+mount -t 9p -o trans=virtio,version=9p2000.L,ro,nodev,nosuid m147tools "$host" || panic 'QA tools unavailable'
+for f in agent.sh bus-policy.sh lifecycle.sh isolation.sh runtime-probe notify-owner SHA256SUMS;do
+ chroot "$rootmnt" /usr/bin/cp "/state/inbox/host/$f" "/state/inbox/$f" || panic 'QA copy failed'
+ chroot "$rootmnt" /usr/bin/chmod 555 "/state/inbox/$f" || panic 'QA permissions failed'
+done
+chroot "$rootmnt" /bin/sh -c 'cd /state/inbox && sha256sum -c SHA256SUMS' || panic 'QA checksum failed'
+umount "$host" || panic 'QA share remains mounted'
+chroot "$rootmnt" /usr/bin/rmdir /state/inbox/host || panic 'QA mountpoint cleanup failed'
+mkdir -p /run/systemd/system/multi-user.target.wants
+cat > /run/systemd/system/zuno-m147-observer.service <<'UNIT'
+[Unit]
+Description=Explicit diagnostic-only M14.7 observer
+Requires=zuno-update-health.service
+After=zuno-update-health.service
+[Service]
+Type=simple
+ExecStart=/state/inbox/agent.sh
+StandardOutput=journal+console
+StandardError=journal+console
+UNIT
+ln -s ../zuno-m147-observer.service /run/systemd/system/multi-user.target.wants/zuno-m147-observer.service
+echo M147_DIAGNOSTIC_TOOLS_IN_RAM_SHARE_UNMOUNTED > /dev/console

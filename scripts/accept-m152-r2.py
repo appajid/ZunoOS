@@ -1,0 +1,100 @@
+from pathlib import Path
+import json,hashlib,re,statistics,datetime
+E=Path('evidence/m15.2-r1');refs={};results={}
+def load(p):
+ p=Path(p);b=p.read_bytes();refs[str(p)]=hashlib.sha256(b).hexdigest();return json.loads(b)
+def zero(p):
+ p=Path(p);assert p.read_text().strip()=='0',p;refs[str(p)]=hashlib.sha256(p.read_bytes()).hexdigest()
+def skin_text(s):return re.sub(r'(ZUNO_M8 SKIN_(?:PUBLISH|WINDOW)) mono=\d+\.\d+ ',r'\1 ',s)
+old=load('evidence/m15.1-r6/verified-results.json');assert old['status']=='M15.1 polished native skins verified'
+zero(E/'build-queue-r2.exit');zero(E/'all-audits.exit');zero(E/'audit-queue-r3.exit')
+proof=load(E/'source-provenance.json');assert proof['result']=='verified'
+for n,h in {**proof['intentional_changes'],**proof['unchanged']}.items():assert hashlib.sha256(Path(n).read_bytes()).hexdigest()==h,n
+for m in ['runtime-inputs.json','audit-inputs.json','controller-r2-inputs.json','acceptance-inputs.json','auditor-r2-inputs.json']:
+ for n,h in load(E/m).items():assert hashlib.sha256(Path(n).read_bytes()).hexdigest()==h,n
+# All inherited source/test inputs remain pinned except the two intended product changes.
+for m in ['audit-inputs.json','runtime-inputs.json']:
+ for n,h in load(Path('evidence/m15.1-r6')/m).items():
+  if n not in proof['intentional_changes']:assert hashlib.sha256(Path(n).read_bytes()).hexdigest()==h,n
+for a in ['arm64','amd64']:
+ D=Path(f'build/m152-r1-{a}');cases={};baseline=load(f'evidence/m12-k734r2/{a}-installed-state-audit.json')
+ for suffix in ['native','runtime-r2','root-audit']:zero(E/f'{a}-{suffix}.exit')
+ root=load(E/f'{a}-root-audit.json');assert root['result']=='verified' and root['root_growth']<=65536 and root['native_growth']<=16384 and root['ELF4KiB_WX_NX_RELRO']
+ for mode,marker in [('navigation','Shift+Tab wraps'),('render','General keyboard focus')]:
+  assert (E/f'{a}-before-{mode}.exit').read_text().strip()=='1';assert marker in (E/f'{a}-before-{mode}.log').read_text()
+ native=(E/f'{a}-native.log').read_text();assert 'M152_NAVIGATION_PASS' in native and 'M152_FOCUS_RENDER_PASS' in native and 'M152_COMPLETE_NATIVE_PASS' in native
+ for c in ['normal-plain-r2','normal-persistence-r2']:
+  zero(E/f'{a}-{c}-runtime.exit');r=load(E/f'{a}-{c}.json');assert r['result']=='verified' and r['M152_reverse_Tab_and_visible_General_focus'] and r['QA_protocol_bytes']==0 and r['light']
+  b=(E/f'{a}-{c}.serial.log').read_bytes();assert hashlib.sha256(b).hexdigest()==r['serial_sha256'];s=skin_text(b.decode(errors='replace'))
+  assert '-fsdev' not in r['command'] and '-virtfs' not in r['command']
+  for bad in ['M12_AGENT_READY','M147_DIAGNOSTIC_TOOLS','Kernel panic','Segmentation fault','segfault at','BUG: finalizing a layer','Out of memory:']:assert bad not in s,(a,c,bad)
+  for marker in ['HEALTHY slot=A','role=settings width=800 height=680 maximized=0 activated=1','role=settings width=1024 height=768 maximized=1','SKIN_PUBLISH light=0 ok=1','SKIN_PUBLISH light=1 ok=1','SKIN_WINDOW role=settings light=0','SKIN_WINDOW role=settings light=1','FILE_READ opened=','reboot: Power down']:assert marker in s,(a,c,marker)
+  assert s.count('ZUNO_M152_SETTINGS_FOCUS index=6')>=14 and s.count('ZUNO_INPUT_SELECTED id=3 saved=1')==2
+  assert s.count('AUTH_DENIED')==1 and s.count('AUTH_SUCCESS')==1
+  assert 'DOCUMENT_OPEN bytes=24' in s if 'persistence' in c else 'FILE_ACTION kind=5 ok=1' in s
+  if 'persistence' in c:assert r['cold_persistence'] and 'ZUNO_M103 LOADED light=1 wallpaper=1' in s
+  for bright in [0,1]:
+   for maximized in [0,1]:assert (E/f'{a}-{c}-reverse-tab-general-{bright}-{maximized}.png').exists()
+  cases[c]='verified ordinary keyboard navigation/focus, both schemes and window sizes; private state and PAM'
+ c='normal-plain-r2'
+ for suffix in ['audit','grub-audit']:zero(E/f'{a}-{c}-{suffix}.exit')
+ assert load(E/f'{a}-{c}-report-audit.json')['result']=='verified'
+ state=load(E/f'{a}-{c}-state-audit.json');assert state['result']=='verified' and state['machine_id']==baseline['machine_id'] and state['shadow_sha256']==baseline['shadow_sha256']
+ for n,v in baseline['user_tree'].items():assert state['user_tree'][n]==v
+ for suffix in ['gpt-audit','slots-audit']:assert load(E/f'{a}-{c}-{suffix}.json')['result']=='verified'
+ for c in ['user']:
+  tag=c+('-r3' if c=='badboot' else '-r2') if a=='amd64' and c in ['update','badboot','signature-rejected'] else c
+  zero(E/f'{a}-{tag}-runtime.exit');zero(E/f'{a}-{tag}-audit.exit');zero(E/f'{a}-{tag}-grub-audit.exit');r=load(E/f'{a}-{tag}.json');assert r['result']=='verified'
+  log=(E/f'{a}-{tag}.serial.log').read_bytes();assert hashlib.sha256(log).hexdigest()==r['serial_sha256'];s=skin_text(log.decode(errors='replace'))
+  for bad in ['Kernel panic','module verification failed','response 0x1203','M12_PRIVACY_FAILED','M146_COMMAND_FAILED','BUG: finalizing a layer','BUG: layer_list','Segmentation fault','segfault at','status=11/SEGV','code=dumped','general protection fault','Internal error: Oops','Out of memory: Killed process','dumped core','M12UserUnlockPassword','M12LoginPassword42','M12RecoveryFixtureOnly256bits-0123456789abcdef0123456789abcdef','wrong permissions on runtime directory','wrong ownership on runtime directory','Unix access mode must be 0700','warning: XDG_RUNTIME_DIR']:assert bad not in s,(a,c,bad)
+  assert s.count('AUTH_DENIED')==(2 if c=='user' else 0)
+  assert 'M147_DIAGNOSTIC_TOOLS_IN_RAM_SHARE_UNMOUNTED' in s
+  if c!='signature-rejected':assert 'M1410_NORMAL_ROOT_WITH_EXTERNAL_QA_VERIFIED' in s
+  nbus=5 if c=='user' else 2 if c in ['update','badboot'] else 1
+  assert s.count('M146_BUS_POLICY_VERIFIED')==nbus,(a,c,nbus)
+  assert s.count('M146_DISCOVERY_ALLOWED')==nbus and s.count('M146_TRUSTED_NOTIFICATION_CLOSE_VERIFIED')==nbus
+  for uid in [993,996]:
+   assert s.count('M146_OWNER_CLIENT_VERIFIED uid='+str(uid)+' ')==nbus,(a,c,uid)
+   for label in ['replace','close-well-known','close-unique-owner']:
+    assert s.count('M146_OWNER_DENIED '+label+' uid='+str(uid))==nbus,(a,c,label,uid)
+
+  for label in ['notification-extra-member','monitor','activation-environment','reload','own-name']:
+   assert s.count('M146_BUS_DENIED '+label)==nbus,(a,c,label)
+
+  assert 'ZUNO_M144 TEARDOWN_COMPLETE' in s
+  assert 'CONFIRM_MARKED slot=A direct_dbus=1' in s
+  if c!='signature-rejected':
+   for marker in ['M143_RUNTIME_MODE_VERIFIED','M14_NORMAL_SLOT_INTEGRATION_VERIFIED','M14_UPDATER_IDLE_NO_DAEMON','AUTH_SUCCESS','M144_PRIVATE_PLUGIN_MAPPED','M145_GUARD_NO_RESIDENT_PID']:assert marker in s,(a,c,marker)
+  if c=='update':assert 'CONFIRM_MARKED slot=B direct_dbus=1' in s and 'INSTALL_WORKER_COMPLETE verified_exit=0' in s
+  if c=='badboot':assert 'CONFIRM_MARKED slot=B' not in s and 'M142_MISSING_REFUSED' in s and 'STAGE_INTERRUPTED reboot_allowed=0' in s
+  if c=='signature-rejected':assert 'signature verification failed:' in s.lower() and 'GRUB_SELECT slot=B' not in s and 'INSTALL_WORKER_FAILED' in s
+  if c=='user':
+   for marker in ['M143_ISOLATION_VERIFIED','M143_CONNECT_ALLOWED','M143_CONNECT_DENIED','M143_DIRECTORY_DENIED','M143_SESSION_RESTART_VERIFIED','M143_MISSING_ENDPOINT_RECOVERED','FILE_READ opened=1','M5_PORTAL_GRANTED file=welcome.txt readonly=1','RESTORE opened=1 grant=none']:assert marker in s,(a,marker)
+   assert s.count('M143_ISOLATION_VERIFIED')==6 and s.count('M143_CONNECT_ALLOWED')==6 and s.count('M143_CONNECT_DENIED')==18 and s.count('M143_DIRECTORY_DENIED')==24
+   for marker in ['M144_QUICK_RESTART_DONE','M144_LOCKED_RESTART_DONE','AUTH_DENIED','ZUNO_M144 CLOSE_FADE_STARTED']:assert marker in s
+   reaped=list(map(int,re.findall(r'PENDING_FADES_REAPED count=(\d+)',s)));assert reaped and max(reaped)>=1,(a,reaped)
+   assert s.count('ZUNO_M144 TEARDOWN_COMPLETE')>=8 and s.count('AUTH_SUCCESS')==3
+   for marker in ['M145_UNLOCKED_STOP_START_VERIFIED','M145_LOCKED_STOP_START_VERIFIED','M145_UNPRIVILEGED_GUARD_STOP_DENIED','M145_INTENTIONAL_SIGKILL_CLEANUP_VERIFIED','M145_LOCKED_CRASH_START_VERIFIED']:assert marker in s
+   assert s.count('M145_DISPOSABLE_RUNTIME_REMOVED')==3
+   assert 'M145_COMMAND_FAILED' not in s and 'M144_COMMAND_FAILED' not in s
+   # The captured guest helper asserts Result=signal and ExecMainStatus=9
+   # before its intentional-kill marker; journal console verbosity is not proof.
+   endpoints=re.findall(r'M143_SOCKET_INODE (\d+:\d+) app_pid=(\d+)',s);assert len(endpoints)==6 and len({x[0] for x in endpoints[:4]})==4 and endpoints[3][0]==endpoints[4][0] and len({x[1] for x in endpoints})==6
+   assert 'Failed at step NAMESPACE' in s or 'Failed to set up mount namespacing' in s
+  report=load(E/f'{a}-{tag}-report-audit.json');assert report['result']=='verified'
+  state=load(E/f'{a}-{tag}-state-audit.json');assert state['machine_id']==baseline['machine_id'] and state['shadow_sha256']==baseline['shadow_sha256']
+  for n,v in baseline['user_tree'].items():assert state['user_tree'][n]==v,(a,c,n)
+  for k in ['gpt-audit','slots-audit']:assert load(E/f'{a}-{tag}-{k}.json')['result']=='verified'
+  assert s.count('ZUNO_M148 SYSTEM_SNAPSHOT valid=1')==2 and 'ZUNO_M148 SYSTEM_SNAPSHOT valid=0' not in s
+  for marker in ['M1410_CONTROLS_BOUNDARY_VERIFIED','M1410_CONTROLS_APP_FS_DENIED','M1410_CONTROLS_ROOT_PEER_DENIED','M1410_CONTROLS_NO_IDLE_DAEMON']:assert marker in s,(a,c,marker)
+  cases[c]='verified'
+ s=(E/f'{a}-user.serial.log').read_text(errors='replace');t=list(map(int,re.findall(r'MemTotal:\s+(\d+) kB',s)));v=list(map(int,re.findall(r'MemAvailable:\s+(\d+) kB',s)));assert len(t)==len(v)==3
+ ram=[(x-y)/1024 for x,y in zip(t,v)];cpu=[list(map(int,x.split())) for x in re.findall(r'\bcpu\s+((?:\d+\s+){3,}\d+)',s)];assert len(cpu)==12;quiet=[]
+ for x,y in zip(cpu[::2],cpu[1::2]):
+  d=[b-a for a,b in zip(x[:8],y[:8])];n=sum(d);assert n>0;quiet.append(100*(n-d[3]-d[4])/n)
+ assert statistics.median(ram)<=old['results'][a]['idle_median_mib']+8 and max(quiet)<=3,(a,ram,quiet)
+ results[a]={'profile':f'm152-r1-{a}','cases':cases,'idle_median_mib':statistics.median(ram),'instrumented_idle_ram_mib':ram,'quiet_cpu_percent':quiet,'root_bytes':root['root_bytes'],'root_growth_bytes':root['root_growth'],'native_bytes':root['native_bytes'],'native_growth_bytes':root['native_growth'],'no_new_resident_service':True,'scope':'targeted native Settings navigation; inherited full diagnostic user workflow; no new update/hardware/Compose typing qualification'}
+for name in ['artifact-readback','visual-review']:assert load(E/(name+'.json'))['result']=='verified'
+for n,h in load(E/'visual-review.json')['images'].items():assert hashlib.sha256(Path(n).read_bytes()).hexdigest()==h
+zero(E/'compiler-container-check.exit');assert load(E/'compiler-shutdown.json')['root_remounted_read_only'];assert load(E/'compiler-loop-final.json')['result']=='unchanged defaults verified'
+(E/'verified-results.json').write_text(json.dumps({'status':'M15.2 native keyboard navigation verified','date':datetime.datetime.now().astimezone().isoformat(),'results':results,'physical_ARM64':'pending','physical_ThinkPad':'pending','USB':'unchanged','production_release_approved':False,'limits':['Only targeted Settings navigation is new; kernel/modules/Rust/services/packages/assets unchanged','No new Windows/macOS/mobile, signed-update, boot-speed or physical hardware qualification','Diagnostic measurements use external observer; ordinary workflows have no QA shares or agent','Earlier inactive-window controller pilot retained and unaccepted; r2 waits fresh activation'],'evidence_sha256':refs},indent=2)+'\n');print('M152_ACCEPTANCE_PASS')

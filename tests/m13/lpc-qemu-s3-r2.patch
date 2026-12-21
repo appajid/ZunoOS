@@ -1,0 +1,70 @@
+--- a/drivers/mfd/lpc_ich.c
++++ b/drivers/mfd/lpc_ich.c
+@@ -38,6 +38,7 @@
+ 
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+ 
++#include <linux/dmi.h>
+ #include <linux/align.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+@@ -360,6 +361,9 @@
+ };
+ 
+ struct lpc_ich_priv {
++	u32 qemu_pmbase;
++	u8 qemu_pmctrl;
++	bool qemu_pm_saved;
+ 	enum lpc_chipsets chipset;
+ 
+ 	int abase;		/* ACPI base */
+@@ -1451,8 +1455,49 @@
+ 	lpc_ich_restore_config_space(dev);
+ }
+ 
++/* Q35 resets vendor-specific PM decode registers across virtual S3.
++ * Restore them before ACPI resume touches the PM I/O range. Real hardware
++ * is deliberately excluded from this engineering-profile quirk.
++ */
++static int lpc_ich_qemu_suspend_noirq(struct device *device)
++{
++ struct pci_dev *dev = to_pci_dev(device);
++ struct lpc_ich_priv *priv = pci_get_drvdata(dev);
++
++ if (dev->device != 0x2918 || !dmi_match(DMI_SYS_VENDOR, "QEMU"))
++  return 0;
++ if (pci_read_config_dword(dev, 0x40, &priv->qemu_pmbase) ||
++     pci_read_config_byte(dev, 0x44, &priv->qemu_pmctrl))
++  return -EIO;
++ if (!(priv->qemu_pmctrl & 0x80) || !(priv->qemu_pmbase & 0xff80))
++  return -EINVAL;
++ priv->qemu_pm_saved = true;
++ return 0;
++}
++
++static int lpc_ich_qemu_resume_noirq(struct device *device)
++{
++ struct pci_dev *dev = to_pci_dev(device);
++ struct lpc_ich_priv *priv = pci_get_drvdata(dev);
++
++ if (!priv->qemu_pm_saved)
++  return 0;
++ if (pci_write_config_byte(dev, 0x44, 0) ||
++     pci_write_config_dword(dev, 0x40, priv->qemu_pmbase) ||
++     pci_write_config_byte(dev, 0x44, priv->qemu_pmctrl))
++  return -EIO;
++ priv->qemu_pm_saved = false;
++ return 0;
++}
++
++static const struct dev_pm_ops lpc_ich_qemu_pm_ops = {
++ .suspend_noirq = lpc_ich_qemu_suspend_noirq,
++ .resume_noirq = lpc_ich_qemu_resume_noirq,
++};
++
+ static struct pci_driver lpc_ich_driver = {
+ 	.name		= "lpc_ich",
++	.driver.pm	= &lpc_ich_qemu_pm_ops,
+ 	.id_table	= lpc_ich_ids,
+ 	.probe		= lpc_ich_probe,
+ 	.remove		= lpc_ich_remove,

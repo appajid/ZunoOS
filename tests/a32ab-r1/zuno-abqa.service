@@ -1,0 +1,15 @@
+[Unit]
+Description=Fixed-command A/B engineering observer
+Requires=zuno-update-health.service
+After=zuno-update-health.service
+RequiresMountsFor=/state/inbox
+ConditionPathExists=/dev/virtio-ports/org.zunoos.abqa
+[Service]
+Type=simple
+ExecStart=/usr/lib/zunoos/abqa-agent
+StandardOutput=journal+console
+StandardError=journal+console
+MemoryMax=32M
+TasksMax=16
+[Install]
+WantedBy=multi-user.target

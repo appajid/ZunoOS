@@ -1,0 +1,22 @@
+#!/bin/bash
+set -euo pipefail
+a=$1;sdk=/var/tmp/zuno-compiler.m4-$a;d=$sdk/src-m14-update-r2
+test ! -e "$d";mkdir -p "$d/src" "$d/.cargo"
+cp updates-m14/.cargo/config.toml "$d/.cargo/"
+cp updates-m14/Cargo.toml updates-m14/Cargo.lock "$d/"
+cp updates-m14/src/main.rs "$d/src/"
+chroot "$sdk" cargo test --locked --offline --manifest-path /src-m14-update-r2/Cargo.toml
+chroot "$sdk" cargo build --release --locked --offline --manifest-path /src-m14-update-r2/Cargo.toml
+install -m755 "$d/target/release/zuno-update" build/m14-r5-$a/zuno-update
+
+chroot "$sdk" readelf -W -l /src-m14-update-r2/target/release/zuno-update > evidence/m14.1-r5/$a-updater-elf.txt
+python3 - "$a" <<'CHECK'
+from pathlib import Path
+import sys,hashlib,json
+a=sys.argv[1];p=Path(f'build/m14-r5-{a}/zuno-update');assert p.stat().st_size<=512*1024
+s=Path(f'evidence/m14.1-r5/{a}-updater-elf.txt').read_text();loads=[x for x in s.splitlines() if x.strip().startswith('LOAD')];assert loads
+for x in loads:assert not ('W' in ''.join(x.split()[6:-1]) and 'E' in ''.join(x.split()[6:-1]))
+assert 'GNU_RELRO' in s and 'GNU_STACK' in s
+if a=='arm64':assert max(int(x.split()[-1],16) for x in loads)<=4096
+Path(f'evidence/m14.1-r5/{a}-updater-qualification.json').write_text(json.dumps({'result':'verified','bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'max_load_alignment':max(int(x.split()[-1],16) for x in loads),'three_unit_tests':True},indent=2)+'\n')
+CHECK

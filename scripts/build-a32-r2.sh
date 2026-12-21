@@ -1,0 +1,14 @@
+#!/bin/bash
+set -euo pipefail
+cd /mnt/zuno
+for a in arm64 amd64;do
+ sdk=/var/tmp/zuno-compiler.m4-$a
+ mkdir "$sdk/src-a32-r2" "$sdk/out-a32-r2" "build/a32-r2-$a"
+ cp -a installer provisioning "$sdk/src-a32-r2/"
+ chroot "$sdk" sh -c 'cd /src-a32-r2/installer && cargo generate-lockfile --offline && cargo test --locked --offline && cargo build --release --locked --offline' > "evidence/a3.2-r2/$a-native-build.log" 2>&1
+ chroot "$sdk" c++ -std=c++20 -Os -Wall -Wextra -Werror -Wl,-z,max-page-size=4096,-z,separate-code,-z,relro,-z,now,-z,noexecstack /src-a32-r2/provisioning/main.cpp -o /out-a32-r2/zuno-provision
+ chroot "$sdk" strip /out-a32-r2/zuno-provision
+ install -m555 "$sdk/out-a32-r2/zuno-provision" "build/a32-r2-$a/zuno-provision"
+ install -m555 "$sdk/src-a32-r2/installer/target/release/zuno-install" "build/a32-r2-$a/zuno-install"
+ echo A32_NATIVE_PASS "$a"
+done

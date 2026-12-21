@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Real firmware -> GRUB -> encrypted state -> native desktop -> signed update."""
+import os,sys,json,re,base64,subprocess,tempfile,time,socket,hashlib
+from pathlib import Path
+from test_graphics import QMP
+from test_desktop import chord
+from m110_screenshot import png
+arch,case=sys.argv[1:];assert arch in ['arm64','amd64'] and case in ['user','recovery','wrong','update','badboot'];arm=arch=='arm64';D=Path(f'build/m14-r6-{arch}').resolve();E=Path('evidence/m14.1-r6');image_name=os.environ.get('M12_IMAGE_NAME',case);assert image_name and all(c.isalnum() or c=='-' for c in image_name);image=D/(image_name+'.img')
+if os.environ.get('M12_REUSE_IMAGE')=='1':assert image.is_file() and not image.is_symlink()
+else:assert not image.exists();subprocess.run(['cp','-c',str(D/'installed.img'),str(image)],check=True);image.chmod(0o600)
+USER='M12UserUnlockPassword';RECOVERY='M12RecoveryFixtureOnly256bits-0123456789abcdef0123456789abcdef';LOGIN='M12LoginPassword42'
+tag=os.environ.get('M12_LOG_NAME',case);assert tag and all(c.isalnum() or c=='-' for c in tag);cutmode=os.environ.get('M12_CUT_UNLOCK')=='1';cut=False
+reject_signature=os.environ.get('M12_REJECT_SIGNATURE')=='1'
+assert not reject_signature or (case=='update' and image_name=='signature-rejected' and tag=='signature-rejected')
+log=E/f'{arch}-{tag}.serial.log';assert not log.exists();checks=[]
+with tempfile.TemporaryDirectory(prefix='zuno-m12-boot-') as t:
+ t=Path(t);cmd=['qemu-system-aarch64' if arm else 'qemu-system-x86_64','-machine','virt' if arm else 'q35','-accel','hvf' if arm else 'tcg','-cpu','host' if arm else 'max','-m','1024','-smp','2','-display','none','-serial','stdio','-qmp',f'unix:{t}/qmp,server=on,wait=off','-nic','none','-vga','none','-device','virtio-gpu-pci,xres=1024,yres=768','-device','qemu-xhci','-device','usb-kbd','-device','usb-tablet','-drive',f'file={image},format=raw,if=virtio,cache=writeback','-fsdev',f'local,id=bundles,path={D}/bundles,security_model=none,readonly=on','-device','virtio-9p-pci,fsdev=bundles,mount_tag=m9bundles','-device','virtio-serial-pci','-chardev',f'socket,id=test,path={t}/test,server=on,wait=off','-device','virtserialport,chardev=test,name=org.zunoos.test','-object','rng-random,id=rng,filename=/dev/urandom','-device','virtio-rng-pci,rng=rng']
+ if arm:
+  v=t/'vars.fd';subprocess.run(['cp','-c','/opt/homebrew/share/qemu/edk2-arm-vars.fd',str(v)],check=True);cmd+=['-drive','if=pflash,unit=0,format=raw,readonly=on,file=/opt/homebrew/share/qemu/edk2-aarch64-code.fd','-drive',f'if=pflash,unit=1,format=raw,file={v}']
+ if reject_signature:
+  index=cmd.index('-fsdev')+1
+  cmd[index]=cmd[index].replace(f'path={D}/bundles,',f'path={D}/bundles-badsig,')
+ p=q=port=None;sent=0;next_query=0;agent_seen=0;final=False;stage=False;gui=False
+ def text():return log.read_text(errors='replace')
+ def send(s):port.sendall((s+'\n').encode())
+ def wait(marker,seconds=60):
+  end=time.monotonic()+seconds
+  while marker not in text():assert p.poll() is None and time.monotonic()<end,marker;time.sleep(.1)
+ try:
+  with log.open('xb') as f:
+   p=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=f,stderr=f);end=time.monotonic()+30
+   while not (t/'qmp').exists():assert p.poll() is None and time.monotonic()<end;time.sleep(.1)
+   q=QMP(t/'qmp');port=socket.socket(socket.AF_UNIX);port.connect(str(t/'test'));end=time.monotonic()+1200
+   while p.poll() is None:
+    s=text();assert time.monotonic()<end,'boot workflow deadline'
+    if not final and time.monotonic()>next_query:assert q.execute('query-status')['status'] not in ['io-error','internal-error'];next_query=time.monotonic()+1
+    prompts=s.count('Enter passphrase for ')
+    if prompts>sent:
+     if cutmode:
+      assert 'M12_BOOT_TRIAL slot=A try=0' in s;q.execute('stop');q.execute('quit');p.wait(timeout=30);cut=True;checks.append('power cut at synced unlock prompt');break
+     key='M12WrongUnlockPassword' if case=='wrong' else RECOVERY if case=='recovery' else USER
+     time.sleep(.3)
+     for ch in key+'\n':p.stdin.write(ch.encode());p.stdin.flush();time.sleep(.05)
+     sent+=1;checks.append('credential supplied without logging')
+    count=s.count('M12_AGENT_READY')
+    if reject_signature and stage and 'ZUNO_M9 STAGE_REJECTED_OR_FAILED' in s and not final:
+     assert 'signature verification failed:' in s.lower() and count==1 and 'GRUB_SELECT slot=B' not in s
+     q.click(742,740);wait('ZUNO_DESKTOP PAGE id=5');q.click(450,210);q.click(100,320)
+     checks.append('modified bundle signature rejected without candidate boot; native GUI shutdown');final=True
+    if count>agent_seen:
+     agent_seen=count
+     if case in ['update','badboot'] and not stage:
+      # Create a new document through the actual C++ desktop before updating.
+      q.click(342,740);wait('ZUNO_DESKTOP PAGE id=1');chord(q,'ctrl','n')
+      def type_text(value):
+       for ch in value:
+        if ch.isupper():chord(q,'shift',ch.lower())
+        else:q.key('spc' if ch==' ' else 'dot' if ch=='.' else 'minus' if ch=='-' else ch)
+      type_text('m12-user-note.txt');q.key('tab');type_text('Created before signed update');chord(q,'ctrl','s');wait('FILE_ACTION kind=5 ok=1')
+      send('CHECK_USER');wait('M12_USER_FILE_VERIFIED');send('SNAP_USER');wait('M12_USER_SNAPSHOT_END')
+      snapshot={}
+      for kind,mode,uid,gid,digest,name in re.findall(r'M12_TREE (file|directory|other) (\d+) (\d+) (\d+) ([0-9a-f]{64}|-) ([A-Za-z0-9+/=]+)',text()):
+       row={'type':kind,'mode':int(mode,8),'uid':int(uid),'gid':int(gid)}
+       if kind=='file':row['sha256']=digest
+       snapshot[base64.b64decode(name).decode()]=row
+      assert snapshot and 'm12-user-note.txt' in snapshot
+      (E/f'{arch}-{tag}-user-before.json').write_text(json.dumps(snapshot,indent=2)+'\n');checks.append('native GUI document saved and complete user tree snapshotted before update')
+      send('UPDATE' if case=='update' else 'BADBOOT');stage=True;checks.append('signed candidate staged')
+     else:
+      if case in ['update','badboot']:
+       before=text().count('M12_USER_FILE_VERIFIED');send('CHECK_USER');stop=time.monotonic()+30
+       while text().count('M12_USER_FILE_VERIFIED')<=before:assert p.poll() is None and time.monotonic()<stop;time.sleep(.1)
+      time.sleep(60 if case=='user' and tag=='user' else 10);send('CHECK');wait('M12_CHECK_END',120)
+      if case=='user' and tag=='user':
+       for repeat in range(2):
+        before=text().count('M12_CHECK_END');send('CHECK');stop=time.monotonic()+120
+        while text().count('M12_CHECK_END')<=before:assert p.poll() is None and time.monotonic()<stop;time.sleep(.1)
+      checks.append('encrypted state/private file/identity verified')
+      if case=='update':assert 'slot=B' in text() and 'v2' in text();checks.append('candidate B v2 booted')
+      if case=='badboot':assert text().count('GRUB_SELECT slot=A')>=2 and 'GRUB_SELECT slot=B' in text();checks.append('failed B returned to A')
+      if os.environ.get('M14_RELOAD')=='1':
+       before=text().count('role=launcher width=1024 height=768')
+       send('RELOAD');wait('M14_MODULE_RELOAD_VERIFIED',90)
+       end=time.monotonic()+90
+       while text().count('role=launcher width=1024 height=768')<=before:assert p.poll() is None and time.monotonic()<end;time.sleep(.1)
+       checks.append('ordinary root module unload/reload and compositor restart')
+      # New provisioned login password must unlock actual native PAM lock.
+      chord(q,'meta_l','l');wait('LOCK_MAPPED')
+      for c in LOGIN:
+       if c.isupper():chord(q,'shift',c.lower())
+       else:q.key(c)
+      q.key('ret');wait('AUTH_SUCCESS');wait('UNLOCKED');time.sleep(1.5);checks.append('provisioned PAM password verified')
+      shot=E/f'{arch}-{tag}.ppm';q.execute('screendump',{'filename':str(shot.resolve())});png(shot,shot.with_suffix('.png'),(1024,768));shot.unlink();send('POWEROFF');final=True
+    if stage and not reject_signature and 'ZUNO_M9 STAGE_REJECTED_OR_FAILED' in s:raise RuntimeError('expected signed candidate installation failed')
+    if 'You are in emergency mode' in s or 'grub rescue>' in s:raise RuntimeError('boot emergency')
+    time.sleep(.1)
+   assert p.returncode==0
+  s=text()
+  if cutmode:assert cut and 'M12_ENCRYPTED_STATE_UNLOCKED' not in s
+  elif case=='wrong':assert 'M12_UNLOCK_FAILED_NO_DESKTOP' in s and 'M12_AGENT_READY' not in s and sent==3;checks.append('three wrong keys denied without desktop')
+  elif reject_signature:
+   assert final and sent==1 and 'ZUNO_M9 STAGE_REJECTED_OR_FAILED' in s and 'signature verification failed:' in s.lower()
+  else:
+   assert final and 'M12_ENCRYPTED_STATE_UNLOCKED' in s
+   assert 'M12_KERNEL_RELEASE=7.3.4-zuno-m12' in s and 'M12_PAGE_SIZE=4096' in s and 'M12_PRIVATE_SHADOW_DENIED' in s
+   assert sent=={'user':1,'recovery':1,'update':2,'badboot':3}[case] and 'No key available with this passphrase' not in s
+  assert 'CONFIRM_MARKED slot=A direct_dbus=1' in s
+  if case=='badboot':assert 'CONFIRM_MARKED slot=B' not in s
+  elif case=='update' and not reject_signature:assert 'CONFIRM_MARKED slot=B direct_dbus=1' in s
+  if not reject_signature:assert 'M14_UPDATER_IDLE_NO_DAEMON' in s
+  (E/f'{arch}-{tag}.json').write_text(json.dumps({'result':'verified','arch':arch,'case':case,'checks':checks,'unlock_prompts':sent,'command':cmd,'serial_sha256':hashlib.sha256(log.read_bytes()).hexdigest(),'physical_arm64':'pending'},indent=2)+'\n')
+ finally:
+  if p and p.poll() is None:
+   try:
+    if port:send('POWEROFF');p.wait(timeout=30)
+   except (OSError,subprocess.TimeoutExpired):pass
+   if p.poll() is None:p.kill();p.wait()
+  if port:port.close()
+  if q:q.close()
+print('M12_BOOT_WORKFLOW_PASS',arch,case)
