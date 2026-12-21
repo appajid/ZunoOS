@@ -6,6 +6,7 @@
 #include <QDBusVariant>
 #include <QIcon>
 #include <QPalette>
+#include <QtMath>
 
 // Resources in a static library must be registered by hand.
 static void initShellResources() { Q_INIT_RESOURCE(shell); }
@@ -45,12 +46,28 @@ QFont uiFont(int px, int weight) {
     return f;
 }
 
+QPainterPath squircle(const QRectF &r) {
+    constexpr double n = 5.0;
+    QPainterPath p;
+    const QPointF c = r.center();
+    for (int i = 0; i < 96; ++i) {
+        const double t = 2 * M_PI * i / 96;
+        const double co = qCos(t), si = qSin(t);
+        const QPointF pt(c.x() + r.width() / 2 * std::copysign(std::pow(std::abs(co), 2 / n), co),
+                         c.y() + r.height() / 2 * std::copysign(std::pow(std::abs(si), 2 / n), si));
+        if (i == 0) p.moveTo(pt);
+        else p.lineTo(pt);
+    }
+    p.closeSubpath();
+    return p;
+}
+
 void apply(QApplication &app) {
     initShellResources();
     // The shell uses the system icon theme; without a platform theme Qt
     // falls back to hicolor, which has almost no app icons.
     if (QIcon::themeName().isEmpty() || QIcon::themeName() == "hicolor")
-        QIcon::setThemeName(qEnvironmentVariable("ZUNO_ICON_THEME", "Papirus"));
+        QIcon::setThemeName(qEnvironmentVariable("ZUNO_ICON_THEME", "ZunoOS"));
     app.setFont(uiFont(13));
     app.setStyle("Fusion");
     QPalette p = app.palette();

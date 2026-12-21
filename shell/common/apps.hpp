@@ -1,5 +1,6 @@
 #pragma once
 #include <QIcon>
+#include <QPixmap>
 #include <QString>
 #include <QStringList>
 #include <optional>
@@ -18,6 +19,10 @@ struct App {
     bool noDisplay = false;
 
     QIcon icon() const;
+    // The icon as the Dock, Launchpad and Spotlight show it. ZunoOS icons are
+    // already rounded tiles; any other app icon is placed on a white tile so
+    // that every app looks alike, as macOS does. Cached per app.
+    QPixmap tile(int px, qreal dpr = 1.0) const;
     bool launch(const QStringList &files = {}) const;
     bool matches(const QString &appId) const;   // window app_id belongs to this app
 };

@@ -22,6 +22,8 @@ for id in ${ZUNO_APPS:-pcmanfm-qt qterminal featherpad}; do
   [ -f /usr/share/applications/$id.desktop ] && ln -s /usr/share/applications/$id.desktop "$home/sys/applications/"
 done
 for d in icons themes mime fonts; do ln -s /usr/share/$d "$home/sys/$d"; done
+mkdir -p "$XDG_DATA_HOME/icons"; python3 "$src/assets/icons/make_icons.py" "$XDG_DATA_HOME/icons/ZunoOS" >/dev/null
+sh "$src/config/apps/apply.sh" "$home/sys/applications" "$XDG_DATA_HOME/applications"
 export XDG_DATA_DIRS=$home/sys
 export PATH=$home/bin:$PATH
 # Development fallback placement: reserve space and pin the two panels.

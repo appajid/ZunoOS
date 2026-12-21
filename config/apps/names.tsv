@@ -1,11 +1,11 @@
-# desktop-id	name shown in the Dock, menu bar and Spotlight (functional names from the app specification)
-pcmanfm-qt	Files
-qterminal	Terminal
-featherpad	Text Editor
-org.kde.kcalc	Calculator
-lximage-qt	Image Viewer
-qpdfview	Document Viewer
-org.kde.haruna	Media Player
-lxqt-archiver	Archive Manager
-qps	System Monitor
-firefox-esr	Firefox
+# desktop-id	name shown in the Dock, menu bar and Spotlight	ZunoOS icon (empty: the app's own icon on a white tile)
+pcmanfm-qt	Files	zuno-files
+qterminal	Terminal	zuno-terminal
+featherpad	Text Editor	zuno-text-editor
+org.kde.kcalc	Calculator	zuno-calculator
+lximage-qt	Image Viewer	zuno-image-viewer
+qpdfview	Document Viewer	zuno-document-viewer
+org.kde.haruna	Media Player	zuno-media-player
+lxqt-archiver	Archive Manager	zuno-archive
+qps	System Monitor	zuno-system-monitor
+firefox-esr	Firefox	

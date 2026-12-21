@@ -92,20 +92,9 @@ install -m644 "$repo/config/qt6ct/qt6ct.conf" "$root/etc/skel/.config/qt6ct/"
 cp "$repo"/assets/wallpapers/library-v1/[0-9].jpg "$root/usr/share/zunoos/wallpapers/"
 cp "$repo/assets/wallpapers/library-v1/0.jpg" "$root/usr/share/zunoos/wallpapers/default.jpg"
 cp "$repo"/assets/branding/original/*.svg "$root/usr/share/zunoos/branding/"
-# Functional app names, as in the app specification. Overrides in
-# /usr/local/share/applications win over /usr/share/applications.
-while IFS=$'\t' read -r id name; do
-  case "$id" in ''|\#*) continue ;; esac
-  src="$root/usr/share/applications/$id.desktop"
-  [ -f "$src" ] || { echo "app $id is missing" >&2; exit 1; }
-  sed -e "s/^Name=.*/Name=$name/" -e '/^Name\[/d' "$src" > "$root/usr/local/share/applications/$id.desktop"
-done < "$repo/config/apps/names.tsv"
-grep -v '^\s*#' "$repo/config/apps/hidden.list" | sed '/^\s*$/d' | while read -r id; do
-  src="$root/usr/share/applications/$id.desktop"
-  [ -f "$src" ] || continue
-  { sed '/^NoDisplay=/d' "$src"; } | sed '/^\[Desktop Entry\]$/a NoDisplay=true' \
-    > "$root/usr/local/share/applications/$id.desktop"
-done
+# Functional app names and ZunoOS icons, as in the app specification.
+sh "$repo/config/apps/apply.sh" "$root/usr/share/applications" "$root/usr/local/share/applications" strict
+python3 "$repo/assets/icons/make_icons.py" "$root/usr/share/icons/ZunoOS" >/dev/null
 # Keep the icon themes that are used: Papirus (light) and Papirus-Dark.
 rm -rf "$root"/usr/share/icons/{ePapirus,ePapirus-Dark,Papirus-Light}
 

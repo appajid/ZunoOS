@@ -3,5 +3,5 @@ Type=Application
 Name=Launchpad
 Comment=Show all apps
 Exec=zuno-spotlight --launchpad
-Icon=appgrid
+Icon=zuno-launchpad
 NoDisplay=true

@@ -1,6 +1,10 @@
 #include "apps.hpp"
 
+#include "theme.hpp"
+
 #include <QDir>
+#include <QPainter>
+#include <QPixmapCache>
 #include <QFile>
 #include <QFileInfo>
 #include <QHash>
@@ -66,6 +70,40 @@ QIcon App::icon() const {
     if (iconName.startsWith('/')) return QIcon(iconName);
     QIcon i = QIcon::fromTheme(iconName);
     return i.isNull() ? QIcon::fromTheme("application-x-executable") : i;
+}
+
+QPixmap App::tile(int px, qreal dpr) const {
+    const int size = qRound(px * dpr);
+    const QString key = QStringLiteral("zuno-tile:%1:%2:%3").arg(id, iconName).arg(size);
+    QPixmap pm;
+    if (QPixmapCache::find(key, &pm)) return pm;
+    pm = QPixmap(size, size);
+    pm.fill(Qt::transparent);
+    QPainter p(&pm);
+    p.setRenderHints(QPainter::Antialiasing | QPainter::SmoothPixmapTransform);
+    const QIcon ic = icon();
+    if (iconName.startsWith("zuno-")) {
+        ic.paint(&p, QRect(0, 0, size, size));
+    } else {
+        // Same grid as the ZunoOS icons: the tile spans 824/1024 of the canvas.
+        const double m = size * 100.0 / 1024.0;
+        const QRectF t(m, m, size - 2 * m, size - 2 * m);
+        for (auto [dy, alpha] : {std::pair{0.012, 26}, std::pair{0.024, 14}}) {
+            p.fillPath(theme::squircle(t.translated(0, size * dy)), QColor(0, 0, 0, alpha));
+        }
+        QLinearGradient g(t.topLeft(), t.bottomLeft());
+        g.setColorAt(0, QColor(255, 255, 255));
+        g.setColorAt(1, QColor(236, 236, 241));
+        p.fillPath(theme::squircle(t), g);
+        p.setPen(QPen(QColor(0, 0, 0, 26), qMax(1.0, size / 340.0)));
+        p.drawPath(theme::squircle(t));
+        const double inner = t.width() * 0.68;
+        const QRectF r(t.center().x() - inner / 2, t.center().y() - inner / 2, inner, inner);
+        ic.paint(&p, r.toRect());
+    }
+    p.end();
+    QPixmapCache::insert(key, pm);
+    return pm;
 }
 
 bool App::launch(const QStringList &files) const {

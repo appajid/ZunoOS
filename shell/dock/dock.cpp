@@ -204,11 +204,13 @@ void Dock::paintEvent(QPaintEvent *) {
             p.drawLine(QPointF(cx, plate.top() + 10), QPointF(cx, plate.bottom() - 10));
             continue;
         }
-        QIcon icon = it.kind == Kind::Trash
-                         ? QIcon::fromTheme(trashFull() ? "user-trash-full" : "user-trash")
-                         : it.app.icon();
-        const int px = qRound(it.rect.width());
-        p.drawPixmap(it.rect.toRect(), icon.pixmap(QSize(px, px) * devicePixelRatioF()));
+        // Icons are drawn from one large cached image and scaled, so
+        // magnification stays smooth and cheap.
+        const QPixmap pm = it.kind == Kind::Trash
+            ? QIcon::fromTheme(trashFull() ? "user-trash-full" : "user-trash")
+                  .pixmap(QSize(kDockIconMax, kDockIconMax) * devicePixelRatioF())
+            : it.app.tile(kDockIconMax, devicePixelRatioF());
+        p.drawPixmap(it.rect, pm, pm.rect());
         if (pressed == i) {
             p.setPen(Qt::NoPen);
             p.setBrush(QColor(0, 0, 0, 60));

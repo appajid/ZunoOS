@@ -1,6 +1,8 @@
 #pragma once
 #include <QColor>
 #include <QFont>
+#include <QPainterPath>
+#include <QRectF>
 
 class QApplication;
 
@@ -17,6 +19,10 @@ QColor accent();
 QFont uiFont(int px, int weight = QFont::Normal);
 
 void apply(QApplication &app);   // font, palette and menu style
+
+// The rounded square every app icon sits in (a superellipse, as in the
+// ZunoOS icon set). `r` is the tile, not the whole icon canvas.
+QPainterPath squircle(const QRectF &r);
 
 constexpr int kMenuBarHeight = 28;
 constexpr int kDockIcon = 48;

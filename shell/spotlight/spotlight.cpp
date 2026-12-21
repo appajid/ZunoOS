@@ -88,7 +88,7 @@ Spotlight::Spotlight(QWidget *parent) : QWidget(parent) {
     query->installEventFilter(this);
     col->addWidget(query);
     results = new QListWidget(panel);
-    results->setIconSize({26, 26});
+    results->setIconSize({30, 30});
     results->setUniformItemSizes(false);
     results->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     results->setFocusPolicy(Qt::NoFocus);
@@ -117,7 +117,7 @@ Spotlight::Spotlight(QWidget *parent) : QWidget(parent) {
     grid->setViewMode(QListView::IconMode);
     grid->setResizeMode(QListView::Adjust);
     grid->setMovement(QListView::Static);
-    grid->setIconSize({80, 80});
+    grid->setIconSize({96, 96});
     grid->setGridSize({150, 132});
     grid->setWordWrap(true);
     grid->setSpacing(6);
@@ -206,7 +206,7 @@ void Spotlight::updateSearch() {
     }
     if (auto v = calculate(q)) {
         addHeader(tr("Calculator"));
-        auto *it = new QListWidgetItem(QIcon::fromTheme("accessories-calculator"),
+        auto *it = new QListWidgetItem(QIcon(App{.id = "calc", .iconName = "zuno-calculator"}.tile(32, devicePixelRatioF())),
                                        QStringLiteral("= %1").arg(formatNumber(*v)), results);
         it->setData(KindRole, "calc");
         it->setData(PayloadRole, formatNumber(*v));
@@ -221,7 +221,7 @@ void Spotlight::updateSearch() {
     if (!ranked.isEmpty()) addHeader(tr("Applications"));
     for (int k = 0; k < ranked.size() && k < kAppResults; ++k) {
         const App *a = ranked[k].second;
-        auto *it = new QListWidgetItem(a->icon(), a->name, results);
+        auto *it = new QListWidgetItem(QIcon(a->tile(32, devicePixelRatioF())), a->name, results);
         it->setData(KindRole, "app");
         it->setData(PayloadRole, a->id);
         it->setFont(uiFont(14));
@@ -260,7 +260,7 @@ void Spotlight::updateGrid() {
     const QString q = gridQuery->text().trimmed();
     for (const App &a : apps) {
         if (!q.isEmpty() && !score(a, q)) continue;
-        auto *it = new QListWidgetItem(a.icon(), a.name, grid);
+        auto *it = new QListWidgetItem(QIcon(a.tile(96, devicePixelRatioF())), a.name, grid);
         it->setData(KindRole, "app");
         it->setData(PayloadRole, a.id);
         it->setTextAlignment(Qt::AlignHCenter | Qt::AlignTop);
