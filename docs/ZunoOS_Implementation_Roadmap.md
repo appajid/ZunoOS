@@ -13,6 +13,8 @@
 - **CORE-01 · x86-64 panic** — Probable cause reproduced in the emulator. [Analysis](CORE-01-int3-Panic.md). Open until a KVM run and independent review.
 - **CORE-11** — Source is committed again after five weeks. A private backup remote is still needed.
 
+- **22 December** — Update page refreshes itself, rescue can rebuild boot records, and Mousepad works across an R6 update. An `os-release` regression from 1.3.24 was found and fixed. [Follow-up](R6-Boot-Records-Results.md#22-december-follow-up).
+
 No roadmap item is accepted and Beta stays on hold. Physical ARM64 remains pending.
 
 <!-- BEGIN ZUNOOS 1319 PROGRESS -->
