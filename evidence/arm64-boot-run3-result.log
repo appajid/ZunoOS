@@ -1,9 +1,0 @@
-   Compiling nova v0.1.0 (/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/novaos)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.22s
-     Running `target/debug/nova boot arm64 build/arm64-run1 evidence/arm64-boot-run3.log`
-vmlinuz: OK
-initrd.img: OK
-rootfs.ext4: OK
-packages.tsv: OK
-build.env: OK
-BOOT_VERIFIED arch=arm64 elapsed_seconds=14.893 log=evidence/arm64-boot-run3.log

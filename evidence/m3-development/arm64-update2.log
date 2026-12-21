@@ -1,6 +1,0 @@
-vmlinuz: OK
-initrd.img: OK
-rootfs.ext4: FAILED
-packages.tsv: OK
-build.env: OK
-sha256sum: WARNING: 1 computed checksum did NOT match

@@ -1,9 +1,0 @@
-#include "skin.hpp"
-#include "desktop.hpp"
-#include <linux/input-event-codes.h>
-#include <filesystem>
-#include <stdexcept>
-#include <iostream>
-#include <cstdlib>
-static void check(bool v,const char*n){if(!v)throw std::runtime_error(n);std::cout<<"M151_CLOCK_MENU_PASS "<<n<<'\n';}
-int main(){char t[]="/tmp/zuno-clock-menu-XXXXXX";if(!mkdtemp(t))return 2;try{setenv("TZ","UTC0",1);tzset();auto a=zuno_skin::clock(0),b=zuno_skin::clock(60);check(a.time=="00:00"&&b.time=="00:01","clock minute formatting");check(a.date=="Thursday, 01 January 1970","full date formatting");check(zuno_skin::clock_timeout(0)==60000&&zuno_skin::clock_timeout(59)==1000&&zuno_skin::clock_timeout(60)==60000,"clock sleeps until next minute without zero timeout");Desktop d(t);d.page=1;d.field=1;d.editor="unsaved";d.name="keep.txt";d.click(160,16,1024,768);check(d.menu_visible(),"visible File menu opens");d.key(KEY_S,"s",true);check(d.editor=="unsaved"&&d.name=="keep.txt","menu blocks accidental draft mutations");d.key(KEY_ESC,"",false);check(!d.menu_visible()&&d.field==1,"Escape closes only menu and retains edit field");d.key(KEY_F,"f",false,false,true);check(d.menu_visible(),"Alt F opens File menu");d.key(KEY_DOWN,"",false);d.key(KEY_ENTER,"",false);check(d.page==9&&!d.menu_visible(),"menu keyboard chooses Quick Settings");d.click(160,16,1024,768);d.click(200,180,1024,768);check(d.page==7,"menu pointer chooses Appearance");d.click(996,16,1024,768);check(d.light,"single unboxed mode icon changes theme");d.click(996,16,1024,768);check(!d.light,"single icon restores dark theme");d.click(160,16,1024,768);d.click(200,244,1024,768);check(d.show_notifications&&!d.menu_visible(),"menu requests existing notification sheet");std::filesystem::remove_all(t);std::cout<<"M151_CLOCK_MENU_VERIFIED\n";return 0;}catch(const std::exception&e){std::cerr<<e.what()<<'\n';std::filesystem::remove_all(t);return 1;}}

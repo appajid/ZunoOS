@@ -1,8 +1,0 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="org.zunoos.android.desktopwallpaper" android:versionCode="1">
-    <overlay android:targetPackage="android" android:isStatic="true"
-        android:priority="1"
-        android:requiredSystemPropertyName="ro.zuno.desktop_wallpaper"
-        android:requiredSystemPropertyValue="1"/>
-    <application android:hasCode="false"/>
-</manifest>

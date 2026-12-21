@@ -1,9 +1,0 @@
-   Compiling nova v0.1.0 (/Users/appajiambarishadarbha/Documents/Codex/2026-11-11/i/outputs/novaos)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.50s
-     Running `target/debug/nova boot arm64 build/arm64-run1 evidence/arm64-boot-run2.log`
-vmlinuz: OK
-initrd.img: OK
-rootfs.ext4: OK
-packages.tsv: OK
-build.env: OK
-error: failed systemd units or interleaved diagnostics; inspect serial log

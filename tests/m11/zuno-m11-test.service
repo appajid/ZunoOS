@@ -1,9 +1,0 @@
-[Unit]
-Description=Fixed M11 compatibility qualification observer
-After=zuno-session.service
-Requires=zuno-session.service
-[Service]
-Type=simple
-ExecStart=/usr/lib/zunoos/m11-test-agent
-StandardOutput=journal+console
-StandardError=journal+console

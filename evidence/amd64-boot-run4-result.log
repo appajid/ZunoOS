@@ -1,8 +1,0 @@
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s
-     Running `target/debug/nova boot x86-64 build/amd64-run4 evidence/amd64-boot-run4.log`
-vmlinuz: OK
-initrd.img: OK
-rootfs.ext4: OK
-packages.tsv: OK
-build.env: OK
-BOOT_VERIFIED arch=amd64 elapsed_seconds=11.223 log=evidence/amd64-boot-run4.log

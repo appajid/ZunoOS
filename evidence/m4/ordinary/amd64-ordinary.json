@@ -1,8 +1,0 @@
-{
-  "arch": "amd64",
-  "collector_disabled": true,
-  "write_read_gui": true,
-  "clean_exit": true,
-  "serial_sha256": "f05f407a0549e9574b7d36d48f665872ac295671c568097c97dc786ede0504eb",
-  "scanout_sha256": "5003762380aafb6f88fc5e11503de02bd482847449dc99f3b3a5e5aefec0d4f3"
-}

@@ -1,3 +1,0 @@
-cleanup deferred: mount remains at /var/tmp/nova-root.cleanup-check.dxEUc1/mounted
-MOUNT_GUARD_CHECK=0
-UNMOUNTED_CLEANUP_CHECK=0

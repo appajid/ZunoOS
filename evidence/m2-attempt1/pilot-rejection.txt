@@ -1,3 +1,0 @@
-Excluded pilot with concurrent builder activity and split-line telemetry.
-Parser rejected: expected exactly one READY_UPTIME_SECONDS, got []
-Fix: emit each key and value in one printf call.

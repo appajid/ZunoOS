@@ -32,6 +32,10 @@ __pycache__/
 .DS_Store
 
 # Rust build output.
-/updates-r6/target/
+/updater/target/
 /controls/target/
 /installer/target/
+
+# Historical test evidence stays on disk, outside Git.
+/evidence/*
+!/evidence/r6-*/

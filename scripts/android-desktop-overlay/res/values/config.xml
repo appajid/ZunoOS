@@ -1,4 +1,0 @@
-<resources>
-    <!-- ZunoOS supplies the desktop wallpaper. Android still draws its app and keyguard. -->
-    <bool name="config_checkWallpaperAtBoot">false</bool>
-</resources>

@@ -1,6 +1,0 @@
-vmlinuz: OK
-initrd.img: OK
-rootfs.ext4: OK
-packages.tsv: OK
-build.env: OK
-{"arch": "amd64", "label": "pilot1", "frame_seconds": 16.553729, "memory_mib": {"M5": 212.0625, "M5_WARM": 212.125, "M5_RECOVERY": 218.171875}}

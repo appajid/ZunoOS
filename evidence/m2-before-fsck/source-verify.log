@@ -1,7 +1,0 @@
-src/main.rs: OK
-scripts/boot-evidence.sh: OK
-scripts/build-rootfs.sh: OK
-scripts/measure.py: OK
-scripts/update-probe.sh: OK
-config/zunoos-boot-evidence.service: OK
-config/zunoos-boot-evidence.timer: OK

@@ -1,1 +1,0 @@
-ZunoOS M11 verification complete. See M11-results.txt and evidence/m11/verified-results.json. Native Notepad++ qualified on x86-64/ARM64 QEMU; translation rejected and excluded. Physical ARM64 pending. USB unchanged.

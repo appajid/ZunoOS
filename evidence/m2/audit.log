@@ -1,9 +1,0 @@
-{
-  "measured_boots": 6,
-  "ram_snapshots": 18,
-  "warmup_boots_excluded": 2,
-  "positive_boot_fsck_checks": 6,
-  "boot_warnings_or_errors": 0,
-  "original_svg_hashes_verified": 4,
-  "tampered_record_rejected": true
-}

@@ -1,5 +1,0 @@
-#include "notifications.hpp"
-#include "skin.hpp"
-#include <iostream>
-#include <stdexcept>
-int main(){try{for(bool bright:{false,true}){auto*s=cairo_image_surface_create(CAIRO_FORMAT_ARGB32,1024,768);auto*c=cairo_create(s);cairo_set_source_rgb(c,1,0,0);cairo_paint(c);Notifications n;n.visible=true;n.draw(c,1024,768,bright);cairo_surface_flush(s);auto*p=reinterpret_cast<unsigned*>(cairo_image_surface_get_data(s));auto colour=zuno_skin::palette(bright).background;auto near=[](int a,double b){return std::abs(a-int(b*255+.5))<=1;};unsigned gap=p[98*1024+400];if(!near((gap>>16)&255,colour.r)||!near((gap>>8)&255,colour.g)||!near(gap&255,colour.b))throw std::runtime_error("old page visible above sheet");if(p[690*1024+240]!=0xffff0000)throw std::runtime_error("sheet overlaps dock");if(cairo_status(c)!=CAIRO_STATUS_SUCCESS)throw std::runtime_error("render status");cairo_destroy(c);cairo_surface_destroy(s);std::cout<<"M151_NOTIFICATION_SHEET_VERIFIED light="<<bright<<'\n';}return 0;}catch(const std::exception&e){std::cerr<<e.what()<<'\n';return 1;}}

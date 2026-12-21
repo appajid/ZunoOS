@@ -1,7 +1,0 @@
-ZunoOS A3.2-abrollback — VERIFIED bounded checkpoint
-Scope: real QEMU stop/quit after a healthy updated B selects A with privileged
-RAUC CLI mark-active other, stops RAUC, and explicitly syncs, before A reboot.
-This is not physical power/cache-loss or a cut during boot-order writes.
-Both x86-64 (TCG) and ARM64 (HVF, 4KiB profile), 1GiB RAM/two vCPUs/no NIC.
-Kernel 7.3.4-zuno-m12 unchanged; physical ARM64 pending; USB unchanged.
-See results and canonical evidence/a3.2-abrollback-r2/verified-results.json.
