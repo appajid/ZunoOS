@@ -2,6 +2,8 @@
 # Runs before root is mounted and before the disk passphrase is requested.
 PREREQ=""
 case "${1:-}" in prereqs) echo "$PREREQ";exit 0;;esac
+# A live (installer) boot has no system slot to check.
+case " $(cat /proc/cmdline) " in *" boot=live "*) exit 0;; esac
 if ! /sbin/zuno-bootcheck boot "$ROOT" "${ROOTFSTYPE:-}"; then
  # GRUB already used this slot's trial, so the restart selects the other slot.
  echo 'ZUNO_ROOT BLOCKED before_mount=1' > /dev/console

@@ -1,0 +1,165 @@
+#!/bin/bash
+# Build the ZunoOS system for one architecture from Debian 13.
+#
+#   sudo scripts/build-image.sh amd64|arm64 OUTDIR [VERSION, default 1.4.0-dev.1]
+#
+# Output in OUTDIR:
+#   root.sqfs      read-only system root (the image RAUC writes to a slot)
+#   vmlinuz        Debian kernel
+#   initrd.img     initramfs with live-boot, cryptsetup and, when TOOLS is set,
+#                  the boot checker
+#   live.img       ext4 disk holding live/filesystem.squashfs, for VM tests
+#   packages.tsv   every installed package and version
+#   SHA256SUMS
+#
+# Optional environment:
+#   TOOLS=dir      zuno-bootcheck, zuno-update and trust/update/*.pem for this
+#                  architecture. Without it the image is live-only.
+#
+# Runs on a Debian or Ubuntu Linux builder as root. A foreign architecture
+# needs qemu-user-static with binfmt. Packages come from the pinned Debian
+# snapshot in config/build.env.
+set -euo pipefail
+export LC_ALL=C TZ=UTC
+trap 'echo "BUILD failed at line $LINENO" >&2' ERR
+
+arch=${1:?amd64 or arm64}; out=${2:?output directory}; version=${3:-1.4.0-dev.1}
+case "$arch" in amd64|arm64) ;; *) echo "unknown architecture $arch" >&2; exit 64 ;; esac
+[[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+(-dev\.[0-9]+)?$ ]] || { echo "version must be X.Y.Z or X.Y.Z-dev.N" >&2; exit 64; }
+[ "$(id -u)" = 0 ] || { echo "run as root" >&2; exit 1; }
+for t in mmdebstrap mksquashfs mke2fs; do command -v $t >/dev/null || { echo "missing $t" >&2; exit 1; }; done
+[ ! -e "$out" ] || { echo "$out exists; choose a new directory" >&2; exit 1; }
+
+repo=$(cd "$(dirname "$0")/.." && pwd -P)
+. "$repo/config/build.env"
+export SOURCE_DATE_EPOCH
+mirror="https://snapshot.debian.org/archive/debian/$ZUNO_SNAPSHOT/"
+security="https://snapshot.debian.org/archive/debian-security/$ZUNO_SNAPSHOT/"
+mkdir -p "$out"; out=$(cd "$out" && pwd -P)
+work=$(mktemp -d /var/tmp/zuno-build.XXXXXX)
+root=$work/root sdk=$work/sdk
+cleanup() {
+  for r in "$root" "$sdk"; do
+    for m in dev/pts dev proc sys; do mountpoint -q "$r/$m" 2>/dev/null && umount -l "$r/$m"; done
+  done
+  rm -rf "$work"
+}
+trap cleanup EXIT
+
+list() {  # package list file -> comma-separated, comments removed, @ARCH@ filled in
+  grep -hv '^\s*#' "$@" | sed '/^\s*$/d; s/@ARCH@/'"$arch"'/' | paste -sd, -
+}
+strap() {  # strap TARGET PACKAGES
+  mmdebstrap --mode=root --variant=minbase --architectures="$arch" \
+    --components="main non-free-firmware" \
+    --aptopt='Acquire::Check-Valid-Until "false"' \
+    --aptopt='APT::Install-Recommends "false"' \
+    --include="$2" "$ZUNO_SUITE" "$1" \
+    "deb $mirror $ZUNO_SUITE main non-free-firmware" \
+    "deb $mirror $ZUNO_SUITE-updates main non-free-firmware" \
+    "deb $security $ZUNO_SUITE-security main non-free-firmware"
+}
+in_root() {  # in_root ROOT COMMAND... with /proc, /sys and /dev available
+  local r=$1; shift
+  for m in proc sys dev dev/pts; do mountpoint -q "$r/$m" || mount --bind "/$m" "$r/$m"; done
+  chroot "$r" "$@"
+}
+
+echo "== 1/6 Debian system root ($arch, snapshot $ZUNO_SNAPSHOT)"
+strap "$root" "$(list "$repo"/config/packages/{system,services,desktop,apps}.list)"
+
+echo "== 2/6 ZunoOS programs, compiled for $arch"
+strap "$sdk" "$(list "$repo/config/packages/sdk.list")"
+mkdir -p "$sdk/src"
+cp -r "$repo/shell" "$sdk/src/"
+in_root "$sdk" sh -c 'cmake -S /src/shell -B /src/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr >/dev/null && ninja -C /src/build'
+grep -q 'ZUNO_LAYER_SHELL=1' "$sdk/src/build/build.ninja" || { echo "LayerShellQt not found in the SDK" >&2; exit 1; }
+install -m755 "$sdk/src/build/zuno-menubar" "$sdk/src/build/zuno-dock" "$root/usr/bin/"
+
+echo "== 3/6 Desktop session, theme and apps"
+install -d "$root/etc/xdg/labwc" "$root/etc/xdg/zunoos" "$root/usr/lib/zunoos" \
+  "$root/usr/share/themes" "$root/usr/share/zunoos/wallpapers" "$root/usr/share/zunoos/branding" \
+  "$root/usr/share/wayland-sessions" "$root/etc/skel/.config/qt6ct" "$root/usr/local/share/applications"
+install -m644 "$repo"/config/labwc/{rc.xml,menu.xml,autostart,environment} "$root/etc/xdg/labwc/"
+cp -r "$repo/config/theme/ZunoOS" "$root/usr/share/themes/"
+install -m755 "$repo"/config/session/{zuno-session,zuno-wallpaper,zuno-screenshot} "$root/usr/bin/"
+install -m755 "$repo/config/session/zuno-live-setup" "$root/usr/lib/zunoos/"
+install -m644 "$repo/config/session/zuno-live-setup.service" "$root/etc/systemd/system/"
+install -m644 "$repo/config/session/zunoos.desktop" "$root/usr/share/wayland-sessions/"
+install -m644 "$repo/shell/dock/dock.conf" "$root/etc/xdg/zunoos/"
+install -m644 "$repo/config/greetd/config.toml" "$root/etc/greetd/config.toml"
+install -m644 "$repo/config/qt6ct/qt6ct.conf" "$root/etc/skel/.config/qt6ct/"
+cp "$repo"/assets/wallpapers/library-v1/[0-9].jpg "$root/usr/share/zunoos/wallpapers/"
+cp "$repo/assets/wallpapers/library-v1/0.jpg" "$root/usr/share/zunoos/wallpapers/default.jpg"
+cp "$repo"/assets/branding/original/*.svg "$root/usr/share/zunoos/branding/"
+# Functional app names, as in the app specification. Overrides in
+# /usr/local/share/applications win over /usr/share/applications.
+while IFS=$'\t' read -r id name; do
+  case "$id" in ''|\#*) continue ;; esac
+  src="$root/usr/share/applications/$id.desktop"
+  [ -f "$src" ] || { echo "app $id is missing" >&2; exit 1; }
+  sed -e "s/^Name=.*/Name=$name/" -e '/^Name\[/d' "$src" > "$root/usr/local/share/applications/$id.desktop"
+done < "$repo/config/apps/names.tsv"
+grep -v '^\s*#' "$repo/config/apps/hidden.list" | sed '/^\s*$/d' | while read -r id; do
+  src="$root/usr/share/applications/$id.desktop"
+  [ -f "$src" ] || continue
+  { sed '/^NoDisplay=/d' "$src"; } | sed '/^\[Desktop Entry\]$/a NoDisplay=true' \
+    > "$root/usr/local/share/applications/$id.desktop"
+done
+# Keep the icon themes that are used: Papirus (light) and Papirus-Dark.
+rm -rf "$root"/usr/share/icons/{ePapirus,ePapirus-Dark,Papirus-Light}
+
+echo "== 4/6 System identity and services"
+cat > "$root/usr/lib/os-release" <<E
+NAME="ZunoOS"
+ID=zunoos
+ID_LIKE=debian
+VERSION_ID=$version
+VERSION="$version"
+PRETTY_NAME="ZunoOS $version"
+IMAGE_VERSION=$version
+E
+ln -sf ../usr/lib/os-release "$root/etc/os-release"
+printf 'ZunoOS %s \\n \\l\n\n' "$version" > "$root/etc/issue"
+echo zunoos > "$root/etc/hostname"
+printf '127.0.0.1 localhost\n127.0.1.1 zunoos\n::1 localhost ip6-localhost ip6-loopback\n' > "$root/etc/hosts"
+echo 'LANG=C.UTF-8' > "$root/etc/default/locale"
+in_root "$root" systemctl enable greetd NetworkManager bluetooth systemd-timesyncd zuno-live-setup >/dev/null
+in_root "$root" systemctl set-default graphical.target >/dev/null
+# Members of sudo are administrators for polkit too (Debian default), and
+# NetworkManager lets the signed-in user manage connections.
+# Wi-Fi and Bluetooth stay unblocked on first boot.
+mkdir -p "$root/etc/NetworkManager/conf.d"
+printf '[main]\nplugins=keyfile\n' > "$root/etc/NetworkManager/conf.d/zunoos.conf"
+truncate -s 0 "$root/etc/machine-id"; rm -f "$root/var/lib/dbus/machine-id"
+passwd -R "$root" -l root >/dev/null
+
+echo "== 5/6 Boot checker, updater and initramfs"
+# The boot checker applies to installed systems only; a live boot has no slot.
+if [ -n "${TOOLS:-}" ]; then
+  install -m755 "$TOOLS/zuno-bootcheck" "$TOOLS/zuno-update" "$root/usr/lib/zunoos/"
+  install -d "$root/usr/lib/zunoos/trust/update"
+  install -m644 "$TOOLS"/trust/update/*.pem "$root/usr/lib/zunoos/trust/update/"
+  install -m755 "$repo/config/installer/initramfs-bootcheck-hook" "$root/etc/initramfs-tools/hooks/zuno-bootcheck"
+  install -m755 "$repo/config/installer/initramfs-bootcheck-premount" "$root/etc/initramfs-tools/scripts/local-premount/00-zuno-bootcheck"
+  echo "$version" > "$root/usr/lib/zunoos/system-version"
+fi
+printf 'COMPRESS=zstd\nMODULES=most\n' > "$root/etc/initramfs-tools/conf.d/zunoos"
+in_root "$root" update-initramfs -u -k all >/dev/null
+for m in dev/pts dev proc sys; do umount -l "$root/$m"; done
+set -- "$root"/boot/vmlinuz-*;   [ $# = 1 ] || { echo "expected one kernel" >&2; exit 1; }; cp "$1" "$out/vmlinuz"
+set -- "$root"/boot/initrd.img-*; [ $# = 1 ] || { echo "expected one initramfs" >&2; exit 1; }; cp "$1" "$out/initrd.img"
+chroot "$root" sh -c 'lsinitramfs /boot/initrd.img-*' | grep -q 'scripts/live' || { echo "initramfs lacks live-boot" >&2; exit 1; }
+
+echo "== 6/6 Images"
+chroot "$root" dpkg-query -W -f='${Package}\t${Version}\t${Architecture}\n' > "$out/packages.tsv"
+rm -rf "$root"/var/cache/apt/archives/*.deb "$root"/var/lib/apt/lists/* "$root"/var/log/*
+find "$root" -xdev -newermt "@$SOURCE_DATE_EPOCH" -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
+mksquashfs "$root" "$out/root.sqfs" -comp zstd -Xcompression-level 15 -b 1M -noappend -no-progress \
+  -mkfs-time "$SOURCE_DATE_EPOCH" -all-time "$SOURCE_DATE_EPOCH" >/dev/null
+mkdir -p "$work/live/live"
+ln "$out/root.sqfs" "$work/live/live/filesystem.squashfs" 2>/dev/null || cp "$out/root.sqfs" "$work/live/live/filesystem.squashfs"
+size=$(( $(stat -c %s "$out/root.sqfs") / 1048576 + 64 ))
+mke2fs -q -t ext4 -L ZUNOLIVE -d "$work/live" "$out/live.img" "${size}M"
+(cd "$out" && sha256sum root.sqfs vmlinuz initrd.img live.img packages.tsv > SHA256SUMS)
+echo "BUILD_OK arch=$arch version=$version root=$(stat -c %s "$out/root.sqfs") packages=$(wc -l < "$out/packages.tsv")"

@@ -1,0 +1,7 @@
+# Login for ZunoOS. Phase 2 replaces agreety with the Qt greeter (zuno-greeter).
+[terminal]
+vt = 1
+
+[default_session]
+command = "agreety --cmd zuno-session"
+user = "_greetd"

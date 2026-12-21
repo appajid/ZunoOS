@@ -1,0 +1,13 @@
+# Build-only root for compiling ZunoOS programs for the target architecture.
+build-essential
+cmake
+ninja-build
+pkg-config
+qt6-base-dev
+qt6-base-private-dev
+qt6-wayland-dev
+qt6-wayland-private-dev
+qt6-svg-dev
+liblayershellqtinterface-dev
+libwayland-dev
+libssl-dev

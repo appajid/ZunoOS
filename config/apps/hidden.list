@@ -1,0 +1,9 @@
+# Entries that are helpers or duplicates, hidden from the Dock, Launchpad and Spotlight.
+pcmanfm-qt-desktop-pref
+qterminal-drop
+lxqt-policykit-agent
+qt6ct
+nm-connection-editor
+display-im6.q16
+debian-uxterm
+debian-xterm

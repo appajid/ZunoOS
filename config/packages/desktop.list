@@ -1,0 +1,20 @@
+# The desktop session: compositor, login, Qt runtime, fonts, icons.
+labwc
+greetd
+swaybg
+grim
+slurp
+wl-clipboard
+xwayland
+qt6-wayland
+qt6-svg-plugins
+layer-shell-qt
+qt6ct
+lxqt-policykit
+libnotify-bin
+papirus-icon-theme
+breeze-cursor-theme
+fonts-inter
+fonts-noto-core
+fonts-noto-color-emoji
+fonts-dejavu-core

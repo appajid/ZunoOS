@@ -1,0 +1,14 @@
+#!/bin/sh
+# Live (installer) session: a passwordless "ZunoOS" user that is signed in
+# directly. Runs only when booted with boot=live; the root is a RAM overlay.
+set -eu
+id live >/dev/null 2>&1 || useradd -m -c "ZunoOS" -G sudo,netdev,video,audio,bluetooth -s /bin/bash live
+passwd -d live >/dev/null
+echo 'live ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/live
+chmod 440 /etc/sudoers.d/live
+cat >> /etc/greetd/config.toml <<'T'
+
+[initial_session]
+command = "zuno-session"
+user = "live"
+T

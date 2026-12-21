@@ -1,0 +1,11 @@
+# Tier 1 apps from Debian (Architecture section 5). ZunoOS's own apps are built here.
+pcmanfm-qt
+qterminal
+featherpad
+kcalc
+lximage-qt
+qpdfview
+haruna
+lxqt-archiver
+qps
+firefox-esr

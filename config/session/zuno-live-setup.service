@@ -1,0 +1,12 @@
+[Unit]
+Description=ZunoOS live session user
+ConditionKernelCommandLine=boot=live
+Before=greetd.service
+After=systemd-sysusers.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/zunoos/zuno-live-setup
+
+[Install]
+WantedBy=multi-user.target

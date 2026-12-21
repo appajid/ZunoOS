@@ -1,0 +1,4 @@
+#!/bin/sh
+# Start the ZunoOS desktop for a signed-in user. labwc reads its environment
+# and autostart files from /etc/xdg/labwc (or the user's ~/.config/labwc).
+exec labwc

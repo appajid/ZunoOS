@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=ZunoOS
+Comment=ZunoOS desktop
+Exec=zuno-session
+Type=Application
+DesktopNames=ZunoOS;wlroots

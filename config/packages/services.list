@@ -1,0 +1,16 @@
+# Standard services behind Settings and the menu bar.
+network-manager
+wpasupplicant
+bluez
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+upower
+udisks2
+accountsservice
+power-profiles-daemon
+xdg-desktop-portal
+xdg-desktop-portal-wlr
+xdg-desktop-portal-lxqt
+flatpak

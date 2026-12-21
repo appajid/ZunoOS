@@ -12,18 +12,25 @@ A compact desktop operating system for x86-64 and ARM64 with a modern, macOS-lik
 2. **Few versions.** Development builds are `1.4.0-dev.N`, unsigned and never handed out. Only a release candidate is signed. Fixes are collected into the next candidate, not issued one at a time.
 3. **Test what users do.** Each candidate gets one run of the regression suite in `tests/r6/` and one hands-on session per architecture. Results go on one page per candidate.
 4. **Measure speed with real acceleration.** Use KVM on x86-64 and HVF on Apple Silicon. Emulated x86-64 timings are not performance results.
-5. **Keep the ## Phase 1 · Clean base
+5. **Keep the repository lean.** Build outputs, VM disks and logs stay out of Git. Each candidate keeps one results page.
 
-- [ ] One build script for both architectures from Debian 13: system image, initramfs with the boot checker, live installer image.
+## Phase 1 · Clean base
+
+- [ ] One build script for both architectures from Debian 13: system image, initramfs with the boot checker, live installer image. Written as `scripts/build-image.sh`, with package lists in `config/packages/`. Waiting for access to the Debian package servers.
+- [ ] Boot the live system in QEMU on both architectures (`tests/vm/boot-live.sh`).
+- [ ] Move the installer, template and boot checker to the Architecture disk layout (3 GiB system slots). The old 1 GiB slots cannot hold a desktop system.
+- [ ] Unlock the encrypted data partition by partition label with Debian's cryptsetup and a Plymouth prompt, replacing the VM-only `/dev/vda` script.
+- [ ] Use Debian's kernel instead of the custom 7.3.4-zuno kernel.
 - [ ] Keep the signed A/B updater, boot records and rescue repair.
 - [ ] labwc, PipeWire, NetworkManager, BlueZ, UPower, polkit and portals running in a plain session.
 - [ ] Owner: run the R6 key enrollment. Do not sign R5.
 
 ## Phase 2 · Desktop
 
-- [ ] Menu bar, Dock, Spotlight with Launchpad, Control Centre, notifications.
+- [x] Menu bar and Dock in Qt 6 (`shell/`), checked on labwc in a headless session.
+- [ ] Spotlight with Launchpad, Control Centre, notifications.
 - [ ] Login and lock screen with greetd.
-- [ ] macOS-like window theme, Inter typeface, ZunoOS wallpapers and colours.
+- [x] macOS-like window theme (`config/theme/ZunoOS`), Inter typeface, ZunoOS wallpapers. Left-hand window buttons need Debian 13's labwc 0.8.
 - [ ] Standard apps from the [list](Architecture.md#5-bundled-apps-and-utilities).
 
 ## Phase 3 · Install, setup and ZunoOS apps
