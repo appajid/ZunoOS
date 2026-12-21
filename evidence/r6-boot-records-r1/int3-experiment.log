@@ -1,0 +1,96 @@
+== gap widened, original order, run 1
+reached shell False
+multi seconds 0 toggles [] int3 oops 1 panic 1 finished False
+ff]
+[    5.755490] Oops: int3: 0000 [#1] SMP NOPTI
+[    5.757293] CPU: 2 UID: 0 PID: 1 Comm: swapper/0 Not tainted 7.3.4-zuno-m12 #2 PREEMPT(lazy) 
+[    5.758019] Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    5.758900] RIP: 0010:set_next_task_fair+0x410/0x560
+[    5.758900] Code: 40 84 ed 0f 84 8f 00 00 00 80 bb e9 00 00 00 00 0f 85 96 00 00 00 66 90 41 8b 85 e8 0b 00 00 48 0f a3 05 6b 3e 92 01 73 57 66 <90> 8b 43 14 48 c7 c1 80 61 15 a1 48 03 0c
+[    5.758900] RSP: 0018:ff51e6ea00013750 EFLAGS: 00000047
+[    5.758900] RAX: 0000000000000002 RBX: ff2298f601830000 RCX: ff2298f65d732d70
+[    5.758900] RDX: ff2298f6012d00d8 RSI: ff2298f65d732d70 RDI: ff2298f6018300d8
+[    5.758900] RBP: 0000000000000001 R08: ff2298f601830080 R09: 0000000000000001
+[    5.758900] R10: 000000000992a700 R11: 0000000000137400 R12: ff2298f6012d00d8
+[    5.758900] R13: ff2298f65d732180 R14: ff2298f6018300d8 R15: ff2298f65d732d70
+[    5.758900] FS:  0000000000000000(0000) GS:ff2298f6bc5dc000(0000) knlGS:0000000000000000
+[    5.758900] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[    5.758900] CR2: 0000000000000000 CR3: 0000000029020000 CR4: 0000000000751ef0
+[    5.758900] PKRU: 55555554
+[    5.758900] Call Trace:
+[    5.758900]  <TASK>
+[    5.758900]  __schedule+0x3fc/0xd60
+[    5.758900]  ? prb_final_commit+0xa7/0x100
+[    5.758900]  preempt_schedule_irq+0x3a/0x70
+[    5.758900]  irqentry_exit+0x8b/0x6a0
+[    5.758900]  ? idr_alloc_cyclic+0x162/0x1f0
+[    5.758900]  asm_sysvec_apic_timer_interrupt+0x1a/0x20
+[    5.7589
+== gap widened, corrected order, run 1
+reached shell True
+multi seconds 200 toggles ['150'] int3 oops 0 panic 0 finished False
+== gap widened, original order, run 2
+reached shell True
+multi seconds 21 toggles [] int3 oops 1 panic 1 finished False
+ats
+[  244.814871] Oops: int3: 0000 [#1] SMP NOPTI
+[  244.815863] CPU: 2 UID: 0 PID: 190 Comm: bash Tainted: G           O        7.3.4-zuno-m12 #2 PREEMPT(lazy) 
+[  244.816139] Tainted: [O]=OOT_MODULE
+[  244.816182] Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[  244.816337] RIP: 0010:__schedule+0x85/0xd60
+[  244.824536] Code: 0f 85 96 09 00 00 65 48 8b 05 a7 e8 47 01 83 f8 01 0f 85 ba 06 00 00 0f 1f 44 00 00 83 3d 72 91 b9 00 02 0f 84 f5 06 00 00 0f <1f> 44 00 00 4d 8d b6 80 61 b5 aa 0f 1f 44
+[  244.824788] RSP: 0000:ff69c6fd80983930 EFLAGS: 00000293
+[  244.824874] RAX: 0000000000000001 RBX: ff3748784681c400 RCX: ff374878f2bdc000
+[  244.824948] RDX: ff3748784681c400 RSI: 0000000000000000 RDI: 0000000000000001
+[  244.825015] RBP: ff69c6fd809839c0 R08: 00000000ffffffff R09: ff3748789d721640
+[  244.825081] R10: ff3748789d721640 R11: 00000038fe066300 R12: 0000000000000001
+[  244.825148] R13: 0000000000000000 R14: ff374878f2bdc000 R15: 0000000000000000
+[  244.825256] FS:  00007f7dedccdbc0(0000) GS:ff374878f2bdc000(0000) knlGS:0000000000000000
+[  244.825335] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[  244.825391] CR2: 000056254d387562 CR3: 0000000006567000 CR4: 0000000000751ef0
+[  244.825554] PKRU: 55555554
+[  244.825618] Call Trace:
+[  244.826202]  <TASK>
+[  244.826343]  preempt_schedule_irq+0x3a/0x70
+[  244.826470]  irqentry_exit+0x8b/0x6a0
+[  244.826522]  ? lapic_next_event+0x16/0x20
+[  244.826567]  ? clockevents_program_event+0xf1/0x190
+[  244.826623]  asm_sysvec_apic_timer_interrupt+0x1a/0x20
+== gap widened, corrected order, run 2
+reached shell True
+multi seconds 200 toggles ['150'] int3 oops 0 panic 0 finished False
+== gap widened, original order, run 3
+reached shell True
+multi seconds 14 toggles [] int3 oops 1 panic 1 finished False
+ats
+[  244.627380] Oops: int3: 0000 [#1] SMP NOPTI
+[  244.628353] CPU: 3 UID: 0 PID: 16 Comm: rcu_preempt Tainted: G           O        7.3.4-zuno-m12 #2 PREEMPT(lazy) 
+[  244.628680] Tainted: [O]=OOT_MODULE
+[  244.628727] Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[  244.628896] RIP: 0010:__dequeue_task+0x3d7/0xb80
+[  244.639530] Code: c1 e2 04 8d 14 ca ff c2 4c 89 e7 4c 89 ee e8 d0 07 00 00 49 8b 85 c8 00 00 00 48 85 c0 74 0a 8b 40 18 49 89 85 d0 00 00 00 0f <1f> 44 00 00 41 c6 45 68 00 4d 39 a5 c0 00
+[  244.639782] RSP: 0018:ff86aefe4008bcd0 EFLAGS: 00000046
+[  244.639875] RAX: 0000000000000000 RBX: 0000000000000000 RCX: 000000008000009d
+[  244.639966] RDX: 0000000000000097 RSI: ff409f6a1d7b2200 RDI: 000000000360b66e
+[  244.640043] RBP: 0000000000000009 R08: 0000000000010400 R09: 0000000000020800
+[  244.640119] R10: 0000000000000000 R11: 0000000000010400 R12: ff409f6a1d7b2200
+[  244.640196] R13: ff409f69c132a280 R14: ff409f69c132a201 R15: 00000000ffffffff
+[  244.640316] FS:  0000000000000000(0000) GS:ff409f6a7ce5c000(0000) knlGS:0000000000000000
+[  244.640422] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[  244.640497] CR2: 00007fbb69d2c0b8 CR3: 00000000058b2000 CR4: 0000000000751ef0
+[  244.640676] PKRU: 55555554
+[  244.640748] Call Trace:
+[  244.641304]  <TASK>
+[  244.641474]  ? sched_clock+0x11/0x30
+[  244.641568]  __schedule+0x219/0xd60
+[  244.641661]  schedule+0x61/0xa0
+[  244.641720]  schedule_timeout+0xad/0x130
+[  244.641771]  ? __pfx_process_timeout+0x10/0x10
+[  244.641835]  rcu_gp_fq
+== gap widened, corrected order, run 3
+reached shell True
+multi seconds 200 toggles ['150'] int3 oops 0 panic 0 finished False
+== gap widened, one thread
+reached shell True
+single seconds 200 toggles ['150'] int3 oops 0 panic 0 finished False
+EXP_DONE

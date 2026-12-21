@@ -1,0 +1,112 @@
+{
+ "payload-first-block": {
+  "pass": true,
+  "result": "refused before unlock, A recovered, file kept",
+  "s": 85
+ },
+ "payload-last-block": {
+  "pass": true,
+  "result": "refused before unlock, A recovered, file kept",
+  "s": 83
+ },
+ "record-bit": {
+  "pass": true,
+  "result": "refused before unlock, A recovered, file kept",
+  "s": 78
+ },
+ "record-truncated": {
+  "pass": true,
+  "result": "refused before unlock, A recovered, file kept",
+  "s": 79
+ },
+ "record-empty": {
+  "pass": true,
+  "result": "refused before unlock, A recovered, file kept",
+  "s": 132
+ },
+ "record-deleted": {
+  "pass": true,
+  "result": "refused before unlock, A recovered, file kept",
+  "s": 124
+ },
+ "record-of-other-slot": {
+  "pass": true,
+  "result": "refused before unlock, A recovered, file kept",
+  "s": 83
+ },
+ "record-other-architecture": {
+  "pass": true,
+  "result": "refused before unlock, A recovered, file kept",
+  "s": 110
+ },
+ "record-other-signer": {
+  "pass": true,
+  "result": "refused before unlock, A recovered, file kept",
+  "s": 125
+ },
+ "both-records-damaged": {
+  "pass": true,
+  "result": "neither slot started",
+  "s": 56
+ },
+ "other-slot-destroyed": {
+  "pass": true,
+  "result": "B runs with A destroyed",
+  "s": 103
+ },
+ "candidate-fails-health": {
+  "pass": true,
+  "result": "automatic return to A, file kept",
+  "s": 270
+ },
+ "clock-1970": {
+  "pass": true,
+  "result": "boots, update refused, both slots kept",
+  "s": 111
+ },
+ "certificate-expired": {
+  "pass": true,
+  "result": "boots, update refused, both slots kept",
+  "s": 110
+ },
+ "wrong-signer-update": {
+  "pass": true,
+  "result": "refused, A still verified",
+  "s": 192
+ },
+ "disk-full-then-retry": {
+  "pass": true,
+  "result": "refused with both slots kept, retry worked after freeing space",
+  "s": 337
+ },
+ "cut-after-disable": {
+  "pass": true,
+  "result": "B 1.3.21 starts, file kept",
+  "s": 367
+ },
+ "cut-after-record": {
+  "pass": true,
+  "result": "B 1.3.21 starts, file kept",
+  "s": 348
+ },
+ "cut-during-payload": {
+  "pass": true,
+  "result": "B 1.3.21 starts, file kept, retry installs",
+  "s": 698
+ },
+ "cut-after-payload": {
+  "pass": true,
+  "result": "B 1.3.21 starts, file kept",
+  "s": 401
+ },
+ "cut-after-verify": {
+  "pass": true,
+  "result": "B 1.3.21 starts, file kept",
+  "s": 383
+ },
+ "cut-after-activate": {
+  "pass": true,
+  "result": "A 1.3.22 starts, file kept",
+  "s": 337
+ }
+}

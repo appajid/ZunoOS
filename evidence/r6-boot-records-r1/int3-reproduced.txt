@@ -1,0 +1,46 @@
+[    5.755490] Oops: int3: 0000 [#1] SMP NOPTI
+[    5.757293] CPU: 2 UID: 0 PID: 1 Comm: swapper/0 Not tainted 7.3.4-zuno-m12 #2 PREEMPT(lazy) 
+[    5.758019] Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    5.758900] RIP: 0010:set_next_task_fair+0x410/0x560
+[    5.758900] Code: 40 84 ed 0f 84 8f 00 00 00 80 bb e9 00 00 00 00 0f 85 96 00 00 00 66 90 41 8b 85 e8 0b 00 00 48 0f a3 05 6b 3e 92 01 73 57 66 <90> 8b 43 14 48 c7 c1 80 61 15 a1 48 03 0c c5 70 cf 3f a0 4c 39 e9
+[    5.758900] RSP: 0018:ff51e6ea00013750 EFLAGS: 00000047
+[    5.758900] RAX: 0000000000000002 RBX: ff2298f601830000 RCX: ff2298f65d732d70
+[    5.758900] RDX: ff2298f6012d00d8 RSI: ff2298f65d732d70 RDI: ff2298f6018300d8
+[    5.758900] RBP: 0000000000000001 R08: ff2298f601830080 R09: 0000000000000001
+[    5.758900] R10: 000000000992a700 R11: 0000000000137400 R12: ff2298f6012d00d8
+[    5.758900] R13: ff2298f65d732180 R14: ff2298f6018300d8 R15: ff2298f65d732d70
+[    5.758900] FS:  0000000000000000(0000) GS:ff2298f6bc5dc000(0000) knlGS:0000000000000000
+[    5.758900] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[    5.758900] CR2: 0000000000000000 CR3: 0000000029020000 CR4: 0000000000751ef0
+[    5.758900] PKRU: 55555554
+[    5.758900] Call Trace:
+[    5.758900]  <TASK>
+[    5.758900]  __schedule+0x3fc/0xd60
+[    5.758900]  ? prb_final_commit+0xa7/0x100
+[    5.758900]  preempt_schedule_irq+0x3a/0x70
+[    5.758900]  irqentry_exit+0x8b/0x6a0
+[    5.758900]  ? idr_alloc_cyclic+0x162/0x1f0
+[    5.758900]  asm_sysvec_apic_timer_interrupt+0x1a/0x20
+[    5.758900] RIP: 0010:kernfs_add_one+0x16c/0x1e0
+[    5.758900] Code: 85 e4 74 1e 49 8d 7c 24 28 e8 40 39 bf ff 49 8b 44 24 28 49 8b 4c 24 30 49 89 4c 24 20 49 89 44 24 18 4c 89 ff e8 44 86 b8 ff <4c> 89 f7 e8 3c 86 b8 ff e8 27 4b bc ff 48 8b 43 08 48 85 c0 48 0f
+[    5.758900] RSP: 0018:ff51e6ea00013958 EFLAGS: 00000286
+[    5.758900] RAX: 0000000000000001 RBX: ff2298f6021c12a8 RCX: 0000000000000001
+[    5.758900] RDX: 000000003aeb2df9 RSI: ff2298f601fb3840 RDI: ff2298f601247488
+[    5.758900] RBP: 0000000000000000 R08: 0000000000000001 R09: 0000000000000001
+[    5.758900] R10: 0000000001000000 R11: ff2298f601247400 R12: 0000000000000000
+[    5.758900] R13: 00000000000041ed R14: ff2298f601247468 R15: ff2298f601247488
+[    5.758900]  ? kernfs_add_one+0x16c/0x1e0
+[    5.758900]  kernfs_create_dir_ns+0xa9/0xe0
+[    5.758900]  sysfs_create_dir_ns+0x8e/0x140
+[    5.758900]  kobject_add_internal+0x186/0x3e0
+[    5.758900]  kobject_init_and_add+0xb2/0x160
+[    5.758900]  ? __kmalloc_cache_noprof+0x1a9/0x450
+[    5.758900]  bus_add_driver+0xf9/0x2c0
+[    5.758900]  driver_register+0x69/0x110
+[    5.758900]  ? __pfx_pnp_system_init+0x10/0x10
+[    5.758900]  do_one_initcall+0x12b/0x380
+[    5.758900]  ? __alloc_frozen_pages_noprof+0x1f9/0x410
+[    5.758900]  ? __get_random_u32_below+0x13/0x60
+[    5.758900]  ? alloc_from_new_slab+0x2a7/0x350
+[    5.758900]  ? refill_objects+0x320/0x370
+[    5.758900]  ? number+0x15e/0x4b0

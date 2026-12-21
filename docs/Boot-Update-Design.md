@@ -1,6 +1,6 @@
 # CORE-06 · Updatable boot integrity
 
-**Status: proposed design, 21 December 2026.** Nothing here is implemented or tested in a guest. It does not change R4 or R5 and does not approve a release.
+**Status: implemented and tested in QEMU with throwaway keys, 21 December 2026.** See [results](R6-Boot-Records-Results.md). It does not change R4 or R5 and does not approve a release.
 
 ## Problem
 
@@ -38,7 +38,7 @@ A small `zuno-bootcheck`, built from the verifier code in `trust/main.cpp`, repl
 
 1. Accept exactly one `rauc.slot` value and its matching partition.
 2. Read that slot's record with strict size limits.
-3. Verify the CMS with the pinned CA and leaf certificates.
+3. Verify the CMS against the one pinned leaf certificate.
 4. Require the exact architecture and update role.
 5. Hash exactly the signed number of bytes and compare.
 
@@ -102,7 +102,6 @@ Required results, per architecture:
 - [ ] Low space and a full ZUNOBOOT leave the active slot unchanged.
 - [ ] Boot time and updater memory compared with R4.
 
-## Decisions for the owner
+## Decisions
 
-1. Skip signing R5 and build this into R6?
-2. Install the current release directly on A, instead of 1.3.10?
+The owner delegated the approach on 21 December 2026. R5 will not be signed and this work goes into R6. New installations start on the current release.

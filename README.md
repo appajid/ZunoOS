@@ -1,11 +1,10 @@
 # ZunoOS
 
-**Current engineering checkpoint: C1.** Integrated updater trust with isolated test
-keys is verified on x86-64 and ARM64 QEMU. Ordinary private provisioning and
-separate update/refusal/fallback/retry checks passed. See [C1 results](docs/C1-results.txt)
-and the [readiness checklist](docs/Release-Readiness-Checklist.txt).
-Alpha/Beta remain open; C2 independent install/rescue and C3 boot-state recovery
-are next. Physical ARM64/current ThinkPad testing pending; USB unchanged.
+**Current engineering checkpoint: R6 (21 December 2026).** Updatable boot integrity
+is verified on x86-64 and ARM64 QEMU with throwaway keys. See the
+[R6 results](docs/R6-Boot-Records-Results.md) and the
+[roadmap](docs/ZunoOS_Implementation_Roadmap.md). Signed R6 media, Alpha admission
+and Beta remain open. Physical hardware testing is pending.
 
 Desktop-first platform on minimal Debian, with C++ and Rust first-party code,
 x86-64 and ARM64 native targets, optional Windows compatibility, and a future

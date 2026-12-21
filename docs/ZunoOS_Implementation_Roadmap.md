@@ -7,6 +7,14 @@
 
 > Release hold: the public Managed Alpha is for **disposable, offline QEMU virtual machines only**. Do not write its media to a USB drive or physical disk. Do not promote Beta, replace signed roots or publish new assets solely because an item on this roadmap is checked.
 
+## R6 progress · 21 December 2026
+
+- **CORE-06 · Updatable boot integrity** — 2/2 architectures verified in QEMU with throwaway keys. [Results](R6-Boot-Records-Results.md). R5 is superseded and should not be signed. Next: owner enrollment, signed R6 media and the full signed rehearsal.
+- **CORE-01 · x86-64 panic** — Probable cause reproduced in the emulator. [Analysis](CORE-01-int3-Panic.md). Open until a KVM run and independent review.
+- **CORE-11** — Source is committed again after five weeks. A private backup remote is still needed.
+
+No roadmap item is accepted and Beta stays on hold. Physical ARM64 remains pending.
+
 <!-- BEGIN ZUNOOS 1319 PROGRESS -->
 ## Current progress
 
