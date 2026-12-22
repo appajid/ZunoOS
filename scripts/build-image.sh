@@ -78,15 +78,16 @@ cp -r "$repo/shell" "$sdk/src/"
 in_root "$sdk" sh -c 'cmake -S /src/shell -B /src/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr >/dev/null && ninja -C /src/build'
 grep -q 'ZUNO_LAYER_SHELL=1' "$sdk/src/build/build.ninja" || { echo "LayerShellQt not found in the SDK" >&2; exit 1; }
 install -m755 "$sdk/src/build/zuno-menubar" "$sdk/src/build/zuno-dock" \
-  "$sdk/src/build/zuno-spotlight" "$sdk/src/build/zuno-notify" "$root/usr/bin/"
-install -m644 "$repo/shell/spotlight/zuno-spotlight.desktop" "$root/usr/share/applications/"
+  "$sdk/src/build/zuno-spotlight" "$sdk/src/build/zuno-notify" "$sdk/src/build/zuno-settings" "$root/usr/bin/"
+install -m644 "$repo/shell/spotlight/zuno-spotlight.desktop" "$repo/shell/settings/zuno-settings.desktop" \
+  "$root/usr/share/applications/"
 
 echo "== 3/6 Desktop session, theme and apps"
 install -d "$root/etc/xdg/labwc" "$root/etc/xdg/zunoos" "$root/usr/lib/zunoos" \
   "$root/usr/share/themes" "$root/usr/share/zunoos/wallpapers" "$root/usr/share/zunoos/branding" \
   "$root/usr/share/wayland-sessions" "$root/etc/skel/.config/qt6ct" "$root/usr/local/share/applications"
 install -m644 "$repo"/config/labwc/{rc.xml,menu.xml,autostart,environment} "$root/etc/xdg/labwc/"
-cp -r "$repo/config/theme/ZunoOS" "$root/usr/share/themes/"
+cp -r "$repo/config/theme/ZunoOS" "$repo/config/theme/ZunoOS-Dark" "$root/usr/share/themes/"
 install -m755 "$repo"/config/session/{zuno-session,zuno-wallpaper,zuno-screenshot} "$root/usr/bin/"
 install -m755 "$repo/config/session/zuno-live-setup" "$root/usr/lib/zunoos/"
 install -m644 "$repo/config/session/zuno-live-setup.service" "$root/etc/systemd/system/"
@@ -98,7 +99,7 @@ cp "$repo"/assets/wallpapers/library-v1/[0-9].jpg "$root/usr/share/zunoos/wallpa
 cp "$repo/assets/wallpapers/library-v1/0.jpg" "$root/usr/share/zunoos/wallpapers/default.jpg"
 cp "$repo"/assets/branding/original/*.svg "$root/usr/share/zunoos/branding/"
 # A checkout can be private to its owner; every user must be able to read these.
-chmod -R u=rwX,go=rX "$root/usr/share/themes/ZunoOS" "$root/usr/share/zunoos"
+chmod -R u=rwX,go=rX "$root/usr/share/themes/ZunoOS" "$root/usr/share/themes/ZunoOS-Dark" "$root/usr/share/zunoos"
 # Functional app names and ZunoOS icons, as in the app specification.
 sh "$repo/config/apps/apply.sh" "$root/usr/share/applications" "$root/usr/local/share/applications" strict
 python3 "$repo/assets/icons/make_icons.py" "$root/usr/share/icons/ZunoOS" >/dev/null

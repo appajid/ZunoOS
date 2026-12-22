@@ -11,6 +11,7 @@ int main(int argc, char **argv) {
     app.setApplicationName("zuno-menubar");
     app.setQuitOnLastWindowClosed(false);
     zuno::theme::apply(app);
+    zuno::theme::restartOnAppearanceChange(app);
 
     zuno::MenuBar bar;
     const int h = zuno::theme::kMenuBarHeight;

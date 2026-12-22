@@ -10,9 +10,12 @@ W=${ZUNO_W:-1280} H=${ZUNO_H:-800}
 home=$(mktemp -d); export HOME=$home XDG_CONFIG_HOME=$home/.config XDG_DATA_HOME=$home/.local/share
 export XDG_RUNTIME_DIR=$home/run; mkdir -p "$XDG_RUNTIME_DIR" "$out"; chmod 700 "$XDG_RUNTIME_DIR"
 mkdir -p "$XDG_CONFIG_HOME/labwc" "$XDG_DATA_HOME/themes" "$home/bin" "$home/Pictures" "$XDG_CONFIG_HOME/zunoos"
-cp "$src"/config/labwc/* "$XDG_CONFIG_HOME/labwc/"
-cp -r "$src/config/theme/ZunoOS" "$XDG_DATA_HOME/themes/"
-cp "$build"/zuno-menubar "$build"/zuno-dock "$build"/zuno-spotlight "$build"/zuno-notify "$src"/config/session/zuno-* "$home/bin/"
+# As on ZunoOS, the session's labwc files are the system copy (XDG_CONFIG_DIRS);
+# Settings builds the user's copy from it.
+mkdir -p "$home/xdg/labwc"; export XDG_CONFIG_DIRS=$home/xdg
+cp "$src"/config/labwc/* "$home/xdg/labwc/"
+cp -r "$src/config/theme/ZunoOS" "$src/config/theme/ZunoOS-Dark" "$XDG_DATA_HOME/themes/"
+cp "$build"/zuno-menubar "$build"/zuno-dock "$build"/zuno-spotlight "$build"/zuno-notify "$build"/zuno-settings "$src"/config/session/zuno-* "$home/bin/"
 echo "${ZUNO_WALLPAPER:-$src/../wallpaper.jpg}" > "$XDG_CONFIG_HOME/zunoos/wallpaper"
 cp "$src/shell/dock/dock.conf" "$XDG_CONFIG_HOME/zunoos/dock.conf"
 mkdir -p "$XDG_DATA_HOME/applications"; cp "$src/shell/spotlight/zuno-spotlight.desktop" "$XDG_DATA_HOME/applications/"
@@ -21,7 +24,9 @@ mkdir -p "$home/sys/applications"
 for id in ${ZUNO_APPS:-pcmanfm-qt qterminal featherpad}; do
   [ -f /usr/share/applications/$id.desktop ] && ln -s /usr/share/applications/$id.desktop "$home/sys/applications/"
 done
-for d in icons themes mime fonts; do ln -s /usr/share/$d "$home/sys/$d"; done
+for d in icons themes mime fonts X11; do ln -s /usr/share/$d "$home/sys/$d"; done
+mkdir -p "$home/sys/zunoos"; ln -s "$src/assets/wallpapers/library-v1" "$home/sys/zunoos/wallpapers"
+cp "$src/shell/settings/zuno-settings.desktop" "$XDG_DATA_HOME/applications/" 2>/dev/null || { mkdir -p "$XDG_DATA_HOME/applications"; cp "$src/shell/settings/zuno-settings.desktop" "$XDG_DATA_HOME/applications/"; }
 mkdir -p "$XDG_DATA_HOME/icons"; python3 "$src/assets/icons/make_icons.py" "$XDG_DATA_HOME/icons/ZunoOS" >/dev/null
 sh "$src/config/apps/apply.sh" "$home/sys/applications" "$XDG_DATA_HOME/applications"
 export XDG_DATA_DIRS=$home/sys
@@ -35,8 +40,8 @@ sed -i "s|</core>|</core><margin top=\"28\" bottom=\"$reserved\" />\
 <windowRule identifier=\"zuno-spotlight\" serverDecoration=\"no\" skipTaskbar=\"yes\" skipWindowSwitcher=\"yes\"><action name=\"MoveTo\" x=\"0\" y=\"0\" /></windowRule>\
 <windowRule identifier=\"zuno-notify\" serverDecoration=\"no\" skipTaskbar=\"yes\" skipWindowSwitcher=\"yes\" ignoreFocusRequest=\"yes\"><action name=\"MoveTo\" x=\"$((W-368))\" y=\"30\" /></windowRule>\
 <windowRule identifier=\"zuno-dock\" serverDecoration=\"no\" skipTaskbar=\"yes\" skipWindowSwitcher=\"yes\" fixedPosition=\"yes\" ignoreFocusRequest=\"yes\"><action name=\"MoveTo\" x=\"0\" y=\"$((H-dockh))\" /></windowRule>\
-</windowRules>|" "$XDG_CONFIG_HOME/labwc/rc.xml"
-sed -i '/lxqt-policykit-agent/d' "$XDG_CONFIG_HOME/labwc/autostart"
+</windowRules>|" "$home/xdg/labwc/rc.xml"
+sed -i '/lxqt-policykit-agent/d' "$home/xdg/labwc/autostart"
 cat > "$home/inside.sh" <<IN
 #!/bin/sh
 sleep 3

@@ -1,0 +1,181 @@
+#include "prefs.hpp"
+
+#include <QDir>
+#include <QDomDocument>
+#include <QFile>
+#include <QFileInfo>
+#include <QProcess>
+#include <QRegularExpression>
+#include <QSaveFile>
+#include <QSettings>
+#include <QStandardPaths>
+
+namespace zuno::prefs {
+namespace {
+
+QString userLabwc() {
+    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/labwc";
+}
+
+// The system's own copy: the first labwc directory in XDG_CONFIG_DIRS.
+QString systemLabwcFile(const QString &name) {
+    QStringList dirs = qEnvironmentVariable("XDG_CONFIG_DIRS", "/etc/xdg").split(':', Qt::SkipEmptyParts);
+    for (const QString &d : dirs)
+        if (QFileInfo::exists(d + "/labwc/" + name)) return d + "/labwc/" + name;
+    return {};
+}
+
+QByteArray readAll(const QString &path) {
+    QFile f(path);
+    return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();
+}
+
+bool writeIfChanged(const QString &path, const QByteArray &data) {
+    if (readAll(path) == data) return false;
+    QDir().mkpath(QFileInfo(path).path());
+    QSaveFile f(path);
+    if (!f.open(QIODevice::WriteOnly)) return false;
+    f.write(data);
+    return f.commit();
+}
+
+QDomElement child(QDomDocument &doc, QDomElement parent, const QString &name) {
+    QDomElement e = parent.firstChildElement(name);
+    if (e.isNull()) {
+        e = doc.createElement(name);
+        parent.appendChild(e);
+    }
+    return e;
+}
+
+void setText(QDomDocument &doc, QDomElement e, const QString &value) {
+    while (e.hasChildNodes()) e.removeChild(e.firstChild());
+    e.appendChild(doc.createTextNode(value));
+}
+
+QString yesNo(bool b) { return b ? QStringLiteral("yes") : QStringLiteral("no"); }
+
+// labwc's rc.xml = the system file with the user's input choices.
+QByteArray buildRc() {
+    QDomDocument doc;
+    if (!doc.setContent(readAll(systemLabwcFile("rc.xml")))) doc.setContent(QByteArray("<labwc_config/>"));
+    QDomElement root = doc.documentElement();
+    // Window theme follows Light or Dark in Appearance.
+    const bool dark = QSettings(configDir() + "/appearance.conf", QSettings::IniFormat).value("mode").toString() == "dark";
+    setText(doc, child(doc, child(doc, root, "theme"), "name"), dark ? "ZunoOS-Dark" : "ZunoOS");
+    QDomElement kb = child(doc, root, "keyboard");
+    setText(doc, child(doc, kb, "repeatRate"), QString::number(input("repeatRate", 25).toInt()));
+    setText(doc, child(doc, kb, "repeatDelay"), QString::number(input("repeatDelay", 600).toInt()));
+    QDomElement li = root.firstChildElement("libinput");
+    if (!li.isNull()) root.removeChild(li);
+    li = doc.createElement("libinput");
+    root.appendChild(li);
+    for (const char *category : {"default", "touchpad"}) {
+        QDomElement dev = doc.createElement("device");
+        dev.setAttribute("category", category);
+        li.appendChild(dev);
+        const bool pad = QByteArray(category) == "touchpad";
+        setText(doc, child(doc, dev, "naturalScroll"), yesNo(input(pad ? "touchpadNatural" : "mouseNatural", pad).toBool()));
+        setText(doc, child(doc, dev, "pointerSpeed"),
+                QString::number(input(pad ? "touchpadSpeed" : "mouseSpeed", 0.0).toDouble(), 'f', 2));
+        if (pad) setText(doc, child(doc, dev, "tap"), yesNo(input("tapToClick", true).toBool()));
+    }
+    return doc.toByteArray(2);
+}
+
+// labwc's environment = the system file with the user's keyboard layout.
+QByteArray buildEnvironment() {
+    QByteArray out;
+    for (const QByteArray &line : readAll(systemLabwcFile("environment")).split('\n'))
+        if (!line.startsWith("XKB_DEFAULT_LAYOUT=") && !line.isEmpty()) out += line + '\n';
+    const QString layout = input("layout", "us").toString();
+    if (QRegularExpression("^[a-z]{2,8}(,[a-z]{2,8}){0,3}$").match(layout).hasMatch())
+        out += "XKB_DEFAULT_LAYOUT=" + layout.toLatin1() + '\n';
+    return out;
+}
+
+}  // namespace
+
+QString configDir() {
+    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/zunoos";
+}
+
+QVariant input(const QString &key, const QVariant &fallback) {
+    return QSettings(configDir() + "/input.conf", QSettings::IniFormat).value(key, fallback);
+}
+
+void setInput(const QString &key, const QVariant &value) {
+    {
+        QSettings s(configDir() + "/input.conf", QSettings::IniFormat);
+        s.setValue(key, value);
+    }
+    apply();
+}
+
+QList<Output> outputs() {
+    QList<Output> list;
+    QProcess p;
+    p.start("wlr-randr", {});
+    if (!p.waitForFinished(3000) || p.exitCode() != 0) return list;
+    // "    1920x1080 px, 60.000000 Hz (preferred, current)"; some outputs give no rate.
+    static const QRegularExpression modeRe(R"(^\s+(\d+)x(\d+) px(?:, ([\d.]+) Hz)?(.*)$)");
+    bool inModes = false;
+    for (const QString &line : QString::fromUtf8(p.readAllStandardOutput()).split('\n')) {
+        if (line.isEmpty()) continue;
+        if (!line.startsWith(' ')) {
+            Output o;
+            o.name = line.section(' ', 0, 0);
+            o.description = line.section('"', 1, 1);
+            list << o;
+            inModes = false;
+            continue;
+        }
+        if (list.isEmpty()) continue;
+        Output &o = list.last();
+        const QString t = line.trimmed();
+        if (t.startsWith("Modes:")) { inModes = true; continue; }
+        if (auto m = modeRe.match(line); inModes && m.hasMatch()) {
+            o.modes << Mode{m.captured(1).toInt(), m.captured(2).toInt(), m.captured(3).toDouble(),
+                            m.captured(4).contains("current"), m.captured(4).contains("preferred")};
+            continue;
+        }
+        inModes = false;
+        if (t.startsWith("Enabled:")) o.enabled = t.endsWith("yes");
+        else if (t.startsWith("Scale:")) o.scale = t.section(' ', 1).toDouble();
+    }
+    return list;
+}
+
+bool setOutput(const QString &name, const QString &mode, double scale) {
+    QStringList args{"--output", name};
+    if (!mode.isEmpty()) args << "--mode" << mode;
+    if (scale > 0) args << "--scale" << QString::number(scale, 'f', 2);
+    const bool ok = QProcess::execute("wlr-randr", args) == 0;
+    if (ok) {
+        QSettings s(configDir() + "/displays.conf", QSettings::IniFormat);
+        if (!mode.isEmpty()) s.setValue(name + "/mode", mode);
+        if (scale > 0) s.setValue(name + "/scale", scale);
+    }
+    return ok;
+}
+
+void apply() {
+    const bool rc = writeIfChanged(userLabwc() + "/rc.xml", buildRc());
+    const bool env = writeIfChanged(userLabwc() + "/environment", buildEnvironment());
+    // labwc rereads rc.xml and the keyboard layout on reconfigure.
+    if ((rc || env) && qEnvironmentVariableIsSet("LABWC_PID")) QProcess::execute("labwc", {"--reconfigure"});
+    // Restore each connected display's resolution and scale.
+    QSettings s(configDir() + "/displays.conf", QSettings::IniFormat);
+    for (const Output &o : outputs()) {
+        const QString mode = s.value(o.name + "/mode").toString();
+        const double scale = s.value(o.name + "/scale", 0.0).toDouble();
+        if (!mode.isEmpty() || scale > 0) {
+            QStringList args{"--output", o.name};
+            if (!mode.isEmpty()) args << "--mode" << mode;
+            if (scale > 0) args << "--scale" << QString::number(scale, 'f', 2);
+            QProcess::execute("wlr-randr", args);
+        }
+    }
+}
+
+}  // namespace zuno::prefs

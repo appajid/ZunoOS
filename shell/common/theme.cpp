@@ -1,6 +1,13 @@
 #include "theme.hpp"
 
 #include <QApplication>
+#include <QDir>
+#include <QFileInfo>
+#include <QFileSystemWatcher>
+#include <QProcess>
+#include <QSettings>
+#include <QStandardPaths>
+#include <QTimer>
 #include <QDBusInterface>
 #include <QDBusReply>
 #include <QDBusVariant>
@@ -13,22 +20,67 @@ static void initShellResources() { Q_INIT_RESOURCE(shell); }
 
 namespace zuno::theme {
 
+QString appearanceFile() {
+    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/zunoos/appearance.conf";
+}
+
+namespace {
+QSettings &conf() {
+    static QSettings s(appearanceFile(), QSettings::IniFormat);
+    return s;
+}
+bool portalDark() {
+    QDBusInterface portal("org.freedesktop.portal.Desktop", "/org/freedesktop/portal/desktop",
+                          "org.freedesktop.portal.Settings");
+    if (!portal.isValid()) return false;
+    QDBusReply<QDBusVariant> r = portal.call("Read", "org.freedesktop.appearance", "color-scheme");
+    if (!r.isValid()) return false;
+    QVariant v = r.value().variant();
+    if (v.canConvert<QDBusVariant>()) v = v.value<QDBusVariant>().variant();
+    return v.toUInt() == 1;
+}
+}  // namespace
+
 bool dark() {
     static int cached = -1;
     if (cached >= 0) return cached;
-    cached = 0;
     if (qEnvironmentVariableIsSet("ZUNO_DARK")) return cached = qEnvironmentVariableIntValue("ZUNO_DARK") != 0;
-    QDBusInterface portal("org.freedesktop.portal.Desktop", "/org/freedesktop/portal/desktop",
-                          "org.freedesktop.portal.Settings");
-    if (!portal.isValid()) return cached;
-    QDBusReply<QDBusVariant> r =
-        portal.call("Read", "org.freedesktop.appearance", "color-scheme");
-    if (r.isValid()) {
-        QVariant v = r.value().variant();
-        if (v.canConvert<QDBusVariant>()) v = v.value<QDBusVariant>().variant();
-        cached = v.toUInt() == 1;
-    }
+    const QString mode = conf().value("mode", "light").toString();
+    cached = mode == "dark" || (mode == "auto" && portalDark());
     return cached;
+}
+
+int dockIcon() { return qBound(32, conf().value("Dock/size", 48).toInt(), 80); }
+int dockIconMax() {
+    return conf().value("Dock/magnify", true).toBool() ? qMin(dockIcon() * 3 / 2, 112) : dockIcon();
+}
+
+QList<QColor> accentChoices() {
+    return {QColor(0x34, 0x40, 0xFF), QColor(0x70, 0x32, 0xFF), QColor(0xE1, 0x00, 0xC8), QColor(0xFF, 0x65, 0x30),
+            QColor(0xFB, 0xB0, 0x00), QColor(0x18, 0xB0, 0x8A), QColor(0x00, 0x8C, 0xFF), QColor(0x8E, 0x8E, 0x93)};
+}
+
+void restartOnAppearanceChange(QApplication &app, std::function<QStringList()> argsFn) {
+    const QString file = appearanceFile();
+    QDir().mkpath(QFileInfo(file).path());
+    auto *w = new QFileSystemWatcher(&app);
+    w->addPath(QFileInfo(file).path());   // the file may not exist yet, or be replaced
+    if (QFileInfo::exists(file)) w->addPath(file);
+    const QByteArray before = [&] { QFile f(file); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); }();
+    auto check = [&app, file, before, argsFn] {
+        QFile f(file);
+        const QByteArray now = f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();
+        if (now == before) return;
+        // Start the new copy once this one has gone: Spotlight and the
+        // notification service allow only one copy at a time.
+        QStringList args{"-c", "sleep 0.5; exec \"$0\" \"$@\"", QApplication::applicationFilePath()};
+        args << (argsFn ? argsFn() : QApplication::arguments().mid(1));
+        QProcess::startDetached("/bin/sh", args);
+        app.quit();
+    };
+    // Settings writes the file in one go; wait a moment so the write is complete.
+    QObject::connect(w, &QFileSystemWatcher::directoryChanged, &app, [check] { QTimer::singleShot(150, check); });
+    QObject::connect(w, &QFileSystemWatcher::fileChanged, &app, [check] { QTimer::singleShot(150, check); });
 }
 
 QColor barBackground() { return dark() ? QColor(30, 30, 34, 200) : QColor(246, 246, 248, 210); }
@@ -36,7 +88,10 @@ QColor dockBackground() { return dark() ? QColor(40, 40, 46, 170) : QColor(250, 
 QColor dockBorder() { return dark() ? QColor(255, 255, 255, 40) : QColor(255, 255, 255, 120); }
 QColor text() { return dark() ? QColor(240, 240, 245) : QColor(22, 22, 26); }
 QColor secondaryText() { return dark() ? QColor(170, 170, 180) : QColor(100, 100, 110); }
-QColor accent() { return QColor(0x34, 0x40, 0xFF); }  // blue from the ZunoOS symbol
+QColor accent() {
+    const QColor c(conf().value("accent", "#3440ff").toString());
+    return c.isValid() ? c : QColor(0x34, 0x40, 0xFF);   // blue from the ZunoOS symbol
+}
 
 QFont uiFont(int px, int weight) {
     QFont f("Inter");

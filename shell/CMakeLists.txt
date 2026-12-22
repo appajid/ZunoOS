@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
-find_package(Qt6 6.4 REQUIRED COMPONENTS Widgets DBus Svg WaylandClient Network)
+find_package(Qt6 6.4 REQUIRED COMPONENTS Widgets DBus Svg WaylandClient Network Xml)
 # Debian 13 ships LayerShellQt 6.3. Without it (development hosts) the
 # panels run as normal windows that labwc places with window rules.
 find_package(LayerShellQt CONFIG QUIET)
@@ -16,6 +16,7 @@ add_library(zunoshell STATIC
     common/apps.cpp
     common/toplevels.cpp
     common/panel.cpp
+    common/glyphs.cpp
     resources/shell.qrc)
 qt6_generate_wayland_protocol_client_sources(zunoshell FILES
     ${CMAKE_CURRENT_SOURCE_DIR}/protocols/wlr-foreign-toplevel-management-unstable-v1.xml)
@@ -38,10 +39,13 @@ target_link_libraries(zuno-spotlight PRIVATE zunoshell Qt6::Network)
 add_executable(zuno-notify notify/main.cpp notify/notify.cpp)
 target_link_libraries(zuno-notify PRIVATE zunoshell)
 
+add_executable(zuno-settings settings/main.cpp settings/ui.cpp settings/pages.cpp settings/prefs.cpp)
+target_link_libraries(zuno-settings PRIVATE zunoshell Qt6::Xml)
+
 add_executable(test-calc tests/test_calc.cpp spotlight/calc.cpp)
 target_include_directories(test-calc PRIVATE spotlight)
 target_link_libraries(test-calc PRIVATE Qt6::Core)
 
-install(TARGETS zuno-menubar zuno-dock zuno-spotlight zuno-notify RUNTIME DESTINATION bin)
-install(FILES spotlight/zuno-spotlight.desktop DESTINATION share/applications)
+install(TARGETS zuno-menubar zuno-dock zuno-spotlight zuno-notify zuno-settings RUNTIME DESTINATION bin)
+install(FILES spotlight/zuno-spotlight.desktop settings/zuno-settings.desktop DESTINATION share/applications)
 install(FILES dock/dock.conf DESTINATION /etc/xdg/zunoos)

@@ -38,8 +38,8 @@ QString trashFiles() {
 
 }  // namespace
 
-int Dock::reservedHeight() { return kDockIcon + 2 * kDockPad + kBottomGap; }
-int Dock::surfaceHeight() { return kDockIconMax + 2 * kDockPad + kBottomGap + kLabelSpace; }
+int Dock::reservedHeight() { return dockIcon() + 2 * kDockPad + kBottomGap; }
+int Dock::surfaceHeight() { return dockIconMax() + 2 * kDockPad + kBottomGap + kLabelSpace; }
 
 Dock::Dock(QWidget *parent) : QWidget(parent), toplevels(new Toplevels) {
     toplevels->setParent(this);
@@ -130,12 +130,12 @@ bool Dock::trashFull() const {
 }
 
 void Dock::layoutItems() {
-    // Base layout: icons at kDockIcon, separators narrow, all centred.
+    // Base layout: icons at dockIcon(), separators narrow, all centred.
     const double gap = 4;
     QList<double> base;
     double total = 0;
     for (const Item &it : items) {
-        base << (it.kind == Kind::Separator ? 9.0 : double(kDockIcon));
+        base << (it.kind == Kind::Separator ? 9.0 : double(dockIcon()));
         total += base.last() + gap;
     }
     total -= gap;
@@ -149,8 +149,8 @@ void Dock::layoutItems() {
         const double centre = x + base[i] / 2;
         double s = base[i];
         if (items[i].kind != Kind::Separator && mouseX >= 0) {
-            const double d = std::abs(mouseX - centre) / (kDockIcon * kReach);
-            if (d < 1) s = kDockIcon + (kDockIconMax - kDockIcon) * (0.5 + 0.5 * std::cos(d * M_PI));
+            const double d = std::abs(mouseX - centre) / (dockIcon() * kReach);
+            if (d < 1) s = dockIcon() + (dockIconMax() - dockIcon()) * (0.5 + 0.5 * std::cos(d * M_PI));
         }
         size << s;
         grown += s - base[i];
@@ -166,8 +166,8 @@ void Dock::layoutItems() {
         items[i].rect = QRectF(x, bottom - size[i] - lift, size[i], size[i]);
         x += size[i] + gap;
     }
-    plate = QRectF((width() - total - grown) / 2 - kDockPad, height() - kBottomGap - kDockIcon - 2 * kDockPad,
-                   total + grown + 2 * kDockPad, kDockIcon + 2 * kDockPad);
+    plate = QRectF((width() - total - grown) / 2 - kDockPad, height() - kBottomGap - dockIcon() - 2 * kDockPad,
+                   total + grown + 2 * kDockPad, dockIcon() + 2 * kDockPad);
 }
 
 void Dock::updateMask() {
@@ -208,8 +208,8 @@ void Dock::paintEvent(QPaintEvent *) {
         // magnification stays smooth and cheap.
         const QPixmap pm = it.kind == Kind::Trash
             ? QIcon::fromTheme(trashFull() ? "user-trash-full" : "user-trash")
-                  .pixmap(QSize(kDockIconMax, kDockIconMax) * devicePixelRatioF())
-            : it.app.tile(kDockIconMax, devicePixelRatioF());
+                  .pixmap(QSize(dockIconMax(), dockIconMax()) * devicePixelRatioF())
+            : it.app.tile(dockIconMax(), devicePixelRatioF());
         p.drawPixmap(it.rect, pm, pm.rect());
         if (pressed == i) {
             p.setPen(Qt::NoPen);
@@ -256,7 +256,7 @@ void Dock::enterEvent(QEnterEvent *e) {
 }
 
 void Dock::mouseMoveEvent(QMouseEvent *e) {
-    const bool inside = e->position().y() >= plate.top() - (kDockIconMax - kDockIcon) &&
+    const bool inside = e->position().y() >= plate.top() - (dockIconMax() - dockIcon()) &&
                         e->position().x() >= plate.left() && e->position().x() <= plate.right();
     mouseX = inside ? e->position().x() : -1;
     updateMask();

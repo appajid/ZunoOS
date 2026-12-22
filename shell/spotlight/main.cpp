@@ -40,6 +40,7 @@ int main(int argc, char **argv) {
     app.setApplicationName("zuno-spotlight");
     app.setQuitOnLastWindowClosed(false);
     zuno::theme::apply(app);
+    zuno::theme::restartOnAppearanceChange(app);
 
     QLocalServer::removeServer(name);
     QLocalServer server;

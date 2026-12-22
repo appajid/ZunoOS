@@ -1,4 +1,6 @@
 #pragma once
+#include "glyphs.hpp"
+
 #include <QWidget>
 
 class QSlider;
@@ -7,8 +9,6 @@ class QVBoxLayout;
 
 namespace zuno {
 
-enum class Glyph { Wifi, Bluetooth, Moon, Sun, Speaker, Switches };
-void drawGlyph(QPainter &p, const QRectF &r, Glyph g, const QColor &c);
 
 class ToggleRow;
 

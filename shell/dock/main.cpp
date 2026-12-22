@@ -11,6 +11,7 @@ int main(int argc, char **argv) {
     app.setApplicationName("zuno-dock");
     app.setQuitOnLastWindowClosed(false);
     zuno::theme::apply(app);
+    zuno::theme::restartOnAppearanceChange(app);
 
     zuno::Dock dock;
     dock.setFixedSize(app.primaryScreen()->geometry().width(), zuno::Dock::surfaceHeight());

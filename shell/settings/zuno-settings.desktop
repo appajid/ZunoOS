@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=System Settings
+Comment=Change how ZunoOS looks and works
+Exec=zuno-settings
+Icon=zuno-settings
+Categories=Settings;
+Keywords=preferences;control;appearance;display;keyboard;mouse;storage;about;

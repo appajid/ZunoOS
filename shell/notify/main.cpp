@@ -13,6 +13,7 @@ int main(int argc, char **argv) {
     app.setApplicationName("zuno-notify");
     app.setQuitOnLastWindowClosed(false);
     zuno::theme::apply(app);
+    zuno::theme::restartOnAppearanceChange(app);
 
     zuno::Notifier notifier;
     zuno::makeCorner(&notifier, "zuno-notify");

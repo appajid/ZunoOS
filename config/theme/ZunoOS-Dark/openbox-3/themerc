@@ -1,0 +1,40 @@
+# ZunoOS window theme for labwc, dark. Rounded, buttons on the left.
+border.width: 1
+padding.height: 5
+window.titlebar.padding.width: 8
+window.titlebar.padding.height: 2
+window.button.width: 20
+window.button.spacing: 0
+
+window.active.border.color: #4a4a52
+window.inactive.border.color: #3a3a40
+window.active.title.bg.color: #2f2f35
+window.inactive.title.bg.color: #26262b
+window.active.label.text.color: #ececf0
+window.inactive.label.text.color: #7c7c84
+window.label.text.justify: center
+window.active.title.separator.color: #1c1c20
+window.inactive.title.separator.color: #1c1c20
+
+window.active.shadow.size: 28
+window.inactive.shadow.size: 14
+window.active.shadow.color: #00000080
+window.inactive.shadow.color: #00000025
+
+menu.items.bg.color: #2c2c31
+menu.items.text.color: #ececf0
+menu.items.active.bg.color: #3440ff
+menu.items.active.text.color: #ffffff
+menu.border.width: 1
+menu.border.color: #45454c
+menu.separator.color: #45454c
+menu.overlap.x: 0
+menu.items.padding.x: 12
+menu.items.padding.y: 5
+
+osd.bg.color: #2c2c31
+osd.border.color: #45454c
+osd.border.width: 1
+osd.label.text.color: #ececf0
+osd.window-switcher.width: 480
+osd.window-switcher.item.active.border.color: #3440ff
