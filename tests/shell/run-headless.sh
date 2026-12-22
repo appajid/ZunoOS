@@ -18,6 +18,8 @@ cp -r "$src/config/theme/ZunoOS" "$src/config/theme/ZunoOS-Dark" "$XDG_DATA_HOME
 cp "$build"/zuno-menubar "$build"/zuno-dock "$build"/zuno-spotlight "$build"/zuno-notify "$build"/zuno-settings "$build"/zuno-installer "$build"/zuno-greeter "$src"/installer/zuno-install-disk "$src"/config/session/zuno-* "$home/bin/"
 echo "${ZUNO_WALLPAPER:-$src/../wallpaper.jpg}" > "$XDG_CONFIG_HOME/zunoos/wallpaper"
 cp "$src/shell/dock/dock.conf" "$XDG_CONFIG_HOME/zunoos/dock.conf"
+# The Setup Assistant opens only when a test asks for it.
+[ -n "${ZUNO_SETUP:-}" ] || touch "$XDG_CONFIG_HOME/zunoos/setup-done"
 mkdir -p "$XDG_DATA_HOME/applications"; cp "$src/shell/spotlight/zuno-spotlight.desktop" "$XDG_DATA_HOME/applications/"
 # Show only ZunoOS's apps, not everything installed on the development host.
 mkdir -p "$home/sys/applications"
