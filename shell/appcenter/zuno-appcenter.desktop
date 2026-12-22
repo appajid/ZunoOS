@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=App Center
+Comment=Find, install and update apps
+Exec=zuno-appcenter
+Icon=zuno-appcenter
+Categories=System;PackageManager;
+Keywords=store;apps;install;software;flathub;flatpak;update;

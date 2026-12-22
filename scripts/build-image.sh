@@ -79,9 +79,10 @@ in_root "$sdk" sh -c 'cmake -S /src/shell -B /src/build -G Ninja -DCMAKE_BUILD_T
 grep -q 'ZUNO_LAYER_SHELL=1' "$sdk/src/build/build.ninja" || { echo "LayerShellQt not found in the SDK" >&2; exit 1; }
 install -m755 "$sdk/src/build/zuno-menubar" "$sdk/src/build/zuno-dock" \
   "$sdk/src/build/zuno-spotlight" "$sdk/src/build/zuno-notify" "$sdk/src/build/zuno-settings" \
-  "$sdk/src/build/zuno-installer" "$sdk/src/build/zuno-greeter" "$root/usr/bin/"
+  "$sdk/src/build/zuno-installer" "$sdk/src/build/zuno-greeter" "$sdk/src/build/zuno-appcenter" "$root/usr/bin/"
 install -m644 "$repo/shell/spotlight/zuno-spotlight.desktop" "$repo/shell/settings/zuno-settings.desktop" \
   "$repo/shell/installer/zuno-installer.desktop" \
+  "$repo/shell/appcenter/zuno-appcenter.desktop" \
   "$root/usr/share/applications/"
 
 echo "== 3/6 Desktop session, theme and apps"
@@ -91,6 +92,11 @@ install -d "$root/etc/xdg/labwc" "$root/etc/xdg/zunoos" "$root/usr/lib/zunoos" \
 install -m644 "$repo"/config/labwc/{rc.xml,menu.xml,autostart,environment} "$root/etc/xdg/labwc/"
 cp -r "$repo/config/theme/ZunoOS" "$repo/config/theme/ZunoOS-Dark" "$root/usr/share/themes/"
 install -m755 "$repo"/config/session/{zuno-session,zuno-wallpaper,zuno-screenshot,zuno-greeter-session} "$root/usr/bin/"
+# App Center: Flathub as the source of apps. Adding it needs the network;
+# if that fails, the App Center offers to set it up on first use.
+mkdir -p "$root/var/lib/flatpak/exports/share/applications"
+in_root "$root" flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo \
+  || echo "WARNING: Flathub was not added; the App Center will offer to set it up" >&2
 install -m755 "$repo/config/session/zuno-live-setup" "$root/usr/lib/zunoos/"
 install -m644 "$repo/config/session/zuno-live-setup.service" "$root/etc/systemd/system/"
 install -m644 "$repo/config/session/zunoos.desktop" "$root/usr/share/wayland-sessions/"

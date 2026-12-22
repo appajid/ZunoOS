@@ -53,7 +53,8 @@ A compact desktop operating system for x86-64 and ARM64 with a modern, macOS-lik
 - [x] System Settings (`zuno-settings`), first 8 of 24 pages: Appearance (light, dark, auto, accent, wallpaper), Desktop & Dock, Displays, Keyboard, Mouse & Touchpad, Notifications, Storage, About. Checked in the headless desktop; dark mode switches the menu bar, Dock, Settings and window title bars together.
 - [ ] Settings pages that need system services, checked in the VM: Network, Bluetooth, Sound, Date & Time, Users & Accounts, Power & Battery, Language & Region, Printers & Scanners, Privacy & Security.
 - [ ] Settings: Software Update, Backup & Recovery, Accessibility, Applications, Search, Fonts, Developer.
-- [ ] App Center for Linux (Flatpak), Windows (Wine, FEX) and Android (Waydroid).
+- [x] App Center, Linux apps from Flathub: Discover, categories, search, app pages with screenshot, Get/Open/Remove, Installed, Updates (all or one). Works from the Flathub catalog offline; LibreOffice is not listed. Tested here with a stand-in Flatpak; to check in the VM.
+- [ ] App Center: Windows apps (Wine, FEX on ARM64) and Android apps (Waydroid).
 - [ ] Meet the [targets](Architecture.md#8-targets) on accelerated VMs.
 
 ## Phase 4 · Closed Beta (x86-64)
