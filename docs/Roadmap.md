@@ -46,6 +46,7 @@ A compact desktop operating system for x86-64 and ARM64 with a modern, macOS-lik
 - [x] Install inside the VM onto a second virtual disk, then start the installed system: UEFI, ZunoOS loader, slot A, disk password, login (23 December, ARM64, Mac). Found and fixed: no keyboard driver at the disk password prompt; nothing cleared the trial mark, so a second start would have failed.
 - [ ] Repeat with the fixes: restart the installed system twice; then an update to slot B and back.
 - [x] Settings: Network (Wi-Fi list, join with password, wired status), Bluetooth (pair, connect, forget), Sound (devices, volume, mute), Date & Time (automatic time, time zone, 24-hour clock), Battery & power mode. Tested here with stand-in tools; to check in the VM on the installed system.
+- [x] Setup Assistant at first sign-in: Welcome, Wi-Fi (when present), Appearance, Dock, tips. Closing it counts as done; the live session skips it.
 - [ ] Graphical disk password prompt (Plymouth theme) instead of the text prompt.
 - [ ] Setup Assistant at first login (Wi-Fi, appearance, privacy).
 - [ ] Known issue, VM only: black patches around the Dock when the pointer moves over it (QEMU display on macOS). Recheck on real hardware before deciding on a fix.

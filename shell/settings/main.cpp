@@ -1,5 +1,6 @@
 // zuno-settings              open System Settings
 // zuno-settings --page NAME  open at a page (appearance, displays, about, ...)
+// zuno-settings --setup     the Setup Assistant, shown at first sign-in
 // zuno-settings --apply      apply saved display and input settings; the
 //                            session runs this at sign-in
 #include "pages.hpp"
@@ -50,6 +51,10 @@ int main(int argc, char **argv) {
     app.setApplicationName("zuno-settings");
     app.setApplicationDisplayName(QObject::tr("System Settings"));
     theme::apply(app);
+    if (const QStringList a = app.arguments(); a.contains("--setup")) {
+        const int i = a.indexOf("--step");
+        return runSetup(app, i >= 0 ? a.value(i + 1).toInt() : 0);
+    }
 
     QWidget window;
     window.setWindowTitle(QObject::tr("System Settings"));

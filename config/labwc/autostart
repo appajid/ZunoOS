@@ -5,4 +5,6 @@ zuno-menubar &
 zuno-spotlight --daemon &
 zuno-dock &
 zuno-notify &
+# First sign-in: the Setup Assistant (Wi-Fi, appearance, Dock).
+[ -e "${XDG_CONFIG_HOME:-$HOME/.config}/zunoos/setup-done" ] || zuno-settings --setup &
 lxqt-policykit-agent &

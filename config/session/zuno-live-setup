@@ -15,6 +15,8 @@ T
 # Open the Installer when the live desktop starts, and keep it in the Dock.
 grep -q zuno-installer /etc/xdg/labwc/autostart || echo 'zuno-installer &' >> /etc/xdg/labwc/autostart
 mkdir -p /home/live/.config/zunoos
+# The live session goes straight to the Installer, without the Setup Assistant.
+touch /home/live/.config/zunoos/setup-done
 pinned=$(sed -n 's/^pinned=//p' /etc/xdg/zunoos/dock.conf)
 printf '[General]\npinned=zuno-installer, %s\n' "$pinned" > /home/live/.config/zunoos/dock.conf
 chown -R live:live /home/live/.config
