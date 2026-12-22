@@ -15,8 +15,13 @@ void makePanel(QWidget *w, Edge edge, int exclusive, bool fullWidth, const char 
 #ifdef ZUNO_LAYER_SHELL
     using LS = LayerShellQt::Window;
     if (auto *ls = LS::get(w->windowHandle())) {
-        LS::Anchors a = edge == Edge::Top ? LS::AnchorTop : LS::AnchorBottom;
-        if (fullWidth) a |= LS::AnchorLeft | LS::AnchorRight;
+        // LayerShellQt declares the flag type but not operator| for its
+        // enum, so add each anchor on its own.
+        LS::Anchors a(edge == Edge::Top ? LS::AnchorTop : LS::AnchorBottom);
+        if (fullWidth) {
+            a |= LS::AnchorLeft;
+            a |= LS::AnchorRight;
+        }
         ls->setAnchors(a);
         ls->setLayer(LS::LayerTop);
         ls->setExclusiveZone(exclusive);
@@ -38,7 +43,7 @@ void makeOverlay(QWidget *w, const char *ns) {
 #ifdef ZUNO_LAYER_SHELL
     using LS = LayerShellQt::Window;
     if (auto *ls = LS::get(w->windowHandle())) {
-        ls->setAnchors(LS::Anchors(LS::AnchorTop | LS::AnchorBottom | LS::AnchorLeft | LS::AnchorRight));
+        ls->setAnchors(LS::Anchors{LS::AnchorTop, LS::AnchorBottom, LS::AnchorLeft, LS::AnchorRight});
         ls->setLayer(LS::LayerOverlay);
         ls->setExclusiveZone(-1);
         ls->setKeyboardInteractivity(LS::KeyboardInteractivityExclusive);
@@ -56,7 +61,7 @@ void makeCorner(QWidget *w, const char *ns) {
 #ifdef ZUNO_LAYER_SHELL
     using LS = LayerShellQt::Window;
     if (auto *ls = LS::get(w->windowHandle())) {
-        ls->setAnchors(LS::Anchors(LS::AnchorTop | LS::AnchorRight));
+        ls->setAnchors(LS::Anchors{LS::AnchorTop, LS::AnchorRight});
         ls->setLayer(LS::LayerOverlay);
         ls->setExclusiveZone(0);   // stays clear of the menu bar's reserved strip
         ls->setKeyboardInteractivity(LS::KeyboardInteractivityNone);

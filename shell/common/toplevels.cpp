@@ -1,6 +1,7 @@
 #include "toplevels.hpp"
 
 #include <QGuiApplication>
+#include <QTimer>
 #include <qpa/qplatformnativeinterface.h>
 
 namespace zuno {
@@ -53,7 +54,9 @@ void Toplevel::zwlr_foreign_toplevel_handle_v1_closed() {
 }
 
 Toplevels::Toplevels() : QWaylandClientExtensionTemplate<Toplevels>(3) {
-    QMetaObject::invokeMethod(this, "initialize", Qt::QueuedConnection);
+    // Bind once the event loop runs. A direct call works on Qt 6.4 and 6.8 alike;
+    // invoking it by name relies on it being a slot, which changed between them.
+    QTimer::singleShot(0, this, [this] { initialize(); });
 }
 
 void Toplevels::zwlr_foreign_toplevel_manager_v1_toplevel(struct ::zwlr_foreign_toplevel_handle_v1 *h) {
