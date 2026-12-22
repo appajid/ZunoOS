@@ -385,8 +385,9 @@ void refreshNetwork(std::shared_ptr<NetState> s) {
                     const QSignalBlocker b(s->wifiSwitch);
                     s->wifiSwitch->setChecked(radio);
                 }
-                s->list->setVisible(hasWifi && radio);
+                s->list->setVisible(!hasWifi || radio);
                 s->list->clear();
+                if (!hasWifi) s->list->row(tr("Wi-Fi"), new QLabel(tr("No Wi-Fi hardware found")));
                 for (const Wifi &w : nets) {
                     QString detail = w.ssid == s->busy ? tr("Joining…") : w.active ? tr("Connected") : w.known ? tr("Saved") : QString();
                     if (w.active && ip.contains(s->wifiDev)) detail += " · " + ip[s->wifiDev];
@@ -398,7 +399,7 @@ void refreshNetwork(std::shared_ptr<NetState> s) {
                     h->addWidget(signalIcon(w.signal, w.locked()));
                     s->list->actionRow(w.ssid, detail, trail, [s, w] { join(s, w); });
                 }
-                if (nets.isEmpty()) s->list->row(tr("Looking for networks…"));
+                if (nets.isEmpty() && hasWifi) s->list->row(tr("Looking for networks…"));
 
                 s->other->setVisible(!wired.isEmpty());
                 s->other->clear();
@@ -573,9 +574,14 @@ void refreshBt(std::shared_ptr<BtState> s) {
 
 Page *bluetoothPage() {
     const bool forced = qEnvironmentVariableIsSet("ZUNO_TEST_BLUETOOTH");
-    if (!has("bluetoothctl")) return nullptr;
-    if (!forced && QDir("/sys/class/bluetooth").entryList({"hci*"}, QDir::AllEntries | QDir::System).isEmpty()) return nullptr;
     auto *page = new Page(tr("Bluetooth"), Glyph::Bluetooth, QColor(0x0a, 0x84, 0xff));
+    // Without an adapter the page stays, as on macOS, and says so.
+    if (!has("bluetoothctl") ||
+        (!forced && QDir("/sys/class/bluetooth").entryList({"hci*"}, QDir::AllEntries | QDir::System).isEmpty())) {
+        page->group()->row(tr("Bluetooth"), new QLabel(tr("No Bluetooth hardware found")));
+        page->note(tr("A USB Bluetooth adapter works too; plug one in and open this page again."));
+        return page;
+    }
     auto s = std::make_shared<BtState>();
     s->page = page;
     s->power = new Switch;
