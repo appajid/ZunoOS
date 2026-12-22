@@ -19,7 +19,7 @@ def openssl(*args, **kw):
 
 
 def manifest(root, arch='amd64', version='1.3.20', **change):
-    v = {'compatible': f'zunoos-managed-alpha-{arch}-update', 'sha': hashlib.sha256(root).hexdigest(),
+    v = {'compatible': f'zunoos-{arch}', 'sha': hashlib.sha256(root).hexdigest(),
          'size': len(root), 'extra': '', 'kind': 'verity', **change}
     return (f"[update]\ncompatible={v['compatible']}\nversion={version}\n\n[bundle]\nformat={v['kind']}\n"
             f"verity-hash={'1'*64}\nverity-salt={'2'*64}\nverity-size=4096\n\n[image.rootfs]\n"
@@ -147,16 +147,16 @@ class Bootcheck(unittest.TestCase):
         r = self.root['B']
         cases = [
             (manifest(r, arch='arm64'), 'architecture-or-channel'),
-            (manifest(r, compatible='zunoos-beta-amd64-update'), 'architecture-or-channel'),
+            (manifest(r, compatible='zunoos-managed-alpha-amd64-update'), 'architecture-or-channel'),
             (manifest(r, kind='plain'), 'manifest-kind'),
             (manifest(r, extra='hooks=post-install\n'), 'manifest-field-set'),
             (manifest(r, extra='size=4096\n'), 'manifest-field-set'),
             (manifest(r, extra='[hooks]\nfilename=x\n'), 'manifest-field-set'),
             (manifest(r).replace(b'version=1.3.20\n', b''), 'manifest-field-set'),
-            (manifest(r, version='1.3;id'), 'manifest-version'),
+            (manifest(r, version='1.3;id'), 'manifest-version'), (manifest(r, version='Dev'), 'manifest-version'),
             (manifest(r, size='0'), 'manifest-image'), (manifest(r, size='01048576'), 'manifest-image'),
-            (manifest(r, size='4097'), 'manifest-image'), (manifest(r, size=str((1 << 30) + 4096)), 'manifest-image'),
-            (manifest(r, size=str(1 << 30)), 'device-too-small'),
+            (manifest(r, size='4097'), 'manifest-image'), (manifest(r, size=str((3 << 30) + 4096)), 'manifest-image'),
+            (manifest(r, size=str(3 << 30)), 'device-too-small'),
             (manifest(r, sha='A' * 64), 'manifest-image'), (manifest(r, sha='1' * 63), 'manifest-image'),
             (manifest(r) + b'a\x01=b\n', 'manifest-characters'), (manifest(r) + b'a\0b\n', 'manifest-size'),
             (b'x=1\n' + manifest(r), 'manifest-entry'), (b'', 'manifest-size'), (manifest(r) + b'\n' * 5000, 'manifest-size'),

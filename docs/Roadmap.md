@@ -18,9 +18,12 @@ A compact desktop operating system for x86-64 and ARM64 with a modern, macOS-lik
 
 - [ ] One build script for both architectures from Debian 13: system image, initramfs with the boot checker, live installer image. Written as `scripts/build-image.sh`, with package lists in `config/packages/`. Waiting for access to the Debian package servers.
 - [ ] Boot the live system in QEMU on both architectures (`tests/vm/boot-live.sh`).
-- [ ] Move the installer, template and boot checker to the Architecture disk layout (3 GiB system slots). The old 1 GiB slots cannot hold a desktop system.
-- [ ] Unlock the encrypted data partition by partition label with Debian's cryptsetup and a Plymouth prompt, replacing the VM-only `/dev/vda` script.
-- [ ] Use Debian's kernel instead of the custom 7.3.4-zuno kernel.
+- [x] Installer backend for real disks (`installer/zuno-install-disk`) with the Architecture layout: EFI, boot, two 3 GiB system slots, encrypted data. Checked on a 20 GB disk image: partitions, verified system copy, account, boot menu, UEFI loader; then a UEFI boot in QEMU on NVMe and virtio reached the signed-record and payload check, which passed.
+- [x] Boot checker accepts 3 GiB systems, `zunoos-<arch>` updates and `1.4.0-dev.N` versions; it resolves `root=PARTLABEL=` itself. 13 tests pass.
+- [ ] Boot the new image from disk: password prompt, writable `/etc`, `/var` and `/home` (`config/boot`). Needs the Debian build.
+- [ ] Faster boot check: hashing a 3 GiB system at every start costs seconds; move to dm-verity.
+- [ ] Unlock the encrypted data partition by partition label with Debian's cryptsetup and a Plymouth prompt, replacing the VM-only `/dev/vda` script. Written (`config/boot`); untested until the Debian build.
+- [ ] Use Debian's kernel instead of the custom 7.3.4-zuno kernel (it has no NVMe driver, so it cannot start most laptops). The build script already does.
 - [ ] Keep the signed A/B updater, boot records and rescue repair.
 - [ ] labwc, PipeWire, NetworkManager, BlueZ, UPower, polkit and portals running in a plain session.
 - [ ] Owner: run the R6 key enrollment. Do not sign R5.

@@ -1,0 +1,186 @@
+#!/bin/bash
+# zuno-install-disk: install ZunoOS onto a whole disk. The Installer app runs
+# this as root; it can also be run by hand from the live system.
+#
+#   zuno-install-disk --disk /dev/nvme0n1 --confirm nvme0n1 \
+#       --user anu --name "Anu Rao" --hostname anus-laptop \
+#       [--timezone Asia/Kolkata] [--keyboard us] [--locale en_IN.UTF-8] \
+#       [--source /run/live/medium/live/filesystem.squashfs] [--record A.rec] \
+#       [--console "console=tty0"]  < password
+#
+# The password arrives on standard input, never as an argument. It becomes
+# both the account password and the disk encryption password.
+#
+# Layout (docs/Architecture.md):
+#   1 ZUNOEFI      256 MiB  FAT32  EFI system partition
+#   2 ZUNOBOOT     256 MiB  ext2   boot menu, slot records, grubenv
+#   3 ZUNO_ROOT_A  3 GiB    raw    system A (read-only image)
+#   4 ZUNO_ROOT_B  3 GiB    raw    system B, filled by the first update
+#   5 ZUNOSTATE    rest     LUKS2  data: /etc changes, /var, /home
+#
+# Output: one "STEP n/8 text" line per stage, then "INSTALL_OK" or
+# "INSTALL_FAILED reason". Everything on the disk is erased.
+set -euo pipefail
+export LC_ALL=C
+
+step() { echo "STEP $1/8 $2"; }
+fail() { echo "INSTALL_FAILED $*"; exit 1; }
+trap 'fail "line $LINENO"' ERR
+
+disk='' confirm='' user='' fullname='' host=zunoos tz=UTC keymap=us locale=C.UTF-8
+source=/run/live/medium/live/filesystem.squashfs record='' console="console=tty0"
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --disk) disk=$2 ;; --confirm) confirm=$2 ;; --user) user=$2 ;; --name) fullname=$2 ;;
+    --hostname) host=$2 ;; --timezone) tz=$2 ;; --keyboard) keymap=$2 ;; --locale) locale=$2 ;;
+    --source) source=$2 ;; --record) record=$2 ;; --console) console=$2 ;;
+    *) fail "unknown option $1" ;;
+  esac
+  shift 2
+done
+
+# ---------------------------------------------------------------- checks
+[ "$(id -u)" = 0 ] || fail "run as root"
+[ -b "$disk" ] || fail "not a disk: $disk"
+[ "$confirm" = "$(basename "$disk")" ] || fail "confirmation does not name the disk"
+[[ $user =~ ^[a-z][a-z0-9-]{0,30}$ ]] || fail "user name must be lowercase letters, digits or hyphens"
+[[ $host =~ ^[a-zA-Z0-9][a-zA-Z0-9-]{0,62}$ ]] || fail "computer name not valid"
+[[ $keymap =~ ^[a-z]{2,8}$ ]] || fail "keyboard layout not valid"
+[[ $locale =~ ^[A-Za-z_]+\.UTF-8$ ]] || fail "language not valid"
+[ -f "/usr/share/zoneinfo/$tz" ] || fail "time zone not known"
+[ -f "$source" ] || fail "system image missing: $source"
+[ -z "$record" ] || [ "$(stat -c %s "$record")" = 65536 ] || fail "boot record not valid"
+[ "$(lsblk -dno TYPE "$disk")" = disk ] || [ "$(lsblk -dno TYPE "$disk")" = loop ] || fail "not a whole disk"
+bytes=$(blockdev --getsize64 "$disk")
+[ "$bytes" -ge $((16 * 1024 ** 3)) ] || fail "disk smaller than 16 GB"
+sys=$(stat -c %s "$source")
+[ "$sys" -le $((3 * 1024 ** 3)) ] && [ $((sys % 4096)) = 0 ] || fail "system image too large or misaligned"
+# Never erase the disk we are running from, or one that is in use.
+live=$(findmnt -no SOURCE /run/live/medium 2>/dev/null || true)
+[ -z "$live" ] || [ "$(lsblk -no PKNAME "$live" 2>/dev/null)" != "$(basename "$disk")" ] || fail "that is the ZunoOS USB"
+! lsblk -no MOUNTPOINTS "$disk" | grep -q . || fail "the disk is in use; unmount it first"
+
+IFS= read -r password || true
+[ ${#password} -ge 8 ] || fail "password must have at least 8 characters"
+case $(uname -m) in x86_64) efi=x86_64-efi boot_efi=BOOTX64.EFI ;; aarch64) efi=arm64-efi boot_efi=BOOTAA64.EFI ;;
+  *) fail "unsupported processor" ;; esac
+conf=${ZUNO_BOOT_CONF:-/usr/share/zunoos/boot}
+
+work=$(mktemp -d /run/zuno-install.XXXXXX)
+target=$work/target
+cleanup() {
+  set +e
+  for m in dev/pts dev proc sys run home var etc ""; do mountpoint -q "$target/$m" && umount -l "$target/$m"; done
+  for m in "$work/state" "$work/boot"; do mountpoint -q "$m" && umount -l "$m"; done
+  [ -e /dev/mapper/zuno-install-data ] && cryptsetup close zuno-install-data
+  rm -rf "$work"
+}
+trap cleanup EXIT
+part() {  # part N -> device path of partition N
+  local n=$1
+  case "$disk" in *[0-9]) echo "${disk}p$n" ;; *) echo "$disk$n" ;; esac
+}
+
+# ---------------------------------------------------------------- 1 partitions
+step 1 "Preparing the disk"
+wipefs -aq "$disk"
+sgdisk -Z "$disk" >/dev/null
+sgdisk -a 2048 \
+  -n 1:0:+256M -t 1:ef00 -c 1:ZUNOEFI \
+  -n 2:0:+256M -t 2:8300 -c 2:ZUNOBOOT \
+  -n 3:0:+3G   -t 3:8300 -c 3:ZUNO_ROOT_A \
+  -n 4:0:+3G   -t 4:8300 -c 4:ZUNO_ROOT_B \
+  -n 5:0:0     -t 5:8309 -c 5:ZUNOSTATE "$disk" >/dev/null
+partprobe "$disk" 2>/dev/null || true
+command -v udevadm >/dev/null && udevadm settle || sleep 2
+for n in 1 2 3 4 5; do for _ in $(seq 50); do [ -b "$(part $n)" ] && break; sleep 0.1; done; [ -b "$(part $n)" ]; done
+mkfs.vfat -F 32 -n ZUNOEFI "$(part 1)" >/dev/null
+mkfs.ext2 -q -F -L ZUNOBOOT "$(part 2)"
+
+# ---------------------------------------------------------------- 2 system A
+step 2 "Copying ZunoOS"
+dd if="$source" of="$(part 3)" bs=4M conv=fsync status=none
+want=$(sha256sum "$source" | cut -c1-64)
+got=$(head -c "$sys" "$(part 3)" | sha256sum | cut -c1-64)
+[ "$want" = "$got" ] || fail "the copied system does not match the original"
+dd if=/dev/zero of="$(part 4)" bs=1M count=4 conv=fsync status=none
+
+# ---------------------------------------------------------------- 3 encryption
+step 3 "Encrypting your data"
+data=/dev/mapper/zuno-install-data
+if [ "${ZUNO_TEST_PLAIN_DATA:-}" = 1 ] && [ "$(lsblk -dno TYPE "$disk")" = loop ]; then
+  # Tests in containers without device-mapper only; refused for real disks.
+  data=$(part 5)
+else
+  printf '%s' "$password" | cryptsetup luksFormat --type luks2 --batch-mode --cipher aes-xts-plain64 \
+    --key-size 512 --pbkdf argon2id --label ZUNOSTATE --key-file - "$(part 5)"
+  printf '%s' "$password" | cryptsetup open --key-file - "$(part 5)" zuno-install-data
+fi
+mkfs.ext4 -q -F -L zunodata "$data"
+mkdir -p "$work/state"
+mount "$data" "$work/state"
+mkdir -p "$work/state"/{etc/upper,etc/work,home,rauc}
+
+# ---------------------------------------------------------------- 4 system view
+step 4 "Setting up the system"
+mkdir -p "$target"
+mount -t squashfs -o ro "$(part 3)" "$target"
+cp -a "$target/var" "$work/state/var"
+mount -t overlay overlay -o "lowerdir=$target/etc,upperdir=$work/state/etc/upper,workdir=$work/state/etc/work" "$target/etc"
+mount --bind "$work/state/var" "$target/var"
+mount --bind "$work/state/home" "$target/home"
+for m in proc sys dev dev/pts run; do mount --bind "/$m" "$target/$m"; done
+
+# ---------------------------------------------------------------- 5 account
+step 5 "Creating your account"
+chroot "$target" systemd-machine-id-setup >/dev/null
+echo "$host" > "$target/etc/hostname"
+printf '127.0.0.1 localhost\n127.0.1.1 %s\n::1 localhost ip6-localhost ip6-loopback\n' "$host" > "$target/etc/hosts"
+ln -sf "/usr/share/zoneinfo/$tz" "$target/etc/localtime"
+echo "$tz" > "$target/etc/timezone"
+echo "LANG=$locale" > "$target/etc/default/locale"
+printf 'XKBMODEL="pc105"\nXKBLAYOUT="%s"\nXKBVARIANT=""\nXKBOPTIONS=""\n' "$keymap" > "$target/etc/default/keyboard"
+groups=sudo
+for g in netdev video audio bluetooth lpadmin plugdev; do chroot "$target" getent group $g >/dev/null && groups=$groups,$g; done
+chroot "$target" useradd --create-home --comment "$fullname" --groups "$groups" --shell /bin/bash "$user"
+printf '%s:%s\n' "$user" "$password" | chroot "$target" chpasswd
+unset password
+# The live session's automatic sign-in does not apply to an installed system.
+chroot "$target" systemctl disable zuno-live-setup.service >/dev/null 2>&1 || true
+
+# ---------------------------------------------------------------- 6 boot menu
+step 6 "Installing the boot menu"
+mkdir -p "$work/boot"
+mount "$(part 2)" "$work/boot"
+mkdir -p "$work/boot/grub" "$work/boot/slots"
+sed "s|@CONSOLE@|$console|" "$conf/grub.cfg" > "$work/boot/grub/grub.cfg"
+grub-editenv "$work/boot/grub/grubenv" create
+grub-editenv "$work/boot/grub/grubenv" set "ORDER=A B" A_OK=1 A_TRY=0 B_OK=0 B_TRY=0 STATE_SCHEMA=1
+# A release carries the signed record for its system image. Development
+# images have none and boot without the signature check.
+if [ -n "$record" ]; then install -m600 "$record" "$work/boot/slots/A.rec"
+else head -c 65536 /dev/zero | tr '\0' '\377' > "$work/boot/slots/A.rec"; chmod 600 "$work/boot/slots/A.rec"; fi
+head -c 65536 /dev/zero | tr '\0' '\377' > "$work/boot/slots/B.rec"; chmod 600 "$work/boot/slots/B.rec"
+umount "$work/boot"
+
+# ---------------------------------------------------------------- 7 firmware
+step 7 "Making the disk start"
+loader=$work/$boot_efi
+grub-mkstandalone -O "$efi" -o "$loader" \
+  --modules="part_gpt fat ext2 squash4 gzio search search_label regexp loadenv linux echo test configfile sleep halt reboot all_video" \
+  --locales= --fonts= --themes= "boot/grub/grub.cfg=$conf/grub-efi-stub.cfg"
+# mtools writes the FAT partition without mounting it.
+mmd -i "$(part 1)" ::/EFI ::/EFI/BOOT ::/EFI/zunoos
+mcopy -i "$(part 1)" "$loader" "::/EFI/BOOT/$boot_efi"
+mcopy -i "$(part 1)" "$loader" "::/EFI/zunoos/$boot_efi"
+# Also add a named entry when the firmware allows it; the fallback path above
+# starts the disk either way.
+if [ -d /sys/firmware/efi/efivars ] && command -v efibootmgr >/dev/null; then
+  efibootmgr -q -c -d "$disk" -p 1 -L ZunoOS -l "\\EFI\\zunoos\\$boot_efi" 2>/dev/null || true
+fi
+
+# ---------------------------------------------------------------- 8 finish
+step 8 "Finishing"
+date -u +%FT%TZ > "$work/state/installation-complete"
+sync
+echo "INSTALL_OK disk=$disk user=$user system_sha256=$want"

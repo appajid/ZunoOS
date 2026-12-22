@@ -15,6 +15,11 @@ e2fsprogs
 dosfstools
 rauc
 grub-common
+@GRUB_EFI@
+gdisk
+mtools
+efibootmgr
+parted
 ca-certificates
 locales
 tzdata

@@ -4,7 +4,21 @@ PREREQ=""
 case "${1:-}" in prereqs) echo "$PREREQ";exit 0;;esac
 # A live (installer) boot has no system slot to check.
 case " $(cat /proc/cmdline) " in *" boot=live "*) exit 0;; esac
-if ! /sbin/zuno-bootcheck boot "$ROOT" "${ROOTFSTYPE:-}"; then
+# initramfs-tools runs this step before it resolves root=, so resolve a
+# PARTLABEL= (or LABEL=, UUID=) name here, waiting briefly for the disk.
+dev=$ROOT
+case "$dev" in
+ LABEL=*) link=/dev/disk/by-label/${dev#LABEL=};;
+ UUID=*) link=/dev/disk/by-uuid/${dev#UUID=};;
+ PARTLABEL=*) link=/dev/disk/by-partlabel/${dev#PARTLABEL=};;
+ PARTUUID=*) link=/dev/disk/by-partuuid/${dev#PARTUUID=};;
+ *) link=;;
+esac
+if [ -n "$link" ]; then
+ for _ in $(seq 100); do [ -e "$link" ] && break; sleep 0.1; done
+ dev=$(readlink -f "$link")
+fi
+if ! /sbin/zuno-bootcheck boot "$dev" "${ROOTFSTYPE:-}"; then
  # GRUB already used this slot's trial, so the restart selects the other slot.
  echo 'ZUNO_ROOT BLOCKED before_mount=1' > /dev/console
  sync

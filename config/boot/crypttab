@@ -1,0 +1,3 @@
+# The encrypted data partition, unlocked in the initramfs with the password
+# chosen at installation (Plymouth shows the prompt).
+zunodata PARTLABEL=ZUNOSTATE none luks,discard,initramfs,tries=3

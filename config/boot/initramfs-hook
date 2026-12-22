@@ -1,0 +1,17 @@
+#!/bin/sh
+# Tools the state script needs in the initramfs.
+set -eu
+PREREQ=""
+case "${1:-}" in prereqs) echo "$PREREQ"; exit 0;; esac
+. /usr/share/initramfs-tools/hook-functions
+copy_exec /usr/bin/grub-editenv /sbin/grub-editenv
+manual_add_modules overlay
+manual_add_modules ext4
+manual_add_modules ext2
+manual_add_modules squashfs
+manual_add_modules dm_crypt
+install -D -m755 /usr/lib/zunoos/initramfs/zuno-trial "$DESTDIR/scripts/zuno-trial"
+# cryptsetup's own hook cannot see the data partition while the image is
+# built (there is no disk yet), so name it for the unlock script directly.
+mkdir -p "$DESTDIR/cryptroot"
+grep -v '^#' /etc/crypttab | grep zunodata > "$DESTDIR/cryptroot/crypttab"

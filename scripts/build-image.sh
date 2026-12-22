@@ -21,7 +21,6 @@
 # snapshot in config/build.env.
 set -euo pipefail
 export LC_ALL=C TZ=UTC
-umask 022
 trap 'echo "BUILD failed at line $LINENO" >&2' ERR
 
 arch=${1:?amd64 or arm64}; out=${2:?output directory}; version=${3:-1.4.0-dev.1}
@@ -47,15 +46,15 @@ cleanup() {
 }
 trap cleanup EXIT
 
+case "$arch" in amd64) grub_efi=grub-efi-amd64-bin ;; arm64) grub_efi=grub-efi-arm64-bin ;; esac
 list() {  # package list file -> comma-separated, comments removed, @ARCH@ filled in
-  grep -hv '^\s*#' "$@" | sed '/^\s*$/d; s/@ARCH@/'"$arch"'/' | paste -sd, -
+  grep -hv '^\s*#' "$@" | sed '/^\s*$/d; s/@ARCH@/'"$arch"'/; s/@GRUB_EFI@/'"$grub_efi"'/' | paste -sd, -
 }
 strap() {  # strap TARGET PACKAGES
   mmdebstrap --mode=root --variant=minbase --architectures="$arch" \
     --components="main non-free-firmware" \
     --aptopt='Acquire::Check-Valid-Until "false"' \
     --aptopt='APT::Install-Recommends "false"' \
-    --aptopt='Acquire::Retries "5"' \
     --include="$2" "$ZUNO_SUITE" "$1" \
     "deb $mirror $ZUNO_SUITE main non-free-firmware" \
     "deb $mirror $ZUNO_SUITE-updates main non-free-firmware" \
@@ -96,8 +95,6 @@ install -m644 "$repo/config/qt6ct/qt6ct.conf" "$root/etc/skel/.config/qt6ct/"
 cp "$repo"/assets/wallpapers/library-v1/[0-9].jpg "$root/usr/share/zunoos/wallpapers/"
 cp "$repo/assets/wallpapers/library-v1/0.jpg" "$root/usr/share/zunoos/wallpapers/default.jpg"
 cp "$repo"/assets/branding/original/*.svg "$root/usr/share/zunoos/branding/"
-# A checkout can be private to its owner; every user must be able to read these.
-chmod -R u=rwX,go=rX "$root/usr/share/themes/ZunoOS" "$root/usr/share/zunoos"
 # Functional app names and ZunoOS icons, as in the app specification.
 sh "$repo/config/apps/apply.sh" "$root/usr/share/applications" "$root/usr/local/share/applications" strict
 python3 "$repo/assets/icons/make_icons.py" "$root/usr/share/icons/ZunoOS" >/dev/null
@@ -129,8 +126,20 @@ printf '[main]\nplugins=keyfile\n' > "$root/etc/NetworkManager/conf.d/zunoos.con
 truncate -s 0 "$root/etc/machine-id"; rm -f "$root/var/lib/dbus/machine-id"
 passwd -R "$root" -l root >/dev/null
 
-echo "== 5/6 Boot checker, updater and initramfs"
-# The boot checker applies to installed systems only; a live boot has no slot.
+echo "== 5/6 Boot, updates, installer and initramfs"
+# Installed systems: read-only image, encrypted data, A/B slots (config/boot).
+install -d "$root/state" "$root/boot-state" "$root/boot/efi" "$root/usr/share/zunoos/boot" \
+  "$root/usr/lib/zunoos/initramfs" "$root/etc/rauc"
+install -m644 "$repo"/config/boot/{grub.cfg,grub-efi-stub.cfg} "$root/usr/share/zunoos/boot/"
+install -m644 "$repo/config/boot/fstab" "$root/etc/fstab"
+install -m644 "$repo/config/boot/crypttab" "$root/etc/crypttab"
+sed "s/@ARCH@/$arch/" "$repo/config/boot/rauc-system.conf" > "$root/etc/rauc/system.conf"
+install -m755 "$repo/config/boot/zuno-trial" "$root/usr/lib/zunoos/initramfs/zuno-trial"
+install -m755 "$repo/config/boot/initramfs-hook" "$root/etc/initramfs-tools/hooks/zunoos"
+install -m755 "$repo/config/boot/initramfs-trial" "$root/etc/initramfs-tools/scripts/local-top/00-zuno-trial"
+install -m755 "$repo/config/boot/initramfs-state" "$root/etc/initramfs-tools/scripts/init-bottom/00-zuno-state"
+install -m755 "$repo/installer/zuno-install-disk" "$root/usr/sbin/zuno-install-disk"
+# The boot checker applies to installed systems; a live boot has no slot.
 if [ -n "${TOOLS:-}" ]; then
   install -m755 "$TOOLS/zuno-bootcheck" "$TOOLS/zuno-update" "$root/usr/lib/zunoos/"
   install -d "$root/usr/lib/zunoos/trust/update"
@@ -144,17 +153,26 @@ in_root "$root" update-initramfs -u -k all >/dev/null
 for m in dev/pts dev proc sys; do umount -l "$root/$m"; done
 set -- "$root"/boot/vmlinuz-*;   [ $# = 1 ] || { echo "expected one kernel" >&2; exit 1; }; cp "$1" "$out/vmlinuz"
 set -- "$root"/boot/initrd.img-*; [ $# = 1 ] || { echo "expected one initramfs" >&2; exit 1; }; cp "$1" "$out/initrd.img"
+# GRUB starts the kernel and initramfs from inside each system slot.
+ln -f "$root"/boot/vmlinuz-* "$root/boot/zuno-vmlinuz"
+ln -f "$root"/boot/initrd.img-* "$root/boot/zuno-initrd"
 chroot "$root" sh -c 'lsinitramfs /boot/initrd.img-*' | grep 'scripts/live' >/dev/null || { echo "initramfs lacks live-boot" >&2; exit 1; }
 
 echo "== 6/6 Images"
 chroot "$root" dpkg-query -W -f='${Package}\t${Version}\t${Architecture}\n' > "$out/packages.tsv"
 rm -rf "$root"/var/cache/apt/archives/*.deb "$root"/var/lib/apt/lists/* "$root"/var/log/*
 find "$root" -xdev -newermt "@$SOURCE_DATE_EPOCH" -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
-mksquashfs "$root" "$out/root.sqfs" -comp zstd -Xcompression-level 15 -b 1M -noappend -no-progress \
+# gzip: GRUB reads the kernel straight from this image, and its squashfs
+# reader has no zstd. The block size stays at GRUB's 128 KiB default.
+mksquashfs "$root" "$out/root.sqfs" -comp gzip -Xcompression-level 9 -b 131072 -noappend -no-progress \
   -mkfs-time "$SOURCE_DATE_EPOCH" -all-time "$SOURCE_DATE_EPOCH" >/dev/null
 mkdir -p "$work/live/live"
 ln "$out/root.sqfs" "$work/live/live/filesystem.squashfs" 2>/dev/null || cp "$out/root.sqfs" "$work/live/live/filesystem.squashfs"
 size=$(( $(stat -c %s "$out/root.sqfs") / 1048576 + 64 ))
 mke2fs -q -t ext4 -L ZUNOLIVE -d "$work/live" "$out/live.img" "${size}M"
+# A system slot is 3 GiB; the boot checker wants whole 4 KiB blocks.
+size=$(stat -c %s "$out/root.sqfs")
+[ "$size" -le $((3 * 1024 ** 3)) ] || { echo "system image larger than a 3 GiB slot" >&2; exit 1; }
+[ $((size % 4096)) = 0 ] || truncate -s $(( (size / 4096 + 1) * 4096 )) "$out/root.sqfs"
 (cd "$out" && sha256sum root.sqfs vmlinuz initrd.img live.img packages.tsv > SHA256SUMS)
 echo "BUILD_OK arch=$arch version=$version root=$(stat -c %s "$out/root.sqfs") packages=$(wc -l < "$out/packages.tsv")"

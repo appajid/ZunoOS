@@ -1,0 +1,14 @@
+#!/bin/sh
+# zuno-trial 0|1: record in grubenv whether this start of the chosen system
+# is still on trial. GRUB sets it to 1; the health check clears it once the
+# desktop has started.
+slot=
+for w in $(cat /proc/cmdline); do case "$w" in rauc.slot=A|rauc.slot=B) slot=${w#rauc.slot=};; esac; done
+[ -n "$slot" ] || exit 0
+dev=/dev/disk/by-label/ZUNOBOOT
+for _ in $(seq 50); do [ -e "$dev" ] && break; sleep 0.1; done
+mkdir -p /run/zuno-boot-state
+mount -t ext2 "$dev" /run/zuno-boot-state || { echo "ZunoOS: boot partition missing" >/dev/console; exit 0; }
+grub-editenv /run/zuno-boot-state/grub/grubenv set "${slot}_TRY=$1"
+sync
+umount /run/zuno-boot-state

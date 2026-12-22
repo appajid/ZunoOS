@@ -1,0 +1,20 @@
+#!/bin/sh
+# init-bottom (named 00- so it runs before udev moves /dev): put the writable state in place on the read-only system.
+#   /state           the unlocked data partition
+#   /etc             the image's /etc with the user's changes layered on top
+#   /var, /home      kept on the data partition
+PREREQ=""
+case "${1:-}" in prereqs) echo "$PREREQ"; exit 0;; esac
+case " $(cat /proc/cmdline) " in *" boot=live "*) exit 0;; *" rauc.slot="*) ;; *) exit 0;; esac
+. /scripts/functions
+rootmnt=${rootmnt:?}   # set by the initramfs
+[ -e /dev/mapper/zunodata ] || panic "ZunoOS: the data partition is not unlocked"
+mount -t ext4 -o noatime /dev/mapper/zunodata "$rootmnt/state" || panic "ZunoOS: cannot mount the data partition"
+[ -f "$rootmnt/state/installation-complete" ] || panic "ZunoOS: installation did not finish; start from the ZunoOS USB"
+mount -t overlay overlay \
+  -o "lowerdir=$rootmnt/etc,upperdir=$rootmnt/state/etc/upper,workdir=$rootmnt/state/etc/work" \
+  "$rootmnt/etc" || panic "ZunoOS: cannot set up /etc"
+mount -o bind "$rootmnt/state/var" "$rootmnt/var" || panic "ZunoOS: cannot set up /var"
+mount -o bind "$rootmnt/state/home" "$rootmnt/home" || panic "ZunoOS: cannot set up /home"
+# Unlocked: from here a failure counts against this system.
+/scripts/zuno-trial 1

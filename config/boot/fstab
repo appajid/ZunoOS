@@ -1,0 +1,6 @@
+# The system root is a read-only image chosen by the boot loader. Writable
+# state (/etc changes, /var, /home) lives on the encrypted data partition;
+# the initramfs puts it in place before systemd starts.
+LABEL=ZUNOBOOT  /boot-state  ext2  defaults,noatime,nosuid,nodev,noexec  0 2
+LABEL=ZUNOEFI   /boot/efi    vfat  defaults,noatime,umask=0077,nofail    0 2
+tmpfs           /tmp         tmpfs defaults,nosuid,nodev,mode=1777        0 0

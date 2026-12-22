@@ -31,13 +31,13 @@
 #error TARGET_ARCH required
 #endif
 #ifndef ZUNO_COMPATIBLE
-#define ZUNO_COMPATIBLE "zunoos-managed-alpha-" TARGET_ARCH "-update"
+#define ZUNO_COMPATIBLE "zunoos-" TARGET_ARCH
 #endif
 
 namespace {
 constexpr char magic[16] = {'Z','U','N','O','S','L','O','T','R','E','C','O','R','D','1','\n'};
 constexpr size_t record_size = 65536, header_size = 64, cms_cap = record_size - header_size;
-constexpr uint64_t root_cap = 1ULL << 30;
+constexpr uint64_t root_cap = 3ULL << 30;   // a system slot is 3 GiB
 bool booting = false;
 char boot_dir[256] = "/boot-state";
 bool mounted_boot = false;
@@ -123,10 +123,12 @@ bool hex64(const char* s) {
     for (; *s; s++) if (!((*s >= '0' && *s <= '9') || (*s >= 'a' && *s <= 'f'))) return false;
     return true;
 }
+// 1.4.0 or 1.4.0-dev.3: a digit first, then digits, lowercase letters, dots and hyphens.
 bool version_text(const char* s) {
     size_t n = strlen(s);
-    if (!n || n > 20) return false;
-    for (; *s; s++) if (!(*s == '.' || (*s >= '0' && *s <= '9'))) return false;
+    if (!n || n > 20 || *s < '0' || *s > '9') return false;
+    for (; *s; s++)
+        if (!(*s == '.' || *s == '-' || (*s >= '0' && *s <= '9') || (*s >= 'a' && *s <= 'z'))) return false;
     return true;
 }
 // Exactly the fields of a zuno update: anything missing, repeated or extra refuses.
