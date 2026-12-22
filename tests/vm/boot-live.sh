@@ -1,44 +1,60 @@
 #!/bin/bash
-# Boot a built image's live system in QEMU and take a screenshot of the desktop.
+# Boot a built image's live system in QEMU and take screenshots of the desktop.
 #
 #   tests/vm/boot-live.sh amd64|arm64 BUILD_DIR OUT_DIR [seconds]
 #
-# Uses QEMU's software CPU, so a boot takes a few minutes. The serial console
-# log and screenshots go to OUT_DIR.
+# Optional environment:
+#   ACCEL=hvf|kvm  hardware acceleration (same architecture as the host only).
+#                  The default is QEMU's software CPU, which takes minutes.
+#   SHOW=cocoa|gtk show the VM in a window and keep it open until it is closed.
+#
+# The serial log and screenshots go to OUT_DIR. The image is never modified.
+# Works on Linux and on macOS (bash 3.2).
 set -euo pipefail
-arch=${1:?}; build=$(cd "${2:?}" && pwd -P); out=${3:?}; wait=${4:-240}
+arch=${1:?amd64 or arm64}; build=$(cd "${2:?build directory}" && pwd -P); out=${3:?output directory}; wait=${4:-240}
+accel=${ACCEL:-tcg}; show=${SHOW:-none}
 mkdir -p "$out"; out=$(cd "$out" && pwd -P)
+cpu=max; [ "$accel" = tcg ] || cpu=host
 case "$arch" in
-  amd64) qemu=(qemu-system-x86_64 -machine q35 -cpu max) console=ttyS0 ;;
-  arm64) qemu=(qemu-system-aarch64 -machine virt -cpu max) console=ttyAMA0 ;;
+  amd64) qemu=(qemu-system-x86_64 -machine q35) console=ttyS0 ;;
+  arm64) qemu=(qemu-system-aarch64 -machine virt) console=ttyAMA0 ;;
   *) exit 64 ;;
 esac
-qmp=$out/qmp.sock
-cp --reflink=auto "$build/live.img" "$out/live.img"
-"${qemu[@]}" -m 3072 -smp 2 -nodefaults -no-user-config -display none \
+# A short path: macOS limits socket paths to 104 characters.
+tmp=$(mktemp -d /tmp/zuno-vm.XXXXXX); qmp=$tmp/qmp.sock; pid=
+trap '[ -z "$pid" ] || kill "$pid" 2>/dev/null || true; rm -rf "$tmp"' EXIT
+"${qemu[@]}" -accel "$accel" -cpu "$cpu" -m 3072 -smp 2 -nodefaults -no-user-config -display "$show" \
   -kernel "$build/vmlinuz" -initrd "$build/initrd.img" \
   -append "boot=live components quiet console=$console" \
-  -drive file="$out/live.img",if=virtio,format=raw,snapshot=on \
+  -drive file="$build/live.img",if=virtio,format=raw,snapshot=on \
   -device virtio-gpu-pci -device virtio-keyboard-pci -device virtio-tablet-pci \
   -netdev user,id=n -device virtio-net-pci,netdev=n \
   -audiodev none,id=snd -device intel-hda -device hda-duplex,audiodev=snd \
   -serial file:"$out/serial.log" -qmp unix:"$qmp",server=on,wait=off &
 pid=$!
-trap 'kill $pid 2>/dev/null || true' EXIT
-shot() {  # shot NAME: QMP screendump to OUT_DIR/NAME.ppm, then PNG if Pillow exists
-  python3 - "$qmp" "$out/$1.ppm" <<'PY'
+shot() {  # shot NAME: write OUT_DIR/NAME.png through QMP
+  python3 - "$qmp" "$out/$1.png" <<'PY'
 import json, socket, sys
 s = socket.socket(socket.AF_UNIX); s.connect(sys.argv[1]); f = s.makefile('rw')
 f.readline()
-for cmd in ({"execute": "qmp_capabilities"}, {"execute": "screendump", "arguments": {"filename": sys.argv[2]}}):
-    f.write(json.dumps(cmd) + "\n"); f.flush(); f.readline()
+for cmd in ({"execute": "qmp_capabilities"},
+            {"execute": "screendump", "arguments": {"filename": sys.argv[2], "format": "png"}}):
+    f.write(json.dumps(cmd) + "\n"); f.flush()
+    while True:
+        r = json.loads(f.readline())
+        if "error" in r: sys.exit("screenshot: " + r["error"]["desc"])
+        if "return" in r: break
 PY
-  python3 -c "from PIL import Image; import sys; Image.open(sys.argv[1]).save(sys.argv[2])" \
-    "$out/$1.ppm" "$out/$1.png" 2>/dev/null && rm -f "$out/$1.ppm" || true
 }
+n=0
 for ((t = 30; t <= wait; t += 30)); do
   sleep 30
-  kill -0 $pid 2>/dev/null || { echo "QEMU exited" >&2; exit 1; }
-  shot "t$t"
+  kill -0 "$pid" 2>/dev/null || { pid=; echo "QEMU exited early; see $out/serial.log" >&2; exit 1; }
+  if shot "t$t"; then n=$((n + 1)); fi
 done
-echo "BOOT_DONE screenshots=$(ls "$out"/t*.png 2>/dev/null | wc -l) log=$out/serial.log"
+echo "BOOT_DONE screenshots=$n log=$out/serial.log"
+[ $n -gt 0 ] || exit 1
+if [ "$show" != none ]; then
+  echo "The VM stays open. Close its window when you are done."
+  wait "$pid" || true; pid=
+fi
