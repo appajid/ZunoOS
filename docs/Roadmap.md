@@ -42,8 +42,8 @@ A compact desktop operating system for x86-64 and ARM64 with a modern, macOS-lik
 - [ ] App Center lists GenOffice as the office suite (x86-64 first).
 
 - [x] Graphical Installer (`zuno-installer`): language, keyboard, disk, account, time zone, summary, progress, restart. Opens in the live session. Checked end to end in the headless desktop onto a 20 GB disk image.
-- [ ] Graphical login screen (`zuno-greeter`) for installed systems; today greetd shows a text login.
-- [ ] Install inside the VM onto a second virtual disk, then start the installed system (UEFI, disk password, login).
+- [x] Graphical login screen (`zuno-greeter`, in cage) for installed systems: clock, account, password, other accounts, Restart and Shut Down. Checked against a strict stand-in for greetd, including a wrong password.
+- [ ] Install inside the VM onto a second virtual disk, then start the installed system (UEFI, disk password, login). Scripts ready: `TARGET=` for `tests/vm/boot-live.sh`, and `tests/vm/boot-disk.sh`.
 - [ ] Setup Assistant at first login (Wi-Fi, appearance, privacy).
 - [ ] Known issue, VM only: black patches around the Dock when the pointer moves over it (QEMU display on macOS). Recheck on real hardware before deciding on a fix.
 - [x] System Settings (`zuno-settings`), first 8 of 24 pages: Appearance (light, dark, auto, accent, wallpaper), Desktop & Dock, Displays, Keyboard, Mouse & Touchpad, Notifications, Storage, About. Checked in the headless desktop; dark mode switches the menu bar, Dock, Settings and window title bars together.
