@@ -10,6 +10,11 @@ manual_add_modules ext4
 manual_add_modules ext2
 manual_add_modules squashfs
 manual_add_modules dm_crypt
+# The data partition uses aes-xts-plain64 with argon2id. cryptsetup's hook
+# cannot see the partition while the image is built, so add the ciphers here.
+for m in xts aes aes_generic aes_arm64 aes_ce_blk aes_ce_cipher aesni_intel sha256 sha256_generic sha256_arm64 algif_skcipher; do
+  manual_add_modules "$m" 2>/dev/null || true
+done
 install -D -m755 /usr/lib/zunoos/initramfs/zuno-trial "$DESTDIR/scripts/zuno-trial"
 # cryptsetup's own hook cannot see the data partition while the image is
 # built (there is no disk yet), so name it for the unlock script directly.

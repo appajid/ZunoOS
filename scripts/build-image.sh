@@ -154,6 +154,9 @@ if [ -n "${TOOLS:-}" ]; then
   echo "$version" > "$root/usr/lib/zunoos/system-version"
 fi
 printf 'COMPRESS=zstd\nMODULES=most\n' > "$root/etc/initramfs-tools/conf.d/zunoos"
+# Include cryptsetup even though the data partition does not exist at build time.
+mkdir -p "$root/etc/cryptsetup-initramfs"
+echo 'CRYPTSETUP=y' > "$root/etc/cryptsetup-initramfs/conf-hook"
 in_root "$root" update-initramfs -u -k all >/dev/null
 for m in dev/pts dev proc sys; do umount -l "$root/$m"; done
 set -- "$root"/boot/vmlinuz-*;   [ $# = 1 ] || { echo "expected one kernel" >&2; exit 1; }; cp "$1" "$out/vmlinuz"
@@ -169,8 +172,7 @@ rm -rf "$root"/var/cache/apt/archives/*.deb "$root"/var/lib/apt/lists/* "$root"/
 find "$root" -xdev -newermt "@$SOURCE_DATE_EPOCH" -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
 # gzip: GRUB reads the kernel straight from this image, and its squashfs
 # reader has no zstd. The block size stays at GRUB's 128 KiB default.
-mksquashfs "$root" "$out/root.sqfs" -comp gzip -Xcompression-level 9 -b 131072 -noappend -no-progress \
-  -mkfs-time "$SOURCE_DATE_EPOCH" -all-time "$SOURCE_DATE_EPOCH" >/dev/null
+mksquashfs "$root" "$out/root.sqfs" -comp gzip -Xcompression-level 9 -b 131072 -noappend -no-progress >/dev/null   # timestamps from SOURCE_DATE_EPOCH
 mkdir -p "$work/live/live"
 ln "$out/root.sqfs" "$work/live/live/filesystem.squashfs" 2>/dev/null || cp "$out/root.sqfs" "$work/live/live/filesystem.squashfs"
 size=$(( $(stat -c %s "$out/root.sqfs") / 1048576 + 64 ))

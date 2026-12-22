@@ -10,6 +10,7 @@ initramfs-tools
 live-boot
 cryptsetup
 cryptsetup-initramfs
+zstd
 plymouth
 e2fsprogs
 dosfstools
