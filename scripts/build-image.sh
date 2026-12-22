@@ -21,6 +21,7 @@
 # snapshot in config/build.env.
 set -euo pipefail
 export LC_ALL=C TZ=UTC
+umask 022
 trap 'echo "BUILD failed at line $LINENO" >&2' ERR
 
 arch=${1:?amd64 or arm64}; out=${2:?output directory}; version=${3:-1.4.0-dev.1}
@@ -55,6 +56,7 @@ strap() {  # strap TARGET PACKAGES
     --components="main non-free-firmware" \
     --aptopt='Acquire::Check-Valid-Until "false"' \
     --aptopt='APT::Install-Recommends "false"' \
+    --aptopt='Acquire::Retries "5"' \
     --include="$2" "$ZUNO_SUITE" "$1" \
     "deb $mirror $ZUNO_SUITE main non-free-firmware" \
     "deb $mirror $ZUNO_SUITE-updates main non-free-firmware" \
@@ -95,6 +97,8 @@ install -m644 "$repo/config/qt6ct/qt6ct.conf" "$root/etc/skel/.config/qt6ct/"
 cp "$repo"/assets/wallpapers/library-v1/[0-9].jpg "$root/usr/share/zunoos/wallpapers/"
 cp "$repo/assets/wallpapers/library-v1/0.jpg" "$root/usr/share/zunoos/wallpapers/default.jpg"
 cp "$repo"/assets/branding/original/*.svg "$root/usr/share/zunoos/branding/"
+# A checkout can be private to its owner; every user must be able to read these.
+chmod -R u=rwX,go=rX "$root/usr/share/themes/ZunoOS" "$root/usr/share/zunoos"
 # Functional app names and ZunoOS icons, as in the app specification.
 sh "$repo/config/apps/apply.sh" "$root/usr/share/applications" "$root/usr/local/share/applications" strict
 python3 "$repo/assets/icons/make_icons.py" "$root/usr/share/icons/ZunoOS" >/dev/null
