@@ -1,5 +1,6 @@
 # The encrypted data partition, unlocked in the initramfs with the password
-# chosen at installation (Plymouth shows the prompt). The initramfs only
-# uses this entry when it starts an installed system (rauc.slot= is set);
-# nofail keeps a live boot from waiting for a partition it does not have.
-zunodata PARTLABEL=ZUNOSTATE none luks,discard,initramfs,tries=3,nofail
+# chosen at installation (Plymouth shows the prompt). This is not /etc/crypttab:
+# systemd must not wait for it, because a live (installer) boot has no such
+# partition, and on an installed system the initramfs has already unlocked it.
+# The initramfs uses it only when it starts an installed system (rauc.slot=).
+zunodata PARTLABEL=ZUNOSTATE none luks,discard,tries=3

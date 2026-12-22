@@ -20,4 +20,4 @@ install -D -m755 /usr/lib/zunoos/initramfs/zuno-trial "$DESTDIR/scripts/zuno-tri
 # built (there is no disk yet). Keep the entry aside; the local-top script
 # hands it to cryptsetup only when an installed system starts.
 mkdir -p "$DESTDIR/cryptroot"
-grep -v '^#' /etc/crypttab | grep zunodata > "$DESTDIR/cryptroot/zunoos-crypttab"
+grep -v '^#' /usr/share/zunoos/boot/crypttab | grep zunodata > "$DESTDIR/cryptroot/zunoos-crypttab"

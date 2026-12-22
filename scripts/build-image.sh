@@ -137,7 +137,7 @@ install -d "$root/state" "$root/boot-state" "$root/boot/efi" "$root/usr/share/zu
   "$root/usr/lib/zunoos/initramfs" "$root/etc/rauc"
 install -m644 "$repo"/config/boot/{grub.cfg,grub-efi-stub.cfg} "$root/usr/share/zunoos/boot/"
 install -m644 "$repo/config/boot/fstab" "$root/etc/fstab"
-install -m644 "$repo/config/boot/crypttab" "$root/etc/crypttab"
+install -m644 "$repo/config/boot/crypttab" "$root/usr/share/zunoos/boot/crypttab"
 sed "s/@ARCH@/$arch/" "$repo/config/boot/rauc-system.conf" > "$root/etc/rauc/system.conf"
 install -m755 "$repo/config/boot/zuno-trial" "$root/usr/lib/zunoos/initramfs/zuno-trial"
 install -m755 "$repo/config/boot/initramfs-hook" "$root/etc/initramfs-tools/hooks/zunoos"
