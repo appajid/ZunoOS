@@ -3,4 +3,5 @@ zuno-wallpaper &
 zuno-menubar &
 zuno-spotlight --daemon &
 zuno-dock &
+zuno-notify &
 lxqt-policykit-agent &

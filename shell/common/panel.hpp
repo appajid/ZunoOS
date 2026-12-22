@@ -14,4 +14,8 @@ void makePanel(QWidget *w, Edge edge, int exclusive, bool fullWidth, const char 
 // (Spotlight, Launchpad). Without LayerShellQt it is a frameless full-screen window.
 void makeOverlay(QWidget *w, const char *ns);
 
+// A surface in the top-right corner, below the menu bar, that never takes
+// the keyboard (notification banners).
+void makeCorner(QWidget *w, const char *ns);
+
 }  // namespace zuno

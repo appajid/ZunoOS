@@ -1,6 +1,7 @@
 #include "menubar.hpp"
 
 #include "apps.hpp"
+#include "controlcentre.hpp"
 #include "status.hpp"
 #include "theme.hpp"
 #include "toplevels.hpp"
@@ -113,6 +114,29 @@ MenuBar::MenuBar(QWidget *parent) : QWidget(parent), toplevels(new Toplevels) {
 
     row->addWidget(new NetworkItem(this));
     row->addWidget(new BatteryItem(this));
+
+    // Control Centre: quick settings, as on macOS.
+    auto *cc = new ControlCentre(this);
+    auto *ccButton = barButton(this);
+    ccButton->setToolButtonStyle(Qt::ToolButtonIconOnly);
+    ccButton->setToolTip(tr("Control Centre"));
+    {
+        QIcon icon;
+        for (int px : {16, 32}) {
+            QPixmap pm(px, px);
+            pm.fill(Qt::transparent);
+            QPainter p(&pm);
+            drawGlyph(p, QRectF(0, 0, px, px), Glyph::Switches, theme::text());
+            icon.addPixmap(pm);
+        }
+        ccButton->setIcon(icon);
+        ccButton->setIconSize({16, 16});
+    }
+    connect(ccButton, &QToolButton::clicked, this, [cc, ccButton] {
+        if (cc->isVisible()) cc->hide();
+        else cc->popup(ccButton->mapToGlobal(QPoint(ccButton->width(), ccButton->height() + 4)));
+    });
+    row->addWidget(ccButton);
 
     clock = new QLabel(this);
     clock->setFont(theme::uiFont(13));

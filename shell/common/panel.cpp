@@ -49,4 +49,22 @@ void makeOverlay(QWidget *w, const char *ns) {
 #endif
 }
 
+void makeCorner(QWidget *w, const char *ns) {
+    w->setAttribute(Qt::WA_TranslucentBackground);
+    w->setWindowFlag(Qt::FramelessWindowHint);
+    w->winId();
+#ifdef ZUNO_LAYER_SHELL
+    using LS = LayerShellQt::Window;
+    if (auto *ls = LS::get(w->windowHandle())) {
+        ls->setAnchors(LS::Anchors(LS::AnchorTop | LS::AnchorRight));
+        ls->setLayer(LS::LayerOverlay);
+        ls->setExclusiveZone(0);   // stays clear of the menu bar's reserved strip
+        ls->setKeyboardInteractivity(LS::KeyboardInteractivityNone);
+        ls->setScope(QString::fromLatin1(ns));
+    }
+#else
+    Q_UNUSED(ns);
+#endif
+}
+
 }  // namespace zuno

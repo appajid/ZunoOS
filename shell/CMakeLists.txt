@@ -26,7 +26,7 @@ if(LayerShellQt_FOUND)
     target_link_libraries(zunoshell PUBLIC LayerShellQt::Interface)
 endif()
 
-add_executable(zuno-menubar menubar/main.cpp menubar/menubar.cpp menubar/status.cpp)
+add_executable(zuno-menubar menubar/main.cpp menubar/menubar.cpp menubar/status.cpp menubar/controlcentre.cpp)
 target_link_libraries(zuno-menubar PRIVATE zunoshell)
 
 add_executable(zuno-dock dock/main.cpp dock/dock.cpp)
@@ -35,10 +35,13 @@ target_link_libraries(zuno-dock PRIVATE zunoshell)
 add_executable(zuno-spotlight spotlight/main.cpp spotlight/spotlight.cpp spotlight/filesearch.cpp spotlight/calc.cpp)
 target_link_libraries(zuno-spotlight PRIVATE zunoshell Qt6::Network)
 
+add_executable(zuno-notify notify/main.cpp notify/notify.cpp)
+target_link_libraries(zuno-notify PRIVATE zunoshell)
+
 add_executable(test-calc tests/test_calc.cpp spotlight/calc.cpp)
 target_include_directories(test-calc PRIVATE spotlight)
 target_link_libraries(test-calc PRIVATE Qt6::Core)
 
-install(TARGETS zuno-menubar zuno-dock zuno-spotlight RUNTIME DESTINATION bin)
+install(TARGETS zuno-menubar zuno-dock zuno-spotlight zuno-notify RUNTIME DESTINATION bin)
 install(FILES spotlight/zuno-spotlight.desktop DESTINATION share/applications)
 install(FILES dock/dock.conf DESTINATION /etc/xdg/zunoos)

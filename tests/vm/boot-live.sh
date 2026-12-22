@@ -21,6 +21,7 @@ cp --reflink=auto "$build/live.img" "$out/live.img"
   -drive file="$out/live.img",if=virtio,format=raw,snapshot=on \
   -device virtio-gpu-pci -device virtio-keyboard-pci -device virtio-tablet-pci \
   -netdev user,id=n -device virtio-net-pci,netdev=n \
+  -audiodev none,id=snd -device intel-hda -device hda-duplex,audiodev=snd \
   -serial file:"$out/serial.log" -qmp unix:"$qmp",server=on,wait=off &
 pid=$!
 trap 'kill $pid 2>/dev/null || true' EXIT

@@ -29,7 +29,7 @@ A compact desktop operating system for x86-64 and ARM64 with a modern, macOS-lik
 
 - [x] Menu bar and Dock in Qt 6 (`shell/`), checked on labwc in a headless session.
 - [x] Spotlight (apps, files without an index, calculator) and Launchpad (`zuno-spotlight`).
-- [ ] Control Centre, notifications.
+- [x] Control Centre (Wi-Fi, Bluetooth, Do Not Disturb, brightness, sound) and notification banners (`zuno-notify`). Do Not Disturb and banners checked here; Wi-Fi, Bluetooth, brightness and sound need the VM boot to check.
 - [ ] Login and lock screen with greetd.
 - [x] macOS-like window theme (`config/theme/ZunoOS`), Inter typeface, ZunoOS wallpapers. Left-hand window buttons need Debian 13's labwc 0.8.
 - [ ] Standard apps from the [list](Architecture.md#5-bundled-apps-and-utilities).

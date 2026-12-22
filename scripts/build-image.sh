@@ -75,7 +75,7 @@ cp -r "$repo/shell" "$sdk/src/"
 in_root "$sdk" sh -c 'cmake -S /src/shell -B /src/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr >/dev/null && ninja -C /src/build'
 grep -q 'ZUNO_LAYER_SHELL=1' "$sdk/src/build/build.ninja" || { echo "LayerShellQt not found in the SDK" >&2; exit 1; }
 install -m755 "$sdk/src/build/zuno-menubar" "$sdk/src/build/zuno-dock" \
-  "$sdk/src/build/zuno-spotlight" "$root/usr/bin/"
+  "$sdk/src/build/zuno-spotlight" "$sdk/src/build/zuno-notify" "$root/usr/bin/"
 install -m644 "$repo/shell/spotlight/zuno-spotlight.desktop" "$root/usr/share/applications/"
 
 echo "== 3/6 Desktop session, theme and apps"
