@@ -42,7 +42,9 @@ A compact desktop operating system for x86-64 and ARM64 with a modern, macOS-lik
 - [ ] App Center lists GenOffice as the office suite (x86-64 first).
 
 - [ ] Graphical Installer and Setup Assistant.
-- [ ] Settings with Software Update, and Recovery.
+- [x] System Settings (`zuno-settings`), first 8 of 24 pages: Appearance (light, dark, auto, accent, wallpaper), Desktop & Dock, Displays, Keyboard, Mouse & Touchpad, Notifications, Storage, About. Checked in the headless desktop; dark mode switches the menu bar, Dock, Settings and window title bars together.
+- [ ] Settings pages that need system services, checked in the VM: Network, Bluetooth, Sound, Date & Time, Users & Accounts, Power & Battery, Language & Region, Printers & Scanners, Privacy & Security.
+- [ ] Settings: Software Update, Backup & Recovery, Accessibility, Applications, Search, Fonts, Developer.
 - [ ] App Center for Linux (Flatpak), Windows (Wine, FEX) and Android (Waydroid).
 - [ ] Meet the [targets](Architecture.md#8-targets) on accelerated VMs.
 
