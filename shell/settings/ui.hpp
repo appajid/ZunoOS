@@ -4,6 +4,7 @@
 #include <QAbstractButton>
 #include <QScrollArea>
 #include <QStringList>
+#include <functional>
 
 class QVBoxLayout;
 class QLabel;
@@ -29,6 +30,9 @@ public:
     // A row: title (and optional detail text) on the left, control on the right.
     QWidget *row(const QString &title, QWidget *control = nullptr, const QString &detail = {});
     QWidget *addWidget(QWidget *w);   // a full-width row
+    // A row that does something when clicked (join a network, connect a device).
+    QWidget *actionRow(const QString &title, const QString &detail, QWidget *trailing, std::function<void()> onClick);
+    void clear();                     // remove all rows, to refill a live list
     QStringList words() const { return keywords; }
 
 protected:

@@ -15,6 +15,7 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QMenu>
+#include <QSettings>
 #include <QMessageBox>
 #include <QPainter>
 #include <QProcess>
@@ -283,6 +284,9 @@ void MenuBar::updateClock() {
     const QLocale loc;
     QString fmt = loc.timeFormat(QLocale::ShortFormat);
     fmt.remove(QStringLiteral(":ss"));    // the C locale's short format has seconds
+    // Settings > Date & Time can choose a 12- or 24-hour clock.
+    const QVariant h24 = QSettings(theme::appearanceFile(), QSettings::IniFormat).value("Clock/hours24");
+    if (h24.isValid()) fmt = h24.toBool() ? QStringLiteral("HH:mm") : QStringLiteral("h:mm AP");
     clock->setText(loc.toString(now, "ddd d MMM") + "  " + loc.toString(now.time(), fmt));
     const int msToNextMinute = 60000 - (now.time().second() * 1000 + now.time().msec()) + 50;
     QTimer::singleShot(msToNextMinute, this, &MenuBar::updateClock);

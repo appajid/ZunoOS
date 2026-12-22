@@ -2,7 +2,9 @@
 
 #include "theme.hpp"
 
+#include <QEnterEvent>
 #include <QHBoxLayout>
+#include <QMouseEvent>
 #include <QLabel>
 #include <QPainter>
 #include <QPainterPath>
@@ -98,6 +100,59 @@ QWidget *Group::row(const QString &title, QWidget *control, const QString &detai
     }
     keywords << title;
     return addWidget(r);
+}
+
+namespace {
+class ClickRow : public QWidget {
+public:
+    std::function<void()> onClick;
+    using QWidget::QWidget;
+protected:
+    void mouseReleaseEvent(QMouseEvent *e) override {
+        if (e->button() == Qt::LeftButton && rect().contains(e->position().toPoint()) && onClick) onClick();
+    }
+    void enterEvent(QEnterEvent *) override { hover = true; update(); }
+    void leaveEvent(QEvent *) override { hover = false; update(); }
+    void paintEvent(QPaintEvent *) override {
+        if (!hover) return;
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        p.setPen(Qt::NoPen);
+        p.setBrush(dark() ? QColor(255, 255, 255, 14) : QColor(0, 0, 0, 10));
+        p.drawRoundedRect(QRectF(rect()).adjusted(-8, 1, 8, -1), 6, 6);
+    }
+private:
+    bool hover = false;
+};
+}  // namespace
+
+QWidget *Group::actionRow(const QString &title, const QString &detail, QWidget *trailing, std::function<void()> onClick) {
+    auto *r = new ClickRow;
+    r->onClick = std::move(onClick);
+    r->setCursor(Qt::PointingHandCursor);
+    auto *h = new QHBoxLayout(r);
+    h->setContentsMargins(0, 8, 0, 8);
+    h->setSpacing(12);
+    auto *col = new QVBoxLayout;
+    col->setSpacing(1);
+    auto *t = new QLabel(title, r);
+    t->setFont(uiFont(13));
+    col->addWidget(t);
+    if (!detail.isEmpty()) col->addWidget(secondary(detail, r));
+    h->addLayout(col, 1);
+    if (trailing) {
+        trailing->setParent(r);
+        h->addWidget(trailing, 0, Qt::AlignVCenter | Qt::AlignRight);
+    }
+    keywords << title;
+    return addWidget(r);
+}
+
+void Group::clear() {
+    while (QLayoutItem *i = rows->takeAt(0)) {
+        delete i->widget();
+        delete i;
+    }
 }
 
 void Group::paintEvent(QPaintEvent *) {}

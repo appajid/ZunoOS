@@ -109,6 +109,27 @@ void drawGlyph(QPainter &p, const QRectF &r, Glyph g, const QColor &c) {
         p.drawEllipse(QPointF(10.5, 10.5), 6, 6);
         p.drawLine(QPointF(15, 15), QPointF(20, 20));
         break;
+    case Glyph::Clock:
+        p.drawEllipse(QPointF(12, 12), 8.5, 8.5);
+        p.drawLine(QPointF(12, 12), QPointF(12, 7));
+        p.drawLine(QPointF(12, 12), QPointF(15.5, 14));
+        break;
+    case Glyph::Battery:
+        p.drawRoundedRect(QRectF(2.5, 7, 17, 10), 2.5, 2.5);
+        p.setBrush(c);
+        p.drawRoundedRect(QRectF(20.5, 10, 1.8, 4), 0.8, 0.8);
+        p.drawRoundedRect(QRectF(4.5, 9, 10, 6), 1.2, 1.2);
+        break;
+    case Glyph::Lock:
+        p.drawArc(QRectF(8, 4, 8, 9), 0, 180 * 16);
+        p.drawLine(QPointF(8, 8.5), QPointF(8, 11));
+        p.drawLine(QPointF(16, 8.5), QPointF(16, 11));
+        p.setBrush(c);
+        p.drawRoundedRect(QRectF(6, 11, 12, 9), 2, 2);
+        break;
+    case Glyph::Check:
+        p.drawPolyline(QPolygonF{QPointF(5, 12.5), QPointF(10, 17), QPointF(19, 7)});
+        break;
     case Glyph::Switches:
         p.drawRoundedRect(QRectF(3, 5, 18, 6), 3, 3);
         p.drawRoundedRect(QRectF(3, 13, 18, 6), 3, 3);

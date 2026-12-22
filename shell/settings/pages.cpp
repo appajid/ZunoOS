@@ -455,8 +455,8 @@ Page *aboutPage() {
 
 QList<Page *> allPages() {
     QList<Page *> out;
-    for (auto make : {appearancePage, dockPage, displaysPage, keyboardPage, mousePage, notificationsPage,
-                      storagePage, aboutPage})
+    for (auto make : {networkPage, bluetoothPage, notificationsPage, soundPage, appearancePage, dockPage,
+                      displaysPage, keyboardPage, mousePage, powerPage, dateTimePage, storagePage, aboutPage})
         if (Page *p = make()) out << p;
     return out;
 }
