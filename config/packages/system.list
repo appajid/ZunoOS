@@ -12,6 +12,7 @@ cryptsetup
 cryptsetup-initramfs
 zstd
 plymouth
+plymouth-label
 e2fsprogs
 dosfstools
 rauc

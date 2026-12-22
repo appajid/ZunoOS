@@ -154,6 +154,12 @@ install -m644 "$repo/config/boot/zuno-boot-ok.service" "$root/etc/systemd/system
 mkdir -p "$root/etc/systemd/system/graphical.target.wants"
 ln -sf ../zuno-boot-ok.service "$root/etc/systemd/system/graphical.target.wants/zuno-boot-ok.service"
 install -m755 "$repo/config/boot/initramfs-hook" "$root/etc/initramfs-tools/hooks/zunoos"
+# The start screen and the graphical disk password prompt.
+mkdir -p "$root/usr/share/plymouth/themes" "$root/etc/plymouth"
+cp -r "$repo/config/plymouth/zunoos" "$root/usr/share/plymouth/themes/"
+chmod -R u=rwX,go=rX "$root/usr/share/plymouth/themes/zunoos"
+install -m644 "$repo/config/plymouth/plymouthd.conf" "$root/etc/plymouth/plymouthd.conf"
+in_root "$root" sh -c 'command -v plymouth-set-default-theme >/dev/null && plymouth-set-default-theme zunoos || true'
 install -m755 "$repo/config/boot/initramfs-trial" "$root/etc/initramfs-tools/scripts/local-top/00-zuno-trial"
 install -m755 "$repo/config/boot/initramfs-state" "$root/etc/initramfs-tools/scripts/init-bottom/00-zuno-state"
 install -m755 "$repo/installer/zuno-install-disk" "$root/usr/sbin/zuno-install-disk"

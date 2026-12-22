@@ -27,3 +27,23 @@ install -D -m755 /usr/lib/zunoos/initramfs/zuno-trial "$DESTDIR/scripts/zuno-tri
 # hands it to cryptsetup only when an installed system starts.
 mkdir -p "$DESTDIR/cryptroot"
 grep -v '^#' /usr/share/zunoos/boot/crypttab | grep zunodata > "$DESTDIR/cryptroot/zunoos-crypttab"
+# The ZunoOS start screen (Plymouth). Plymouth's own hook copies the theme;
+# this makes sure the script plugin, the text plugin, the Inter font and the
+# VM's graphics driver are there too, so the password prompt can be seen.
+if [ -d /usr/share/plymouth/themes/zunoos ] && command -v plymouth >/dev/null; then
+  plugins=$(plymouth --get-splash-plugin-path 2>/dev/null || true)
+  for p in script label-pango label-freetype; do
+    if [ -n "$plugins" ] && [ -f "$plugins/$p.so" ]; then copy_exec "$plugins/$p.so"; fi
+  done
+  mkdir -p "$DESTDIR/usr/share/plymouth/themes"
+  cp -a /usr/share/plymouth/themes/zunoos "$DESTDIR/usr/share/plymouth/themes/"
+  for f in $(find /usr/share/fonts -iname 'Inter*.tt[fc]' -o -iname 'Inter*.otf' -o -name 'DejaVuSans.ttf' 2>/dev/null | grep -iv -e italic -e display | head -4); do
+    mkdir -p "$DESTDIR$(dirname "$f")"; cp -a "$f" "$DESTDIR$f"
+  done
+  if [ -f /etc/fonts/fonts.conf ]; then
+    mkdir -p "$DESTDIR/etc/fonts" "$DESTDIR/var/cache/fontconfig"
+    cp -a /etc/fonts/fonts.conf "$DESTDIR/etc/fonts/"
+    fc-cache -s -y "$DESTDIR" >/dev/null 2>&1 || true
+  fi
+  for m in virtio_gpu bochs; do manual_add_modules "$m" 2>/dev/null || true; done
+fi

@@ -1,0 +1,135 @@
+# ZunoOS start screen (Plymouth script theme).
+# A dark screen with the ZunoOS symbol and a thin progress bar. When the disk
+# needs its password, a rounded field with dots appears under the symbol.
+# The images are drawn at double size and scaled down on ordinary screens.
+
+Window.SetBackgroundTopColor(0.086, 0.086, 0.102);
+Window.SetBackgroundBottomColor(0.086, 0.086, 0.102);
+
+W = Window.GetWidth();
+H = Window.GetHeight();
+X0 = Window.GetX();
+Y0 = Window.GetY();
+s = 0.5;
+if (H >= 1300) {
+    s = 1;
+}
+
+fun scaled(name) {
+    img = Image(name);
+    return img.Scale(Math.Int(img.GetWidth() * global.s), Math.Int(img.GetHeight() * global.s));
+}
+
+logo_image = scaled("logo.png");
+logo = Sprite(logo_image);
+logo_x = X0 + Math.Int((W - logo_image.GetWidth()) / 2);
+logo_home_y = Y0 + Math.Int(H / 2 - logo_image.GetHeight() / 2 - 40 * s);
+logo.SetPosition(logo_x, logo_home_y, 10);
+
+# Progress bar under the symbol.
+track_image = scaled("track.png");
+track = Sprite(track_image);
+bar_x = X0 + Math.Int((W - track_image.GetWidth()) / 2);
+bar_y = logo_home_y + logo_image.GetHeight() + Math.Int(90 * s);
+track.SetPosition(bar_x, bar_y, 10);
+fill_source = Image("fill.png");
+fill = Sprite();
+fill.SetPosition(bar_x, bar_y, 11);
+
+fun progress_callback(duration, progress) {
+    if (!global.asking) {
+        w = Math.Int(global.track_image.GetWidth() * progress);
+        if (w < global.track_image.GetHeight()) {
+            w = global.track_image.GetHeight();
+        }
+        global.fill.SetImage(global.fill_source.Scale(w, global.track_image.GetHeight()));
+    }
+}
+Plymouth.SetBootProgressFunction(progress_callback);
+
+# The password field: hidden until it is needed.
+field_image = scaled("field.png");
+field = Sprite(field_image);
+field_x = X0 + Math.Int((W - field_image.GetWidth()) / 2);
+field_y = logo_home_y + logo_image.GetHeight() + Math.Int(110 * s);
+field.SetPosition(field_x, field_y, 10);
+field.SetOpacity(0);
+bullet_image = scaled("bullet.png");
+prompt = Sprite();
+message = Sprite();
+asking = 0;
+shown_bullets = 0;
+for (i = 0; i < 40; i++) {
+    dot[i] = Sprite(bullet_image);
+    dot[i].SetOpacity(0);
+}
+
+# Text needs Plymouth's label plugin; without it the prompt is simply left out.
+fun text(t, size) {
+    return Image.Text(t, 0.92, 0.92, 0.94, 1, "Inter " + size);
+}
+
+fun password_callback(prompt_text, bullets) {
+    global.asking = 1;
+    global.track.SetOpacity(0);
+    global.fill.SetOpacity(0);
+    global.logo.SetY(global.logo_home_y - Math.Int(60 * global.s));
+    global.field.SetOpacity(1);
+    # Dots, centred in the field, at most as many as fit.
+    gap = Math.Int(30 * global.s);
+    room = Math.Int((global.field_image.GetWidth() - 60 * global.s) / gap);
+    n = bullets;
+    if (n > room) {
+        n = room;
+    }
+    if (n > 40) {
+        n = 40;
+    }
+    start = global.X0 + Math.Int((global.W - n * gap) / 2) + Math.Int((gap - global.bullet_image.GetWidth()) / 2);
+    y = global.field_y + Math.Int((global.field_image.GetHeight() - global.bullet_image.GetHeight()) / 2);
+    for (i = 0; i < n; i++) {
+        global.dot[i].SetPosition(start + i * gap, y, 12);
+        global.dot[i].SetOpacity(1);
+    }
+    for (i = n; i < global.shown_bullets; i++) {
+        global.dot[i].SetOpacity(0);
+    }
+    global.shown_bullets = n;
+    # The prompt last: without the label plugin there is no text image.
+    p = text("Enter your password to unlock this computer", Math.Int(30 * global.s));
+    if (p) {
+        global.prompt.SetImage(p);
+        global.prompt.SetPosition(global.X0 + Math.Int((global.W - p.GetWidth()) / 2), global.field_y - p.GetHeight() - Math.Int(24 * global.s), 10);
+        global.prompt.SetOpacity(1);
+    }
+}
+Plymouth.SetDisplayPasswordFunction(password_callback);
+
+fun normal_callback() {
+    global.asking = 0;
+    global.field.SetOpacity(0);
+    global.prompt.SetOpacity(0);
+    for (i = 0; i < global.shown_bullets; i++) {
+        global.dot[i].SetOpacity(0);
+    }
+    global.shown_bullets = 0;
+    global.logo.SetY(global.logo_home_y);
+    global.track.SetOpacity(1);
+    global.fill.SetOpacity(1);
+}
+Plymouth.SetDisplayNormalFunction(normal_callback);
+
+# Messages from the system (for example a wrong password) at the bottom.
+fun message_callback(t) {
+    m = text(t, Math.Int(24 * global.s));
+    if (m) {
+        global.message.SetImage(m);
+        global.message.SetPosition(global.X0 + Math.Int((global.W - m.GetWidth()) / 2), global.Y0 + global.H - m.GetHeight() - Math.Int(80 * global.s), 10);
+    }
+}
+Plymouth.SetMessageFunction(message_callback);
+
+# Shutting down or restarting: just the symbol.
+if (Plymouth.GetMode() != "boot") {
+    track.SetOpacity(0);
+}

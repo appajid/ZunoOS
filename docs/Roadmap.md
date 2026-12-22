@@ -47,7 +47,7 @@ A compact desktop operating system for x86-64 and ARM64 with a modern, macOS-lik
 - [ ] Repeat with the fixes: restart the installed system twice; then an update to slot B and back.
 - [x] Settings: Network (Wi-Fi list, join with password, wired status), Bluetooth (pair, connect, forget), Sound (devices, volume, mute), Date & Time (automatic time, time zone, 24-hour clock), Battery & power mode. Tested here with stand-in tools; to check in the VM on the installed system.
 - [x] Setup Assistant at first sign-in: Welcome, Wi-Fi (when present), Appearance, Dock, tips. Closing it counts as done; the live session skips it.
-- [ ] Graphical disk password prompt (Plymouth theme) instead of the text prompt.
+- [ ] Graphical start screen and disk password prompt (Plymouth theme `zunoos`): written; to check in the VM after a rebuild.
 - [ ] Setup Assistant at first login (Wi-Fi, appearance, privacy).
 - [ ] Known issue, VM only: black patches around the Dock when the pointer moves over it (QEMU display on macOS). Recheck on real hardware before deciding on a fix.
 - [x] System Settings (`zuno-settings`), first 8 of 24 pages: Appearance (light, dark, auto, accent, wallpaper), Desktop & Dock, Displays, Keyboard, Mouse & Touchpad, Notifications, Storage, About. Checked in the headless desktop; dark mode switches the menu bar, Dock, Settings and window title bars together.
