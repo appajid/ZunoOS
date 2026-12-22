@@ -1,3 +1,5 @@
 # The encrypted data partition, unlocked in the initramfs with the password
-# chosen at installation (Plymouth shows the prompt).
-zunodata PARTLABEL=ZUNOSTATE none luks,discard,initramfs,tries=3
+# chosen at installation (Plymouth shows the prompt). The initramfs only
+# uses this entry when it starts an installed system (rauc.slot= is set);
+# nofail keeps a live boot from waiting for a partition it does not have.
+zunodata PARTLABEL=ZUNOSTATE none luks,discard,initramfs,tries=3,nofail

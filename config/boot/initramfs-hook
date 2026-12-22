@@ -17,6 +17,7 @@ for m in xts aes aes_generic aes_arm64 aes_ce_blk aes_ce_cipher aesni_intel sha2
 done
 install -D -m755 /usr/lib/zunoos/initramfs/zuno-trial "$DESTDIR/scripts/zuno-trial"
 # cryptsetup's own hook cannot see the data partition while the image is
-# built (there is no disk yet), so name it for the unlock script directly.
+# built (there is no disk yet). Keep the entry aside; the local-top script
+# hands it to cryptsetup only when an installed system starts.
 mkdir -p "$DESTDIR/cryptroot"
-grep -v '^#' /etc/crypttab | grep zunodata > "$DESTDIR/cryptroot/crypttab"
+grep -v '^#' /etc/crypttab | grep zunodata > "$DESTDIR/cryptroot/zunoos-crypttab"
