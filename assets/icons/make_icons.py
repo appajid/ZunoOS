@@ -177,6 +177,13 @@ ICONS['zuno-launchpad'] = tile('#474c6b', '#20223a',
                                       ('#008CFF', '#E100C8', '#FF8D17')))
             for c, col in enumerate(row)))
 
+ICONS['zuno-installer'] = tile('#5b6bff', '#2a2fb8',
+    '<rect x="230" y="560" width="564" height="210" rx="44" fill="#eef0ff"/>'
+    '<rect x="230" y="560" width="564" height="70" rx="44" fill="#ffffff"/>'
+    '<circle cx="700" cy="690" r="22" fill="#4bd38a"/>'
+    '<rect x="470" y="210" width="84" height="250" rx="22" fill="#fff"/>'
+    '<path d="M372 400 L512 540 L652 400 Z" fill="#fff" stroke="#fff" stroke-width="24" stroke-linejoin="round"/>')
+
 ICONS['zuno-help'] = tile('#3BD4A0', '#119C8A',
     '<path d="M400 410 Q400 270 512 270 Q630 270 630 390 Q630 460 560 500 Q512 528 512 590 V610" fill="none" '
     'stroke="#fff" stroke-width="72" stroke-linecap="round" stroke-linejoin="round"/>'

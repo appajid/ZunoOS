@@ -12,3 +12,9 @@ cat >> /etc/greetd/config.toml <<'T'
 command = "zuno-session"
 user = "live"
 T
+# Open the Installer when the live desktop starts, and keep it in the Dock.
+grep -q zuno-installer /etc/xdg/labwc/autostart || echo 'zuno-installer &' >> /etc/xdg/labwc/autostart
+mkdir -p /home/live/.config/zunoos
+pinned=$(sed -n 's/^pinned=//p' /etc/xdg/zunoos/dock.conf)
+printf '[General]\npinned=zuno-installer, %s\n' "$pinned" > /home/live/.config/zunoos/dock.conf
+chown -R live:live /home/live/.config

@@ -23,9 +23,10 @@
 set -euo pipefail
 export LC_ALL=C
 
-step() { echo "STEP $1/8 $2"; }
+current="Checking the choices"
+step() { current=$2; echo "STEP $1/8 $2"; }
 fail() { echo "INSTALL_FAILED $*"; exit 1; }
-trap 'fail "line $LINENO"' ERR
+trap 'fail "$current stopped (line $LINENO)"' ERR
 
 disk='' confirm='' user='' fullname='' host=zunoos tz=UTC keymap=us locale=C.UTF-8
 source=/run/live/medium/live/filesystem.squashfs record='' console="console=tty0"

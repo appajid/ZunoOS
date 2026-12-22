@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Install ZunoOS
+Comment=Install ZunoOS on this computer
+Exec=zuno-installer
+Icon=zuno-installer
+Categories=System;
