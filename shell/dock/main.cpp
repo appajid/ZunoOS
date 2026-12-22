@@ -14,8 +14,9 @@ int main(int argc, char **argv) {
     zuno::theme::restartOnAppearanceChange(app);
 
     zuno::Dock dock;
-    dock.setFixedSize(app.primaryScreen()->geometry().width(), zuno::Dock::surfaceHeight());
-    zuno::makePanel(&dock, zuno::Edge::Bottom, zuno::Dock::reservedHeight(), true, "zuno-dock");
+    // The Dock sizes itself to its apps; anchored to the bottom edge only,
+    // the compositor centres it.
+    zuno::makePanel(&dock, zuno::Edge::Bottom, zuno::Dock::reservedHeight(), false, "zuno-dock");
     dock.show();
     return app.exec();
 }

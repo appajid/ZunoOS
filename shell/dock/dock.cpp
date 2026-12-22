@@ -123,7 +123,7 @@ void Dock::rebuild() {
     for (Item &it : items)
         if (bounces.contains(it.app.id) && it.windows.isEmpty()) it.bounceStart = bounces.value(it.app.id);
     update();
-    updateMask();
+    fitToItems();
 }
 
 bool Dock::trashFull() const {
@@ -171,26 +171,20 @@ void Dock::layoutItems() {
                    total + grown + 2 * kDockPad, dockIcon() + 2 * kDockPad);
 }
 
-void Dock::updateMask() {
-    // Only the Dock's own area takes input, so the transparent rest of the
-    // full-width surface does not block the windows behind it. The area is
-    // the widest the Dock can grow while magnifying, and it changes only
-    // when the apps in the Dock change: on Wayland, Qt does not paint
-    // outside the mask, so changing it while icons move left stale pixels
-    // (black patches) behind.
-    const double saved = mouseX;
-    mouseX = -1;
-    layoutItems();
-    mouseX = saved;
+void Dock::fitToItems() {
+    // The window is exactly the Dock plus room to magnify and show a name,
+    // centred at the bottom of the screen. No part of it is hidden behind a
+    // mask: on Wayland, Qt does not keep masked-off areas painted, and they
+    // showed as black patches around the Dock.
+    double total = 0;
+    for (const Item &it : items) total += (it.kind == Kind::Separator ? 9.0 : double(dockIcon())) + 4;
     const int grow = 6 * (dockIconMax() - dockIcon()) + 80;   // magnified icons and the name label
-    QRect area(qRound(plate.left()) - grow / 2, 0, qRound(plate.width()) + grow, height());
-    area &= rect();
-    if (windowHandle()) windowHandle()->setMask(QRegion(area));
+    const int w = qRound(total) + 2 * kDockPad + grow;
+    if (w != width() || height() != surfaceHeight()) setFixedSize(w, surfaceHeight());
 }
 
 void Dock::resizeEvent(QResizeEvent *) {
     layoutItems();
-    updateMask();
 }
 
 void Dock::paintEvent(QPaintEvent *) {

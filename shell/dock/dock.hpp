@@ -42,7 +42,7 @@ private:
 
     void rebuild();
     void layoutItems();
-    void updateMask();
+    void fitToItems();
     int hitTest(const QPointF &pos) const;
     void activate(Item &item);
     void showMenu(int index, const QPoint &globalPos);
