@@ -123,6 +123,9 @@ printf '127.0.0.1 localhost\n127.0.1.1 zunoos\n::1 localhost ip6-localhost ip6-l
 echo 'LANG=C.UTF-8' > "$root/etc/default/locale"
 in_root "$root" systemctl enable greetd NetworkManager bluetooth systemd-timesyncd zuno-live-setup >/dev/null
 in_root "$root" systemctl set-default graphical.target >/dev/null
+# The login screen owns tty1. A text login there as well would hang up the
+# terminal when it starts, which ends the desktop session that greetd started.
+ln -sf /dev/null "$root/etc/systemd/system/getty@tty1.service"
 # Members of sudo are administrators for polkit too (Debian default), and
 # NetworkManager lets the signed-in user manage connections.
 # Wi-Fi and Bluetooth stay unblocked on first boot.
