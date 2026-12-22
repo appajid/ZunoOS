@@ -1,6 +1,7 @@
 # The desktop session: compositor, login, Qt runtime, fonts, icons.
 labwc
 greetd
+cage
 swaybg
 grim
 slurp

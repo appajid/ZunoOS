@@ -15,7 +15,7 @@ mkdir -p "$XDG_CONFIG_HOME/labwc" "$XDG_DATA_HOME/themes" "$home/bin" "$home/Pic
 mkdir -p "$home/xdg/labwc"; export XDG_CONFIG_DIRS=$home/xdg
 cp "$src"/config/labwc/* "$home/xdg/labwc/"
 cp -r "$src/config/theme/ZunoOS" "$src/config/theme/ZunoOS-Dark" "$XDG_DATA_HOME/themes/"
-cp "$build"/zuno-menubar "$build"/zuno-dock "$build"/zuno-spotlight "$build"/zuno-notify "$build"/zuno-settings "$build"/zuno-installer "$src"/installer/zuno-install-disk "$src"/config/session/zuno-* "$home/bin/"
+cp "$build"/zuno-menubar "$build"/zuno-dock "$build"/zuno-spotlight "$build"/zuno-notify "$build"/zuno-settings "$build"/zuno-installer "$build"/zuno-greeter "$src"/installer/zuno-install-disk "$src"/config/session/zuno-* "$home/bin/"
 echo "${ZUNO_WALLPAPER:-$src/../wallpaper.jpg}" > "$XDG_CONFIG_HOME/zunoos/wallpaper"
 cp "$src/shell/dock/dock.conf" "$XDG_CONFIG_HOME/zunoos/dock.conf"
 mkdir -p "$XDG_DATA_HOME/applications"; cp "$src/shell/spotlight/zuno-spotlight.desktop" "$XDG_DATA_HOME/applications/"

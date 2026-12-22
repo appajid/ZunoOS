@@ -7,6 +7,8 @@
 #   ACCEL=hvf|kvm  hardware acceleration (same architecture as the host only).
 #                  The default is QEMU's software CPU, which takes minutes.
 #   SHOW=cocoa|gtk show the VM in a window and keep it open until it is closed.
+#   TARGET=FILE    also attach FILE as an empty disk to install onto (created,
+#                  sparse, at 24 GB if missing). Start it later with boot-disk.sh.
 #
 # The serial log and screenshots go to OUT_DIR. The image is never modified.
 # Works on Linux and on macOS (bash 3.2).
@@ -20,6 +22,13 @@ case "$arch" in
   arm64) qemu=(qemu-system-aarch64 -machine virt) console=ttyAMA0 ;;
   *) exit 64 ;;
 esac
+target_args=()
+if [ -n "${TARGET:-}" ]; then
+  [ -e "$TARGET" ] || { mkdir -p "$(dirname "$TARGET")"; truncate -s 24G "$TARGET" 2>/dev/null || mkfile -n 24g "$TARGET"; }
+  # shellcheck disable=SC2054
+  target_args=(-drive file="$TARGET",if=virtio,format=raw,cache=unsafe)
+  echo "Install target: $TARGET"
+fi
 # A short path: macOS limits socket paths to 104 characters.
 tmp=$(mktemp -d /tmp/zuno-vm.XXXXXX); qmp=$tmp/qmp.sock; pid=
 trap '[ -z "$pid" ] || kill "$pid" 2>/dev/null || true; rm -rf "$tmp"' EXIT
@@ -27,6 +36,7 @@ trap '[ -z "$pid" ] || kill "$pid" 2>/dev/null || true; rm -rf "$tmp"' EXIT
   -kernel "$build/vmlinuz" -initrd "$build/initrd.img" \
   -append "boot=live components quiet console=$console systemd.journald.forward_to_console=1" \
   -drive file="$build/live.img",if=virtio,format=raw,snapshot=on \
+  ${target_args[@]+"${target_args[@]}"} \
   -device virtio-gpu-pci -device virtio-keyboard-pci -device virtio-tablet-pci \
   -netdev user,id=n -device virtio-net-pci,netdev=n \
   -audiodev none,id=snd -device intel-hda -device hda-duplex,audiodev=snd \

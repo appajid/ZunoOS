@@ -1,0 +1,12 @@
+#!/bin/sh
+# The login screen, started by greetd as the _greetd user. cage shows
+# zuno-greeter full screen and ends when it does. The keyboard layout is the
+# one chosen at installation, so the password types as expected.
+[ -r /etc/default/keyboard ] && . /etc/default/keyboard
+export XKB_DEFAULT_LAYOUT="${XKBLAYOUT:-us}" XKB_DEFAULT_VARIANT="${XKBVARIANT:-}"
+export QT_QPA_PLATFORM=wayland
+# Virtual machines draw the hardware pointer badly; draw it in software there.
+if command -v systemd-detect-virt >/dev/null && systemd-detect-virt -q --vm; then
+  export WLR_NO_HARDWARE_CURSORS=1
+fi
+exec cage -s -- zuno-greeter

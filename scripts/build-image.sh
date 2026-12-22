@@ -79,7 +79,7 @@ in_root "$sdk" sh -c 'cmake -S /src/shell -B /src/build -G Ninja -DCMAKE_BUILD_T
 grep -q 'ZUNO_LAYER_SHELL=1' "$sdk/src/build/build.ninja" || { echo "LayerShellQt not found in the SDK" >&2; exit 1; }
 install -m755 "$sdk/src/build/zuno-menubar" "$sdk/src/build/zuno-dock" \
   "$sdk/src/build/zuno-spotlight" "$sdk/src/build/zuno-notify" "$sdk/src/build/zuno-settings" \
-  "$sdk/src/build/zuno-installer" "$root/usr/bin/"
+  "$sdk/src/build/zuno-installer" "$sdk/src/build/zuno-greeter" "$root/usr/bin/"
 install -m644 "$repo/shell/spotlight/zuno-spotlight.desktop" "$repo/shell/settings/zuno-settings.desktop" \
   "$repo/shell/installer/zuno-installer.desktop" \
   "$root/usr/share/applications/"
@@ -90,7 +90,7 @@ install -d "$root/etc/xdg/labwc" "$root/etc/xdg/zunoos" "$root/usr/lib/zunoos" \
   "$root/usr/share/wayland-sessions" "$root/etc/skel/.config/qt6ct" "$root/usr/local/share/applications"
 install -m644 "$repo"/config/labwc/{rc.xml,menu.xml,autostart,environment} "$root/etc/xdg/labwc/"
 cp -r "$repo/config/theme/ZunoOS" "$repo/config/theme/ZunoOS-Dark" "$root/usr/share/themes/"
-install -m755 "$repo"/config/session/{zuno-session,zuno-wallpaper,zuno-screenshot} "$root/usr/bin/"
+install -m755 "$repo"/config/session/{zuno-session,zuno-wallpaper,zuno-screenshot,zuno-greeter-session} "$root/usr/bin/"
 install -m755 "$repo/config/session/zuno-live-setup" "$root/usr/lib/zunoos/"
 install -m644 "$repo/config/session/zuno-live-setup.service" "$root/etc/systemd/system/"
 install -m644 "$repo/config/session/zunoos.desktop" "$root/usr/share/wayland-sessions/"

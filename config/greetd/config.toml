@@ -1,7 +1,8 @@
-# Login for ZunoOS. Phase 2 replaces agreety with the Qt greeter (zuno-greeter).
+# Login for ZunoOS: the graphical login screen (zuno-greeter, inside cage).
+# The live (installer) system adds an [initial_session] that signs in directly.
 [terminal]
 vt = 1
 
 [default_session]
-command = "agreety --cmd zuno-session"
+command = "zuno-greeter-session"
 user = "_greetd"

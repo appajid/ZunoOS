@@ -45,10 +45,13 @@ target_link_libraries(zuno-settings PRIVATE zunoshell Qt6::Xml)
 add_executable(zuno-installer installer/main.cpp installer/installer.cpp)
 target_link_libraries(zuno-installer PRIVATE zunoshell)
 
+add_executable(zuno-greeter greeter/main.cpp greeter/greeter.cpp)
+target_link_libraries(zuno-greeter PRIVATE zunoshell Qt6::Network)
+
 add_executable(test-calc tests/test_calc.cpp spotlight/calc.cpp)
 target_include_directories(test-calc PRIVATE spotlight)
 target_link_libraries(test-calc PRIVATE Qt6::Core)
 
-install(TARGETS zuno-menubar zuno-dock zuno-spotlight zuno-notify zuno-settings zuno-installer RUNTIME DESTINATION bin)
+install(TARGETS zuno-menubar zuno-dock zuno-spotlight zuno-notify zuno-settings zuno-installer zuno-greeter RUNTIME DESTINATION bin)
 install(FILES spotlight/zuno-spotlight.desktop settings/zuno-settings.desktop DESTINATION share/applications)
 install(FILES dock/dock.conf DESTINATION /etc/xdg/zunoos)
