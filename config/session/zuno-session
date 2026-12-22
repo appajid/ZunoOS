@@ -2,5 +2,11 @@
 # Start the ZunoOS desktop for a signed-in user. labwc reads its environment
 # and autostart files from /etc/xdg/labwc (or the user's ~/.config/labwc).
 # Its messages go to the system journal, tagged labwc.
+
+# Virtual machines draw the hardware pointer badly (black patches behind the
+# cursor), so draw it in software there. Real computers keep the faster one.
+if command -v systemd-detect-virt >/dev/null && systemd-detect-virt -q --vm; then
+  export WLR_NO_HARDWARE_CURSORS=1
+fi
 if command -v systemd-cat >/dev/null; then exec systemd-cat --identifier=labwc labwc; fi
 exec labwc

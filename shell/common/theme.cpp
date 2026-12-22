@@ -68,9 +68,14 @@ void restartOnAppearanceChange(QApplication &app, std::function<QStringList()> a
     if (QFileInfo::exists(file)) w->addPath(file);
     const QByteArray before = [&] { QFile f(file); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); }();
     auto check = [&app, file, before, argsFn] {
+        // One save can bring several change notices; restart only once, or
+        // each notice would start another copy (four Docks, stacked).
+        static bool restarting = false;
+        if (restarting) return;
         QFile f(file);
         const QByteArray now = f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();
         if (now == before) return;
+        restarting = true;
         // Start the new copy once this one has gone: Spotlight and the
         // notification service allow only one copy at a time.
         QStringList args{"-c", "sleep 0.5; exec \"$0\" \"$@\"", QApplication::applicationFilePath()};
