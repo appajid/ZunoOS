@@ -151,6 +151,7 @@ sed "s/@ARCH@/$arch/" "$repo/config/boot/rauc-system.conf" > "$root/etc/rauc/sys
 install -m755 "$repo/config/boot/zuno-trial" "$root/usr/lib/zunoos/initramfs/zuno-trial"
 install -m755 "$repo/config/boot/zuno-boot-ok" "$root/usr/lib/zunoos/zuno-boot-ok"
 install -m644 "$repo/config/boot/zuno-boot-ok.service" "$root/etc/systemd/system/"
+mkdir -p "$root/etc/systemd/system/graphical.target.wants"
 ln -sf ../zuno-boot-ok.service "$root/etc/systemd/system/graphical.target.wants/zuno-boot-ok.service"
 install -m755 "$repo/config/boot/initramfs-hook" "$root/etc/initramfs-tools/hooks/zunoos"
 install -m755 "$repo/config/boot/initramfs-trial" "$root/etc/initramfs-tools/scripts/local-top/00-zuno-trial"

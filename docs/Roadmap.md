@@ -43,7 +43,9 @@ A compact desktop operating system for x86-64 and ARM64 with a modern, macOS-lik
 
 - [x] Graphical Installer (`zuno-installer`): language, keyboard, disk, account, time zone, summary, progress, restart. Opens in the live session. Checked end to end in the headless desktop onto a 20 GB disk image.
 - [x] Graphical login screen (`zuno-greeter`, in cage) for installed systems: clock, account, password, other accounts, Restart and Shut Down. Checked against a strict stand-in for greetd, including a wrong password.
-- [ ] Install inside the VM onto a second virtual disk, then start the installed system (UEFI, disk password, login). Scripts ready: `TARGET=` for `tests/vm/boot-live.sh`, and `tests/vm/boot-disk.sh`.
+- [x] Install inside the VM onto a second virtual disk, then start the installed system: UEFI, ZunoOS loader, slot A, disk password, login (23 December, ARM64, Mac). Found and fixed: no keyboard driver at the disk password prompt; nothing cleared the trial mark, so a second start would have failed.
+- [ ] Repeat with the fixes: restart the installed system twice; then an update to slot B and back.
+- [ ] Graphical disk password prompt (Plymouth theme) instead of the text prompt.
 - [ ] Setup Assistant at first login (Wi-Fi, appearance, privacy).
 - [ ] Known issue, VM only: black patches around the Dock when the pointer moves over it (QEMU display on macOS). Recheck on real hardware before deciding on a fix.
 - [x] System Settings (`zuno-settings`), first 8 of 24 pages: Appearance (light, dark, auto, accent, wallpaper), Desktop & Dock, Displays, Keyboard, Mouse & Touchpad, Notifications, Storage, About. Checked in the headless desktop; dark mode switches the menu bar, Dock, Settings and window title bars together.
