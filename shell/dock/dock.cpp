@@ -123,6 +123,7 @@ void Dock::rebuild() {
     for (Item &it : items)
         if (bounces.contains(it.app.id) && it.windows.isEmpty()) it.bounceStart = bounces.value(it.app.id);
     update();
+    updateMask();
 }
 
 bool Dock::trashFull() const {
@@ -171,11 +172,20 @@ void Dock::layoutItems() {
 }
 
 void Dock::updateMask() {
-    // Only the plate and the space the magnified icons use take input,
-    // so the transparent rest of the surface does not block windows.
-    QRegion r(plate.toAlignedRect());
-    if (mouseX >= 0) r += QRect(plate.left(), 0, plate.width(), height());
-    if (windowHandle()) windowHandle()->setMask(r);
+    // Only the Dock's own area takes input, so the transparent rest of the
+    // full-width surface does not block the windows behind it. The area is
+    // the widest the Dock can grow while magnifying, and it changes only
+    // when the apps in the Dock change: on Wayland, Qt does not paint
+    // outside the mask, so changing it while icons move left stale pixels
+    // (black patches) behind.
+    const double saved = mouseX;
+    mouseX = -1;
+    layoutItems();
+    mouseX = saved;
+    const int grow = 6 * (dockIconMax() - dockIcon()) + 80;   // magnified icons and the name label
+    QRect area(qRound(plate.left()) - grow / 2, 0, qRound(plate.width()) + grow, height());
+    area &= rect();
+    if (windowHandle()) windowHandle()->setMask(QRegion(area));
 }
 
 void Dock::resizeEvent(QResizeEvent *) {
@@ -259,7 +269,6 @@ void Dock::mouseMoveEvent(QMouseEvent *e) {
     const bool inside = e->position().y() >= plate.top() - (dockIconMax() - dockIcon()) &&
                         e->position().x() >= plate.left() && e->position().x() <= plate.right();
     mouseX = inside ? e->position().x() : -1;
-    updateMask();
     update();
 }
 
@@ -267,7 +276,6 @@ void Dock::leaveEvent(QEvent *) {
     mouseX = -1;
     pressed = -1;
     update();
-    QTimer::singleShot(0, this, &Dock::updateMask);
 }
 
 void Dock::mousePressEvent(QMouseEvent *e) {
