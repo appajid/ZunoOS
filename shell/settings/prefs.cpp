@@ -80,7 +80,11 @@ QByteArray buildRc() {
                 QString::number(input(pad ? "touchpadSpeed" : "mouseSpeed", 0.0).toDouble(), 'f', 2));
         if (pad) setText(doc, child(doc, dev, "tap"), yesNo(input("tapToClick", true).toBool()));
     }
-    return doc.toByteArray(2);
+    // Qt writes attributes in no fixed order, but labwc 0.8 needs an
+    // action's name first: <action name="Execute" command="..."/>. Without
+    // this, the keyboard shortcuts (Super+Space and the rest) are dropped.
+    static const QRegularExpression action(R"re(<action\b([^>]*?)\s+name="([^"]*)")re");
+    return QString::fromUtf8(doc.toByteArray(2)).replace(action, R"re(<action name="\2"\1)re").toUtf8();
 }
 
 // labwc's environment = the system file with the user's keyboard layout.
