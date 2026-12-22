@@ -1,0 +1,13 @@
+#!/bin/sh
+# The system started and reached the login screen: clear this slot's trial
+# mark, so GRUB chooses it again at the next start. If a start never gets
+# here, the mark stays and GRUB falls back to the other slot.
+set -eu
+slot=
+for w in $(cat /proc/cmdline); do case "$w" in rauc.slot=A|rauc.slot=B) slot=${w#rauc.slot=};; esac; done
+[ -n "$slot" ] || exit 0
+env=/boot-state/grub/grubenv
+[ -w "$env" ] || { echo "zuno-boot-ok: $env is not available" >&2; exit 1; }
+grub-editenv "$env" set "${slot}_OK=1" "${slot}_TRY=0"
+sync
+echo "zuno-boot-ok: system $slot started fine"

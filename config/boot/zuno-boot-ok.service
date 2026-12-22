@@ -1,0 +1,12 @@
+[Unit]
+Description=Mark this ZunoOS system as started fine
+ConditionKernelCommandLine=rauc.slot
+After=graphical.target boot-state.mount
+Requires=boot-state.mount
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/zunoos/zuno-boot-ok
+
+[Install]
+WantedBy=graphical.target
