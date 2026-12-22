@@ -10,6 +10,12 @@ manual_add_modules ext4
 manual_add_modules ext2
 manual_add_modules squashfs
 manual_add_modules dm_crypt
+# Keyboards for the disk password prompt: USB, laptop and PS/2, and the VM's
+# virtio keyboard. Without them the prompt shows but cannot be typed into.
+for m in usbhid hid_generic hid_apple xhci_pci xhci_hcd ehci_pci ohci_pci uhci_hcd \
+         i8042 atkbd serio_raw virtio_input evdev; do
+  manual_add_modules "$m" 2>/dev/null || true
+done
 # The data partition uses aes-xts-plain64 with argon2id. cryptsetup's hook
 # cannot see the partition while the image is built, so add the ciphers here.
 for m in xts aes aes_generic aes_arm64 aes_ce_blk aes_ce_cipher aesni_intel sha256 sha256_generic sha256_arm64 algif_skcipher; do

@@ -7,7 +7,8 @@
 #
 # Environment as in boot-live.sh: ACCEL=hvf|kvm, SHOW=cocoa|gtk. The disk
 # password must be typed in the window, so this is meant to run with SHOW.
-# The disk image is changed, as a real disk would be.
+# The disk image is changed, as a real disk would be. The keyboard and mouse
+# are USB devices, as on a PC, so the disk password prompt can be typed into.
 set -euo pipefail
 arch=${1:?amd64 or arm64}; disk=${2:?disk image}; out=${3:?output directory}
 accel=${ACCEL:-tcg}; show=${SHOW:-none}
@@ -39,7 +40,7 @@ esac
 echo "Starting $disk with $fw$(printf '%s' "${code:-}")"
 "${qemu[@]}" -accel "$accel" -cpu "$cpu" -m 3072 -smp 2 -nodefaults -no-user-config -display "$show" \
   -drive file="$disk",if=virtio,format=raw \
-  -device virtio-gpu-pci -device virtio-keyboard-pci -device virtio-tablet-pci \
+  -device virtio-gpu-pci -device qemu-xhci -device usb-kbd -device usb-tablet \
   -netdev user,id=n -device virtio-net-pci,netdev=n \
   -audiodev none,id=snd -device intel-hda -device hda-duplex,audiodev=snd \
   -serial file:"$out/serial.log" &
