@@ -8,7 +8,7 @@ pgrep -u "$(id -u)" -x swaylock >/dev/null && exit 0
 conf="${XDG_CONFIG_HOME:-$HOME/.config}/zunoos/wallpaper"
 pic=/usr/share/zunoos/wallpapers/default.jpg
 [ -r "$conf" ] && [ -r "$(cat "$conf")" ] && pic=$(cat "$conf")
-exec swaylock --daemonize --show-failed-attempts --indicator-idle-visible \
+exec swaylock --daemonize --show-failed-attempts --indicator-idle-visible --indicator-caps-lock --show-keyboard-layout \
   --image "$pic" --scaling fill --color 1c1c1e \
   --font "Inter" --font-size 18 --indicator-radius 64 --indicator-thickness 5 \
   --inside-color 00000055 --inside-clear-color 00000055 --inside-ver-color 0a84ff55 --inside-wrong-color ff453a55 \
