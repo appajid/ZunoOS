@@ -67,6 +67,7 @@ public:
     QProgressBar *bar = new QProgressBar;
     QHBoxLayout *buttons = new QHBoxLayout;
     QSet<QString> before;
+    QString setupLog;   // everything the setup printed, for when it fails
 
     explicit Sheet(const QString &file) : apk(file) {
         setWindowTitle(tr("Android App"));
@@ -157,17 +158,37 @@ public:
         p->setProcessChannelMode(QProcess::MergedChannels);
         // Show the last line Waydroid printed, for example its download progress.
         connect(p, &QProcess::readyRead, this, [this, p] {
-            const QStringList lines = QString::fromUtf8(p->readAll()).split(QRegularExpression("[\r\n]"), Qt::SkipEmptyParts);
+            const QString chunk = QString::fromUtf8(p->readAll());
+            setupLog += chunk;
+            const QStringList lines = chunk.split(QRegularExpression("[\r\n]"), Qt::SkipEmptyParts);
             if (!lines.isEmpty()) detail->setText(lines.last().trimmed().left(80));
         });
         connect(p, &QProcess::finished, this, [this, p](int code) {
             p->deleteLater();
             bar->hide();
             detail->hide();
-            if (code == 0 && androidReady()) ask();
-            else stop(tr("Android support could not be set up"),
-                      code == 126 || code == 127 ? tr("The password was not given.")
-                                                 : tr("Check the internet connection, then open the app again."));
+            if (code == 0 && androidReady()) {
+                ask();
+                return;
+            }
+            if (code == 126 || code == 127) {
+                stop(tr("Android support could not be set up"), tr("The password was not given."));
+                return;
+            }
+            // Keep what the setup printed, and show the line that says what went wrong.
+            const QString logDir = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + "/zunoos";
+            QDir().mkpath(logDir);
+            if (QFile f(logDir + "/android-setup.log"); f.open(QIODevice::WriteOnly | QIODevice::Truncate)) f.write(setupLog.toUtf8());
+            QString reason;
+            for (const QString &l : setupLog.split(QRegularExpression("[\r\n]"), Qt::SkipEmptyParts))
+                if (l.contains(QRegularExpression("error|failed|not found|no such|denied|unable", QRegularExpression::CaseInsensitiveOption)))
+                    reason = l.trimmed();
+            stop(tr("Android support could not be set up"),
+                 tr("Check the internet connection, then open the app again."));
+            detail->setText(tr("Details: %1\nFull log: %2").arg(reason.isEmpty() ? tr("exit code %1").arg(code) : reason.left(160),
+                                                               logDir + "/android-setup.log"));
+            detail->setTextInteractionFlags(Qt::TextSelectableByMouse);
+            detail->show();
         });
         p->start("pkexec", {"/usr/lib/zunoos/zuno-android-setup"});
     }
