@@ -123,6 +123,13 @@ void drawGlyph(QPainter &p, const QRectF &r, Glyph g, const QColor &c) {
         p.drawLine(QPointF(12, 12), QPointF(15, 14));
         break;
     }
+    case Glyph::Printer:
+        p.drawRoundedRect(QRectF(3.5, 8.5, 17, 8), 2, 2);
+        p.drawLine(QPointF(7.5, 8.5), QPointF(7.5, 3.5));
+        p.drawLine(QPointF(7.5, 3.5), QPointF(16.5, 3.5));
+        p.drawLine(QPointF(16.5, 3.5), QPointF(16.5, 8.5));
+        p.drawRect(QRectF(7.5, 13.5, 9, 7));
+        break;
     case Glyph::Battery:
         p.drawRoundedRect(QRectF(2.5, 7, 17, 10), 2.5, 2.5);
         p.setBrush(c);

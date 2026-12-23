@@ -53,6 +53,7 @@ A compact desktop operating system for x86-64 and ARM64 with a modern, macOS-lik
 - [x] Settings > Accessibility: text size (ZunoOS apps and other Qt apps), pointer size, zoom the screen with Super + = / − / 0 (labwc magnifier), reduce motion (no Dock magnification). No screen reader yet. To check in the VM.
 - [x] Settings > Software Update: signed updates from GitHub releases, installed to the other system slot with automatic fallback (`scripts/update-signing.sh`).
 - [x] Settings > Backup: hourly backups of the home folder to an external drive (rsync snapshots, unchanged files shared), thinned to hourly/daily/weekly; erase a FAT/exFAT/NTFS drive for backups; open backups to get files back. Not encrypted yet. To check in the VM.
+- [x] Settings > Printers: driverless printers (IPP Everywhere/AirPrint/Mopria) found on the network and by USB, add by address, default, test page, jobs. No scanning yet. To check with a real printer.
 - [ ] Start screen that keeps the computer maker's logo (Plymouth two-step with the firmware's BGRT picture; ZunoOS logo when there is none), a spinner, and the disk password in the same place; no wait at the firmware boot menu (efibootmgr -t 0; VM test uses splash-time=0). To check in the VM.
 - [x] One password at start-up: unlocking the disk also signs the person in (greetd initial session, first start only); the login screen asks after logging out. To check after a fresh install.
 - [ ] Setup Assistant at first login (Wi-Fi, appearance, privacy).

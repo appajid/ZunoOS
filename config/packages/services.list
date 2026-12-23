@@ -17,3 +17,9 @@ xdg-desktop-portal
 xdg-desktop-portal-wlr
 xdg-desktop-portal-lxqt
 flatpak
+# Printing: driverless (IPP Everywhere, AirPrint) printers on the network and by USB.
+cups
+cups-filters-core-drivers
+ipp-usb
+avahi-daemon
+libnss-mdns

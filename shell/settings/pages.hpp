@@ -34,6 +34,9 @@ Page *softwareUpdatePage();
 // In backup.cpp.
 Page *backupPage();
 
+// In printers.cpp; nullptr without CUPS.
+Page *printersPage();
+
 // In setup.cpp: the first-login Setup Assistant.
 int runSetup(QApplication &app, int startStep);
 

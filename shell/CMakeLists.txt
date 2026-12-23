@@ -39,7 +39,7 @@ target_link_libraries(zuno-spotlight PRIVATE zunoshell Qt6::Network)
 add_executable(zuno-notify notify/main.cpp notify/notify.cpp)
 target_link_libraries(zuno-notify PRIVATE zunoshell)
 
-add_executable(zuno-settings settings/main.cpp settings/ui.cpp settings/pages.cpp settings/system.cpp settings/setup.cpp settings/users.cpp settings/region.cpp settings/access.cpp settings/update.cpp settings/backup.cpp settings/prefs.cpp)
+add_executable(zuno-settings settings/main.cpp settings/ui.cpp settings/pages.cpp settings/system.cpp settings/setup.cpp settings/users.cpp settings/region.cpp settings/access.cpp settings/update.cpp settings/backup.cpp settings/printers.cpp settings/prefs.cpp)
 target_link_libraries(zuno-settings PRIVATE zunoshell Qt6::Xml Qt6::Network)
 
 add_executable(zuno-installer installer/main.cpp installer/installer.cpp)
