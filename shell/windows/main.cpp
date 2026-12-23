@@ -5,9 +5,9 @@
 //   zuno-windows --run ID [TARGET]     start an installed Windows app
 //   zuno-windows --remove ID           remove a Windows app and its space
 //
-// Wine comes from Flathub (org.winehq.Wine) and is downloaded the first time
-// it is needed. That package exists for x86-64 only; on ARM64 the sheet says
-// that Windows apps are not available yet.
+// Where Wine comes from:
+//   ARM64   Hangover (Wine with the FEX and Box64 emulators), part of the image
+//   x86-64  Flathub's org.winehq.Wine, downloaded the first time it is needed
 //
 // Each app lives in ~/.local/share/zunoos/windows/ID/:
 //   prefix/    the Windows drive and registry Wine makes for this app
@@ -51,9 +51,16 @@ QString root() {
 }
 QString appsDir() { return QStandardPaths::writableLocation(QStandardPaths::ApplicationsLocation); }
 
-bool wineSupported() { return QSysInfo::currentCpuArchitecture() == "x86_64" || qEnvironmentVariableIsSet("ZUNO_TEST_WINE"); }
+// Wine that is part of the system (Hangover on ARM64), if any.
+QString systemWine() { return QStandardPaths::findExecutable("wine"); }
+
+bool wineSupported() {
+    return !systemWine().isEmpty() || QSysInfo::currentCpuArchitecture() == "x86_64" ||
+           qEnvironmentVariableIsSet("ZUNO_TEST_WINE");
+}
 
 bool wineInstalled() {
+    if (!systemWine().isEmpty()) return true;
     QProcess p;
     p.start("flatpak", {"info", kWine});
     return p.waitForFinished(5000) && p.exitStatus() == QProcess::NormalExit && p.exitCode() == 0;
@@ -81,15 +88,38 @@ QString slugFor(const QString &name) {
     return out;
 }
 
-// The command that runs Wine for one app. Only that app's folder and the
-// folder of the file being opened are shared with Wine.
-QStringList wineArgs(const QString &id, const QStringList &extraFolders, const QStringList &args) {
+// The command that runs Wine for one app.
+// With Flathub's Wine, only that app's folder and the folder of the file being
+// opened are shared with Wine. With the system's Wine, the app's menu entries
+// and icons go to its own folder, so they do not appear twice in Launchpad.
+void setWine(QProcess &p, const QString &id, const QStringList &extraFolders, const QStringList &args) {
     const QString dir = root() + "/" + id;
+    if (!systemWine().isEmpty()) {
+        QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+        env.insert("WINEPREFIX", dir + "/prefix");
+        env.insert("WINEDEBUG", "-all");
+        env.insert("XDG_DATA_HOME", dir + "/xdg");
+        p.setProcessEnvironment(env);
+        p.setProgram(systemWine());
+        p.setArguments(args);
+        return;
+    }
     QStringList a{"run", "--env=WINEPREFIX=" + dir + "/prefix", "--env=WINEDEBUG=-all", "--filesystem=" + dir};
     for (const QString &f : extraFolders) a << "--filesystem=" + f + ":ro";
-    a << kWine;
-    a << args;
-    return a;
+    a << kWine << args;
+    p.setProgram("flatpak");
+    p.setArguments(a);
+}
+
+bool startWine(const QString &id, const QStringList &extraFolders, const QStringList &args) {
+    QProcess p;
+    setWine(p, id, extraFolders, args);
+    return p.startDetached();
+}
+
+// Where Wine writes the menu entries and icons it makes for installed programs.
+QString wineData(const QString &id) {
+    return systemWine().isEmpty() ? QDir::homePath() + "/.var/app/" + kWine + "/data" : root() + "/" + id + "/xdg";
 }
 
 QJsonObject readApp(const QString &id) {
@@ -149,9 +179,9 @@ struct Shortcut {
     QString icon;
 };
 
-QList<Shortcut> wineShortcuts(const QString &prefix) {
+QList<Shortcut> wineShortcuts(const QString &id, const QString &prefix) {
     QList<Shortcut> out;
-    const QString data = QDir::homePath() + "/.var/app/" + kWine + "/data";
+    const QString data = wineData(id);
     QDirIterator it(data + "/applications/wine", {"*.desktop"}, QDir::Files, QDirIterator::Subdirectories);
     while (it.hasNext()) {
         QFile f(it.next());
@@ -298,8 +328,7 @@ public:
     void start() {
         title->setText(tr("Open “%1”?").arg(QFileInfo(file).fileName()));
         if (!wineSupported()) {
-            text->setText(tr("This is a program for Windows. Windows apps run on ZunoOS computers with Intel or AMD "
-                             "processors; support for ARM computers like this one comes in a later version."));
+            text->setText(tr("This is a program for Windows, but Windows support is missing from this computer."));
             connect(button(tr("OK"), true), &QPushButton::clicked, this, &QWidget::close);
             return;
         }
@@ -352,7 +381,7 @@ public:
         // A shared space for programs that are only tried, not installed.
         const QString id = "_tried";
         QDir().mkpath(root() + "/" + id);
-        QProcess::startDetached("flatpak", wineArgs(id, {QFileInfo(file).absolutePath()}, {QFileInfo(file).absoluteFilePath()}));
+        startWine(id, {QFileInfo(file).absolutePath()}, {QFileInfo(file).absoluteFilePath()});
         close();
     }
 
@@ -379,14 +408,15 @@ public:
             p->deleteLater();
             finish(id, name);
         });
-        p->start("flatpak", wineArgs(id, {QFileInfo(file).absolutePath()}, args));
+        setWine(*p, id, {QFileInfo(file).absolutePath()}, args);
+        p->start();
     }
 
     // After the installer closes: Launchpad entries for what it installed.
     void finish(const QString &id, const QString &name) {
         bar->hide();
         const QString prefix = root() + "/" + id + "/prefix";
-        QList<Shortcut> found = wineShortcuts(prefix);
+        QList<Shortcut> found = wineShortcuts(id, prefix);
         if (found.isEmpty()) found = programFiles(prefix);
         if (found.isEmpty()) {
             title->setText(tr("Nothing was installed"));
@@ -462,7 +492,7 @@ int main(int argc, char **argv) {
         QStringList args;
         for (const QJsonValue &v : readApp(id)["shortcuts"].toArray().at(n).toObject()["args"].toArray()) args << v.toString();
         if (id.isEmpty() || args.isEmpty() || !QFileInfo::exists(root() + "/" + id)) return 1;
-        return QProcess::startDetached("flatpak", wineArgs(id, {}, args)) ? 0 : 1;
+        return startWine(id, {}, args) ? 0 : 1;
     }
     if (a.value(1) == "--remove") {
         removeApp(a.value(2));

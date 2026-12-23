@@ -71,6 +71,46 @@ in_root() {  # in_root ROOT COMMAND... with /proc, /sys and /dev available
 echo "== 1/6 Debian system root ($arch, snapshot $ZUNO_SNAPSHOT)"
 strap "$root" "$(list "$repo"/config/packages/{system,services,desktop,apps}.list)"
 
+# Windows apps on ARM64: Hangover, which is Wine with the FEX and Box64
+# emulators, from its GitHub release for Debian 13. The download is checked
+# against the SHA-256 GitHub lists for it, then installed with apt so its
+# dependencies come from the same Debian snapshot.
+if [ "$arch" = arm64 ]; then
+  echo "-- Windows support: Hangover $ZUNO_HANGOVER"
+  hdir=$work/hangover; mkdir -p "$hdir"
+  python3 - "$ZUNO_HANGOVER" "$hdir" <<'PY'
+import hashlib, json, sys, urllib.request
+ver, dest = sys.argv[1], sys.argv[2]
+name = f"hangover_{ver}_debian13_trixie_arm64.tar"
+api = f"https://api.github.com/repos/AndreRH/hangover/releases/tags/hangover-{ver}"
+req = urllib.request.Request(api, headers={"User-Agent": "ZunoOS-build", "Accept": "application/vnd.github+json"})
+assets = json.load(urllib.request.urlopen(req, timeout=60))["assets"]
+asset = next((a for a in assets if a["name"] == name), None)
+if not asset:
+    sys.exit(f"Hangover {ver} has no {name}")
+data = urllib.request.urlopen(asset["browser_download_url"], timeout=900).read()
+got = hashlib.sha256(data).hexdigest()
+want = (asset.get("digest") or "").removeprefix("sha256:")
+if want and want != got:
+    sys.exit(f"{name}: SHA-256 {got} is not the {want} GitHub lists")
+open(f"{dest}/{name}", "wb").write(data)
+print(f"{name} {len(data)} bytes, sha256 {got}" + ("" if want else " (GitHub lists no digest)"))
+PY
+  tar -xf "$hdir"/hangover_*.tar -C "$hdir"
+  mkdir -p "$root/var/tmp/hangover"
+  find "$hdir" -name '*.deb' -exec cp {} "$root/var/tmp/hangover/" \;
+  ls "$root"/var/tmp/hangover/*.deb
+  # apt inside the system root needs a name server for the duration.
+  [ -e "$root/etc/resolv.conf" ] || [ -L "$root/etc/resolv.conf" ] && mv "$root/etc/resolv.conf" "$work/resolv.conf.orig"
+  cp -L /etc/resolv.conf "$root/etc/resolv.conf"
+  in_root "$root" sh -c 'apt-get -o Acquire::Check-Valid-Until=false -o Acquire::Retries=5 -qq update &&
+    DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends /var/tmp/hangover/*.deb &&
+    apt-get clean && rm -rf /var/lib/apt/lists/* /var/tmp/hangover'
+  rm -f "$root/etc/resolv.conf"
+  [ ! -e "$work/resolv.conf.orig" ] && [ ! -L "$work/resolv.conf.orig" ] || mv "$work/resolv.conf.orig" "$root/etc/resolv.conf"
+  in_root "$root" sh -c 'command -v wine' || { echo "Hangover installed no wine command" >&2; exit 1; }
+fi
+
 echo "== 2/6 ZunoOS programs, compiled for $arch"
 strap "$sdk" "$(list "$repo/config/packages/sdk.list")"
 mkdir -p "$sdk/src"

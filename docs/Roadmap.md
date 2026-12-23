@@ -55,7 +55,7 @@ A compact desktop operating system for x86-64 and ARM64 with a modern, macOS-lik
 - [ ] Settings: Software Update, Backup & Recovery, Accessibility, Applications, Search, Fonts, Developer.
 - [x] App Center, Linux apps from Flathub: Discover, categories, search, app pages with screenshot, Get/Open/Remove, Installed, Updates (all or one). Works from the Flathub catalog offline; LibreOffice is not listed. Tested here with a stand-in Flatpak; to check in the VM.
 - [x] Windows apps on x86-64: double-clicking an .exe or .msi opens a sheet (Install / Run Once); Wine comes from Flathub (org.winehq.Wine) on first use; one prefix per app; Launchpad entries from the installer's shortcuts; listed and removable in App Center. Tested here with a stand-in Wine.
-- [ ] Windows apps on ARM64: Wine with FEX or Box64 (Hangover), which has no Flatpak; needs a decision on how ZunoOS ships it.
+- [ ] Windows apps on ARM64: Hangover 11.16 (Wine with FEX and Box64) is part of the ARM64 image (decided 23 December: in the image rather than downloaded later); the same sheet uses it. To check in the VM.
 - [ ] Android apps (Waydroid).
 - [ ] Meet the [targets](Architecture.md#8-targets) on accelerated VMs.
 

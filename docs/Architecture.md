@@ -138,7 +138,7 @@ Unicode throughout, HarfBuzz shaping and fontconfig fallback. Noto fonts for Tel
 | Family | How | First start |
 |---|---|---|
 | Linux | Flatpak from Flathub, plus Debian packages in the base | Instant |
-| Windows | Wine on x86-64. FEX plus Wine on ARM64. Double-clicking an `.exe` opens a short installer sheet. One prefix per app | Windows support downloads once, about 300 MB |
+| Windows | Wine on x86-64 (from Flathub, on first use). Hangover (Wine with FEX and Box64) on ARM64, part of the image. Double-clicking an `.exe` opens a short installer sheet. One prefix per app | Windows support downloads once, about 300 MB |
 | Android | Waydroid. Each Android app gets its own launcher icon and window | Android support downloads once, about 1 GB |
 
 Apps reach files and devices through xdg-desktop-portal, so permissions are standard and the user is asked.
