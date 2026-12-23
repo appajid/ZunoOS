@@ -20,6 +20,7 @@
 #include <QPointer>
 #include <QProcess>
 #include <QThread>
+#include <QTimer>
 #include <QXmlStreamReader>
 
 #include <algorithm>
@@ -36,6 +37,28 @@ const QStringList kFeatured{
     "com.spotify.Client", "us.zoom.Zoom", "com.visualstudio.code", "org.mozilla.Thunderbird",
     "org.chromium.Chromium", "com.valvesoftware.Steam", "org.kde.kdenlive", "md.obsidian.Obsidian",
 };
+
+// Android apps from F-Droid shown first.
+const QStringList kAndroidFeatured{
+    "org.wikipedia", "net.osmand.plus", "org.telegram.messenger", "eu.faircode.email", "de.danoeh.antennapod",
+    "org.fossify.notes", "org.fossify.gallery", "org.fossify.calendar", "im.vector.app", "com.nextcloud.client",
+    "org.schabi.newpipe", "org.mozilla.fennec_fdroid",
+};
+
+// F-Droid's categories, in ZunoOS's.
+QString fdroidCategory(const QString &c) {
+    static const QHash<QString, QString> map{
+        {"Internet", "Network"},      {"Phone & SMS", "Network"},     {"Connectivity", "Network"},
+        {"Navigation", "Network"},    {"Multimedia", "AudioVideo"},   {"Games", "Game"},
+        {"Development", "Development"}, {"Science & Education", "Education"}, {"Graphics", "Graphics"},
+        {"Theming", "Graphics"},      {"Writing", "Office"},          {"Reading", "Office"},
+        {"Money", "Office"},          {"Time", "Office"},             {"System", "Utility"},
+        {"Security", "Utility"},      {"Sports & Health", "Utility"},
+    };
+    return map.value(c, "Utility");
+}
+
+QString cacheDir() { return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + "/zunoos"; }
 
 QString flatpakArch() {
     QProcess p;
@@ -176,15 +199,17 @@ QList<AppInfo> parseCatalog(const QString &dir) {
 
 QIcon AppInfo::icon() const {
     if (!iconPath.isEmpty() && QFileInfo::exists(iconPath)) return QIcon(iconPath);
-    if (source == "zunoos") {
-        // Not installed yet, so its own icon is not here: a plain tile with its initial.
+    if (source != "flathub") {
+        // Its own icon is not here (yet): a plain tile with its initial, coloured
+        // by where it runs: blue for ZunoOS picks, slate for Windows, green for Android.
         QPixmap pm(256, 256);
         pm.fill(Qt::transparent);
         QPainter p(&pm);
         p.setRenderHint(QPainter::Antialiasing);
         QLinearGradient g(0, 0, 0, 256);
-        g.setColorAt(0, QColor(0x4f, 0x8c, 0xff));
-        g.setColorAt(1, QColor(0x2b, 0x4f, 0xe0));
+        const bool win = platform == "windows", android = platform == "android";
+        g.setColorAt(0, win ? QColor(0x7c, 0x8b, 0xa1) : android ? QColor(0x3d, 0xdc, 0x84) : QColor(0x4f, 0x8c, 0xff));
+        g.setColorAt(1, win ? QColor(0x45, 0x53, 0x6a) : android ? QColor(0x1f, 0x9d, 0x5a) : QColor(0x2b, 0x4f, 0xe0));
         p.setPen(Qt::NoPen);
         p.setBrush(g);
         p.drawRoundedRect(QRectF(16, 16, 224, 224), 52, 52);
@@ -208,17 +233,21 @@ QList<std::pair<QString, QString>> categories() {
             {"Education", QObject::tr("Education")},     {"Utility", QObject::tr("Utilities")}};
 }
 
-Store::Store(QObject *parent) : QObject(parent), net(new QNetworkAccessManager(this)) { loadExtras(); }
+Store::Store(QObject *parent) : QObject(parent), net(new QNetworkAccessManager(this)) {
+    loadExtras();
+    loadWindows();
+}
 
 const AppInfo *Store::find(const QString &id) const {
     auto it = index.constFind(id);
     return it == index.constEnd() ? nullptr : &catalog[*it];
 }
 
-QList<const AppInfo *> Store::search(const QString &text, const QString &category) const {
+QList<const AppInfo *> Store::search(const QString &text, const QString &category, const QString &platform) const {
     const QString q = text.trimmed();
     QList<std::pair<int, const AppInfo *>> hits;
     for (const AppInfo &a : catalog) {
+        if (!platform.isEmpty() && a.platform != platform) continue;
         if (!category.isEmpty() && !a.categories.contains(category)) continue;
         int rank = 3;
         if (q.isEmpty()) rank = 0;
@@ -226,7 +255,8 @@ QList<const AppInfo *> Store::search(const QString &text, const QString &categor
         else if (a.name.contains(q, Qt::CaseInsensitive)) rank = 1;
         else if (a.summary.contains(q, Qt::CaseInsensitive) || a.id.contains(q, Qt::CaseInsensitive) ||
                  a.developer.contains(q, Qt::CaseInsensitive)) rank = 2;
-        if (rank < 3) hits << std::pair{rank, &a};
+        // When the same app exists for several systems, the Linux one comes first.
+        if (rank < 3) hits << std::pair{rank * 3 + (a.platform == "linux" ? 0 : a.platform == "windows" ? 1 : 2), &a};
     }
     std::stable_sort(hits.begin(), hits.end(), [](auto &a, auto &b) { return a.first < b.first; });
     QList<const AppInfo *> out;
@@ -234,13 +264,30 @@ QList<const AppInfo *> Store::search(const QString &text, const QString &categor
     return out;
 }
 
-QList<const AppInfo *> Store::featured() const {
-    QList<const AppInfo *> out;
+QList<const AppInfo *> Store::featured(const QString &platform) const {
+    QList<const AppInfo *> onLinux, onWindows, onAndroid;
     for (const AppInfo &e : extras)
-        if (const AppInfo *a = find(e.id)) out << a;
+        if (const AppInfo *a = find(e.id)) onLinux << a;
     for (const QString &id : kFeatured)
-        if (const AppInfo *a = find(id)) out << a;
+        if (const AppInfo *a = find(id)) onLinux << a;
+    for (const AppInfo &w : windowsApps)
+        if (const AppInfo *a = find(w.id)) onWindows << a;
+    for (const QString &pkg : kAndroidFeatured)
+        if (const AppInfo *a = find("android:" + pkg)) onAndroid << a;
+    if (platform == "linux") return onLinux;
+    if (platform == "windows") return onWindows;
+    if (platform == "android") return onAndroid;
+    // Discover: mostly Linux apps, with the best of Windows and Android.
+    QList<const AppInfo *> out = onLinux.mid(0, 9);
+    out += onWindows.mid(0, 4);
+    out += onAndroid.mid(0, 5);
     return out;
+}
+
+int Store::count(const QString &platform) const {
+    int n = 0;
+    for (const AppInfo &a : catalog) n += a.platform == platform;
+    return n;
 }
 
 void Store::readRemotes() {
@@ -307,6 +354,11 @@ void Store::readInstalled() {
         const QJsonObject o = QJsonDocument::fromJson(f.readAll()).object();
         if (o["shortcuts"].toArray().isEmpty()) continue;
         installedIds << "windows:" + d;
+        // Installed from the App Center's Windows list: that entry shows Open.
+        if (const QString src = o["source"].toString(); !src.isEmpty()) {
+            installedIds << "winget:" + src;
+            wingetSlug[src] = d;
+        }
         installedList << Installed{"windows:" + d, o["name"].toString(d), tr("Windows app"), {}};
     }
     std::sort(installedList.begin(), installedList.end(), [](const Installed &a, const Installed &b) {
@@ -342,6 +394,7 @@ void Store::load() {
     mergeExtras();
     emit changed();
     checkExtraUpdates();
+    loadAndroid();
     if (!flathub) return;
     readCatalog();
     readUpdates();
@@ -409,6 +462,18 @@ void Store::run(const QString &id, const QStringList &args, const QString &what)
 
 void Store::install(const QString &id) {
     const AppInfo *a = find(id);
+    if (a && !a->unavailable.isEmpty()) {
+        emit failed(tr("Could not install %1").arg(a->name), a->unavailable);
+        return;
+    }
+    if (a && a->source == "winget") {
+        installWindows(*a);
+        return;
+    }
+    if (a && a->source == "fdroid") {
+        installAndroid(*a);
+        return;
+    }
     if (a && a->source == "zunoos") {
         installExtra(id);
         return;
@@ -417,6 +482,14 @@ void Store::install(const QString &id) {
 }
 
 void Store::remove(const QString &id) {
+    if (id.startsWith("winget:")) {
+        if (const QString slug = wingetSlug.value(id.mid(7)); !slug.isEmpty()) {
+            QProcess::execute("zuno-windows", {"--remove", slug});
+            readInstalled();
+            emit changed();
+        }
+        return;
+    }
     if (id.startsWith("android:")) {
         QProcess::execute("waydroid", {"app", "remove", id.mid(8)});
         QFile::remove(QStandardPaths::writableLocation(QStandardPaths::ApplicationsLocation) + "/waydroid." + id.mid(8) + ".desktop");
@@ -456,6 +529,10 @@ void Store::update(const QString &id) {
 }
 
 void Store::open(const QString &id) {
+    if (id.startsWith("winget:")) {
+        QProcess::startDetached("zuno-windows", {"--run", wingetSlug.value(id.mid(7))});
+        return;
+    }
     if (id.startsWith("android:")) {
         QProcess::startDetached("waydroid", {"app", "launch", id.mid(8)});
         return;
@@ -506,8 +583,14 @@ void Store::loadExtras() {
 
 // Extras go into the same list as Flathub's apps, so search and categories find them.
 void Store::mergeExtras() {
-    catalog.erase(std::remove_if(catalog.begin(), catalog.end(), [](const AppInfo &a) { return a.source == "zunoos"; }),
+    catalog.erase(std::remove_if(catalog.begin(), catalog.end(), [](const AppInfo &a) { return a.source != "flathub"; }),
                   catalog.end());
+    catalog += windowsApps;
+    for (AppInfo a : androidApps) {
+        const QString icon = cacheDir() + "/fdroid/icons/" + a.id.mid(8) + ".png";
+        if (QFileInfo::exists(icon)) a.iconPath = icon;
+        catalog << a;
+    }
     for (AppInfo e : extras) {
         // Once installed, the app's own icon is known.
         for (const QString &n : {".DirIcon", "icon.png"}) {
@@ -709,6 +792,340 @@ void Store::unpackExtra(const QString &id, const QString &file, const QString &v
         emit changed();
     });
     p->start(file, {"--appimage-extract"});
+}
+
+}  // namespace zuno::appcenter
+
+// ------------------------------------------------------------ Windows apps
+
+namespace zuno::appcenter {
+
+// A short list of Windows programs that work with Wine, in
+// /usr/share/zunoos/appcenter/windows.json. Their installers come from the
+// download addresses in Microsoft's open winget catalogue, which also lists
+// each file's SHA-256.
+void Store::loadWindows() {
+    QFile f(qEnvironmentVariable("ZUNO_APPCENTER_WINDOWS", "/usr/share/zunoos/appcenter/windows.json"));
+    if (!f.open(QIODevice::ReadOnly)) return;
+    const bool wine = !QStandardPaths::findExecutable("wine").isEmpty() || QSysInfo::currentCpuArchitecture() == "x86_64";
+    for (const QJsonValue &v : QJsonDocument::fromJson(f.readAll()).array()) {
+        const QJsonObject o = v.toObject();
+        AppInfo a;
+        a.source = "winget";
+        a.platform = "windows";
+        a.winget = o["winget"].toString();
+        a.id = "winget:" + a.winget;
+        a.name = o["name"].toString();
+        a.summary = o["summary"].toString();
+        a.developer = o["developer"].toString();
+        a.license = o["license"].toString();
+        a.homepage = o["homepage"].toString();
+        for (const QJsonValue &c : o["categories"].toArray()) a.categories << c.toString();
+        for (const QJsonValue &d : o["description"].toArray()) a.description << d.toString();
+        if (!wine) a.unavailable = tr("Windows support is missing from this computer.");
+        if (!a.winget.isEmpty() && !a.name.isEmpty()) windowsApps << a;
+    }
+}
+
+namespace {
+QNetworkRequest webRequest(const QUrl &url) {
+    QNetworkRequest r(url);
+    r.setRawHeader("User-Agent", "ZunoOS-AppCenter");
+    r.setRawHeader("Accept", "application/vnd.github+json");
+    return r;
+}
+
+// "1.10.2" > "1.9" > "1.9-beta": compare numbers part by part.
+bool newerVersion(const QString &a, const QString &b) {
+    const QStringList x = a.split(QRegularExpression("[.-]")), y = b.split(QRegularExpression("[.-]"));
+    for (int i = 0; i < qMax(x.size(), y.size()); ++i) {
+        bool ox = false, oy = false;
+        const int nx = x.value(i).toInt(&ox), ny = y.value(i).toInt(&oy);
+        if (ox && oy && nx != ny) return nx > ny;
+        if (ox != oy) return ox;   // a number beats text such as "beta"
+        if (!ox && x.value(i) != y.value(i)) return x.value(i) > y.value(i);
+    }
+    return false;
+}
+}  // namespace
+
+// Download a file, check it against its SHA-256, then hand it on.
+void Store::download(const QString &id, const QString &name, const QString &url, const QString &sha256,
+                     const QString &path, std::function<void(const QString &)> then) {
+    QDir().mkpath(QFileInfo(path).path());
+    auto *file = new QFile(path + ".part", this);
+    if (!file->open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+        delete file;
+        busy.remove(id);
+        emit changed();
+        emit failed(tr("Could not install %1").arg(name), tr("There is no room in your home folder."));
+        return;
+    }
+    QNetworkReply *d = net->get(webRequest(QUrl(url)));
+    connect(d, &QNetworkReply::readyRead, this, [d, file] { file->write(d->readAll()); });
+    connect(d, &QNetworkReply::downloadProgress, this, [this, id](qint64 got, qint64 total) {
+        if (total > 0 && int(got * 100 / total) != downloads.value(id)) {
+            downloads[id] = int(got * 100 / total);
+            emit changed();
+        }
+    });
+    connect(d, &QNetworkReply::finished, this, [this, d, file, id, name, sha256, path, then] {
+        d->deleteLater();
+        file->write(d->readAll());
+        file->close();
+        file->deleteLater();
+        downloads.remove(id);
+        busy.remove(id);
+        auto fail = [this, file, name](const QString &why) {
+            QFile::remove(file->fileName());
+            emit changed();
+            emit failed(tr("Could not install %1").arg(name), why);
+        };
+        if (d->error() != QNetworkReply::NoError) return fail(tr("The download stopped. Check the internet connection and try again."));
+        QFile f(file->fileName());
+        QCryptographicHash h(QCryptographicHash::Sha256);
+        if (!f.open(QIODevice::ReadOnly) || !h.addData(&f) ||
+            QString::fromLatin1(h.result().toHex()).compare(sha256, Qt::CaseInsensitive) != 0)
+            return fail(tr("The downloaded file was damaged, so it was not used. Try again."));
+        f.close();
+        QFile::remove(path);
+        QFile::rename(file->fileName(), path);
+        emit changed();
+        then(path);
+    });
+}
+
+void Store::installWindows(const AppInfo &a) {
+    if (busy.contains(a.id)) return;
+    busy << a.id;
+    downloads[a.id] = 0;
+    emit changed();
+    const QString id = a.id, name = a.name, pkg = a.winget;
+    auto fail = [this, id, name](const QString &why) {
+        busy.remove(id);
+        downloads.remove(id);
+        emit changed();
+        emit failed(tr("Could not install %1").arg(name), why);
+    };
+    // manifests/7/7zip/7zip/<version>/7zip.7zip.installer.yaml
+    const QString dir = "manifests/" + pkg.left(1).toLower() + "/" + QString(pkg).replace('.', '/');
+    const QString api = qEnvironmentVariable("ZUNO_GITHUB_API", "https://api.github.com");
+    QNetworkReply *r = net->get(webRequest(QUrl(api + "/repos/microsoft/winget-pkgs/contents/" + dir)));
+    connect(r, &QNetworkReply::finished, this, [this, r, id, name, pkg, dir, fail] {
+        r->deleteLater();
+        if (r->error() != QNetworkReply::NoError) return fail(tr("Could not reach the Windows app catalogue. Check the internet connection."));
+        QString newest;
+        for (const QJsonValue &v : QJsonDocument::fromJson(r->readAll()).array()) {
+            const QJsonObject o = v.toObject();
+            const QString n = o["name"].toString();
+            if (o["type"].toString() == "dir" && !n.isEmpty() && n[0].isDigit() && (newest.isEmpty() || newerVersion(n, newest))) newest = n;
+        }
+        if (newest.isEmpty()) return fail(tr("This app is no longer in the Windows app catalogue."));
+        const QString raw = qEnvironmentVariable("ZUNO_GITHUB_RAW", "https://raw.githubusercontent.com");
+        QNetworkReply *m = net->get(webRequest(QUrl(raw + "/microsoft/winget-pkgs/master/" + dir + "/" + newest + "/" + pkg + ".installer.yaml")));
+        connect(m, &QNetworkReply::finished, this, [this, m, id, name, newest, fail] {
+            m->deleteLater();
+            if (m->error() != QNetworkReply::NoError) return fail(tr("Could not read the app's details from the catalogue."));
+            // The installer list in the manifest: one "- Architecture:" block each.
+            struct Inst { QString arch, url, sha, type; };
+            QList<Inst> list;
+            QString topType;
+            for (QString l : QString::fromUtf8(m->readAll()).split('\n')) {
+                l = l.trimmed();
+                const bool start = l.startsWith("- ");
+                if (start) {
+                    l = l.mid(2).trimmed();
+                    if (l.startsWith("Architecture:") || l.startsWith("InstallerLocale:") || l.startsWith("Platform:")) list << Inst{};
+                }
+                const QString key = l.section(':', 0, 0).trimmed(), val = l.section(':', 1).trimmed().remove('"').remove('\'');
+                if (key == "InstallerType" && list.isEmpty()) topType = val;
+                if (list.isEmpty()) continue;
+                if (key == "Architecture") list.last().arch = val;
+                else if (key == "InstallerUrl") list.last().url = val;
+                else if (key == "InstallerSha256") list.last().sha = val;
+                else if (key == "InstallerType") list.last().type = val;
+            }
+            // Native ARM64 Windows programs run directly on ARM; otherwise x64, then x86.
+            const QStringList order = QSysInfo::currentCpuArchitecture() == "arm64" ? QStringList{"arm64", "x64", "x86"}
+                                                                                     : QStringList{"x64", "x86"};
+            static const QStringList usable{"exe", "nullsoft", "inno", "msi", "wix", "burn"};
+            const Inst *pick = nullptr;
+            for (const QString &arch : order) {
+                for (const Inst &i : list) {
+                    const QString type = i.type.isEmpty() ? topType : i.type;
+                    if (i.arch == arch && !i.url.isEmpty() && !i.sha.isEmpty() && usable.contains(type)) {
+                        pick = &i;
+                        break;
+                    }
+                }
+                if (pick) break;
+            }
+            if (!pick) return fail(tr("The catalogue has no installer for this app that ZunoOS can use."));
+            QString file = QUrl(pick->url).fileName();
+            if (file.isEmpty() || !file.contains('.')) file = QString(name).remove(' ') + (pick->type.contains("msi") || pick->type == "wix" ? ".msi" : ".exe");
+            const QString path = cacheDir() + "/windows-installers/" + file;
+            const QString source = id.mid(7);
+            download(id, name, pick->url, pick->sha, path, [name, source](const QString &p) {
+                // The Windows App sheet takes over: Install, the installer's own window, Launchpad.
+                QProcess::startDetached("zuno-windows", {p, "--name", name, "--source", source});
+            });
+        });
+    });
+}
+
+// ------------------------------------------------------------ Android apps
+
+namespace {
+QString localized(const QJsonValue &v) {
+    if (v.isString()) return v.toString();
+    const QJsonObject o = v.toObject();
+    for (const char *k : {"en-US", "en", "en-GB"})
+        if (o.contains(k)) return o[k].toString();
+    return o.isEmpty() ? QString() : o.begin().value().toString();
+}
+
+// F-Droid's index: every app, with the newest APK that runs on this computer.
+QList<AppInfo> parseFdroid(const QString &path) {
+    QFile f(path);
+    if (!f.open(QIODevice::ReadOnly)) return {};
+    const QJsonObject packages = QJsonDocument::fromJson(f.readAll()).object()["packages"].toObject();
+    const QString repo = qEnvironmentVariable("ZUNO_FDROID_REPO", "https://f-droid.org/repo");
+    const QString abi = QSysInfo::currentCpuArchitecture() == "arm64" ? "arm64-v8a" : "x86_64";
+    QList<AppInfo> out;
+    for (auto it = packages.begin(); it != packages.end(); ++it) {
+        const QJsonObject meta = it.value().toObject()["metadata"].toObject();
+        const QJsonObject versions = it.value().toObject()["versions"].toObject();
+        qint64 best = -1;
+        AppInfo a;
+        for (const QJsonValue &v : versions) {
+            const QJsonObject o = v.toObject(), man = o["manifest"].toObject();
+            const QJsonArray native = man["nativecode"].toArray();
+            bool fits = native.isEmpty();
+            for (const QJsonValue &n : native) fits = fits || n.toString() == abi;
+            const qint64 code = man["versionCode"].toInteger();
+            if (!fits || code <= best) continue;
+            best = code;
+            a.apkUrl = repo + o["file"].toObject()["name"].toString();
+            a.apkSha = o["file"].toObject()["sha256"].toString();
+            a.version = man["versionName"].toString();
+        }
+        if (best < 0) continue;   // nothing for this kind of computer
+        a.source = "fdroid";
+        a.platform = "android";
+        a.id = "android:" + it.key();
+        a.name = localized(meta["name"]);
+        a.summary = localized(meta["summary"]).simplified();
+        a.developer = meta["authorName"].toString();
+        a.license = meta["license"].toString();
+        a.homepage = meta["webSite"].toString();
+        const QString desc = localized(meta["description"]);
+        for (QString p : desc.split(QRegularExpression("\n\\s*\n"), Qt::SkipEmptyParts)) {
+            p.remove(QRegularExpression("<[^>]+>"));   // F-Droid descriptions may hold a little HTML
+            if (!p.simplified().isEmpty()) a.description << p.simplified();
+            if (a.description.size() >= 6) break;
+        }
+        for (const QJsonValue &c : meta["categories"].toArray()) {
+            const QString mapped = fdroidCategory(c.toString());
+            if (!a.categories.contains(mapped)) a.categories << mapped;
+        }
+        const QJsonObject icon = meta["icon"].toObject();
+        const QJsonObject iconEn = icon.contains("en-US") ? icon.value("en-US").toObject()
+                                 : icon.isEmpty()         ? QJsonObject()
+                                                          : icon.constBegin().value().toObject();
+        if (!iconEn["name"].toString().isEmpty()) a.iconUrl = repo + iconEn["name"].toString();
+        if (!a.name.isEmpty()) out << a;
+    }
+    return out;
+}
+}  // namespace
+
+void Store::loadAndroid() {
+    if (QStandardPaths::findExecutable("waydroid").isEmpty()) return;   // no Android support here
+    const QString index = cacheDir() + "/fdroid/index-v2.json";
+    const QFileInfo fi(index);
+    if (fi.exists()) {
+        QPointer<Store> self(this);
+        QThread *t = QThread::create([self, index] {
+            QList<AppInfo> list = parseFdroid(index);
+            QMetaObject::invokeMethod(QCoreApplication::instance(), [self, list = std::move(list)]() mutable {
+                if (!self) return;
+                self->androidApps = std::move(list);
+                self->mergeExtras();
+                emit self->changed();
+            });
+        });
+        connect(t, &QThread::finished, t, &QObject::deleteLater);
+        t->start();
+    }
+    if (!fi.exists() || fi.lastModified().secsTo(QDateTime::currentDateTime()) > 24 * 3600) refreshAndroid();
+}
+
+// Download F-Droid's list of apps (about 30 MB), at most once a day.
+void Store::refreshAndroid() {
+    if (busy.contains("fdroid")) return;
+    busy << "fdroid";
+    emit changed();
+    const QString index = cacheDir() + "/fdroid/index-v2.json";
+    QDir().mkpath(QFileInfo(index).path());
+    auto *file = new QFile(index + ".part", this);
+    if (!file->open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+        delete file;
+        busy.remove("fdroid");
+        return;
+    }
+    QNetworkReply *r = net->get(webRequest(QUrl(qEnvironmentVariable("ZUNO_FDROID_INDEX", "https://f-droid.org/repo/index-v2.json"))));
+    connect(r, &QNetworkReply::readyRead, this, [r, file] { file->write(r->readAll()); });
+    connect(r, &QNetworkReply::finished, this, [this, r, file, index] {
+        r->deleteLater();
+        file->write(r->readAll());
+        file->close();
+        file->deleteLater();
+        busy.remove("fdroid");
+        if (r->error() != QNetworkReply::NoError) {
+            QFile::remove(file->fileName());
+            emit changed();
+            return;
+        }
+        QFile::remove(index);
+        QFile::rename(file->fileName(), index);
+        loadAndroid();
+    });
+}
+
+void Store::wantIcon(const QString &id) {
+    const AppInfo *a = find(id);
+    if (!a || a->iconUrl.isEmpty() || pendingIcons.contains(id)) return;
+    const QString path = cacheDir() + "/fdroid/icons/" + id.mid(8) + ".png";
+    if (QFileInfo::exists(path)) return;
+    pendingIcons << id;
+    QDir().mkpath(QFileInfo(path).path());
+    QNetworkReply *r = net->get(webRequest(QUrl(a->iconUrl)));
+    connect(r, &QNetworkReply::finished, this, [this, r, id, path] {
+        r->deleteLater();
+        if (r->error() != QNetworkReply::NoError) return;
+        if (QFile f(path); f.open(QIODevice::WriteOnly)) f.write(r->readAll());
+        if (auto it = index.constFind(id); it != index.constEnd()) catalog[*it].iconPath = path;
+        // Many icons arrive together; show them in one go.
+        if (!iconTimer) {
+            iconTimer = new QTimer(this);
+            iconTimer->setSingleShot(true);
+            iconTimer->setInterval(400);
+            connect(iconTimer, &QTimer::timeout, this, &Store::changed);
+        }
+        iconTimer->start();
+    });
+}
+
+void Store::installAndroid(const AppInfo &a) {
+    if (busy.contains(a.id) || a.apkUrl.isEmpty()) return;
+    busy << a.id;
+    downloads[a.id] = 0;
+    emit changed();
+    const QString path = cacheDir() + "/apks/" + a.id.mid(8) + ".apk";
+    download(a.id, a.name, a.apkUrl, a.apkSha, path, [](const QString &p) {
+        // The Android App sheet takes over: Android support if needed, then installing.
+        QProcess::startDetached("zuno-android", {p});
+    });
 }
 
 }  // namespace zuno::appcenter

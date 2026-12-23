@@ -113,6 +113,7 @@ public:
     QScrollArea *browse = new QScrollArea, *detail = new QScrollArea;
     QString view = "discover";   // discover, installed, updates, search, category:X, app:ID
     QString back = "discover";
+    QString searchPlatform;   // search results: "" for all, or one platform
     QNetworkAccessManager net;
 
     Window() {
@@ -193,19 +194,21 @@ public:
             return it;
         };
         item(tr("Discover"), "discover");
+        item(tr("Linux Apps"), "platform:linux");
+        item(tr("Windows Apps"), "platform:windows");
+        item(tr("Android Apps"), "platform:android");
+        auto *gap = item({}, {});
+        gap->setFlags(Qt::NoItemFlags);
+        gap->setSizeHint({0, 14});
         item(tr("Installed"), "installed");
         item(tr("Updates"), "updates");
-        auto *head = item(tr("Categories"), {});
-        head->setFlags(Qt::NoItemFlags);
-        head->setFont(theme::uiFont(11, QFont::DemiBold));
-        head->setForeground(QColor(grey()));
-        head->setSizeHint({0, 34});
-        for (auto &[key, name] : categories()) item(name, "category:" + key);
     }
 
     void updateBadge() {
         const int n = store.updates().size();
-        nav->item(2)->setText(n ? tr("Updates (%1)").arg(n) : tr("Updates"));
+        for (int i = 0; i < nav->count(); ++i)
+            if (nav->item(i)->data(Qt::UserRole).toString() == "updates")
+                nav->item(i)->setText(n ? tr("Updates (%1)").arg(n) : tr("Updates"));
     }
 
     void show(const QString &v) {
@@ -281,7 +284,9 @@ public:
         auto *name = new ElidedLabel(a.name);
         name->setFont(theme::uiFont(14, QFont::DemiBold));
         col->addWidget(name);
-        auto *sum = label(a.summary, 12, QFont::Normal, true);
+        if (a.platform == "android") store.wantIcon(a.id);
+        const QString kind = a.platform == "windows" ? tr("Windows") : a.platform == "android" ? tr("Android") : QString();
+        auto *sum = label(kind.isEmpty() ? a.summary : kind + QString::fromUtf8(" · ") + a.summary, 12, QFont::Normal, true);
         sum->setWordWrap(true);
         sum->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
         sum->setAlignment(Qt::AlignTop | Qt::AlignLeft);
@@ -303,6 +308,7 @@ public:
         const int cols = width() > 1180 ? 3 : 2;
         for (int c = 0; c < cols; ++c) g->setColumnStretch(c, 1);   // equal columns
         for (int i = 0; i < apps.size() && i < limit; ++i) g->addWidget(tile(*apps[i]), i / cols, i % cols);
+        w->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Maximum);   // no gaps on short pages
         v->addWidget(w);
     }
 
@@ -318,56 +324,133 @@ public:
         v->addWidget(card(w));
     }
 
+    static QString platformName(const QString &p) {
+        return p == "windows" ? tr("Windows Apps") : p == "android" ? tr("Android Apps") : tr("Linux Apps");
+    }
+    static QString categoryName(const QString &key) {
+        for (auto &[k, name] : categories()) if (k == key) return name;
+        return key;
+    }
+
+    // Large buttons for the categories of one platform.
+    void categoryTiles(QVBoxLayout *v, const QString &platform) {
+        v->addWidget(label(tr("Categories"), 17, QFont::Bold));
+        auto *cats = new QWidget;
+        auto *cg = new QGridLayout(cats);
+        cg->setContentsMargins(0, 0, 0, 0);
+        cg->setSpacing(10);
+        int i = 0;
+        for (auto &[key, name] : categories()) {
+            if (store.search({}, key, platform).isEmpty()) continue;   // no empty categories
+            auto *b = new QPushButton(name);
+            b->setCursor(Qt::PointingHandCursor);
+            b->setFont(theme::uiFont(14, QFont::DemiBold));
+            b->setFixedHeight(56);
+            b->setStyleSheet("QPushButton{background:" + cardBg() + ";border:none;border-radius:12px;text-align:left;padding-left:16px;}");
+            const QString k = key;
+            connect(b, &QPushButton::clicked, this, [this, k, platform] { show("category:" + platform + ":" + k); });
+            cg->addWidget(b, i / 4, i % 4);
+            cg->setColumnStretch(i % 4, 1);
+            ++i;
+        }
+        cats->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Maximum);
+        v->addWidget(cats);
+    }
+
+    // What to say when a platform's list is not here yet.
+    void platformState(QVBoxLayout *v, const QString &platform) {
+        if (platform == "linux" && !store.hasFlathub()) {
+            auto *b = pill(store.isBusy("flathub") ? tr("Setting up…") : tr("Set Up Flathub"), true, !store.isBusy("flathub"));
+            connect(b, &QPushButton::clicked, this, [this] { store.addFlathub(); });
+            message(v, tr("Get apps from Flathub"),
+                    tr("Flathub has thousands of apps for ZunoOS, such as GIMP, VLC, Spotify and Zoom. "
+                       "Setting it up needs the internet and your password."), b);
+        } else if (platform == "linux" && store.flathubCount() == 0) {
+            message(v, store.isBusy("catalog") ? tr("Getting the list of apps…") : tr("No list of apps yet"),
+                    store.isBusy("catalog") ? tr("This takes a minute the first time.")
+                                            : tr("Connect to the internet; the list downloads by itself."));
+        } else if (platform == "android" && store.count("android") == 0) {
+            message(v, store.androidCatalogBusy() ? tr("Getting the list of Android apps…") : tr("No list of Android apps yet"),
+                    store.androidCatalogBusy() ? tr("The list comes from F-Droid, the store of free and open-source Android apps. "
+                                                    "This takes a minute the first time.")
+                                               : tr("Connect to the internet; the list downloads by itself when the App Center opens."));
+        } else if (platform == "windows") {
+            message(v, tr("Windows programs"),
+                    tr("These Windows programs are known to work on ZunoOS. Each is downloaded from its maker, "
+                       "checked, and installed in a space of its own. To install another Windows program, "
+                       "double-click its installer in Files."));
+        }
+    }
+
     void buildBrowse() {
         const QString q = searchBox->text().trimmed();
-        QString title = tr("Discover");
+        QString title = tr("Discover"), platform, cat;
         if (view == "installed") title = tr("Installed");
         else if (view == "updates") title = tr("Updates");
         else if (view == "search") title = tr("Results for “%1”").arg(q);
-        else if (view.startsWith("category:"))
-            for (auto &[key, name] : categories()) if (view == "category:" + key) title = name;
+        else if (view.startsWith("platform:")) {
+            platform = view.mid(9);
+            title = platformName(platform);
+        } else if (view.startsWith("category:")) {
+            platform = view.section(':', 1, 1);
+            cat = view.section(':', 2);
+            title = categoryName(cat) + QString::fromUtf8(" — ") + platformName(platform);
+        }
         QVBoxLayout *v = page(browse, title);
 
         if (view == "installed") buildInstalled(v);
         else if (view == "updates") buildUpdates(v);
         else if (view == "discover") {
-            if (!store.hasFlathub()) {
-                auto *b = pill(store.isBusy("flathub") ? tr("Setting up…") : tr("Set Up Flathub"), true, !store.isBusy("flathub"));
-                connect(b, &QPushButton::clicked, this, [this] { store.addFlathub(); });
-                message(v, tr("Get apps from Flathub"),
-                        tr("Flathub has thousands of apps for ZunoOS, such as GIMP, VLC, Spotify and Zoom. "
-                           "Setting it up needs the internet and your password."), b);
-            } else if (store.flathubCount() == 0) {
-                message(v, store.isBusy("catalog") ? tr("Getting the list of apps…") : tr("No list of apps yet"),
-                        store.isBusy("catalog") ? tr("This takes a minute the first time.")
-                                                : tr("Connect to the internet; the list downloads by itself."));
-            }
+            platformState(v, "linux");
             if (const auto top = store.featured(); !top.isEmpty()) {
                 v->addWidget(label(tr("Popular apps"), 17, QFont::Bold));
-                grid(v, top, 17);
+                grid(v, top, 18);
             }
-            v->addWidget(label(tr("Categories"), 17, QFont::Bold));
-            auto *cats = new QWidget;
-            auto *cg = new QGridLayout(cats);
-            cg->setContentsMargins(0, 0, 0, 0);
-            cg->setSpacing(10);
-            int i = 0;
-            for (auto &[key, name] : categories()) {
-                auto *b = new QPushButton(name);
+            // The three kinds of apps, as large buttons.
+            auto *kinds = new QWidget;
+            auto *kg = new QHBoxLayout(kinds);
+            kg->setContentsMargins(0, 0, 0, 0);
+            kg->setSpacing(10);
+            for (const QString &p : {QString("linux"), QString("windows"), QString("android")}) {
+                auto *b = new QPushButton(platformName(p));
                 b->setCursor(Qt::PointingHandCursor);
-                b->setFont(theme::uiFont(14, QFont::DemiBold));
-                b->setFixedHeight(56);
-                b->setStyleSheet("QPushButton{background:" + cardBg() + ";border:none;border-radius:12px;text-align:left;padding-left:16px;}");
-                const QString k = key;
-                connect(b, &QPushButton::clicked, this, [this, k] { selectNav("category:" + k); });
-                cg->addWidget(b, i / 4, i % 4);
-                cg->setColumnStretch(i % 4, 1);
-                ++i;
+                b->setFont(theme::uiFont(15, QFont::DemiBold));
+                b->setFixedHeight(64);
+                b->setStyleSheet("QPushButton{background:" + cardBg() + ";border:none;border-radius:12px;}");
+                connect(b, &QPushButton::clicked, this, [this, p] { selectNav("platform:" + p); });
+                kg->addWidget(b, 1);
             }
-            v->addWidget(cats);
+            v->addWidget(label(tr("Browse"), 17, QFont::Bold));
+            v->addWidget(kinds);
+        } else if (view.startsWith("platform:")) {
+            platformState(v, platform);
+            if (const auto top = store.featured(platform); !top.isEmpty()) {
+                v->addWidget(label(platform == "windows" ? tr("Programs") : tr("Popular apps"), 17, QFont::Bold));
+                grid(v, top, 18);
+            }
+            if (platform != "windows") categoryTiles(v, platform);
         } else {
-            const QString cat = view.startsWith("category:") ? view.mid(9) : QString();
-            const auto hits = store.search(view == "search" ? q : QString(), cat);
+            if (view == "search") {
+                // Show results from all three kinds of apps, or one.
+                auto *chips = new QWidget;
+                auto *ch = new QHBoxLayout(chips);
+                ch->setContentsMargins(0, 0, 0, 0);
+                ch->setSpacing(6);
+                const QList<std::pair<QString, QString>> opts{{"", tr("All")}, {"linux", tr("Linux")},
+                                                              {"windows", tr("Windows")}, {"android", tr("Android")}};
+                for (auto &[key, name] : opts) {
+                    auto *b = pill(name, key == searchPlatform);
+                    const QString k = key;
+                    connect(b, &QPushButton::clicked, this, [this, k] {
+                        searchPlatform = k;
+                        refresh();
+                    });
+                    ch->addWidget(b);
+                }
+                ch->addStretch();
+                v->addWidget(chips);
+            }
+            const auto hits = view == "search" ? store.search(q, {}, searchPlatform) : store.search({}, cat, platform);
             if (hits.isEmpty()) message(v, tr("Nothing found"), tr("Try another word, or check the spelling."));
             else {
                 if (hits.size() > 60) v->addWidget(label(tr("The first 60 of %1 apps").arg(hits.size()), 12, QFont::Normal, true));
@@ -592,7 +675,14 @@ public:
             link->setOpenExternalLinks(true);
             infoRow(tr("Developer website"), link);
         }
-        infoRow(tr("Source"), label(a->source == "zunoos" ? tr("%1 on GitHub, offered by ZunoOS").arg(a->github) : QString("Flathub"), 13));
+        if (a->platform == "android") store.wantIcon(a->id);
+        if (!a->version.isEmpty()) infoRow(tr("Version"), label(a->version, 13));
+        const QString source = a->source == "zunoos" ? tr("%1 on GitHub, offered by ZunoOS").arg(a->github)
+                             : a->source == "winget" ? tr("The maker's website, as listed in the winget catalogue")
+                             : a->source == "fdroid" ? QString("F-Droid")
+                                                     : QString("Flathub");
+        infoRow(tr("Kind"), label(a->platform == "windows" ? tr("Windows app") : a->platform == "android" ? tr("Android app") : tr("Linux app"), 13));
+        infoRow(tr("Source"), label(source, 13));
         v->addWidget(card(info));
         v->addStretch();
     }

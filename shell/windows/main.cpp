@@ -272,6 +272,8 @@ QLabel *bigIcon() {
 class Sheet : public QWidget {
 public:
     QString file;
+    QString presetName, source;   // from the App Center: the app's name and its winget id
+    QString suggested() const { return presetName.isEmpty() ? niceName(file) : presetName; }
     QVBoxLayout *body = new QVBoxLayout;
     QHBoxLayout *buttons = new QHBoxLayout;
     QLabel *title = new QLabel, *text = new QLabel;
@@ -368,18 +370,18 @@ public:
 
     void ask() {
         clearButtons();
-        title->setText(tr("Install “%1”?").arg(niceName(file)));
+        title->setText(tr("Install “%1”?").arg(suggested()));
         text->setText(tr("This is a Windows program. ZunoOS gives it a space of its own, so it cannot see your "
                          "other Windows apps. Some Windows programs do not work."));
         auto *nameRow = new QHBoxLayout;
         nameRow->addWidget(new QLabel(tr("Name:")));
-        auto *name = new QLineEdit(niceName(file));
+        auto *name = new QLineEdit(suggested());
         nameRow->addWidget(name, 1);
         body->addLayout(nameRow);
         connect(button(tr("Cancel")), &QPushButton::clicked, this, &QWidget::close);
         connect(button(tr("Run Once")), &QPushButton::clicked, this, [this] { runOnce(); });
         connect(button(tr("Install"), true), &QPushButton::clicked, this, [this, name] {
-            const QString n = name->text().trimmed().isEmpty() ? niceName(file) : name->text().trimmed();
+            const QString n = name->text().trimmed().isEmpty() ? suggested() : name->text().trimmed();
             install(n);
         });
     }
@@ -396,7 +398,9 @@ public:
         const QString id = slugFor(name);
         const QString dir = root() + "/" + id;
         QDir().mkpath(dir + "/prefix");
-        writeApp(id, {{"name", name}, {"installer", QFileInfo(file).fileName()}});
+        QJsonObject app{{"name", name}, {"installer", QFileInfo(file).fileName()}};
+        if (!source.isEmpty()) app["source"] = source;   // so the App Center shows it as installed
+        writeApp(id, app);
         for (int i = body->count() - 1; i >= 0; --i) {
             if (QLayout *l = body->itemAt(i)->layout()) {
                 while (QLayoutItem *c = l->takeAt(0)) {
@@ -514,12 +518,21 @@ int main(int argc, char **argv) {
         removeApp(a.value(2));
         return 0;
     }
-    if (a.size() < 2 || !QFileInfo::exists(a.value(1))) {
+    // zuno-windows FILE [--name NAME] [--source WINGET-ID]
+    QString file, presetName, source;
+    for (int i = 1; i < a.size(); ++i) {
+        if (a[i] == "--name") presetName = a.value(++i);
+        else if (a[i] == "--source") source = a.value(++i);
+        else if (file.isEmpty()) file = a[i];
+    }
+    if (file.isEmpty() || !QFileInfo::exists(file)) {
         QMessageBox::information(nullptr, QObject::tr("Windows App"),
                                  QObject::tr("Open a Windows program (.exe or .msi) from Files to install it."));
         return 0;
     }
-    Sheet s(QFileInfo(a.value(1)).absoluteFilePath());
+    Sheet s(QFileInfo(file).absoluteFilePath());
+    s.presetName = presetName;
+    s.source = source;
     s.show();
     QTimer::singleShot(0, &s, [&s] { s.start(); });
     return app.exec();

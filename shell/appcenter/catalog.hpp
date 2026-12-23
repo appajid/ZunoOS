@@ -8,8 +8,10 @@
 #include <QObject>
 #include <QSet>
 #include <QStringList>
+#include <functional>
 
 class QNetworkAccessManager;
+class QTimer;
 
 namespace zuno::appcenter {
 
@@ -22,7 +24,12 @@ struct AppInfo {
     QString screenshot;        // a screenshot thumbnail URL, if any
     // Apps ZunoOS offers that are not on Flathub (GenOffice): downloaded from
     // the maker's GitHub releases and kept in the person's home folder.
-    QString source = "flathub";   // "flathub" or "zunoos"
+    QString source = "flathub";   // "flathub", "zunoos", "winget" or "fdroid"
+    QString platform = "linux";   // "linux", "windows" or "android"
+    QString winget;               // Windows: the winget package id, e.g. 7zip.7zip
+    QString apkUrl, apkSha;       // Android: newest APK for this computer, and its SHA-256
+    QString iconUrl;              // Android: icon on F-Droid, fetched when first shown
+    QString version;
     QString github, asset;        // owner/repo, and a pattern for the release file
     QString unavailable;          // why it cannot be installed on this computer
     QIcon icon() const;
@@ -44,8 +51,11 @@ public:
     bool hasFlathub() const { return flathub; }
     const QList<AppInfo> &apps() const { return catalog; }
     const AppInfo *find(const QString &id) const;
-    QList<const AppInfo *> search(const QString &text, const QString &category = {}) const;
-    QList<const AppInfo *> featured() const;
+    QList<const AppInfo *> search(const QString &text, const QString &category = {}, const QString &platform = {}) const;
+    QList<const AppInfo *> featured(const QString &platform = {}) const;
+    int count(const QString &platform) const;
+    void wantIcon(const QString &id);      // fetch an Android app's icon, if it is not here yet
+    bool androidCatalogBusy() const { return busy.contains("fdroid"); }
 
     bool isInstalled(const QString &id) const { return installedIds.contains(id); }
     const QList<Installed> &installed() const { return installedList; }
@@ -73,6 +83,13 @@ private:
     void readUpdates();
     void run(const QString &id, const QStringList &args, const QString &what);
     void loadExtras();
+    void loadWindows();
+    void loadAndroid();
+    void refreshAndroid();
+    void installWindows(const AppInfo &a);
+    void installAndroid(const AppInfo &a);
+    void download(const QString &id, const QString &name, const QString &url, const QString &sha256, const QString &path,
+                  std::function<void(const QString &)> then);
     void mergeExtras();
     void installExtra(const QString &id);
     void unpackExtra(const QString &id, const QString &file, const QString &version);
@@ -88,7 +105,10 @@ private:
     QList<Update> updateList, flatpakUpdates;
     void rebuildUpdates();
     QSet<QString> busy;
-    QList<AppInfo> extras;
+    QList<AppInfo> extras, windowsApps, androidApps;
+    QHash<QString, QString> wingetSlug;   // winget id -> the app's folder name under zunoos/windows
+    QSet<QString> pendingIcons;
+    QTimer *iconTimer = nullptr;
     QHash<QString, int> downloads;
     QHash<QString, QString> latest;   // extra app id -> newest version on GitHub
     QNetworkAccessManager *net = nullptr;

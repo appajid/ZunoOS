@@ -1,0 +1,82 @@
+[
+  {
+    "winget": "7zip.7zip",
+    "name": "7-Zip",
+    "summary": "Open and make compressed archives (.7z, .zip, .rar and more)",
+    "developer": "Igor Pavlov",
+    "license": "LGPL-2.1",
+    "homepage": "https://www.7-zip.org/",
+    "categories": ["Utility"],
+    "description": ["A small, fast archive manager with a high compression ratio in its own 7z format."]
+  },
+  {
+    "winget": "Notepad++.Notepad++",
+    "name": "Notepad++",
+    "summary": "Text and source code editor",
+    "developer": "Don Ho",
+    "license": "GPL-3.0",
+    "homepage": "https://notepad-plus-plus.org/",
+    "categories": ["Development", "Office"],
+    "description": ["A text editor with tabs, syntax highlighting for many programming languages, and plugins."]
+  },
+  {
+    "winget": "IrfanSkiljan.IrfanView",
+    "name": "IrfanView",
+    "summary": "Fast image viewer and simple editor",
+    "developer": "Irfan Skiljan",
+    "license": "Freeware (non-commercial)",
+    "homepage": "https://www.irfanview.com/",
+    "categories": ["Graphics"],
+    "description": ["Views almost any image format, with batch conversion and basic editing."]
+  },
+  {
+    "winget": "XnSoft.XnViewMP",
+    "name": "XnView MP",
+    "summary": "Photo browser, viewer and converter",
+    "developer": "XnSoft",
+    "license": "Freeware (non-commercial)",
+    "homepage": "https://www.xnview.com/",
+    "categories": ["Graphics"],
+    "description": ["Browse folders of photos, view and convert hundreds of image formats."]
+  },
+  {
+    "winget": "PeterPawlowski.foobar2000",
+    "name": "foobar2000",
+    "summary": "Music player",
+    "developer": "Peter Pawlowski",
+    "license": "Freeware",
+    "homepage": "https://www.foobar2000.org/",
+    "categories": ["AudioVideo"],
+    "description": ["A light music player with a customisable library and many supported audio formats."]
+  },
+  {
+    "winget": "SumatraPDF.SumatraPDF",
+    "name": "Sumatra PDF",
+    "summary": "Reader for PDF, e-books and comics",
+    "developer": "Krzysztof Kowalczyk",
+    "license": "GPL-3.0",
+    "homepage": "https://www.sumatrapdfreader.org/",
+    "categories": ["Office"],
+    "description": ["A small, fast reader for PDF, EPUB, MOBI, CBZ and XPS files."]
+  },
+  {
+    "winget": "WinMerge.WinMerge",
+    "name": "WinMerge",
+    "summary": "Compare and merge files and folders",
+    "developer": "WinMerge",
+    "license": "GPL-2.0",
+    "homepage": "https://winmerge.org/",
+    "categories": ["Development"],
+    "description": ["Shows the differences between two files or folders side by side, and merges them."]
+  },
+  {
+    "winget": "PuTTY.PuTTY",
+    "name": "PuTTY",
+    "summary": "SSH and Telnet client",
+    "developer": "Simon Tatham",
+    "license": "MIT",
+    "homepage": "https://www.chiark.greenend.org.uk/~sgtatham/putty/",
+    "categories": ["Network"],
+    "description": ["Connects to other computers over SSH, Telnet and serial lines."]
+  }
+]

@@ -26,21 +26,25 @@ for d in /sys/class/drm/card*/device/driver; do
 done
 # Waydroid rewrites waydroid_base.prop at every start, from waydroid.cfg; its
 # [properties] section is the place for lasting settings.
-if [ "$gpu3d" = no ]; then
-  python3 - <<'PY'
-import configparser
+#  - Android says it is a tablet, so apps that ask get their tablet version.
+#    (Wide windows also get tablet layouts, as on any large screen.)
+#  - Without 3D graphics, Android draws with the processor.
+GPU3D=$gpu3d python3 - <<'PY'
+import configparser, os
 path = "/var/lib/waydroid/waydroid.cfg"
 cfg = configparser.ConfigParser()
 cfg.read(path)
 if not cfg.has_section("properties"):
     cfg.add_section("properties")
-cfg["properties"]["ro.hardware.gralloc"] = "default"
-cfg["properties"]["ro.hardware.egl"] = "swiftshader"
+props = cfg["properties"]
+props["ro.build.characteristics"] = "tablet"
+if os.environ.get("GPU3D") == "no":
+    props["ro.hardware.gralloc"] = "default"
+    props["ro.hardware.egl"] = "swiftshader"
 with open(path, "w") as f:
     cfg.write(f)
 PY
-  waydroid upgrade --offline >/dev/null 2>&1 || true
-  systemctl restart waydroid-container.service
-  log "GPU software"
-fi
+waydroid upgrade --offline >/dev/null 2>&1 || true
+systemctl restart waydroid-container.service
+[ "$gpu3d" = yes ] || log "GPU software"
 log "DONE"
