@@ -28,6 +28,9 @@ Page *regionPage();
 // In access.cpp.
 Page *accessibilityPage();
 
+// In update.cpp.
+Page *softwareUpdatePage();
+
 // In setup.cpp: the first-login Setup Assistant.
 int runSetup(QApplication &app, int startStep);
 

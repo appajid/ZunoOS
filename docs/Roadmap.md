@@ -51,6 +51,7 @@ A compact desktop operating system for x86-64 and ARM64 with a modern, macOS-lik
 - [x] Settings > Users: your account, Change Password (changes the disk password in the same step, and puts it back if the account change fails), add and remove people (administrator password). Tested here with test accounts and a test encrypted file; to check in the VM.
 - [x] Settings > Language & Region: language and formats per person (applied at next login), with a live example; "Use for Login Screen" sets the computer's default through localectl. To check in the VM.
 - [x] Settings > Accessibility: text size (ZunoOS apps and other Qt apps), pointer size, zoom the screen with Super + = / − / 0 (labwc magnifier), reduce motion (no Dock magnification). No screen reader yet. To check in the VM.
+- [x] Settings > Software Update: signed updates from GitHub releases, installed to the other system slot with automatic fallback (`scripts/update-signing.sh`).
 - [ ] Start screen that keeps the computer maker's logo (Plymouth two-step with the firmware's BGRT picture; ZunoOS logo when there is none), a spinner, and the disk password in the same place; no wait at the firmware boot menu (efibootmgr -t 0; VM test uses splash-time=0). To check in the VM.
 - [x] One password at start-up: unlocking the disk also signs the person in (greetd initial session, first start only); the login screen asks after logging out. To check after a fresh install.
 - [ ] Setup Assistant at first login (Wi-Fi, appearance, privacy).

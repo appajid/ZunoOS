@@ -1,0 +1,109 @@
+#!/usr/bin/python3
+"""zuno-system-update: download, check and install a ZunoOS update.
+
+Run as root through pkexec (an administrator's password is asked):
+    zuno-system-update install URL SHA256
+
+The URL must be a release file of the repository named in
+/usr/lib/zunoos/update.conf. The download is checked against SHA256, then
+RAUC checks the update's signature against the key built into this system,
+writes it to the other system slot, and makes that slot start next time.
+If the new system does not start, the boot loader goes back to this one.
+
+Prints lines for Settings: PROGRESS <percent>, STEP <name>, then OK or ERROR <why>.
+"""
+import hashlib
+import os
+import re
+import subprocess
+import sys
+import urllib.request
+
+CONF = "/usr/lib/zunoos/update.conf"
+WORK = "/state/rauc"
+
+
+def say(*words):
+    print(*words, flush=True)
+
+
+def fail(why):
+    say("ERROR", why)
+    sys.exit(1)
+
+
+def conf():
+    out = {}
+    try:
+        for line in open(CONF):
+            if "=" in line and not line.startswith("#"):
+                k, v = line.split("=", 1)
+                out[k.strip()] = v.strip()
+    except OSError:
+        pass
+    return out
+
+
+def main():
+    if len(sys.argv) != 4 or sys.argv[1] != "install":
+        fail("usage")
+    url, want = sys.argv[2], sys.argv[3].lower()
+    repo = conf().get("repo", "")
+    if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+", repo):
+        fail("updates are not set up")
+    if not url.startswith(f"https://github.com/{repo}/releases/download/") or not url.endswith(".raucb"):
+        fail("not a ZunoOS update address")
+    if not re.fullmatch(r"[0-9a-f]{64}", want):
+        fail("bad checksum")
+
+    os.makedirs(WORK, mode=0o700, exist_ok=True)
+    path = os.path.join(WORK, "download.raucb")
+    say("STEP download")
+    h = hashlib.sha256()
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "ZunoOS-Update"})
+        with urllib.request.urlopen(req, timeout=60) as r, open(path, "wb") as f:
+            total = int(r.headers.get("Content-Length") or 0)
+            got, last = 0, -1
+            while True:
+                chunk = r.read(1 << 20)
+                if not chunk:
+                    break
+                f.write(chunk)
+                h.update(chunk)
+                got += len(chunk)
+                if total:
+                    pct = got * 100 // total
+                    if pct != last:
+                        say("PROGRESS", pct)
+                        last = pct
+    except Exception as e:  # network errors of every kind
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+        fail(f"download stopped ({type(e).__name__})")
+    if h.hexdigest() != want:
+        os.remove(path)
+        fail("the download was damaged")
+
+    try:
+        say("STEP install")   # RAUC checks the signature, then writes the other slot
+        r = subprocess.run(["rauc", "install", path], capture_output=True, text=True)
+        if r.returncode != 0:
+            msg = (r.stderr or r.stdout).strip().splitlines()
+            fail(msg[-1] if msg else "the update could not be installed")
+        say("STEP activate")
+        r = subprocess.run(["rauc", "status", "mark-active", "other"], capture_output=True, text=True)
+        if r.returncode != 0:
+            fail("the new system could not be chosen for the next start")
+    finally:
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+    say("OK")
+
+
+if __name__ == "__main__":
+    main()

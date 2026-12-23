@@ -155,6 +155,18 @@ install -Dm644 "$repo/config/appcenter/windows.json" "$root/usr/share/zunoos/app
 install -m755 "$repo/config/android/zuno-android-setup" "$root/usr/lib/zunoos/zuno-android-setup"
 install -m755 "$repo/config/users/zuno-password" "$repo/config/users/zuno-users" "$root/usr/lib/zunoos/"
 install -m644 "$repo/config/users/id.zunoos.password.policy" "$repo/config/users/id.zunoos.users.policy" "$root/usr/share/polkit-1/actions/"
+# Software Update: releases of ZUNO_UPDATE_REPO on GitHub, signed with the
+# owner's update key (public part in config/update/keyring.pem).
+install -m755 "$repo/config/update/zuno-system-update" "$root/usr/lib/zunoos/"
+install -m644 "$repo/config/update/id.zunoos.system-update.policy" "$root/usr/share/polkit-1/actions/"
+printf 'repo=%s\narch=%s\n' "${ZUNO_UPDATE_REPO:-}" "$arch" > "$root/usr/lib/zunoos/update.conf"
+echo "$version" > "$root/usr/lib/zunoos/system-version"
+if [ -s "$repo/config/update/keyring.pem" ]; then
+  install -d "$root/usr/lib/zunoos/trust/update"
+  install -m644 "$repo/config/update/keyring.pem" "$root/usr/lib/zunoos/trust/update/keyring.pem"
+else
+  echo "-- Software Update: no update key yet (scripts/update-signing.sh new-key); this build cannot update itself"
+fi
 install -Dm644 "$repo/config/android/id.zunoos.android-setup.policy" "$root/usr/share/polkit-1/actions/id.zunoos.android-setup.policy"
 in_root "$root" flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo \
   || echo "WARNING: Flathub was not added; the App Center will offer to set it up" >&2
@@ -243,10 +255,9 @@ install -m755 "$repo/installer/zuno-install-disk" "$root/usr/sbin/zuno-install-d
 if [ -n "${TOOLS:-}" ]; then
   install -m755 "$TOOLS/zuno-bootcheck" "$TOOLS/zuno-update" "$root/usr/lib/zunoos/"
   install -d "$root/usr/lib/zunoos/trust/update"
-  install -m644 "$TOOLS"/trust/update/*.pem "$root/usr/lib/zunoos/trust/update/"
+  [ -s "$repo/config/update/keyring.pem" ] || install -m644 "$TOOLS"/trust/update/*.pem "$root/usr/lib/zunoos/trust/update/"
   install -m755 "$repo/config/installer/initramfs-bootcheck-hook" "$root/etc/initramfs-tools/hooks/zuno-bootcheck"
   install -m755 "$repo/config/installer/initramfs-bootcheck-premount" "$root/etc/initramfs-tools/scripts/local-premount/00-zuno-bootcheck"
-  echo "$version" > "$root/usr/lib/zunoos/system-version"
 fi
 printf 'COMPRESS=zstd\nMODULES=most\n' > "$root/etc/initramfs-tools/conf.d/zunoos"
 # Include cryptsetup even though the data partition does not exist at build time.
