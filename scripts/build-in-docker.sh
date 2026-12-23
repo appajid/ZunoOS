@@ -38,9 +38,12 @@ tools_image() {  # tools_image ARCH: Debian 13 with the build and VM tools
   docker build --platform "linux/$1" -t "zunoos-tools:$1" - <<'D'
 FROM debian:trixie
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      mmdebstrap squashfs-tools e2fsprogs ca-certificates passwd python3 \
+      mmdebstrap squashfs-tools e2fsprogs ca-certificates passwd python3 dosfstools mtools fdisk \
       qemu-system-arm qemu-system-x86 ipxe-qemu \
     && rm -rf /var/lib/apt/lists/*
+# mmdebstrap's apt hooks write to file descriptors above 9 ("cat >&16"), which
+# dash cannot; with an emulated x86-64 container they always are. bash can.
+RUN ln -sf bash /bin/sh
 D
 }
 

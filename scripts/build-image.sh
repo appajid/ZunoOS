@@ -9,6 +9,8 @@
 #   initrd.img     initramfs with live-boot, cryptsetup and, when TOOLS is set,
 #                  the boot checker
 #   live.img       ext4 disk holding live/filesystem.squashfs, for VM tests
+#   usb.img        the ZunoOS USB: write it to a USB stick to try or install
+#                  ZunoOS on a UEFI computer (needs dosfstools, mtools, fdisk)
 #   packages.tsv   every installed package and version
 #   SHA256SUMS
 #
@@ -280,6 +282,41 @@ set -- "$root"/boot/initrd.img-*; [ $# = 1 ] || { echo "expected one initramfs" 
 ln -f "$root"/boot/vmlinuz-* "$root/boot/zuno-vmlinuz"
 ln -f "$root"/boot/initrd.img-* "$root/boot/zuno-initrd"
 chroot "$root" sh -c 'lsinitramfs /boot/initrd.img-*' | grep 'scripts/live' >/dev/null || { echo "initramfs lacks live-boot" >&2; exit 1; }
+# GRUB for the ZunoOS USB, with its menu built in (config/boot/usb-grub.cfg).
+mkdir -p "$work/usb"
+case "$arch" in amd64) usb_efi=x86_64-efi usb_boot=BOOTX64.EFI ;; arm64) usb_efi=arm64-efi usb_boot=BOOTAA64.EFI ;; esac
+cp "$repo/config/boot/usb-grub.cfg" "$root/tmp/zuno-usb-grub.cfg"
+chroot "$root" grub-mkstandalone -O "$usb_efi" -o /tmp/zuno-usb.efi "boot/grub/grub.cfg=/tmp/zuno-usb-grub.cfg" ||
+  echo "WARNING: GRUB for the USB could not be made" >&2
+[ -s "$root/tmp/zuno-usb.efi" ] && mv "$root/tmp/zuno-usb.efi" "$work/usb/$usb_boot"
+rm -f "$root/tmp/zuno-usb-grub.cfg" "$root/tmp/zuno-usb.efi"
+
+# The ZunoOS USB: a GPT disk with one FAT32 partition that any UEFI PC (or
+# ARM64 UEFI machine) starts: GRUB, the kernel, the initramfs and the live
+# system. Write usb.img to a USB stick to try or install ZunoOS.
+usb_img() {
+  local efi boot_name fat size_mb
+  case "$arch" in amd64) efi=x86_64-efi boot_name=BOOTX64.EFI ;; arm64) efi=arm64-efi boot_name=BOOTAA64.EFI ;; esac
+  for t in mkfs.vfat mcopy mmd sfdisk; do
+    command -v $t >/dev/null || { echo "WARNING: $t missing (dosfstools, mtools, fdisk); no usb.img" >&2; return 0; }
+  done
+  [ -s "$work/usb/$boot_name" ] || { echo "WARNING: no GRUB for the USB; no usb.img" >&2; return 0; }
+  fat=$work/usb/fat.img
+  size_mb=$(( ($(stat -c %s "$out/root.sqfs") + $(stat -c %s "$out/vmlinuz") + $(stat -c %s "$out/initrd.img")) / 1048576 + 96 ))
+  rm -f "$fat"; truncate -s "${size_mb}M" "$fat"
+  mkfs.vfat -F 32 -n ZUNOUSB -i 5a554e4f "$fat" >/dev/null
+  mmd -i "$fat" ::/EFI ::/EFI/BOOT ::/live
+  mcopy -i "$fat" "$work/usb/$boot_name" "::/EFI/BOOT/$boot_name"
+  mcopy -i "$fat" "$out/vmlinuz" ::/live/vmlinuz
+  mcopy -i "$fat" "$out/initrd.img" ::/live/initrd.img
+  mcopy -i "$fat" "$out/root.sqfs" ::/live/filesystem.squashfs
+  # 1 MiB before the partition, 1 MiB after it for the backup GPT.
+  rm -f "$out/usb.img"; truncate -s $(( size_mb + 2 ))M "$out/usb.img"
+  printf 'label: gpt\nlabel-id: 5A554E4F-0000-4000-8000-555342000001\nstart=2048, size=%s, type=C12A7328-F81F-11D2-BA4B-00A0C93EC93B, name="ZunoOS", uuid=5A554E4F-0000-4000-8000-555342000002\n' \
+    $(( size_mb * 2048 )) | sfdisk -q "$out/usb.img"
+  dd if="$fat" of="$out/usb.img" bs=1M seek=1 conv=notrunc status=none
+  rm -f "$fat"
+}
 
 echo "== 6/6 Images"
 chroot "$root" dpkg-query -W -f='${Package}\t${Version}\t${Architecture}\n' > "$out/packages.tsv"
@@ -296,5 +333,6 @@ mke2fs -q -t ext4 -L ZUNOLIVE -d "$work/live" "$out/live.img" "${size}M"
 size=$(stat -c %s "$out/root.sqfs")
 [ "$size" -le $((3 * 1024 ** 3)) ] || { echo "system image larger than a 3 GiB slot" >&2; exit 1; }
 [ $((size % 4096)) = 0 ] || truncate -s $(( (size / 4096 + 1) * 4096 )) "$out/root.sqfs"
-(cd "$out" && sha256sum root.sqfs vmlinuz initrd.img live.img packages.tsv > SHA256SUMS)
+usb_img
+(cd "$out" && sha256sum root.sqfs vmlinuz initrd.img live.img packages.tsv $( [ -f usb.img ] && echo usb.img ) > SHA256SUMS)
 echo "BUILD_OK arch=$arch version=$version root=$(stat -c %s "$out/root.sqfs") packages=$(wc -l < "$out/packages.tsv")"
