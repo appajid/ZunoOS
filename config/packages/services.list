@@ -1,6 +1,11 @@
 # Standard services behind Settings and the menu bar.
 network-manager
 wpasupplicant
+# Wi-Fi country rules (without them the kernel keeps to the most limited channels),
+# and tools to see why Wi-Fi is off.
+wireless-regdb
+iw
+rfkill
 bluez
 pipewire
 pipewire-pulse
