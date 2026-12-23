@@ -23,10 +23,10 @@ case "$arch" in
     fw=$(first /opt/homebrew/share/qemu/edk2-aarch64-code.fd /usr/local/share/qemu/edk2-aarch64-code.fd \
                /usr/share/qemu-efi-aarch64/QEMU_EFI.fd /usr/share/AAVMF/AAVMF_CODE.fd) ||
       { echo "UEFI firmware for ARM64 not found (Homebrew qemu, or Debian qemu-efi-aarch64)" >&2; exit 1; }
-    qemu=(qemu-system-aarch64 -machine virt -bios "$fw") ;;
+    qemu=(qemu-system-aarch64 -machine virt -bios "$fw" -boot menu=on,splash-time=0) ;;
   amd64)
     if fw=$(first /usr/share/ovmf/OVMF.fd); then
-      qemu=(qemu-system-x86_64 -machine q35 -bios "$fw")
+      qemu=(qemu-system-x86_64 -machine q35 -bios "$fw" -boot menu=on,splash-time=0)
     else
       code=$(first /opt/homebrew/share/qemu/edk2-x86_64-code.fd /usr/local/share/qemu/edk2-x86_64-code.fd) ||
         { echo "UEFI firmware for x86-64 not found (Homebrew qemu, or Debian ovmf)" >&2; exit 1; }

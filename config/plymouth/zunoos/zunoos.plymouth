@@ -1,8 +1,56 @@
 [Plymouth Theme]
 Name=ZunoOS
-Description=The ZunoOS start screen, with the disk password prompt
-ModuleName=script
+Description=The ZunoOS start screen. It keeps the computer maker's logo from the moment the computer is switched on (the firmware's BGRT picture), adds a spinner, and asks for the disk password in the same place, so the screen does not change until the desktop appears.
+ModuleName=two-step
 
-[script]
+[two-step]
+Font=Inter 12
+TitleFont=Inter 18
 ImageDir=/usr/share/plymouth/themes/zunoos
-ScriptFile=/usr/share/plymouth/themes/zunoos/zunoos.script
+DialogHorizontalAlignment=.5
+DialogVerticalAlignment=.72
+TitleHorizontalAlignment=.5
+TitleVerticalAlignment=.38
+HorizontalAlignment=.5
+VerticalAlignment=.75
+WatermarkHorizontalAlignment=.5
+WatermarkVerticalAlignment=.96
+Transition=none
+TransitionDuration=0.0
+BackgroundStartColor=0x000000
+BackgroundEndColor=0x000000
+DialogClearsFirmwareBackground=false
+MessageBelowAnimation=true
+
+[boot-up]
+UseEndAnimation=false
+UseFirmwareBackground=true
+
+[shutdown]
+UseEndAnimation=false
+UseFirmwareBackground=true
+
+[reboot]
+UseEndAnimation=false
+UseFirmwareBackground=true
+
+[updates]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Installing an update…
+SubTitle=Do not switch off the computer
+
+[system-upgrade]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Installing an update…
+SubTitle=Do not switch off the computer
+
+[firmware-upgrade]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Updating the firmware…
+SubTitle=Do not switch off the computer

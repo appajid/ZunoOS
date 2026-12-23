@@ -182,6 +182,8 @@ mcopy -i "$(part 1)" "$loader" "::/EFI/zunoos/$boot_efi"
 # starts the disk either way.
 if [ -d /sys/firmware/efi/efivars ] && command -v efibootmgr >/dev/null; then
   efibootmgr -q -c -d "$disk" -p 1 -L ZunoOS -l "\\EFI\\zunoos\\$boot_efi" 2>/dev/null || true
+  # No wait at the firmware's own boot menu: start ZunoOS straight away.
+  efibootmgr -q -t 0 2>/dev/null || true
 fi
 
 # ---------------------------------------------------------------- 8 finish

@@ -32,7 +32,7 @@ grep -v '^#' /usr/share/zunoos/boot/crypttab | grep zunodata > "$DESTDIR/cryptro
 # VM's graphics driver are there too, so the password prompt can be seen.
 if [ -d /usr/share/plymouth/themes/zunoos ] && command -v plymouth >/dev/null; then
   plugins=$(plymouth --get-splash-plugin-path 2>/dev/null || true)
-  for p in script label-pango label-freetype; do
+  for p in two-step script label-pango label-freetype; do
     if [ -n "$plugins" ] && [ -f "$plugins/$p.so" ]; then copy_exec "$plugins/$p.so"; fi
   done
   mkdir -p "$DESTDIR/usr/share/plymouth/themes"
