@@ -236,6 +236,47 @@ struct NetState {
 
 void refreshNetwork(std::shared_ptr<NetState> s);
 
+void joinWithPassword(std::shared_ptr<NetState> s, const Wifi &w, bool again);
+
+// Start the new connection with the password file. Joining can fail for reasons
+// other than the password: an older Wi-Fi card may time out on the first try, or
+// the network may not be in the latest scan yet. Then look again and try once
+// more; only a refused password asks for it again.
+void connectUp(std::shared_ptr<NetState> s, Wifi w, std::shared_ptr<QTemporaryFile> file, int tries) {
+    run(s->page, "nmcli", {"--wait", "45", "connection", "up", "id", w.ssid, "passwd-file", file->fileName()},
+        [s, w, file, tries](const Result &r) {
+            if (!s->page) {
+                file->remove();
+                return;
+            }
+            const QString why = r.out + r.err;
+            const bool password = why.contains("Secrets were required") || why.contains("(7)");
+            if (!r.ok() && !password && tries == 0) {
+                run(s->page, "nmcli", {"device", "wifi", "rescan"}, [s, w, file](const Result &) {
+                    QTimer::singleShot(4000, s->page, [s, w, file] {
+                        if (s->page) connectUp(s, w, file, 1);
+                        else file->remove();
+                    });
+                });
+                return;
+            }
+            file->remove();
+            s->busy.clear();
+            if (r.ok()) {
+                refreshNetwork(s);
+                return;
+            }
+            // Forget the half-made entry, so a wrong password is not kept.
+            run(s->page, "nmcli", {"connection", "delete", "id", w.ssid}, [s, w, password, r](const Result &) {
+                if (!s->page) return;
+                refreshNetwork(s);
+                if (password) joinWithPassword(s, w, true);
+                else tell(s->page, tr("Could not join"),
+                          tr("“%1” did not answer. Move closer to the router and try again.").arg(w.ssid) + "\n\n" + reason(r));
+            });
+        });
+}
+
 // Join a network the computer does not know, or whose password changed.
 // The password goes to nmcli in a private file that is removed straight after,
 // never on a command line that other programs could read.
@@ -255,28 +296,12 @@ void joinWithPassword(std::shared_ptr<NetState> s, const Wifi &w, bool again) {
     }
     file->write("802-11-wireless-security.psk:" + pw.toUtf8() + "\n");
     file->flush();
-    const QString path = file->fileName();
-    auto finish = [s, w, file](const Result &r) {
-        file->remove();
-        s->busy.clear();
-        if (!s->page) return;
-        if (r.ok()) {
-            refreshNetwork(s);
-            return;
-        }
-        // Forget the half-made entry, so a wrong password is not kept.
-        run(s->page, "nmcli", {"connection", "delete", "id", w.ssid}, [s, w](const Result &) {
-            if (!s->page) return;
-            refreshNetwork(s);
-            joinWithPassword(s, w, true);
-        });
-    };
-    auto add = [s, w, mgmt, path, finish](const Result &) {
+    auto add = [s, w, mgmt, file](const Result &) {
         if (!s->page) return;
         QStringList args{"connection", "add", "type", "wifi", "con-name", w.ssid, "ssid", w.ssid,
                          "wifi-sec.key-mgmt", mgmt};
         if (!s->wifiDev.isEmpty()) args << "ifname" << s->wifiDev;
-        run(s->page, "nmcli", args, [s, w, path, finish](const Result &r) {
+        run(s->page, "nmcli", args, [s, w, file](const Result &r) {
             if (!s->page) return;
             if (!r.ok()) {
                 s->busy.clear();
@@ -284,7 +309,7 @@ void joinWithPassword(std::shared_ptr<NetState> s, const Wifi &w, bool again) {
                 tell(s->page, tr("Could not join"), reason(r));
                 return;
             }
-            run(s->page, "nmcli", {"--wait", "45", "connection", "up", "id", w.ssid, "passwd-file", path}, finish);
+            connectUp(s, w, file, 0);
         });
     };
     // A saved entry with an old password is replaced.
