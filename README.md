@@ -17,6 +17,10 @@ A compact desktop operating system on minimal Debian, for x86-64 and ARM64, that
 - [Boot integrity design](docs/Boot-Update-Design.md) and [results](docs/R6-Boot-Records-Results.md)
 - [Public tester guide](docs/ZunoOS-1.3.16-QEMU-Test-Guide.md)
 
+## Licence
+
+ZunoOS is free software under the [GNU General Public License v3.0 or later](LICENSE). The ZunoOS name and logo, the wallpapers and the bundled fonts have their own terms; see [NOTICE](NOTICE.md).
+
 Earlier milestone reports, scripts and prototypes are in Git history under the tag `before-compact`.
 
 Do not write any ZunoOS image to a physical disk.
