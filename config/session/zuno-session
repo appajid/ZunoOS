@@ -8,6 +8,9 @@
 if command -v systemd-detect-virt >/dev/null && systemd-detect-virt -q --vm; then
   export WLR_NO_HARDWARE_CURSORS=1
 fi
+# Apps the App Center puts in the home folder (GenOffice, Windows and Android
+# apps) need this to exist before Launchpad starts watching it.
+mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}/applications"
 # Apps from the App Center (Flatpak) appear in Launchpad, Spotlight and the Dock.
 if [ -r /etc/profile.d/flatpak.sh ]; then . /etc/profile.d/flatpak.sh; fi
 if command -v systemd-cat >/dev/null; then exec systemd-cat --identifier=labwc labwc; fi

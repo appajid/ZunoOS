@@ -111,6 +111,20 @@ PY
   in_root "$root" sh -c 'command -v wine' || { echo "Hangover installed no wine command" >&2; exit 1; }
 fi
 
+# Android apps: Waydroid, from Debian's trixie-backports in the same snapshot.
+# The Android system itself (about 800 MB) is downloaded on first use.
+echo "-- Android support: Waydroid (trixie-backports)"
+echo "deb $mirror $ZUNO_SUITE-backports main" > "$root/etc/apt/sources.list.d/zuno-backports.list"
+[ -e "$root/etc/resolv.conf" ] || [ -L "$root/etc/resolv.conf" ] && mv "$root/etc/resolv.conf" "$work/resolv.conf.orig"
+cp -L /etc/resolv.conf "$root/etc/resolv.conf"
+in_root "$root" sh -c 'apt-get -o Acquire::Check-Valid-Until=false -o Acquire::Retries=5 -qq update &&
+  DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends -t '"$ZUNO_SUITE"'-backports waydroid &&
+  apt-get clean && rm -rf /var/lib/apt/lists/*'
+rm -f "$root/etc/resolv.conf" "$root/etc/apt/sources.list.d/zuno-backports.list"
+[ ! -e "$work/resolv.conf.orig" ] && [ ! -L "$work/resolv.conf.orig" ] || mv "$work/resolv.conf.orig" "$root/etc/resolv.conf"
+# The container starts when Android support is set up, not at every start-up.
+in_root "$root" systemctl disable waydroid-container.service >/dev/null 2>&1 || true
+
 echo "== 2/6 ZunoOS programs, compiled for $arch"
 strap "$sdk" "$(list "$repo/config/packages/sdk.list")"
 mkdir -p "$sdk/src"
@@ -119,11 +133,11 @@ in_root "$sdk" sh -c 'cmake -S /src/shell -B /src/build -G Ninja -DCMAKE_BUILD_T
 grep -q 'ZUNO_LAYER_SHELL=1' "$sdk/src/build/build.ninja" || { echo "LayerShellQt not found in the SDK" >&2; exit 1; }
 install -m755 "$sdk/src/build/zuno-menubar" "$sdk/src/build/zuno-dock" \
   "$sdk/src/build/zuno-spotlight" "$sdk/src/build/zuno-notify" "$sdk/src/build/zuno-settings" \
-  "$sdk/src/build/zuno-installer" "$sdk/src/build/zuno-greeter" "$sdk/src/build/zuno-appcenter" "$sdk/src/build/zuno-windows" "$root/usr/bin/"
+  "$sdk/src/build/zuno-installer" "$sdk/src/build/zuno-greeter" "$sdk/src/build/zuno-appcenter" "$sdk/src/build/zuno-windows" "$sdk/src/build/zuno-android" "$root/usr/bin/"
 install -m644 "$repo/shell/spotlight/zuno-spotlight.desktop" "$repo/shell/settings/zuno-settings.desktop" \
   "$repo/shell/installer/zuno-installer.desktop" \
   "$repo/shell/appcenter/zuno-appcenter.desktop" \
-  "$repo/shell/windows/zuno-windows.desktop" "$repo/config/apps/mimeapps.list" \
+  "$repo/shell/windows/zuno-windows.desktop" "$repo/shell/android/zuno-android.desktop" "$repo/config/apps/mimeapps.list" \
   "$root/usr/share/applications/"
 
 echo "== 3/6 Desktop session, theme and apps"
@@ -136,6 +150,9 @@ install -m755 "$repo"/config/session/{zuno-session,zuno-wallpaper,zuno-screensho
 # App Center: Flathub as the source of apps. Adding it needs the network;
 # if that fails, the App Center offers to set it up on first use.
 mkdir -p "$root/var/lib/flatpak/exports/share/applications"
+install -Dm644 "$repo/config/appcenter/extras.json" "$root/usr/share/zunoos/appcenter/extras.json"   # GenOffice
+install -m755 "$repo/config/android/zuno-android-setup" "$root/usr/lib/zunoos/zuno-android-setup"
+install -Dm644 "$repo/config/android/id.zunoos.android-setup.policy" "$root/usr/share/polkit-1/actions/id.zunoos.android-setup.policy"
 in_root "$root" flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo \
   || echo "WARNING: Flathub was not added; the App Center will offer to set it up" >&2
 install -m755 "$repo/config/session/zuno-live-setup" "$root/usr/lib/zunoos/"

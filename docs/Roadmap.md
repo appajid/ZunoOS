@@ -39,7 +39,7 @@ A compact desktop operating system for x86-64 and ARM64 with a modern, macOS-lik
 
 ## Phase 3 · Install, setup and ZunoOS apps
 
-- [ ] App Center lists GenOffice as the office suite (x86-64 first).
+- [x] App Center offers GenOffice as the office suite: newest AppImage from its GitHub releases, checked against GitHub's SHA-256, unpacked in the home folder (no password), with updates and removal. On ARM64 it is listed but cannot be installed until an ARM64 Linux build exists.
 
 - [x] Graphical Installer (`zuno-installer`): language, keyboard, disk, account, time zone, summary, progress, restart. Opens in the live session. Checked end to end in the headless desktop onto a 20 GB disk image.
 - [x] Graphical login screen (`zuno-greeter`, in cage) for installed systems: clock, account, password, other accounts, Restart and Shut Down. Checked against a strict stand-in for greetd, including a wrong password.
@@ -55,9 +55,9 @@ A compact desktop operating system for x86-64 and ARM64 with a modern, macOS-lik
 - [ ] Settings pages that need system services, checked in the VM: Network, Bluetooth, Sound, Date & Time, Users & Accounts, Power & Battery, Language & Region, Printers & Scanners, Privacy & Security.
 - [ ] Settings: Software Update, Backup & Recovery, Accessibility, Applications, Search, Fonts, Developer.
 - [x] App Center, Linux apps from Flathub: Discover, categories, search, app pages with screenshot, Get/Open/Remove, Installed, Updates (all or one). Works from the Flathub catalog offline; LibreOffice is not listed. Tested here with a stand-in Flatpak; to check in the VM.
-- [x] Windows apps on x86-64: double-clicking an .exe or .msi opens a sheet (Install / Run Once); Wine comes from Flathub (org.winehq.Wine) on first use; one prefix per app; Launchpad entries from the installer's shortcuts; listed and removable in App Center. Tested here with a stand-in Wine.
+- [x] Windows apps on x86-64 (Wine Mono and Gecko prompts turned off per app): double-clicking an .exe or .msi opens a sheet (Install / Run Once); Wine comes from Flathub (org.winehq.Wine) on first use; one prefix per app; Launchpad entries from the installer's shortcuts; listed and removable in App Center. Tested here with a stand-in Wine.
 - [x] Windows apps on ARM64 (checked 23 December: 7-Zip installed and opened in the VM): Hangover 11.16 (Wine with FEX and Box64) is part of the ARM64 image (decided 23 December: in the image rather than downloaded later); the same sheet uses it. To check in the VM.
-- [ ] Android apps (Waydroid).
+- [ ] Android apps: Waydroid from trixie-backports in the image; double-clicking an .apk opens a sheet; Android support (about 800 MB) is set up on first use with the admin password; apps open in their own windows; Android's system apps are hidden; listed and removable in App Center. Software drawing in VMs. Tested here with a stand-in; to check in the VM.
 - [ ] Meet the [targets](Architecture.md#8-targets) on accelerated VMs.
 
 ## Phase 4 · Closed Beta (x86-64)
