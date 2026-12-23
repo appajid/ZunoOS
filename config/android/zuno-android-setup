@@ -18,16 +18,29 @@ systemctl enable --now waydroid-container.service >/dev/null
 
 # Graphics: Android needs a GPU that Mesa can drive with 3D. Without one
 # (QEMU's plain virtio-gpu, some ARM boards), use software drawing.
-prop=/var/lib/waydroid/waydroid_base.prop
 gpu3d=no
 for r in /dev/dri/renderD*; do [ -e "$r" ] && gpu3d=yes; done
 # QEMU's virtio-gpu has a render node but usually no 3D on the host side.
 for d in /sys/class/drm/card*/device/driver; do
   case "$(readlink -f "$d" 2>/dev/null)" in */virtio_gpu|*/virtio-gpu|*/bochs*|*/simpledrm) gpu3d=no ;; esac
 done
-if [ "$gpu3d" = no ] && [ -f "$prop" ]; then
-  sed -i '/^ro.hardware.gralloc=/d; /^ro.hardware.egl=/d' "$prop"
-  printf 'ro.hardware.gralloc=default\nro.hardware.egl=swiftshader\n' >> "$prop"
+# Waydroid rewrites waydroid_base.prop at every start, from waydroid.cfg; its
+# [properties] section is the place for lasting settings.
+if [ "$gpu3d" = no ]; then
+  python3 - <<'PY'
+import configparser
+path = "/var/lib/waydroid/waydroid.cfg"
+cfg = configparser.ConfigParser()
+cfg.read(path)
+if not cfg.has_section("properties"):
+    cfg.add_section("properties")
+cfg["properties"]["ro.hardware.gralloc"] = "default"
+cfg["properties"]["ro.hardware.egl"] = "swiftshader"
+with open(path, "w") as f:
+    cfg.write(f)
+PY
+  waydroid upgrade --offline >/dev/null 2>&1 || true
+  systemctl restart waydroid-container.service
   log "GPU software"
 fi
 log "DONE"
