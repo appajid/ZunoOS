@@ -376,7 +376,7 @@ public:
                                                : tr("Connect to the internet; the list downloads by itself when the App Center opens."));
         } else if (platform == "windows") {
             message(v, tr("Windows programs"),
-                    tr("These Windows programs are known to work on ZunoOS. Each is downloaded from its maker, "
+                    tr("These Windows programs usually work well on ZunoOS. Each is downloaded from its maker, "
                        "checked, and installed in a space of its own. To install another Windows program, "
                        "double-click its installer in Files."));
         }

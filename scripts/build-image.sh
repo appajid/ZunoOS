@@ -151,7 +151,7 @@ install -m755 "$repo"/config/session/{zuno-session,zuno-wallpaper,zuno-screensho
 # if that fails, the App Center offers to set it up on first use.
 mkdir -p "$root/var/lib/flatpak/exports/share/applications"
 install -Dm644 "$repo/config/appcenter/extras.json" "$root/usr/share/zunoos/appcenter/extras.json"   # GenOffice
-install -Dm644 "$repo/config/appcenter/windows.json" "$root/usr/share/zunoos/appcenter/windows.json"   # Windows programs known to work
+install -Dm644 "$repo/config/appcenter/windows.json" "$root/usr/share/zunoos/appcenter/windows.json"   # Windows programs that usually work with Wine
 install -m755 "$repo/config/android/zuno-android-setup" "$root/usr/lib/zunoos/zuno-android-setup"
 install -Dm644 "$repo/config/android/id.zunoos.android-setup.policy" "$root/usr/share/polkit-1/actions/id.zunoos.android-setup.policy"
 in_root "$root" flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo \
