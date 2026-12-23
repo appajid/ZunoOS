@@ -22,7 +22,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
   itself ZunoOS or use the logo in a way that suggests it comes from or is
   endorsed by the ZunoOS project. Please rename your version.
 - **Wallpapers** (`assets/wallpapers/`): the three ZunoOS wallpapers supplied by
-  the project owner; see `assets/wallpapers/library-sources.json`. They are not
+  the project owner, and the night wallpapers drawn by
+  `assets/wallpapers/make_night.py`; see `assets/wallpapers/library-sources.json`. They are not
   under the GPL and may be used only with ZunoOS.
 - **Fonts** (`assets/fonts/`): the Noto fonts are under the SIL Open Font
   License 1.1; see `assets/fonts/indic-v1/COPYRIGHT`.

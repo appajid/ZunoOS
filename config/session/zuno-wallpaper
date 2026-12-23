@@ -1,6 +1,25 @@
 #!/bin/sh
 # Desktop picture. The user's choice is a path in ~/.config/zunoos/wallpaper.
-conf="${XDG_CONFIG_HOME:-$HOME/.config}/zunoos/wallpaper"
-pic=/usr/share/zunoos/wallpapers/default.jpg
-[ -r "$conf" ] && [ -r "$(cat "$conf")" ] && pic="$(cat "$conf")"
+# In Dark mode a ZunoOS picture with a night partner (pairs.conf next to it)
+# shows the partner instead. ZUNO_DARK=1/0 (from Settings) overrides the mode.
+cfg="${XDG_CONFIG_HOME:-$HOME/.config}/zunoos"
+dir=${ZUNO_WALLPAPER_DIR:-/usr/share/zunoos/wallpapers}
+pic=$dir/default.jpg
+[ -r "$cfg/wallpaper" ] && [ -r "$(cat "$cfg/wallpaper")" ] && pic="$(cat "$cfg/wallpaper")"
+
+dark=${ZUNO_DARK:-}
+if [ -z "$dark" ]; then
+  mode=$(sed -n 's/^mode=//p' "$cfg/appearance.conf" 2>/dev/null | tail -1)
+  case "$mode" in
+    dark) dark=1 ;;
+    auto) busctl --user call org.freedesktop.portal.Desktop /org/freedesktop/portal/desktop \
+            org.freedesktop.portal.Settings Read ss org.freedesktop.appearance color-scheme 2>/dev/null |
+            grep -q ' 1$' && dark=1 ;;
+  esac
+fi
+if [ "$dark" = 1 ] && [ "$(dirname "$pic")" = "$dir" ] && [ -r "$dir/pairs.conf" ]; then
+  night=$(awk -v b="$(basename "$pic")" '$1 == b { print $2 }' "$dir/pairs.conf")
+  [ -n "$night" ] && [ -r "$dir/$night" ] && pic=$dir/$night
+fi
+[ -n "${ZUNO_WALLPAPER_PRINT:-}" ] && { echo "$pic"; exit 0; }   # tests
 exec swaybg -m fill -i "$pic"

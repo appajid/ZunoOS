@@ -24,6 +24,7 @@
 #include <QPainter>
 #include <QPainterPath>
 #include <QProcess>
+#include <QProcessEnvironment>
 #include <QProgressBar>
 #include <QSettings>
 #include <QSlider>
@@ -142,7 +143,18 @@ Page *appearancePage() {
         group->addButton(b, i);
         mh->addWidget(b);
     }
-    QObject::connect(group, &QButtonGroup::idClicked, modes, [keys](int id) { setAppearance("mode", keys[id]); });
+    QObject::connect(group, &QButtonGroup::idClicked, modes, [keys](int id) {
+        setAppearance("mode", keys[id]);
+        // The desktop picture switches to its night partner in Dark mode.
+        QProcess::execute("pkill", {"-x", "swaybg"});
+        QProcess wp;
+        auto env = QProcessEnvironment::systemEnvironment();
+        if (keys[id] != "auto") env.insert("ZUNO_DARK", keys[id] == "dark" ? "1" : "0");
+        else env.remove("ZUNO_DARK");
+        wp.setProcessEnvironment(env);
+        wp.setProgram("zuno-wallpaper");
+        wp.startDetached();
+    });
     g->row(QObject::tr("Appearance"), modes);
 
     auto *colors = new QWidget;

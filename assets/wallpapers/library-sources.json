@@ -20,5 +20,14 @@
       "sha256": "9b72b952df6abe0b8c98291a0e57caaad3630c3d50310c3033aa7826620becd4"
     }
   ],
-  "held_back": "Pictures 3-9 (stock photos) were removed on 24 December 2026 until a licence to redistribute them is bought. They are kept outside Git in assets/wallpapers/held-unlicensed/."
+  "held_back": "Pictures 3-9 (stock photos) were removed on 24 December 2026 until a licence to redistribute them is bought. They are kept outside Git in assets/wallpapers/held-unlicensed/.",
+  "night": {
+    "files": [
+      "night-1.jpg",
+      "night-2.jpg",
+      "night-3.jpg"
+    ],
+    "made_by": "assets/wallpapers/make_night.py (original artwork, 2560x1440)",
+    "dark_partners": "library-v1/pairs.conf"
+  }
 }

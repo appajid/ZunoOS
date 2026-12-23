@@ -184,7 +184,7 @@ install -m644 "$repo/config/greetd/config.toml" "$root/etc/greetd/config.toml"
 install -m755 "$repo/config/greetd/zuno-greetd-config" "$root/usr/lib/zunoos/zuno-greetd-config"
 install -Dm644 "$repo/config/greetd/greetd-zunoos.conf" "$root/etc/systemd/system/greetd.service.d/zunoos.conf"
 install -m644 "$repo/config/qt6ct/qt6ct.conf" "$root/etc/skel/.config/qt6ct/"
-cp "$repo"/assets/wallpapers/library-v1/[0-9].jpg "$root/usr/share/zunoos/wallpapers/"
+cp "$repo"/assets/wallpapers/library-v1/[0-9].jpg "$repo"/assets/wallpapers/library-v1/night-[0-9].jpg "$repo/assets/wallpapers/library-v1/pairs.conf" "$root/usr/share/zunoos/wallpapers/"
 cp "$repo/assets/wallpapers/library-v1/0.jpg" "$root/usr/share/zunoos/wallpapers/default.jpg"
 cp "$repo"/assets/branding/original/*.svg "$root/usr/share/zunoos/branding/"
 # A checkout can be private to its owner; every user must be able to read these.
