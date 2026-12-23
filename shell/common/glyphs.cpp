@@ -114,6 +114,15 @@ void drawGlyph(QPainter &p, const QRectF &r, Glyph g, const QColor &c) {
         p.drawLine(QPointF(12, 12), QPointF(12, 7));
         p.drawLine(QPointF(12, 12), QPointF(15.5, 14));
         break;
+    case Glyph::History: {   // a clock with an arrow going back (backups)
+        p.drawArc(QRectF(3.5, 3.5, 17, 17), 200 * 16, -310 * 16);
+        const QPointF tip(4.2, 8.6);
+        p.drawLine(tip, tip + QPointF(-0.6, 3.4));
+        p.drawLine(tip, tip + QPointF(3.3, 0.9));
+        p.drawLine(QPointF(12, 12), QPointF(12, 7.5));
+        p.drawLine(QPointF(12, 12), QPointF(15, 14));
+        break;
+    }
     case Glyph::Battery:
         p.drawRoundedRect(QRectF(2.5, 7, 17, 10), 2.5, 2.5);
         p.setBrush(c);

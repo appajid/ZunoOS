@@ -1,0 +1,10 @@
+[Unit]
+Description=Back up your home folder every hour (Settings > Backup)
+
+[Timer]
+OnStartupSec=10min
+OnUnitActiveSec=15min
+RandomizedDelaySec=2min
+
+[Install]
+WantedBy=timers.target

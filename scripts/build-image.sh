@@ -155,6 +155,10 @@ install -Dm644 "$repo/config/appcenter/windows.json" "$root/usr/share/zunoos/app
 install -m755 "$repo/config/android/zuno-android-setup" "$root/usr/lib/zunoos/zuno-android-setup"
 install -m755 "$repo/config/users/zuno-password" "$repo/config/users/zuno-users" "$root/usr/lib/zunoos/"
 install -m644 "$repo/config/users/id.zunoos.password.policy" "$repo/config/users/id.zunoos.users.policy" "$root/usr/share/polkit-1/actions/"
+# Backup: hourly copies of the home folder to the drive chosen in Settings.
+install -m755 "$repo/config/backup/zuno-backup" "$root/usr/bin/"
+install -m644 "$repo/config/backup/zuno-backup.service" "$repo/config/backup/zuno-backup.timer" "$root/usr/lib/systemd/user/"
+in_root "$root" systemctl --global enable zuno-backup.timer >/dev/null 2>&1 || { mkdir -p "$root/etc/systemd/user/timers.target.wants"; ln -sf /usr/lib/systemd/user/zuno-backup.timer "$root/etc/systemd/user/timers.target.wants/zuno-backup.timer"; }
 # Software Update: releases of ZUNO_UPDATE_REPO on GitHub, signed with the
 # owner's update key (public part in config/update/keyring.pem).
 install -m755 "$repo/config/update/zuno-system-update" "$root/usr/lib/zunoos/"

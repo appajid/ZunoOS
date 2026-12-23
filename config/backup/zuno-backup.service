@@ -1,0 +1,9 @@
+[Unit]
+Description=ZunoOS backup of your home folder
+Documentation=file:/usr/bin/zuno-backup
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/zuno-backup auto
+Nice=10
+IOSchedulingClass=idle
