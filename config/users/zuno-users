@@ -1,0 +1,43 @@
+#!/bin/sh
+# zuno-users: adds or removes a person's account. Run through pkexec; an
+# administrator's password is asked first (polkit, id.zunoos.users).
+#
+#   zuno-users add       standard input: user name, full name, password, admin (yes/no)
+#   zuno-users remove USER [--delete-files]
+# Output: OK, or a word saying what is wrong.
+set -eu
+[ -n "${PKEXEC_UID:-}" ] || { echo FAILED; exit 2; }
+caller=$(getent passwd "$PKEXEC_UID" | cut -d: -f1)
+owner=$(sed -n 's/^disk_owner=//p; s/^autologin_after_unlock=//p' /etc/zunoos/login.conf 2>/dev/null | head -n1)
+
+case "${1:-}" in
+add)
+  IFS= read -r user || { echo FAILED; exit 2; }
+  IFS= read -r name || { echo FAILED; exit 2; }
+  IFS= read -r password || { echo FAILED; exit 2; }
+  IFS= read -r admin || admin=no
+  printf '%s' "$user" | grep -Eq '^[a-z][a-z0-9_-]{0,31}$' || { echo BAD_NAME; exit 1; }
+  ! getent passwd "$user" >/dev/null || { echo NAME_TAKEN; exit 1; }
+  [ ${#password} -ge 8 ] || { echo TOO_SHORT; exit 1; }
+  case "$name" in *:*|*,*) echo BAD_FULL_NAME; exit 1 ;; esac
+  groups=
+  [ "$admin" = yes ] && groups=sudo
+  for g in netdev video audio bluetooth lpadmin plugdev; do
+    getent group $g >/dev/null && groups=${groups:+$groups,}$g
+  done
+  useradd --create-home --comment "$name" ${groups:+--groups "$groups"} --shell /bin/bash "$user"
+  printf '%s:%s\n' "$user" "$password" | chpasswd
+  unset password
+  echo OK ;;
+remove)
+  user=${2:-}
+  uid=$(getent passwd "$user" | cut -d: -f3)
+  [ -n "$uid" ] && [ "$uid" -ge 1000 ] && [ "$uid" -lt 60000 ] || { echo NO_SUCH_USER; exit 1; }
+  [ "$user" != "$caller" ] || { echo IS_YOU; exit 1; }
+  [ "$user" != "$owner" ] || { echo DISK_OWNER; exit 1; }
+  ! loginctl list-users --no-legend 2>/dev/null | awk '{print $2}' | grep -qx "$user" || { echo SIGNED_IN; exit 1; }
+  if [ "${3:-}" = --delete-files ]; then userdel --remove "$user" 2>/dev/null || userdel "$user"
+  else userdel "$user"; fi
+  echo OK ;;
+*) echo FAILED; exit 2 ;;
+esac

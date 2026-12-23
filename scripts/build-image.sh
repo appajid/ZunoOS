@@ -153,6 +153,8 @@ mkdir -p "$root/var/lib/flatpak/exports/share/applications"
 install -Dm644 "$repo/config/appcenter/extras.json" "$root/usr/share/zunoos/appcenter/extras.json"   # GenOffice
 install -Dm644 "$repo/config/appcenter/windows.json" "$root/usr/share/zunoos/appcenter/windows.json"   # Windows programs that usually work with Wine
 install -m755 "$repo/config/android/zuno-android-setup" "$root/usr/lib/zunoos/zuno-android-setup"
+install -m755 "$repo/config/users/zuno-password" "$repo/config/users/zuno-users" "$root/usr/lib/zunoos/"
+install -m644 "$repo/config/users/id.zunoos.password.policy" "$repo/config/users/id.zunoos.users.policy" "$root/usr/share/polkit-1/actions/"
 install -Dm644 "$repo/config/android/id.zunoos.android-setup.policy" "$root/usr/share/polkit-1/actions/id.zunoos.android-setup.policy"
 in_root "$root" flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo \
   || echo "WARNING: Flathub was not added; the App Center will offer to set it up" >&2

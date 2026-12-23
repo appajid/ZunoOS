@@ -127,6 +127,11 @@ void drawGlyph(QPainter &p, const QRectF &r, Glyph g, const QColor &c) {
         p.setBrush(c);
         p.drawRoundedRect(QRectF(6, 11, 12, 9), 2, 2);
         break;
+    case Glyph::Person:
+        p.setBrush(c);
+        p.drawEllipse(QPointF(12, 8.5), 4, 4);
+        p.drawChord(QRectF(4.5, 14, 15, 13), 0, 180 * 16);
+        break;
     case Glyph::Check:
         p.drawPolyline(QPolygonF{QPointF(5, 12.5), QPointF(10, 17), QPointF(19, 7)});
         break;

@@ -19,6 +19,9 @@ Page *soundPage();
 Page *dateTimePage();
 Page *powerPage();
 
+// In users.cpp.
+Page *usersPage();
+
 // In setup.cpp: the first-login Setup Assistant.
 int runSetup(QApplication &app, int startStep);
 

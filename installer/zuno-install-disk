@@ -151,7 +151,7 @@ chroot "$target" systemctl disable zuno-live-setup.service >/dev/null 2>&1 || tr
 # The disk password is this person's password, so unlocking the disk at
 # start-up also signs them in (zuno-greetd-config).
 mkdir -p "$target/etc/zunoos"
-echo "autologin_after_unlock=$user" > "$target/etc/zunoos/login.conf"
+printf 'disk_owner=%s\nautologin_after_unlock=%s\n' "$user" "$user" > "$target/etc/zunoos/login.conf"
 
 # ---------------------------------------------------------------- 6 boot menu
 step 6 "Installing the boot menu"
