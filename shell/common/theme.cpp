@@ -52,7 +52,9 @@ bool dark() {
 
 int dockIcon() { return qBound(32, conf().value("Dock/size", 48).toInt(), 80); }
 int dockIconMax() {
-    return conf().value("Dock/magnify", true).toBool() ? qMin(dockIcon() * 3 / 2, 112) : dockIcon();
+    // Accessibility > Reduce motion turns the Dock's magnification off.
+    const bool magnify = conf().value("Dock/magnify", true).toBool() && !conf().value("Accessibility/reduceMotion", false).toBool();
+    return magnify ? qMin(dockIcon() * 3 / 2, 112) : dockIcon();
 }
 
 QList<QColor> accentChoices() {
@@ -99,8 +101,10 @@ QColor accent() {
 }
 
 QFont uiFont(int px, int weight) {
+    // Accessibility > Text size: 100, 115, 130 or 150 per cent.
+    static const int scale = qBound(100, conf().value("Accessibility/textScale", 100).toInt(), 150);
     QFont f("Inter");
-    f.setPixelSize(px);
+    f.setPixelSize(qRound(px * scale / 100.0));
     f.setWeight(QFont::Weight(weight));
     f.setHintingPreference(QFont::PreferNoHinting);
     return f;

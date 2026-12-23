@@ -127,6 +127,16 @@ void drawGlyph(QPainter &p, const QRectF &r, Glyph g, const QColor &c) {
         p.setBrush(c);
         p.drawRoundedRect(QRectF(6, 11, 12, 9), 2, 2);
         break;
+    case Glyph::Access:
+        p.drawEllipse(QPointF(12, 12), 9, 9);
+        p.setBrush(c);
+        p.drawEllipse(QPointF(12, 7), 1.6, 1.6);
+        p.setBrush(Qt::NoBrush);
+        p.drawLine(QPointF(7.5, 10), QPointF(16.5, 10));
+        p.drawLine(QPointF(12, 10), QPointF(12, 14));
+        p.drawLine(QPointF(12, 14), QPointF(9.5, 18));
+        p.drawLine(QPointF(12, 14), QPointF(14.5, 18));
+        break;
     case Glyph::Globe:
         p.drawEllipse(QPointF(12, 12), 8.5, 8.5);
         p.drawEllipse(QRectF(8, 3.5, 8, 17));

@@ -80,6 +80,22 @@ QByteArray buildRc() {
                 QString::number(input(pad ? "touchpadSpeed" : "mouseSpeed", 0.0).toDouble(), 'f', 2));
         if (pad) setText(doc, child(doc, dev, "tap"), yesNo(input("tapToClick", true).toBool()));
     }
+    // Accessibility: zoom the whole screen with Super + = and Super + - (labwc's magnifier).
+    if (input("a11y/zoomKeys", true).toBool()) {
+        bool have = false;
+        for (QDomElement k = kb.firstChildElement("keybind"); !k.isNull(); k = k.nextSiblingElement("keybind"))
+            have = have || k.attribute("key") == "W-equal";
+        if (!have) {
+            for (auto [key, act] : {std::pair{"W-equal", "ZoomIn"}, std::pair{"W-minus", "ZoomOut"}, std::pair{"W-0", "ToggleMagnify"}}) {
+                QDomElement b = doc.createElement("keybind");
+                b.setAttribute("key", key);
+                QDomElement a = doc.createElement("action");
+                a.setAttribute("name", act);
+                b.appendChild(a);
+                kb.appendChild(b);
+            }
+        }
+    }
     // Qt writes attributes in no fixed order, but labwc 0.8 needs an
     // action's name first: <action name="Execute" command="..."/>. Without
     // this, the keyboard shortcuts (Super+Space and the rest) are dropped.
@@ -91,7 +107,14 @@ QByteArray buildRc() {
 QByteArray buildEnvironment() {
     QByteArray out;
     for (const QByteArray &line : readAll(systemLabwcFile("environment")).split('\n'))
-        if (!line.startsWith("XKB_DEFAULT_LAYOUT=") && !line.isEmpty()) out += line + '\n';
+        if (!line.startsWith("XKB_DEFAULT_LAYOUT=") && !line.startsWith("XCURSOR_SIZE=") &&
+            !line.startsWith("QT_FONT_DPI=") && !line.isEmpty())
+            out += line + '\n';
+    // Accessibility: pointer size, and larger text in other Qt apps.
+    const int cursor = input("a11y/cursorSize", 24).toInt();
+    out += "XCURSOR_SIZE=" + QByteArray::number(qBound(24, cursor, 64)) + '\n';
+    const int text = QSettings(configDir() + "/appearance.conf", QSettings::IniFormat).value("Accessibility/textScale", 100).toInt();
+    if (text > 100 && text <= 150) out += "QT_FONT_DPI=" + QByteArray::number(96 * text / 100) + '\n';
     const QString layout = input("layout", "us").toString();
     if (QRegularExpression("^[a-z]{2,8}(,[a-z]{2,8}){0,3}$").match(layout).hasMatch())
         out += "XKB_DEFAULT_LAYOUT=" + layout.toLatin1() + '\n';
