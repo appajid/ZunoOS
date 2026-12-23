@@ -148,6 +148,10 @@ printf '%s:%s\n' "$user" "$password" | chroot "$target" chpasswd
 unset password
 # The live session's automatic sign-in does not apply to an installed system.
 chroot "$target" systemctl disable zuno-live-setup.service >/dev/null 2>&1 || true
+# The disk password is this person's password, so unlocking the disk at
+# start-up also signs them in (zuno-greetd-config).
+mkdir -p "$target/etc/zunoos"
+echo "autologin_after_unlock=$user" > "$target/etc/zunoos/login.conf"
 
 # ---------------------------------------------------------------- 6 boot menu
 step 6 "Installing the boot menu"

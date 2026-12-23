@@ -143,6 +143,8 @@ install -m644 "$repo/config/session/zuno-live-setup.service" "$root/etc/systemd/
 install -m644 "$repo/config/session/zunoos.desktop" "$root/usr/share/wayland-sessions/"
 install -m644 "$repo/shell/dock/dock.conf" "$root/etc/xdg/zunoos/"
 install -m644 "$repo/config/greetd/config.toml" "$root/etc/greetd/config.toml"
+install -m755 "$repo/config/greetd/zuno-greetd-config" "$root/usr/lib/zunoos/zuno-greetd-config"
+install -Dm644 "$repo/config/greetd/greetd-zunoos.conf" "$root/etc/systemd/system/greetd.service.d/zunoos.conf"
 install -m644 "$repo/config/qt6ct/qt6ct.conf" "$root/etc/skel/.config/qt6ct/"
 cp "$repo"/assets/wallpapers/library-v1/[0-9].jpg "$root/usr/share/zunoos/wallpapers/"
 cp "$repo/assets/wallpapers/library-v1/0.jpg" "$root/usr/share/zunoos/wallpapers/default.jpg"

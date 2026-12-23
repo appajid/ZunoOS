@@ -418,6 +418,13 @@ public:
         const QString prefix = root() + "/" + id + "/prefix";
         QList<Shortcut> found = wineShortcuts(id, prefix);
         if (found.isEmpty()) found = programFiles(prefix);
+        // The program itself first; help, manuals and web links last and not
+        // chosen by default (7-Zip makes "7-Zip Help" next to "7-Zip File Manager").
+        static const QRegularExpression extra("help|manual|readme|documentation|website|homepage|licen[cs]e|what'?s new",
+                                              QRegularExpression::CaseInsensitiveOption);
+        std::stable_sort(found.begin(), found.end(), [](const Shortcut &a, const Shortcut &b) {
+            return !extra.match(a.name).hasMatch() && extra.match(b.name).hasMatch();
+        });
         if (found.isEmpty()) {
             title->setText(tr("Nothing was installed"));
             text->setText(tr("The installer closed without installing a program. If it showed an error, this program "
@@ -436,7 +443,9 @@ public:
         QList<QCheckBox *> boxes;
         for (const Shortcut &s : found) {
             auto *c = new QCheckBox(s.name);
-            c->setChecked(found.size() <= 3 || boxes.isEmpty());
+            static const QRegularExpression extraName("help|manual|readme|documentation|website|homepage|licen[cs]e",
+                                                      QRegularExpression::CaseInsensitiveOption);
+            c->setChecked(!extraName.match(s.name).hasMatch() && (found.size() <= 3 || boxes.isEmpty()));
             body->addWidget(c);
             boxes << c;
         }

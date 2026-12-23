@@ -1,0 +1,19 @@
+#!/bin/sh
+# Runs before greetd starts. One password at start-up: when the data disk
+# was unlocked with the person's password, they are signed in without being
+# asked again, as macOS does with FileVault. After logging out, or on any
+# later greetd start, the login screen asks as usual.
+#
+# The installer names the person in /etc/zunoos/login.conf:
+#   autologin_after_unlock=USER
+set -eu
+mkdir -p /run/zunoos
+out=/run/zunoos/greetd.toml
+cp /etc/greetd/config.toml "$out"
+user=$(sed -n 's/^autologin_after_unlock=//p' /etc/zunoos/login.conf 2>/dev/null | head -n1)
+if [ -n "$user" ] && [ -e /dev/mapper/zunodata ] && [ ! -e /run/zunoos/signed-in-once ] &&
+   id "$user" >/dev/null 2>&1 && ! grep -q '^\[initial_session\]' "$out"; then
+  printf '\n[initial_session]\ncommand = "zuno-session"\nuser = "%s"\n' "$user" >> "$out"
+  touch /run/zunoos/signed-in-once   # only for the first start after unlocking
+fi
+chmod 644 "$out"
