@@ -1,8 +1,10 @@
 [Unit]
 Description=Mark this ZunoOS system as started fine
 ConditionKernelCommandLine=rauc.slot
-After=graphical.target boot-state.mount
-Requires=boot-state.mount
+After=graphical.target
+# The unit for /boot-state is "boot\x2dstate.mount"; naming the path avoids
+# getting that escaping wrong (which stopped this service from running).
+RequiresMountsFor=/boot-state
 
 [Service]
 Type=oneshot
