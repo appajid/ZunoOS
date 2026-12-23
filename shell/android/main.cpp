@@ -226,37 +226,74 @@ public:
         timer->start(2000);
     }
 
+    // "RUNNING" means the container is up; Android itself needs longer before
+    // it can install apps. It is ready when it can list its apps.
     void install() {
+        busy(tr("Starting Android…"), tr("Android is getting ready. The first start takes a few minutes."));
+        auto *timer = new QTimer(this);
+        auto *clock = new QElapsedTimer;
+        clock->start();
+        connect(timer, &QTimer::timeout, this, [this, timer, clock] {
+            const bool ready = run({"app", "list"}, 10000).contains("packageName", Qt::CaseInsensitive);
+            if (!ready && clock->elapsed() < 240000) return;
+            timer->stop();
+            timer->deleteLater();
+            delete clock;
+            attempt(1);
+        });
+        timer->start(3000);
+    }
+
+    void attempt(int n) {
         busy(tr("Installing “%1”…").arg(QFileInfo(apk).completeBaseName()), tr("This takes a moment."));
         before = androidEntries();
         auto *p = new QProcess(this);
         p->setProcessChannelMode(QProcess::MergedChannels);
-        connect(p, &QProcess::finished, this, [this, p](int code) {
+        connect(p, &QProcess::finished, this, [this, p, n](int code) {
             const QString out = QString::fromUtf8(p->readAll());
             p->deleteLater();
-            if (code != 0 || out.contains("Failed", Qt::CaseInsensitive)) {
-                stop(tr("The app could not be installed"),
-                     tr("It may be made for a different kind of processor, or need Google services."));
-                return;
-            }
-            // Waydroid adds the Launchpad entry a moment after installing.
+            // Waydroid adds the Launchpad entry a moment after installing; its
+            // appearing is the sign that the app really was installed.
             auto *timer = new QTimer(this);
             auto *tries = new int(0);
-            connect(timer, &QTimer::timeout, this, [this, timer, tries] {
+            connect(timer, &QTimer::timeout, this, [this, timer, tries, out, code, n] {
                 // Android may add entries for its own apps too; keep the person's app.
                 static const QRegularExpression system("^waydroid\\.(com\\.android\\.|org\\.lineageos\\.|com\\.google\\.android\\.)");
                 QSet<QString> now;
                 for (const QString &e : androidEntries() - before)
                     if (!system.match(e).hasMatch()) now << e;
-                if (now.isEmpty() && ++*tries < 15) return;
+                if (now.isEmpty() && ++*tries < 20) return;
                 timer->stop();
                 timer->deleteLater();
                 delete tries;
-                done(now.isEmpty() ? QString() : appsDir() + "/" + *now.begin());
+                if (!now.isEmpty()) {
+                    done(appsDir() + "/" + *now.begin());
+                } else if (n < 3) {
+                    QTimer::singleShot(10000, this, [this, n] { attempt(n + 1); });   // Android may still be busy
+                } else {
+                    failed(out, code);
+                }
             });
             timer->start(1000);
         });
         p->start("waydroid", {"app", "install", apk});
+    }
+
+    void failed(const QString &out, int code) {
+        const QString logDir = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + "/zunoos";
+        QDir().mkpath(logDir);
+        if (QFile f(logDir + "/android-install.log"); f.open(QIODevice::WriteOnly | QIODevice::Truncate))
+            f.write(("waydroid app install " + apk + "\nexit code " + QString::number(code) + "\n" + out).toUtf8());
+        QString reason;
+        for (const QString &l : out.split('\n', Qt::SkipEmptyParts))
+            if (!l.trimmed().isEmpty()) reason = l.trimmed();
+        stop(tr("The app could not be installed"),
+             tr("It may be made for a different kind of processor, or need Google services."));
+        detail->setText(tr("Details: %1\nFull log: %2").arg(reason.isEmpty() ? tr("no message, exit code %1").arg(code)
+                                                                             : reason.left(160),
+                                                           logDir + "/android-install.log"));
+        detail->setTextInteractionFlags(Qt::TextSelectableByMouse);
+        detail->show();
     }
 
     void done(const QString &entry) {
