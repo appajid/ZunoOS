@@ -22,6 +22,8 @@ for m in xts aes aes_generic aes_arm64 aes_ce_blk aes_ce_cipher aesni_intel sha2
   manual_add_modules "$m" 2>/dev/null || true
 done
 install -D -m755 /usr/lib/zunoos/initramfs/zuno-trial "$DESTDIR/scripts/zuno-trial"
+# The friendly password prompt (the keyscript in crypttab).
+install -D -m755 /usr/lib/zunoos/initramfs/zuno-askpass "$DESTDIR/lib/cryptsetup/scripts/zuno-askpass"
 # cryptsetup's own hook cannot see the data partition while the image is
 # built (there is no disk yet). Keep the entry aside; the local-top script
 # hands it to cryptsetup only when an installed system starts.

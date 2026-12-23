@@ -1,0 +1,16 @@
+#!/bin/sh
+# Asks for the password that unlocks the data partition when an installed
+# ZunoOS starts (a cryptsetup keyscript, run in the initramfs). It prints the
+# password for cryptsetup and nothing else.
+#
+# The ZunoOS start screen shows the prompt when Plymouth is running; otherwise
+# it is asked on the console. CRYPTTAB_TRIED counts earlier wrong passwords.
+if [ "${CRYPTTAB_TRIED:-0}" -gt 0 ] 2>/dev/null; then
+  prompt="That password is not right. Try again"
+else
+  prompt="Enter your password to start ZunoOS"
+fi
+if command -v plymouth >/dev/null 2>&1 && plymouth --ping 2>/dev/null; then
+  plymouth ask-for-password --prompt="$prompt" && exit 0
+fi
+exec /lib/cryptsetup/askpass "$prompt: "

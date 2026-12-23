@@ -1,6 +1,6 @@
 # The encrypted data partition, unlocked in the initramfs with the password
-# chosen at installation (Plymouth shows the prompt). This is not /etc/crypttab:
+# chosen at installation (zuno-askpass asks for it on the start screen). This is not /etc/crypttab:
 # systemd must not wait for it, because a live (installer) boot has no such
 # partition, and on an installed system the initramfs has already unlocked it.
 # The initramfs uses it only when it starts an installed system (rauc.slot=).
-zunodata PARTLABEL=ZUNOSTATE none luks,discard,tries=3
+zunodata PARTLABEL=ZUNOSTATE none luks,discard,tries=3,keyscript=/lib/cryptsetup/scripts/zuno-askpass
