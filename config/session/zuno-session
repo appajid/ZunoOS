@@ -8,6 +8,9 @@
 if command -v systemd-detect-virt >/dev/null && systemd-detect-virt -q --vm; then
   export WLR_NO_HARDWARE_CURSORS=1
 fi
+# Language & Region, as chosen in Settings (this person's own choice).
+conf=${XDG_CONFIG_HOME:-$HOME/.config}/zunoos/locale.conf
+if [ -r "$conf" ]; then set -a; . "$conf"; set +a; fi
 # Apps the App Center puts in the home folder (GenOffice, Windows and Android
 # apps) need this to exist before Launchpad starts watching it.
 mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}/applications"

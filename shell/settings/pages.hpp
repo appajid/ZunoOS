@@ -22,6 +22,9 @@ Page *powerPage();
 // In users.cpp.
 Page *usersPage();
 
+// In region.cpp.
+Page *regionPage();
+
 // In setup.cpp: the first-login Setup Assistant.
 int runSetup(QApplication &app, int startStep);
 
