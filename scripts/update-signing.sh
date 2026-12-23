@@ -48,6 +48,18 @@ fi
 umask 077
 mkdir -p "$keys"
 
+ask() {  # ask VAR WHAT: read a passphrase twice, without showing it
+  local one two
+  while :; do
+    read -r -s -p "Passphrase for $2: " one; echo
+    [ ${#one} -ge 8 ] || { echo "Use at least 8 characters."; continue; }
+    read -r -s -p "Type it again: " two; echo
+    [ "$one" = "$two" ] && break
+    echo "They did not match; try again."
+  done
+  export "$1=$one"
+}
+
 new_key() {
   [ -e "$keys/sign.key" ] && die "$keys already has an update key. Builds already in use trust it; making a new one would stop them updating."
   cd "$keys"
@@ -81,17 +93,21 @@ subjectKeyIdentifier = hash
 authorityKeyIdentifier = keyid
 C
   : > index.txt; echo 1000 > crlnumber
-  echo "== The root key. Choose a passphrase for it; it is only needed to make a new signing key."
-  openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -aes-256-cbc -out ca.key
-  openssl req -new -x509 -config ca.cnf -extensions root -key ca.key -days 7300 \
+  # Each passphrase is asked for once (twice to confirm) and handed to openssl
+  # through the environment, never on a command line.
+  ask ZUNO_ROOT_PASS "the root key (only needed to make a new signing key)"
+  ask ZUNO_SIGN_PASS "the signing key (you type it for every update)"
+  trap 'unset ZUNO_ROOT_PASS ZUNO_SIGN_PASS; rm -f "$keys"/ca.key "$keys"/sign.key "$keys"/sign.csr' ERR
+  echo "== Making the keys"
+  openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -aes-256-cbc -pass env:ZUNO_ROOT_PASS -out ca.key
+  openssl req -new -x509 -config ca.cnf -extensions root -key ca.key -passin env:ZUNO_ROOT_PASS -days 7300 \
     -subj "/O=ZunoOS/CN=ZunoOS Update Root" -out ca.pem
-  echo "== The signing key. Choose a passphrase for it; you type it for every update."
-  openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -aes-256-cbc -out sign.key
-  openssl req -new -key sign.key -subj "/O=ZunoOS/CN=ZunoOS Update Signing" -out sign.csr
-  echo "== Signing it with the root key (root key passphrase)."
-  openssl ca -batch -config ca.cnf -extensions signer -days 3650 -notext -in sign.csr -out sign.pem
-  echo "== Writing the revocation list (root key passphrase)."
-  openssl ca -config ca.cnf -gencrl -out crl.pem
+  openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -aes-256-cbc -pass env:ZUNO_SIGN_PASS -out sign.key
+  openssl req -new -key sign.key -passin env:ZUNO_SIGN_PASS -subj "/O=ZunoOS/CN=ZunoOS Update Signing" -out sign.csr
+  openssl ca -batch -config ca.cnf -extensions signer -days 3650 -notext -passin env:ZUNO_ROOT_PASS -in sign.csr -out sign.pem 2>/dev/null
+  openssl ca -config ca.cnf -gencrl -passin env:ZUNO_ROOT_PASS -out crl.pem 2>/dev/null
+  trap - ERR
+  unset ZUNO_ROOT_PASS ZUNO_SIGN_PASS
   rm -f sign.csr ./*.old ./*[0-9A-F].pem
   cat ca.pem crl.pem > keyring.pem
   openssl verify -CAfile ca.pem -purpose any sign.pem >/dev/null || die "the new key does not verify"
