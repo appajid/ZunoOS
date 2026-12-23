@@ -4,7 +4,7 @@
 #   after=300   seconds without use before locking (0: never)
 #   sleep=1     lock when the computer goes to sleep
 # Started with the session; Settings starts it again after a change.
-[ -d /run/live/medium ] && exit 0   # the live USB session has no password
+grep -qw boot=live /proc/cmdline && exit 0   # the live USB session has no password
 conf="${XDG_CONFIG_HOME:-$HOME/.config}/zunoos/lock.conf"
 after=$(sed -n 's/^after=//p' "$conf" 2>/dev/null | tail -1); after=${after:-300}
 sleep=$(sed -n 's/^sleep=//p' "$conf" 2>/dev/null | tail -1); sleep=${sleep:-1}
