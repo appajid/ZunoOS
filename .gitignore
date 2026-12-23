@@ -42,3 +42,6 @@ __pycache__/
 
 # Stock wallpapers without a redistribution licence (see NOTICE.md)
 assets/wallpapers/held-unlicensed/
+
+# Hand-off folder for files from Claude (archives, backups); never part of the project
+Claude outputs/
