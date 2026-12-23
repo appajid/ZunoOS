@@ -9,6 +9,8 @@
 #include <QSet>
 #include <QStringList>
 
+class QNetworkAccessManager;
+
 namespace zuno::appcenter {
 
 struct AppInfo {
@@ -18,6 +20,11 @@ struct AppInfo {
     QStringList categories;    // AppStream main categories: Graphics, AudioVideo, ...
     QString iconPath;          // cached 128x128 icon from the AppStream data
     QString screenshot;        // a screenshot thumbnail URL, if any
+    // Apps ZunoOS offers that are not on Flathub (GenOffice): downloaded from
+    // the maker's GitHub releases and kept in the person's home folder.
+    QString source = "flathub";   // "flathub" or "zunoos"
+    QString github, asset;        // owner/repo, and a pattern for the release file
+    QString unavailable;          // why it cannot be installed on this computer
     QIcon icon() const;
 };
 
@@ -52,6 +59,8 @@ public:
     void remove(const QString &id);
     void update(const QString &id = {});   // empty: update everything
     void open(const QString &id);
+    int progress(const QString &id) const { return downloads.value(id, -1); }   // percent, or -1
+    int flathubCount() const { return catalog.size() - extras.size(); }
 
 signals:
     void changed();                                    // anything shown may have changed
@@ -63,6 +72,12 @@ private:
     void readInstalled();
     void readUpdates();
     void run(const QString &id, const QStringList &args, const QString &what);
+    void loadExtras();
+    void mergeExtras();
+    void installExtra(const QString &id);
+    void unpackExtra(const QString &id, const QString &file, const QString &version);
+    void checkExtraUpdates();
+    QString extraDir(const QString &id) const;
 
     bool flathub = false;
     QString appstreamDir;
@@ -70,8 +85,13 @@ private:
     QHash<QString, int> index;
     QSet<QString> installedIds;
     QList<Installed> installedList;
-    QList<Update> updateList;
+    QList<Update> updateList, flatpakUpdates;
+    void rebuildUpdates();
     QSet<QString> busy;
+    QList<AppInfo> extras;
+    QHash<QString, int> downloads;
+    QHash<QString, QString> latest;   // extra app id -> newest version on GitHub
+    QNetworkAccessManager *net = nullptr;
 };
 
 // The categories shown in the sidebar: AppStream name and label.

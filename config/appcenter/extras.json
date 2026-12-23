@@ -1,0 +1,21 @@
+[
+  {
+    "id": "ai.genspark.GenOffice",
+    "name": "GenOffice",
+    "summary": "Documents, spreadsheets, slides and PDF in one app",
+    "developer": "Genspark",
+    "license": "Apache-2.0",
+    "homepage": "https://genoffice.ai/",
+    "github": "genspark-ai/genoffice",
+    "asset": "^GenOffice-([0-9][0-9.]*)\\.AppImage$",
+    "arches": ["x86_64"],
+    "categories": ["Office"],
+    "description": [
+      "GenOffice is the office suite of ZunoOS: a free, open-source set of apps for documents (.docx), spreadsheets (.xlsx), presentations (.pptx), PDF and Markdown.",
+      "It has an AI panel that can edit the document itself. The AI needs a Genspark account or a key from an AI service you choose; everything else works without one.",
+      "• Opens and saves Microsoft Office files",
+      "• Updates come from the App Center",
+      "• Installed in your home folder; no password needed"
+    ]
+  }
+]

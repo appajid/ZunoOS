@@ -16,6 +16,7 @@
 #include <QMessageBox>
 #include <QMouseEvent>
 #include <QNetworkAccessManager>
+#include <QNetworkProxyFactory>
 #include <QNetworkReply>
 #include <QPainter>
 #include <QResizeEvent>
@@ -244,6 +245,13 @@ public:
 
     // The action for an app: Get, Open, or what is happening now.
     QPushButton *actionFor(const QString &id) {
+        if (const int pct = store.progress(id); pct >= 0)
+            return pill(pct >= 100 ? tr("Unpacking…") : QString("%1%").arg(pct), false, false);
+        if (const AppInfo *a = store.find(id); a && !a->unavailable.isEmpty() && !store.isInstalled(id)) {
+            auto *b = pill(tr("Get"), true, false);
+            b->setToolTip(a->unavailable);
+            return b;
+        }
         if (store.isBusy(id)) return pill(store.isInstalled(id) ? tr("Working…") : tr("Installing…"), false, false);
         if (store.isInstalled(id)) {
             auto *b = pill(tr("Open"), false);
@@ -320,19 +328,22 @@ public:
 
         if (view == "installed") buildInstalled(v);
         else if (view == "updates") buildUpdates(v);
-        else if (!store.hasFlathub()) {
-            auto *b = pill(store.isBusy("flathub") ? tr("Setting up…") : tr("Set Up Flathub"), true, !store.isBusy("flathub"));
-            connect(b, &QPushButton::clicked, this, [this] { store.addFlathub(); });
-            message(v, tr("Get apps from Flathub"),
-                    tr("Flathub has thousands of apps for ZunoOS, such as GIMP, VLC, Spotify and Zoom. "
-                       "Setting it up needs the internet and your password."), b);
-        } else if (store.apps().isEmpty()) {
-            message(v, store.isBusy("catalog") ? tr("Getting the list of apps…") : tr("No list of apps yet"),
-                    store.isBusy("catalog") ? tr("This takes a minute the first time.")
-                                            : tr("Connect to the internet; the list downloads by itself."));
-        } else if (view == "discover") {
-            v->addWidget(label(tr("Popular apps"), 17, QFont::Bold));
-            grid(v, store.featured(), 16);
+        else if (view == "discover") {
+            if (!store.hasFlathub()) {
+                auto *b = pill(store.isBusy("flathub") ? tr("Setting up…") : tr("Set Up Flathub"), true, !store.isBusy("flathub"));
+                connect(b, &QPushButton::clicked, this, [this] { store.addFlathub(); });
+                message(v, tr("Get apps from Flathub"),
+                        tr("Flathub has thousands of apps for ZunoOS, such as GIMP, VLC, Spotify and Zoom. "
+                           "Setting it up needs the internet and your password."), b);
+            } else if (store.flathubCount() == 0) {
+                message(v, store.isBusy("catalog") ? tr("Getting the list of apps…") : tr("No list of apps yet"),
+                        store.isBusy("catalog") ? tr("This takes a minute the first time.")
+                                                : tr("Connect to the internet; the list downloads by itself."));
+            }
+            if (const auto top = store.featured(); !top.isEmpty()) {
+                v->addWidget(label(tr("Popular apps"), 17, QFont::Bold));
+                grid(v, top, 17);
+            }
             v->addWidget(label(tr("Categories"), 17, QFont::Bold));
             auto *cats = new QWidget;
             auto *cg = new QGridLayout(cats);
@@ -534,6 +545,9 @@ public:
             });
         }
 
+        if (!a->unavailable.isEmpty() && !store.isInstalled(a->id))
+            message(v, tr("Not available on this computer yet"), a->unavailable);
+
         if (!a->description.isEmpty()) {
             auto *about = new QWidget;
             auto *ac = new QVBoxLayout(about);
@@ -566,7 +580,7 @@ public:
             link->setOpenExternalLinks(true);
             infoRow(tr("Developer website"), link);
         }
-        infoRow(tr("Source"), label("Flathub", 13));
+        infoRow(tr("Source"), label(a->source == "zunoos" ? tr("%1 on GitHub, offered by ZunoOS").arg(a->github) : QString("Flathub"), 13));
         v->addWidget(card(info));
         v->addStretch();
     }
@@ -580,6 +594,7 @@ int main(int argc, char **argv) {
     app.setApplicationName("zuno-appcenter");
     app.setApplicationDisplayName(QObject::tr("App Center"));
     theme::apply(app);
+    QNetworkProxyFactory::setUseSystemConfiguration(true);   // follow the system's proxy, if any
 
     Window w;
     const QStringList args = app.arguments();
