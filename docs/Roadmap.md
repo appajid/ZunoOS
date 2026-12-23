@@ -16,24 +16,23 @@ A compact desktop operating system for x86-64 and ARM64 with a modern, macOS-lik
 
 ## Phase 1 · Clean base
 
-- [ ] One build script for both architectures from Debian 13: system image, initramfs with the boot checker, live installer image. Written as `scripts/build-image.sh`, with package lists in `config/packages/`. Waiting for access to the Debian package servers.
-- [ ] Boot the live system in QEMU on both architectures (`tests/vm/boot-live.sh`).
+- [x] One build script from Debian 13: system image, initramfs, live installer image (`scripts/build-image.sh`, package lists in `config/packages/`). Built and used on ARM64 (Docker on the Mac); x86-64 not built yet.
+- [ ] Boot the live system in QEMU on both architectures (`tests/vm/boot-live.sh`). ARM64 done; x86-64 waits for its build.
 - [x] Installer backend for real disks (`installer/zuno-install-disk`) with the Architecture layout: EFI, boot, two 3 GiB system slots, encrypted data. Checked on a 20 GB disk image: partitions, verified system copy, account, boot menu, UEFI loader; then a UEFI boot in QEMU on NVMe and virtio reached the signed-record and payload check, which passed.
 - [x] Boot checker accepts 3 GiB systems, `zunoos-<arch>` updates and `1.4.0-dev.N` versions; it resolves `root=PARTLABEL=` itself. 13 tests pass.
-- [ ] Boot the new image from disk: password prompt, writable `/etc`, `/var` and `/home` (`config/boot`). Needs the Debian build.
+- [x] Boot the new image from disk: password prompt, writable `/etc`, `/var` and `/home` (`config/boot`). ARM64 VM, December 2026.
 - [ ] Faster boot check: hashing a 3 GiB system at every start costs seconds; move to dm-verity.
-- [ ] Unlock the encrypted data partition by partition label with Debian's cryptsetup and a Plymouth prompt, replacing the VM-only `/dev/vda` script. Written (`config/boot`); untested until the Debian build.
-- [ ] Use Debian's kernel instead of the custom 7.3.4-zuno kernel (it has no NVMe driver, so it cannot start most laptops). The build script already does.
-- [ ] Keep the signed A/B updater, boot records and rescue repair.
-- [ ] labwc, PipeWire, NetworkManager, BlueZ, UPower, polkit and portals running in a plain session.
-- [ ] Owner: run the R6 key enrollment. Do not sign R5.
+- [x] Unlock the encrypted data partition by partition label with Debian's cryptsetup and a Plymouth prompt (`config/boot`, prompt by `zuno-askpass`). ARM64 VM.
+- [x] Use Debian's kernel instead of the custom 7.3.4-zuno kernel.
+- [ ] Keep the signed A/B updater, boot records and rescue repair. 1.4 updates: RAUC bundles signed with the owner's update key, from GitHub releases (Settings > Software Update); to check with a real update in the VM.
+- [x] labwc, PipeWire, NetworkManager, BlueZ, UPower, polkit and portals running in a plain session (ARM64 VM).
 
 ## Phase 2 · Desktop
 
 - [x] Menu bar and Dock in Qt 6 (`shell/`), checked on labwc in a headless session.
 - [x] Spotlight (apps, files without an index, calculator) and Launchpad (`zuno-spotlight`).
 - [x] Control Centre (Wi-Fi, Bluetooth, Do Not Disturb, brightness, sound) and notification banners (`zuno-notify`). Do Not Disturb and banners checked here; Wi-Fi, Bluetooth, brightness and sound need the VM boot to check.
-- [ ] Login and lock screen with greetd.
+- [x] Login with greetd (zuno-greeter) and screen lock (zuno-lock, swaylock).
 - [x] macOS-like window theme (`config/theme/ZunoOS`), Inter typeface, ZunoOS wallpapers. Left-hand window buttons need Debian 13's labwc 0.8.
 - [ ] Standard apps from the [list](Architecture.md#5-bundled-apps-and-utilities).
 
@@ -75,9 +74,7 @@ A compact desktop operating system for x86-64 and ARM64 with a modern, macOS-lik
 - [ ] Five to ten testers for two weeks. Fix blockers, then release.
 - [ ] Owner decisions: licence, independent reviewer.
 
-ARM64 stays virtual-only until a physical board is chosen.
-
-ce, independent reviewer.
+The 1.3.19 R6 key enrollment (`scripts/r6/`) is dropped: 1.4 replaces that line and uses its own update key.
 
 ARM64 stays virtual-only until a physical board is chosen.
 
