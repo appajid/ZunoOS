@@ -33,6 +33,7 @@
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QSet>
+#include <QStorageInfo>
 #include <QStandardPaths>
 #include <QSysInfo>
 #include <QTimer>
@@ -69,6 +70,29 @@ bool wineInstalled() {
     QProcess p;
     p.start("flatpak", {"info", kWine});
     return p.waitForFinished(5000) && p.exitStatus() == QProcess::NormalExit && p.exitCode() == 0;
+}
+
+// The Wine to install from Flathub: the newest branch for this computer, as an
+// exact ref. Flathub keeps several branches (stable-24.08, wow64-25.08, ...),
+// and "flatpak install org.winehq.Wine" without one stops to ask which.
+QString newestWineRef(const QString &remoteLs) {
+    const QString arch = QSysInfo::currentCpuArchitecture() == "arm64" ? "aarch64" : "x86_64";
+    QString best;
+    QList<int> bestVer;
+    for (const QString &l : remoteLs.split('\n', Qt::SkipEmptyParts)) {
+        const QString ref = l.trimmed();
+        if (!ref.startsWith("app/" + kWine + "/" + arch + "/") && !ref.startsWith(kWine + "/" + arch + "/")) continue;
+        const QString branch = ref.section('/', -1);
+        const auto m = QRegularExpression("(\\d+)\\.(\\d+)$").match(branch);
+        if (!m.hasMatch()) continue;
+        // Newer runtime first; at the same version prefer wow64 (the current builds).
+        const QList<int> ver{m.captured(1).toInt(), m.captured(2).toInt(), branch.startsWith("wow64") ? 1 : 0};
+        if (best.isEmpty() || ver > bestVer) {
+            best = ref.startsWith("app/") ? ref : "app/" + ref;
+            bestVer = ver;
+        }
+    }
+    return best;
 }
 
 // "Notepad++ 8.6 Installer x64.exe" -> "Notepad++"
@@ -343,7 +367,7 @@ public:
         }
         if (!wineInstalled()) {
             text->setText(tr("This is a program for Windows. To run it, ZunoOS needs Windows support (Wine), "
-                             "a one-time download of about 120 MB."));
+                             "a one-time download of several hundred MB."));
             connect(button(tr("Cancel")), &QPushButton::clicked, this, &QWidget::close);
             connect(button(tr("Get Windows Support"), true), &QPushButton::clicked, this, [this] { getWine(); });
             return;
@@ -352,20 +376,58 @@ public:
     }
 
     void getWine() {
+        // Wine and its runtime from Flathub need about 2 GB of space.
+        const QStorageInfo where(QDir().exists("/var/lib/flatpak") ? "/var/lib/flatpak" : "/var");
+        if (where.isValid() && where.bytesAvailable() < 2500LL * 1024 * 1024) {
+            title->setText(tr("Not enough space for Windows support"));
+            text->setText(QFile::exists("/run/live/medium")
+                              ? tr("Windows support needs about 2 GB. When ZunoOS runs from the USB it has little space; "
+                                   "install ZunoOS first, then try again.")
+                              : tr("Windows support needs about 2 GB of free space. Free some space, then open the file again."));
+            connect(button(tr("OK"), true), &QPushButton::clicked, this, &QWidget::close);
+            return;
+        }
         busy(tr("Getting Windows support…"), tr("This takes a few minutes. You can keep working meanwhile."));
-        auto *p = new QProcess(this);
-        connect(p, &QProcess::finished, this, [this, p](int code) {
-            p->deleteLater();
-            bar->hide();
-            if (code == 0 && wineInstalled()) {
-                ask();
+        auto *ls = new QProcess(this);
+        connect(ls, &QProcess::finished, this, [this, ls](int) {
+            ls->deleteLater();
+            const QString ref = newestWineRef(QString::fromUtf8(ls->readAllStandardOutput()));
+            if (ref.isEmpty()) {
+                wineFailed(tr("Windows support was not found on Flathub. Check the internet connection, then open the file again."),
+                           QString::fromUtf8(ls->readAllStandardError()));
                 return;
             }
-            title->setText(tr("Windows support could not be installed"));
-            text->setText(tr("Check the internet connection, then open the file again."));
-            connect(button(tr("OK"), true), &QPushButton::clicked, this, &QWidget::close);
+            auto *p = new QProcess(this);
+            p->setProcessChannelMode(QProcess::MergedChannels);
+            connect(p, &QProcess::finished, this, [this, p](int code) {
+                p->deleteLater();
+                const QString out = QString::fromUtf8(p->readAll());
+                if (code == 0 && wineInstalled()) {
+                    bar->hide();
+                    ask();
+                    return;
+                }
+                wineFailed(tr("Check the internet connection, then open the file again."), out);
+            });
+            p->start("flatpak", {"install", "-y", "--noninteractive", "--system", "flathub", ref});
         });
-        p->start("flatpak", {"install", "-y", "--noninteractive", "flathub", kWine});
+        ls->start("flatpak", {"remote-ls", "--app", "--columns=ref", "flathub"});
+    }
+
+    // Says what went wrong, and keeps flatpak's own words in a log for later.
+    void wineFailed(const QString &hint, const QString &details) {
+        bar->hide();
+        const QString dir = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + "/zunoos";
+        QDir().mkpath(dir);
+        QFile log(dir + "/windows-support.log");
+        if (log.open(QIODevice::WriteOnly | QIODevice::Truncate)) log.write(details.toUtf8());
+        QString last;
+        for (const QString &l : details.split('\n', Qt::SkipEmptyParts))
+            if (l.contains("error", Qt::CaseInsensitive)) last = l.trimmed();
+        title->setText(tr("Windows support could not be installed"));
+        text->setText(hint + (last.isEmpty() ? QString() : "\n\n" + last) +
+                      "\n\n" + tr("Details: %1").arg(log.fileName()));
+        connect(button(tr("OK"), true), &QPushButton::clicked, this, &QWidget::close);
     }
 
     void ask() {
