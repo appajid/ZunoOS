@@ -226,6 +226,13 @@ mkdir -p "$root/usr/share/plymouth/themes" "$root/etc/plymouth"
 cp -r "$repo/config/plymouth/zunoos" "$root/usr/share/plymouth/themes/"
 chmod -R u=rwX,go=rX "$root/usr/share/plymouth/themes/zunoos"
 install -m644 "$repo/config/plymouth/plymouthd.conf" "$root/etc/plymouth/plymouthd.conf"
+# The start screen keeps the maker's logo with Plymouth's two-step plugin. If
+# this Debian has no two-step plugin, use the simpler ZunoOS screen instead of
+# a theme that cannot load (which would leave a text screen).
+if ! ls "$root"/usr/lib/*/plymouth/two-step.so >/dev/null 2>&1; then
+  echo "WARNING: Plymouth two-step plugin missing; using the script start screen" >&2
+  cp "$repo/config/plymouth/zunoos/zunoos-script.plymouth" "$root/usr/share/plymouth/themes/zunoos/zunoos.plymouth"
+fi
 in_root "$root" sh -c 'command -v plymouth-set-default-theme >/dev/null && plymouth-set-default-theme zunoos || true'
 install -m755 "$repo/config/boot/initramfs-trial" "$root/etc/initramfs-tools/scripts/local-top/00-zuno-trial"
 install -m755 "$repo/config/boot/initramfs-state" "$root/etc/initramfs-tools/scripts/init-bottom/00-zuno-state"

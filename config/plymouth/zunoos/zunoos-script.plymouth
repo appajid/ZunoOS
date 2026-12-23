@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=ZunoOS
+Description=The ZunoOS start screen, with the disk password prompt
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/zunoos
+ScriptFile=/usr/share/plymouth/themes/zunoos/zunoos.script
