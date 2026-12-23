@@ -1,0 +1,7 @@
+# ZunoOS default apps for file types (installed to /usr/share/applications).
+[Default Applications]
+application/x-ms-dos-executable=zuno-windows.desktop
+application/x-msdownload=zuno-windows.desktop
+application/vnd.microsoft.portable-executable=zuno-windows.desktop
+application/x-msi=zuno-windows.desktop
+application/x-ms-installer=zuno-windows.desktop

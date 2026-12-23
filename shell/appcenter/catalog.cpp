@@ -284,6 +284,16 @@ void Store::readInstalled() {
         installedIds << e.id;
         installedList << Installed{e.id, e.name, QString::fromUtf8(v.readAll()).trimmed(), {}};
     }
+    // Windows apps installed with zuno-windows, each in its own space.
+    const QString win = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + "/zunoos/windows";
+    for (const QString &d : QDir(win).entryList(QDir::Dirs | QDir::NoDotAndDotDot)) {
+        QFile f(win + "/" + d + "/app.json");
+        if (d.startsWith('_') || !f.open(QIODevice::ReadOnly)) continue;
+        const QJsonObject o = QJsonDocument::fromJson(f.readAll()).object();
+        if (o["shortcuts"].toArray().isEmpty()) continue;
+        installedIds << "windows:" + d;
+        installedList << Installed{"windows:" + d, o["name"].toString(d), tr("Windows app"), {}};
+    }
     std::sort(installedList.begin(), installedList.end(), [](const Installed &a, const Installed &b) {
         return QString::localeAwareCompare(a.name, b.name) < 0;
     });
@@ -392,6 +402,12 @@ void Store::install(const QString &id) {
 }
 
 void Store::remove(const QString &id) {
+    if (id.startsWith("windows:")) {
+        QProcess::execute("zuno-windows", {"--remove", id.mid(8)});
+        readInstalled();
+        emit changed();
+        return;
+    }
     if (const AppInfo *a = find(id); a && a->source == "zunoos") {
         // Only this person's copy: the app folder and its menu entry.
         QDir(extraDir(id)).removeRecursively();
@@ -418,6 +434,10 @@ void Store::update(const QString &id) {
 }
 
 void Store::open(const QString &id) {
+    if (id.startsWith("windows:")) {
+        QProcess::startDetached("zuno-windows", {"--run", id.mid(8)});
+        return;
+    }
     if (const AppInfo *a = find(id); a && a->source == "zunoos") {
         QProcess::startDetached(extraDir(id) + "/app/AppRun", {});
         return;

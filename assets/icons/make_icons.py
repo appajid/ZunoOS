@@ -184,6 +184,18 @@ ICONS['zuno-installer'] = tile('#5b6bff', '#2a2fb8',
     '<rect x="470" y="210" width="84" height="250" rx="22" fill="#fff"/>'
     '<path d="M372 400 L512 540 L652 400 Z" fill="#fff" stroke="#fff" stroke-width="24" stroke-linejoin="round"/>')
 
+# A Windows program: a plain program window (no one's logo).
+ICONS['zuno-windows-app'] = tile('#7c8ba1', '#45536a',
+    '<rect x="220" y="260" width="584" height="500" rx="46" fill="#f4f6fa"/>'
+    '<path d="M220 360 V306 Q220 260 266 260 H758 Q804 260 804 306 V360 Z" fill="#d7dde8"/>'
+    '<circle cx="282" cy="310" r="18" fill="#ff5f57"/><circle cx="336" cy="310" r="18" fill="#febc2e"/>'
+    '<circle cx="390" cy="310" r="18" fill="#28c840"/>'
+    '<rect x="280" y="420" width="200" height="140" rx="18" fill="#9fb2cc"/>'
+    '<rect x="520" y="420" width="224" height="26" rx="13" fill="#c3cddb"/>'
+    '<rect x="520" y="476" width="180" height="26" rx="13" fill="#c3cddb"/>'
+    '<rect x="280" y="600" width="464" height="26" rx="13" fill="#c3cddb"/>'
+    '<rect x="280" y="656" width="360" height="26" rx="13" fill="#c3cddb"/>')
+
 ICONS['zuno-help'] = tile('#3BD4A0', '#119C8A',
     '<path d="M400 410 Q400 270 512 270 Q630 270 630 390 Q630 460 560 500 Q512 528 512 590 V610" fill="none" '
     'stroke="#fff" stroke-width="72" stroke-linecap="round" stroke-linejoin="round"/>'

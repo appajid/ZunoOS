@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Windows App
+Comment=Install and run Windows programs
+Exec=zuno-windows %f
+Icon=zuno-windows-app
+NoDisplay=true
+MimeType=application/x-ms-dos-executable;application/x-msdownload;application/vnd.microsoft.portable-executable;application/x-msi;application/x-ms-installer;application/x-ole-storage;

@@ -79,10 +79,11 @@ in_root "$sdk" sh -c 'cmake -S /src/shell -B /src/build -G Ninja -DCMAKE_BUILD_T
 grep -q 'ZUNO_LAYER_SHELL=1' "$sdk/src/build/build.ninja" || { echo "LayerShellQt not found in the SDK" >&2; exit 1; }
 install -m755 "$sdk/src/build/zuno-menubar" "$sdk/src/build/zuno-dock" \
   "$sdk/src/build/zuno-spotlight" "$sdk/src/build/zuno-notify" "$sdk/src/build/zuno-settings" \
-  "$sdk/src/build/zuno-installer" "$sdk/src/build/zuno-greeter" "$sdk/src/build/zuno-appcenter" "$root/usr/bin/"
+  "$sdk/src/build/zuno-installer" "$sdk/src/build/zuno-greeter" "$sdk/src/build/zuno-appcenter" "$sdk/src/build/zuno-windows" "$root/usr/bin/"
 install -m644 "$repo/shell/spotlight/zuno-spotlight.desktop" "$repo/shell/settings/zuno-settings.desktop" \
   "$repo/shell/installer/zuno-installer.desktop" \
   "$repo/shell/appcenter/zuno-appcenter.desktop" \
+  "$repo/shell/windows/zuno-windows.desktop" "$repo/config/apps/mimeapps.list" \
   "$root/usr/share/applications/"
 
 echo "== 3/6 Desktop session, theme and apps"

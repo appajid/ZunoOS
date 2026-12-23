@@ -402,6 +402,7 @@ public:
     }
 
     QIcon iconFor(const QString &id) const {
+        if (id.startsWith("windows:")) return QIcon::fromTheme("zuno-windows-app");
         if (const AppInfo *a = store.find(id)) return a->icon();
         const QIcon i = QIcon::fromTheme(id);
         return i.isNull() ? QIcon::fromTheme("application-x-executable") : i;
