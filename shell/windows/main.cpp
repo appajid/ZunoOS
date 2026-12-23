@@ -85,8 +85,9 @@ QString newestWineRef(const QString &remoteLs) {
         const QString branch = ref.section('/', -1);
         const auto m = QRegularExpression("(\\d+)\\.(\\d+)$").match(branch);
         if (!m.hasMatch()) continue;
-        // Newer runtime first; at the same version prefer wow64 (the current builds).
-        const QList<int> ver{m.captured(1).toInt(), m.captured(2).toInt(), branch.startsWith("wow64") ? 1 : 0};
+        // Newer runtime first; at the same version prefer "stable", Flathub's default.
+        // The "wow64" builds are a separate, newer kind that not every 32-bit installer runs in.
+        const QList<int> ver{m.captured(1).toInt(), m.captured(2).toInt(), branch.startsWith("stable") ? 1 : 0};
         if (best.isEmpty() || ver > bestVer) {
             best = ref.startsWith("app/") ? ref : "app/" + ref;
             bestVer = ver;
