@@ -16,7 +16,7 @@ A compact desktop operating system for x86-64 and ARM64 with a modern, macOS-lik
 
 ## Phase 1 · Clean base
 
-- [x] One build script from Debian 13: system image, initramfs, live installer image (`scripts/build-image.sh`, package lists in `config/packages/`). Built and used on ARM64 (Docker on the Mac); x86-64 not built yet.
+- [x] One build script from Debian 13: system image, initramfs, live installer image (`scripts/build-image.sh`, package lists in `config/packages/`). Built and used on ARM64 (Docker on the Mac). x86-64: ready to build (`scripts/build-in-docker.sh amd64`, emulated on Apple Silicon, slow), with microcode and PC firmware from `config/packages/amd64.list`.
 - [ ] Boot the live system in QEMU on both architectures (`tests/vm/boot-live.sh`). ARM64 done; x86-64 waits for its build.
 - [x] Installer backend for real disks (`installer/zuno-install-disk`) with the Architecture layout: EFI, boot, two 3 GiB system slots, encrypted data. Checked on a 20 GB disk image: partitions, verified system copy, account, boot menu, UEFI loader; then a UEFI boot in QEMU on NVMe and virtio reached the signed-record and payload check, which passed.
 - [x] Boot checker accepts 3 GiB systems, `zunoos-<arch>` updates and `1.4.0-dev.N` versions; it resolves `root=PARTLABEL=` itself. 13 tests pass.

@@ -1,0 +1,11 @@
+# x86-64 only: processor fixes and firmware that PCs and laptops need
+# (all from Debian's main and non-free-firmware sections).
+intel-microcode
+amd64-microcode
+# Intel graphics and Bluetooth, other PC firmware, AMD graphics, laptop sound (SOF).
+firmware-intel-graphics
+firmware-intel-misc
+firmware-misc-nonfree
+firmware-amd-graphics
+firmware-sof-signed
+firmware-intel-sound

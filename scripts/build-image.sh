@@ -69,7 +69,9 @@ in_root() {  # in_root ROOT COMMAND... with /proc, /sys and /dev available
 }
 
 echo "== 1/6 Debian system root ($arch, snapshot $ZUNO_SNAPSHOT)"
-strap "$root" "$(list "$repo"/config/packages/{system,services,desktop,apps}.list)"
+lists=("$repo"/config/packages/{system,services,desktop,apps}.list)
+[ -f "$repo/config/packages/$arch.list" ] && lists+=("$repo/config/packages/$arch.list")   # e.g. microcode on x86-64
+strap "$root" "$(list "${lists[@]}")"
 
 # Windows apps on ARM64: Hangover, which is Wine with the FEX and Box64
 # emulators, from its GitHub release for Debian 13. The download is checked
