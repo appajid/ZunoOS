@@ -18,48 +18,7 @@
       "original": "ZunoOS_Wallpaper_3_4K.png",
       "bytes": 2404304,
       "sha256": "9b72b952df6abe0b8c98291a0e57caaad3630c3d50310c3033aa7826620becd4"
-    },
-    {
-      "id": 3,
-      "original": "beautiful-domestic-cat-laying-fence.jpg",
-      "bytes": 3435928,
-      "sha256": "8cd2f1423ad3f1dd9a7abeb9883711092f40722eea4f44ec5322f270361eb9b7"
-    },
-    {
-      "id": 4,
-      "original": "bridge-with-city.jpg",
-      "bytes": 9107569,
-      "sha256": "6c4b4381e85cbd619bfee3d3ac9b58b1fb6776dd2610491cf79d5f3e5754acf6"
-    },
-    {
-      "id": 5,
-      "original": "building-decorated-indian-republic-day.jpg",
-      "bytes": 10840703,
-      "sha256": "94454f1cf84ab0bb975bc79a1c41f2e2b559ec5a7e5c91c7419234ac9147bb46"
-    },
-    {
-      "id": 6,
-      "original": "fuji-mountain-with-milky-way-night.jpg",
-      "bytes": 8398208,
-      "sha256": "173b2f8e1c5c79e997e886a3b0f8eadf997a0572d662544d17d8bb06779fb2de"
-    },
-    {
-      "id": 7,
-      "original": "india-republic-day-celebration-digital-art-with-flowers.jpg",
-      "bytes": 7520145,
-      "sha256": "85ffbf91cc820e935b34a9ba151420be41ce6e1e733c6f143ee60525d8e5297a"
-    },
-    {
-      "id": 8,
-      "original": "indian-city-buildings-scene.jpg",
-      "bytes": 12166189,
-      "sha256": "dfc591e183e453ee61928577e70cbf251d1c03fba308b9d17a5b712990cb77a9"
-    },
-    {
-      "id": 9,
-      "original": "taj-mahal-sunrise-misty-morning-agra.jpg",
-      "bytes": 13065566,
-      "sha256": "a9aee712050a3599fdce3739e350a6f0af2d196428960748deac8ae5c24de515"
     }
-  ]
+  ],
+  "held_back": "Pictures 3-9 (stock photos) were removed on 24 December 2026 until a licence to redistribute them is bought. They are kept outside Git in assets/wallpapers/held-unlicensed/."
 }

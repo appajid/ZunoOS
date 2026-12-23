@@ -39,3 +39,6 @@ __pycache__/
 # Historical test evidence stays on disk, outside Git.
 /evidence/*
 !/evidence/r6-*/
+
+# Stock wallpapers without a redistribution licence (see NOTICE.md)
+assets/wallpapers/held-unlicensed/
