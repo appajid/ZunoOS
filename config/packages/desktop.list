@@ -19,3 +19,6 @@ fonts-inter
 fonts-noto-core
 fonts-noto-color-emoji
 fonts-dejavu-core
+# Screen lock (zuno-lock) and locking when idle or before sleep (zuno-idle).
+swaylock
+swayidle

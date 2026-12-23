@@ -155,6 +155,8 @@ install -Dm644 "$repo/config/appcenter/windows.json" "$root/usr/share/zunoos/app
 install -m755 "$repo/config/android/zuno-android-setup" "$root/usr/lib/zunoos/zuno-android-setup"
 install -m755 "$repo/config/users/zuno-password" "$repo/config/users/zuno-users" "$root/usr/lib/zunoos/"
 install -m644 "$repo/config/users/id.zunoos.password.policy" "$repo/config/users/id.zunoos.users.policy" "$root/usr/share/polkit-1/actions/"
+# Screen lock.
+install -m755 "$repo/config/lock/zuno-lock" "$repo/config/lock/zuno-idle" "$root/usr/bin/"
 # Backup: hourly copies of the home folder to the drive chosen in Settings.
 install -m755 "$repo/config/backup/zuno-backup" "$root/usr/bin/"
 install -m644 "$repo/config/backup/zuno-backup.service" "$repo/config/backup/zuno-backup.timer" "$root/usr/lib/systemd/user/"

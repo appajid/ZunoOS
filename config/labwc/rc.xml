@@ -42,6 +42,8 @@
     <keybind key="Print"><action name="Execute" command="zuno-screenshot screen" /></keybind>
     <!-- Windows -->
     <keybind key="W-q"><action name="Close" /></keybind>
+    <keybind key="W-l"><action name="Execute" command="zuno-lock" /></keybind>
+    <keybind key="C-W-q"><action name="Execute" command="zuno-lock" /></keybind>
     <keybind key="W-m"><action name="Iconify" /></keybind>
     <keybind key="W-Up"><action name="ToggleMaximize" /></keybind>
     <keybind key="W-Left"><action name="SnapToEdge" direction="left" /></keybind>

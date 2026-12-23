@@ -5,6 +5,7 @@ zuno-menubar &
 zuno-spotlight --daemon &
 zuno-dock &
 zuno-notify &
+zuno-idle &   # screen lock after a while and before sleep (Settings > Privacy & Security)
 # First sign-in: the Setup Assistant (Wi-Fi, appearance, Dock).
 [ -e "${XDG_CONFIG_HOME:-$HOME/.config}/zunoos/setup-done" ] || zuno-settings --setup &
 lxqt-policykit-agent &

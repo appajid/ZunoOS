@@ -130,6 +130,25 @@ void drawGlyph(QPainter &p, const QRectF &r, Glyph g, const QColor &c) {
         p.drawLine(QPointF(16.5, 3.5), QPointF(16.5, 8.5));
         p.drawRect(QRectF(7.5, 13.5, 9, 7));
         break;
+    case Glyph::Hand: {   // a raised hand (privacy)
+        QPainterPath h;
+        h.moveTo(7, 13);
+        h.lineTo(7, 6.5);
+        h.moveTo(10, 11);
+        h.lineTo(10, 4.5);
+        h.moveTo(13, 11);
+        h.lineTo(13, 4);
+        h.moveTo(16, 11.5);
+        h.lineTo(16, 6);
+        h.moveTo(7, 13);
+        h.cubicTo(7, 18, 9.5, 20.5, 12.5, 20.5);
+        h.cubicTo(15.5, 20.5, 17.5, 18.5, 18.5, 16);
+        h.lineTo(20.5, 11.5);
+        h.moveTo(16, 13.5);
+        h.lineTo(16, 11.5);
+        p.drawPath(h);
+        break;
+    }
     case Glyph::Battery:
         p.drawRoundedRect(QRectF(2.5, 7, 17, 10), 2.5, 2.5);
         p.setBrush(c);

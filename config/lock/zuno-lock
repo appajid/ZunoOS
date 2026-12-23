@@ -1,0 +1,19 @@
+#!/bin/sh
+# zuno-lock: lock the screen. Your password unlocks it.
+# Uses swaylock through labwc's session-lock protocol: while locked, no other
+# window can be seen or typed into, even if this program crashes.
+# The live USB session has no password to unlock with.
+[ -d /run/live/medium ] && exit 0
+pgrep -u "$(id -u)" -x swaylock >/dev/null && exit 0
+conf="${XDG_CONFIG_HOME:-$HOME/.config}/zunoos/wallpaper"
+pic=/usr/share/zunoos/wallpapers/default.jpg
+[ -r "$conf" ] && [ -r "$(cat "$conf")" ] && pic=$(cat "$conf")
+exec swaylock --daemonize --ignore-empty-password --show-failed-attempts --indicator-idle-visible \
+  --image "$pic" --scaling fill --color 1c1c1e \
+  --font "Inter" --font-size 18 --indicator-radius 64 --indicator-thickness 5 \
+  --inside-color 00000055 --inside-clear-color 00000055 --inside-ver-color 0a84ff55 --inside-wrong-color ff453a55 \
+  --ring-color ffffffcc --ring-clear-color ffffffcc --ring-ver-color 0a84ffff --ring-wrong-color ff453aff \
+  --key-hl-color 0a84ffff --bs-hl-color ff9f0aff \
+  --line-color 00000000 --line-clear-color 00000000 --line-ver-color 00000000 --line-wrong-color 00000000 \
+  --separator-color 00000000 \
+  --text-color ffffffff --text-clear-color ffffffff --text-ver-color ffffffff --text-wrong-color ffffffff
