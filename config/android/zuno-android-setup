@@ -1,0 +1,33 @@
+#!/bin/sh
+# zuno-android-setup: prepares Android support (Waydroid) once, as root.
+# Started by zuno-android through pkexec, so it asks for the admin password.
+#
+# It downloads the Android system (LineageOS, about 800 MB, from Waydroid's
+# own servers), starts the Android container service, and sets Android up for
+# this computer: apps open in their own windows, and on a computer whose
+# graphics cannot run Android's (most VMs), Android draws with the processor.
+set -eu
+log() { echo "ZUNO_ANDROID $*"; }
+
+if [ ! -e /var/lib/waydroid/images/system.img ]; then
+  log "STEP download"
+  waydroid init
+fi
+log "STEP start"
+systemctl enable --now waydroid-container.service >/dev/null
+
+# Graphics: Android needs a GPU that Mesa can drive with 3D. Without one
+# (QEMU's plain virtio-gpu, some ARM boards), use software drawing.
+prop=/var/lib/waydroid/waydroid_base.prop
+gpu3d=no
+for r in /dev/dri/renderD*; do [ -e "$r" ] && gpu3d=yes; done
+# QEMU's virtio-gpu has a render node but usually no 3D on the host side.
+for d in /sys/class/drm/card*/device/driver; do
+  case "$(readlink -f "$d" 2>/dev/null)" in */virtio_gpu|*/virtio-gpu|*/bochs*|*/simpledrm) gpu3d=no ;; esac
+done
+if [ "$gpu3d" = no ] && [ -f "$prop" ]; then
+  sed -i '/^ro.hardware.gralloc=/d; /^ro.hardware.egl=/d' "$prop"
+  printf 'ro.hardware.gralloc=default\nro.hardware.egl=swiftshader\n' >> "$prop"
+  log "GPU software"
+fi
+log "DONE"

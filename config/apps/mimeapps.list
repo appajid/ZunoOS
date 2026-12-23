@@ -5,3 +5,4 @@ application/x-msdownload=zuno-windows.desktop
 application/vnd.microsoft.portable-executable=zuno-windows.desktop
 application/x-msi=zuno-windows.desktop
 application/x-ms-installer=zuno-windows.desktop
+application/vnd.android.package-archive=zuno-android.desktop

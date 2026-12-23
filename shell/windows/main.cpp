@@ -44,6 +44,11 @@ namespace {
 
 const QString kWine = "org.winehq.Wine";
 
+// When Wine makes a new app space it offers to download Wine Mono (.NET) and
+// Wine Gecko (web views), one window each, for every app. Most programs need
+// neither, so ZunoOS turns them off and those windows do not appear.
+const char *kNoMonoGecko = "mscoree,mshtml=";
+
 QString tr(const char *s) { return QObject::tr(s); }
 
 QString root() {
@@ -98,13 +103,15 @@ void setWine(QProcess &p, const QString &id, const QStringList &extraFolders, co
         QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
         env.insert("WINEPREFIX", dir + "/prefix");
         env.insert("WINEDEBUG", "-all");
+        env.insert("WINEDLLOVERRIDES", kNoMonoGecko);
         env.insert("XDG_DATA_HOME", dir + "/xdg");
         p.setProcessEnvironment(env);
         p.setProgram(systemWine());
         p.setArguments(args);
         return;
     }
-    QStringList a{"run", "--env=WINEPREFIX=" + dir + "/prefix", "--env=WINEDEBUG=-all", "--filesystem=" + dir};
+    QStringList a{"run", "--env=WINEPREFIX=" + dir + "/prefix", "--env=WINEDEBUG=-all",
+                  QString("--env=WINEDLLOVERRIDES=") + kNoMonoGecko, "--filesystem=" + dir};
     for (const QString &f : extraFolders) a << "--filesystem=" + f + ":ro";
     a << kWine << args;
     p.setProgram("flatpak");

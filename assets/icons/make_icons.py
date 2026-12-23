@@ -196,6 +196,17 @@ ICONS['zuno-windows-app'] = tile('#7c8ba1', '#45536a',
     '<rect x="280" y="600" width="464" height="26" rx="13" fill="#c3cddb"/>'
     '<rect x="280" y="656" width="360" height="26" rx="13" fill="#c3cddb"/>')
 
+# An Android app: a plain phone shape (no one's logo).
+ICONS['zuno-android-app'] = tile('#3ddc84', '#1f9d5a',
+    '<rect x="332" y="196" width="360" height="632" rx="64" fill="#f4fbf6"/>'
+    '<rect x="364" y="268" width="296" height="476" rx="14" fill="#c9eed6"/>'
+    '<rect x="472" y="224" width="80" height="16" rx="8" fill="#9fd9b5"/>'
+    '<circle cx="512" cy="786" r="22" fill="#9fd9b5"/>'
+    '<rect x="400" y="310" width="96" height="96" rx="24" fill="#3ddc84"/>'
+    '<rect x="528" y="310" width="96" height="96" rx="24" fill="#7ac8ff"/>'
+    '<rect x="400" y="438" width="96" height="96" rx="24" fill="#ffb74d"/>'
+    '<rect x="528" y="438" width="96" height="96" rx="24" fill="#f48fb1"/>')
+
 ICONS['zuno-help'] = tile('#3BD4A0', '#119C8A',
     '<path d="M400 410 Q400 270 512 270 Q630 270 630 390 Q630 460 560 500 Q512 528 512 590 V610" fill="none" '
     'stroke="#fff" stroke-width="72" stroke-linecap="round" stroke-linejoin="round"/>'

@@ -7,6 +7,7 @@
 
 #include <QApplication>
 #include <QDesktopServices>
+#include <QFile>
 #include <QGridLayout>
 #include <QScrollBar>
 #include <QHBoxLayout>
@@ -24,6 +25,7 @@
 #include <QPushButton>
 #include <QScrollArea>
 #include <QStackedWidget>
+#include <QStandardPaths>
 #include <QTimer>
 #include <QVBoxLayout>
 
@@ -403,6 +405,15 @@ public:
 
     QIcon iconFor(const QString &id) const {
         if (id.startsWith("windows:")) return QIcon::fromTheme("zuno-windows-app");
+        if (id.startsWith("android:")) {
+            // Waydroid saves each app's icon next to its Launchpad entry's Icon= path.
+            const QString f = QStandardPaths::writableLocation(QStandardPaths::ApplicationsLocation) + "/waydroid." + id.mid(8) + ".desktop";
+            QFile d(f);
+            if (d.open(QIODevice::ReadOnly))
+                for (const QString &l : QString::fromUtf8(d.readAll()).split('\n'))
+                    if (l.startsWith("Icon=")) return QIcon(l.mid(5));
+            return QIcon::fromTheme("zuno-android-app");
+        }
         if (const AppInfo *a = store.find(id)) return a->icon();
         const QIcon i = QIcon::fromTheme(id);
         return i.isNull() ? QIcon::fromTheme("application-x-executable") : i;

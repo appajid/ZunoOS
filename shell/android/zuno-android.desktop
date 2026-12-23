@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Android App
+Comment=Install Android apps
+Exec=zuno-android %f
+Icon=zuno-android-app
+NoDisplay=true
+MimeType=application/vnd.android.package-archive;

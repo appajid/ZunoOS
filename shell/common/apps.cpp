@@ -7,6 +7,7 @@
 #include <QPixmapCache>
 #include <QFile>
 #include <QFileInfo>
+#include <QRegularExpression>
 #include <QHash>
 #include <QLocale>
 #include <QProcess>
@@ -42,6 +43,13 @@ std::optional<App> parse(const QString &path, const QString &id) {
     }
     if (kv.value("Type") != "Application" || kv.value("Exec").isEmpty()) return std::nullopt;
     if (kv.value("Hidden") == "true") return std::nullopt;
+    // Android's own system apps (Waydroid lists them all) and Waydroid's full
+    // Android screen stay out of the Dock, Launchpad and Spotlight; only apps
+    // the person installed show.
+    static const QRegularExpression androidSystem(
+        "^(waydroid\\.(com\\.android\\.|org\\.lineageos\\.|com\\.google\\.android\\.|org\\.chromium\\.webview)|"
+        "Waydroid$|id\\.waydro\\.)");
+    if (androidSystem.match(id).hasMatch()) return std::nullopt;
     if (kv.contains("TryExec") &&
         QStandardPaths::findExecutable(kv.value("TryExec")).isEmpty() &&
         !QFileInfo(kv.value("TryExec")).isExecutable())

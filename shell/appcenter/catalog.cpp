@@ -284,6 +284,21 @@ void Store::readInstalled() {
         installedIds << e.id;
         installedList << Installed{e.id, e.name, QString::fromUtf8(v.readAll()).trimmed(), {}};
     }
+    // Android apps: the Launchpad entries Waydroid made for apps the person installed.
+    static const QRegularExpression androidApp("^waydroid\\.(.+)\\.desktop$");
+    static const QRegularExpression androidSystem("^(com\\.android\\.|org\\.lineageos\\.|com\\.google\\.android\\.|org\\.chromium\\.webview)");
+    const QString appsDir = QStandardPaths::writableLocation(QStandardPaths::ApplicationsLocation);
+    for (const QString &f : QDir(appsDir).entryList({"waydroid.*.desktop"}, QDir::Files)) {
+        const QString pkg = androidApp.match(f).captured(1);
+        if (pkg.isEmpty() || androidSystem.match(pkg).hasMatch()) continue;
+        QString name = pkg;
+        if (QFile d(appsDir + "/" + f); d.open(QIODevice::ReadOnly))
+            for (const QString &l : QString::fromUtf8(d.readAll()).split('\n'))
+                if (l.startsWith("Name=")) name = l.mid(5);
+        installedIds << "android:" + pkg;
+        installedList << Installed{"android:" + pkg, name, tr("Android app"), {}};
+    }
+
     // Windows apps installed with zuno-windows, each in its own space.
     const QString win = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + "/zunoos/windows";
     for (const QString &d : QDir(win).entryList(QDir::Dirs | QDir::NoDotAndDotDot)) {
@@ -402,6 +417,13 @@ void Store::install(const QString &id) {
 }
 
 void Store::remove(const QString &id) {
+    if (id.startsWith("android:")) {
+        QProcess::execute("waydroid", {"app", "remove", id.mid(8)});
+        QFile::remove(QStandardPaths::writableLocation(QStandardPaths::ApplicationsLocation) + "/waydroid." + id.mid(8) + ".desktop");
+        readInstalled();
+        emit changed();
+        return;
+    }
     if (id.startsWith("windows:")) {
         QProcess::execute("zuno-windows", {"--remove", id.mid(8)});
         readInstalled();
@@ -434,6 +456,10 @@ void Store::update(const QString &id) {
 }
 
 void Store::open(const QString &id) {
+    if (id.startsWith("android:")) {
+        QProcess::startDetached("waydroid", {"app", "launch", id.mid(8)});
+        return;
+    }
     if (id.startsWith("windows:")) {
         QProcess::startDetached("zuno-windows", {"--run", id.mid(8)});
         return;
