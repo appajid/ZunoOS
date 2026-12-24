@@ -150,7 +150,7 @@ install -d "$root/etc/xdg/labwc" "$root/etc/xdg/zunoos" "$root/usr/lib/zunoos" \
   "$root/usr/share/wayland-sessions" "$root/etc/skel/.config/qt6ct" "$root/usr/local/share/applications"
 install -m644 "$repo"/config/labwc/{rc.xml,menu.xml,autostart,environment} "$root/etc/xdg/labwc/"
 cp -r "$repo/config/theme/ZunoOS" "$repo/config/theme/ZunoOS-Dark" "$root/usr/share/themes/"
-install -m755 "$repo"/config/session/{zuno-session,zuno-wallpaper,zuno-screenshot,zuno-greeter-session} "$root/usr/bin/"
+install -m755 "$repo"/config/session/{zuno-session,zuno-wallpaper,zuno-screenshot,zuno-greeter-session,zuno-keys} "$root/usr/bin/"
 # App Center: Flathub as the source of apps. Adding it needs the network;
 # if that fails, the App Center offers to set it up on first use.
 mkdir -p "$root/var/lib/flatpak/exports/share/applications"

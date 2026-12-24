@@ -1,0 +1,53 @@
+#!/bin/bash
+# zuno-keys: the volume, mute and brightness keys (bound in labwc's rc.xml).
+#   zuno-keys volume up|down|mute   zuno-keys mic-mute   zuno-keys brightness up|down
+# Shows the new level in a short notice that replaces the previous one.
+step=5
+osd() {  # osd ICON TITLE PERCENT
+  local id_file="${XDG_RUNTIME_DIR:-/tmp}/zuno-osd-id" id bar="" i
+  for ((i = 0; i < 10; i++)); do if [ $((i * 10)) -lt "$3" ]; then bar+="▮"; else bar+="▯"; fi; done
+  id=$(cat "$id_file" 2>/dev/null)
+  command -v notify-send >/dev/null || return 0
+  notify-send -a "ZunoOS" -i "$1" -t 1500 -h string:x-zunoos-osd:1 ${id:+-r "$id"} -p "$2" "$bar  $3%" > "$id_file.new" 2>/dev/null &&
+    mv "$id_file.new" "$id_file"
+}
+
+volume_now() {  # prints "45 muted" or "45"
+  wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null |
+    awk '{ v = int($2 * 100 + 0.5); print v ($3 == "[MUTED]" ? " muted" : "") }'
+}
+
+case "${1:-} ${2:-}" in
+  "volume up"|"volume down")
+    wpctl set-mute @DEFAULT_AUDIO_SINK@ 0
+    sign=+; [ "$2" = down ] && sign=-
+    wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ "$step%$sign"
+    read -r v m <<<"$(volume_now)"
+    osd audio-volume-high "Volume" "${v:-0}" ;;
+  "volume mute")
+    wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+    read -r v m <<<"$(volume_now)"
+    if [ -n "$m" ]; then osd audio-volume-muted "Sound off" 0; else osd audio-volume-high "Volume" "${v:-0}"; fi ;;
+  "mic-mute ")
+    wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+    if wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED; then osd microphone-sensitivity-muted "Microphone off" 0
+    else osd audio-input-microphone "Microphone on" 100; fi ;;
+  "brightness up"|"brightness down")
+    # The backlight the firmware recommends: firmware, then platform, then raw.
+    dev=""
+    for t in firmware platform raw; do
+      for d in /sys/class/backlight/*; do
+        [ "$(cat "$d/type" 2>/dev/null)" = "$t" ] && { dev=$d; break 2; }
+      done
+    done
+    [ -n "$dev" ] || exit 0
+    max=$(cat "$dev/max_brightness"); cur=$(cat "$dev/brightness")
+    pct=$(( (cur * 100 + max / 2) / max ))
+    if [ "$2" = up ]; then pct=$((pct + step)); else pct=$((pct - step)); fi
+    [ $pct -gt 100 ] && pct=100; [ $pct -lt 1 ] && pct=1
+    # logind lets the person at the computer set it without a password.
+    busctl call org.freedesktop.login1 /org/freedesktop/login1/session/auto org.freedesktop.login1.Session \
+      SetBrightness ssu backlight "$(basename "$dev")" $(( (pct * max + 50) / 100 ))
+    osd display-brightness "Brightness" "$pct" ;;
+  *) sed -n '2,4p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 64 ;;
+esac

@@ -40,6 +40,13 @@
     <keybind key="S-W-3"><action name="Execute" command="zuno-screenshot screen" /></keybind>
     <keybind key="S-W-4"><action name="Execute" command="zuno-screenshot area" /></keybind>
     <keybind key="Print"><action name="Execute" command="zuno-screenshot screen" /></keybind>
+    <!-- Volume, mute and brightness keys (names as in labwc's own defaults, which these replace) -->
+    <keybind key="XF86_AudioRaiseVolume"><action name="Execute" command="zuno-keys volume up" /></keybind>
+    <keybind key="XF86_AudioLowerVolume"><action name="Execute" command="zuno-keys volume down" /></keybind>
+    <keybind key="XF86_AudioMute"><action name="Execute" command="zuno-keys volume mute" /></keybind>
+    <keybind key="XF86_AudioMicMute"><action name="Execute" command="zuno-keys mic-mute" /></keybind>
+    <keybind key="XF86_MonBrightnessUp"><action name="Execute" command="zuno-keys brightness up" /></keybind>
+    <keybind key="XF86_MonBrightnessDown"><action name="Execute" command="zuno-keys brightness down" /></keybind>
     <!-- Windows -->
     <keybind key="W-q"><action name="Close" /></keybind>
     <keybind key="W-l"><action name="Execute" command="zuno-lock" /></keybind>
