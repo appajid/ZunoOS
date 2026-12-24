@@ -19,5 +19,6 @@ QList<Output> outputs();                   // from wlr-randr
 bool setOutput(const QString &name, const QString &mode, double scale);   // applies and saves
 
 void apply();                              // rebuild labwc's files, reconfigure, restore displays
+void applyAppColors();                     // Light or Dark and the accent for other apps
 
 }  // namespace zuno::prefs

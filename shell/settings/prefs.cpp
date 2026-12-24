@@ -1,8 +1,10 @@
 #include "prefs.hpp"
+#include "theme.hpp"
 
 #include <QDir>
 #include <QDomDocument>
 #include <QFile>
+#include <QColor>
 #include <QFileInfo>
 #include <QProcess>
 #include <QRegularExpression>
@@ -186,7 +188,72 @@ bool setOutput(const QString &name, const QString &mode, double scale) {
     return ok;
 }
 
+// Other apps follow Light and Dark and the accent colour:
+//   Qt apps (Files, Terminal, FeatherPad, ...) through qt6ct's colour scheme,
+//   GTK apps (Firefox) through gtk-3.0/gtk-4.0 settings.ini,
+//   Flatpak apps (libadwaita and GTK) through a Flatpak override.
+// They pick it up the next time they open.
+namespace {
+QByteArray qtColors(bool dark, const QColor &accent) {
+    // Qt's palette roles, in order: WindowText, Button, Light, Midlight, Dark, Mid,
+    // Text, BrightText, ButtonText, Base, Window, Shadow, Highlight, HighlightedText,
+    // Link, LinkVisited, AlternateBase, NoRole, ToolTipBase, ToolTipText, PlaceholderText.
+    const QString a = accent.name();
+    const QString link = dark ? accent.lighter(150).name() : a;
+    const QStringList active = dark
+        ? QStringList{"#f2f2f5", "#34343a", "#4a4a52", "#3c3c43", "#141417", "#2a2a30", "#f2f2f5", "#ffffff", "#f2f2f5",
+                      "#26262b", "#1e1e22", "#000000", a, "#ffffff", link, "#b48cff", "#2c2c31", "#000000", "#2c2c31",
+                      "#f2f2f5", "#8e8e96"}
+        : QStringList{"#1d1d1f", "#ffffff", "#ffffff", "#ececf0", "#a0a0a8", "#d0d0d6", "#1d1d1f", "#ffffff", "#1d1d1f",
+                      "#ffffff", "#f3f3f6", "#6e6e76", a, "#ffffff", link, "#8e44ad", "#f6f6f8", "#000000", "#ffffff",
+                      "#1d1d1f", "#8e8e93"};
+    QStringList disabled = active, inactive = active;
+    const QString grey = dark ? "#6e6e76" : "#a0a0a8";
+    for (int i : {0, 6, 8, 13, 19}) disabled[i] = grey;   // the text roles
+    disabled[12] = dark ? "#3c3c43" : "#d0d0d6";           // highlight
+    inactive[12] = dark ? "#3c3c43" : "#dcdce2";           // selection in windows not in front
+    inactive[13] = dark ? "#f2f2f5" : "#1d1d1f";
+    return ("[ColorScheme]\nactive_colors=" + active.join(", ") + "\ndisabled_colors=" + disabled.join(", ") +
+            "\ninactive_colors=" + inactive.join(", ") + "\n").toUtf8();
+}
+
+void setIni(const QString &path, const QString &group, const QList<std::pair<QString, QVariant>> &values) {
+    QDir().mkpath(QFileInfo(path).path());
+    QSettings s(path, QSettings::IniFormat);
+    s.beginGroup(group);
+    for (const auto &[k, v] : values) s.setValue(k, v);
+}
+}  // namespace
+
+void applyAppColors() {
+    const QSettings look(configDir() + "/appearance.conf", QSettings::IniFormat);
+    const QString mode = look.value("mode", "light").toString();
+    const bool dark = mode == "dark" || (mode == "auto" && theme::dark());
+    const QColor accent(look.value("accent", "#3440ff").toString());
+    const QString home = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation);
+    // Qt
+    const QString colors = configDir() + "/qt-colors.conf";
+    writeIfChanged(colors, qtColors(dark, accent.isValid() ? accent : QColor(0x34, 0x40, 0xff)));
+    const QString qt = home + "/qt6ct/qt6ct.conf";
+    if (!QFile::exists(qt) && QFile::exists("/etc/skel/.config/qt6ct/qt6ct.conf")) {
+        QDir().mkpath(QFileInfo(qt).path());
+        QFile::copy("/etc/skel/.config/qt6ct/qt6ct.conf", qt);
+        QFile(qt).setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ReadGroup | QFile::ReadOther);
+    }
+    setIni(qt, "Appearance", {{"custom_palette", true}, {"color_scheme_path", colors}});
+    // GTK
+    for (const QString &v : {QString("gtk-3.0"), QString("gtk-4.0")})
+        setIni(home + "/" + v + "/settings.ini", "Settings", {{"gtk-application-prefer-dark-theme", dark}});
+    // Flatpak apps: only when it changes, as it runs flatpak.
+    const QByteArray scheme = dark ? "dark" : "light";
+    if (writeIfChanged(configDir() + "/flatpak-scheme", scheme) && !QStandardPaths::findExecutable("flatpak").isEmpty())
+        QProcess::execute("flatpak", {"override", "--user",
+                                      "--env=ADW_DEBUG_COLOR_SCHEME=prefer-" + QString(scheme),
+                                      "--env=GTK_THEME=Adwaita" + QString(dark ? ":dark" : "")});
+}
+
 void apply() {
+    applyAppColors();
     const bool rc = writeIfChanged(userLabwc() + "/rc.xml", buildRc());
     const bool env = writeIfChanged(userLabwc() + "/environment", buildEnvironment());
     // labwc rereads rc.xml and the keyboard layout on reconfigure.

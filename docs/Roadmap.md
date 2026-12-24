@@ -55,6 +55,7 @@ A compact desktop operating system for x86-64 and ARM64 with a modern, macOS-lik
 - [x] Settings > Printers: driverless printers (IPP Everywhere/AirPrint/Mopria) found on the network and by USB, add by address, default, test page, jobs. No scanning yet. To check with a real printer.
 - [x] Settings > Privacy & Security: screen lock (swaylock; Super+L, Ctrl+Super+Q, after idle, before sleep), Flatpak app permissions (internet, files, devices, microphone), disk encryption status, clear recent files.
 - [x] Typing Indian scripts: Settings > Keyboard > Input Sources (Telugu, Hindi, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia; phonetic or InScript), Ctrl+Space to switch (Fcitx 5 + m17n).
+- [x] Other apps follow Light/Dark and the accent colour: Qt apps (qt6ct colour scheme), GTK apps (settings.ini), Flatpak apps (override: ADW_DEBUG_COLOR_SCHEME, GTK_THEME). They change when next opened.
 - [ ] Start screen that keeps the computer maker's logo (Plymouth two-step with the firmware's BGRT picture; ZunoOS logo when there is none), a spinner, and the disk password in the same place; no wait at the firmware boot menu (efibootmgr -t 0; VM test uses splash-time=0). To check in the VM.
 - [x] One password at start-up: unlocking the disk also signs the person in (greetd initial session, first start only); the login screen asks after logging out. To check after a fresh install.
 - [ ] Setup Assistant at first login (Wi-Fi, appearance, privacy).
