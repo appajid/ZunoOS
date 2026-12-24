@@ -63,15 +63,18 @@ QString nextSlot() {
     return {};
 }
 
-// "1.10.0" is newer than "1.9.2"; "1.5.0" newer than "1.5.0-dev.3".
+// "1.10.0" is newer than "1.9.2"; at the same number a release is newer than
+// its release candidates, which are newer than betas, which are newer than
+// development builds: 1.5.0-dev.3 < 1.5.0-beta.1 < 1.5.0-rc.1 < 1.5.0.
 bool newer(const QString &a, const QString &b) {
     auto parts = [](const QString &v) {
-        const QString main = v.section('-', 0, 0);
         QList<int> n;
-        for (const QString &p : main.split('.')) n << p.toInt();
+        for (const QString &p : v.section('-', 0, 0).split('.')) n << p.toInt();
         while (n.size() < 3) n << 0;
-        const QString dev = v.section('-', 1);   // "dev.3", or empty for a release
-        n << (dev.isEmpty() ? INT_MAX : dev.section('.', -1).toInt());
+        const QString pre = v.section('-', 1);   // "beta.2", or empty for a release
+        static const QStringList kinds{"dev", "beta", "rc"};
+        n << (pre.isEmpty() ? 99 : qMax(0, kinds.indexOf(pre.section('.', 0, 0))));
+        n << (pre.isEmpty() ? 0 : pre.section('.', -1).toInt());
         return n;
     };
     const QList<int> x = parts(a), y = parts(b);
@@ -139,7 +142,7 @@ void installUpdate(std::shared_ptr<UpdateState> s) {
 void checkForUpdate(std::shared_ptr<UpdateState> s, const QString &repo, const QString &current, const QString &arch) {
     s->check->setEnabled(false);
     s->status->setText(tr("Checking for updates…"));
-    QNetworkRequest r(QUrl(qEnvironmentVariable("ZUNO_GITHUB_API", "https://api.github.com") + "/repos/" + repo + "/releases/latest"));
+    QNetworkRequest r(QUrl(qEnvironmentVariable("ZUNO_GITHUB_API", "https://api.github.com") + "/repos/" + repo + "/releases?per_page=30"));
     r.setRawHeader("Accept", "application/vnd.github+json");
     r.setRawHeader("User-Agent", "ZunoOS-Update");
     QNetworkReply *reply = s->net->get(r);
@@ -154,9 +157,20 @@ void checkForUpdate(std::shared_ptr<UpdateState> s, const QString &repo, const Q
             s->status->setText(tr("Could not check for updates. Check the internet connection."));
             return;
         }
-        const QJsonObject rel = QJsonDocument::fromJson(reply->readAll()).object();
-        const QString version = rel["tag_name"].toString().remove(QRegularExpression("^v"));
-        if (version.isEmpty() || !newer(version, current)) {
+        // The newest release, beta included, that is newer than this system.
+        QJsonObject rel;
+        QString version;
+        for (const QJsonValue &v : QJsonDocument::fromJson(reply->readAll()).array()) {
+            const QJsonObject o = v.toObject();
+            if (o["draft"].toBool()) continue;
+            const QString ver = o["tag_name"].toString().remove(QRegularExpression("^v"));
+            if (!QRegularExpression("^\\d+\\.\\d+\\.\\d+(-(dev|beta|rc)\\.\\d+)?$").match(ver).hasMatch()) continue;
+            if (newer(ver, current) && (version.isEmpty() || newer(ver, version))) {
+                version = ver;
+                rel = o;
+            }
+        }
+        if (version.isEmpty()) {
             s->status->setText(tr("ZunoOS is up to date."));
             return;
         }

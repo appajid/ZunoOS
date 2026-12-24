@@ -28,7 +28,7 @@ trap 'echo "BUILD failed at line $LINENO" >&2' ERR
 
 arch=${1:?amd64 or arm64}; out=${2:?output directory}; version=${3:-1.4.0-dev.1}
 case "$arch" in amd64|arm64) ;; *) echo "unknown architecture $arch" >&2; exit 64 ;; esac
-[[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+(-dev\.[0-9]+)?$ ]] || { echo "version must be X.Y.Z or X.Y.Z-dev.N" >&2; exit 64; }
+[[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+(-(dev|beta|rc)\.[0-9]+)?$ ]] || { echo "version must be X.Y.Z or X.Y.Z-dev.N, -beta.N or -rc.N" >&2; exit 64; }
 [ "$(id -u)" = 0 ] || { echo "run as root" >&2; exit 1; }
 for t in mmdebstrap mksquashfs mke2fs; do command -v $t >/dev/null || { echo "missing $t" >&2; exit 1; }; done
 [ ! -e "$out" ] || { echo "$out exists; choose a new directory" >&2; exit 1; }

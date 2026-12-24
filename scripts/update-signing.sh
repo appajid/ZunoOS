@@ -124,7 +124,7 @@ bundle() {
   [ -s "$keys/sign.key" ] || die "no update key yet. Run: scripts/update-signing.sh new-key"
   (cd "$b" && sha256sum -c --ignore-missing --quiet SHA256SUMS) || die "the build's files do not match SHA256SUMS"
   version=$(unsquashfs -cat "$b/root.sqfs" usr/lib/zunoos/system-version 2>/dev/null | tr -d '\n')
-  [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+(-dev\.[0-9]+)?$ ]] || die "the build has no system version"
+  [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+(-(dev|beta|rc)\.[0-9]+)?$ ]] || die "the build has no system version"
   case "$(unsquashfs -cat "$b/root.sqfs" usr/lib/zunoos/update.conf 2>/dev/null | sed -n 's/^arch=//p')" in
     arm64) arch=arm64 ;; amd64) arch=amd64 ;; *) die "the build has no update settings (usr/lib/zunoos/update.conf)" ;;
   esac
@@ -148,7 +148,8 @@ bundle() {
   echo
   echo "Made $b/$name"
   echo "Publish it (the release notes are shown in Settings > Software Update):"
-  echo "  gh release create v$version --title \"ZunoOS $version\" --notes \"…\" \\"
+  local pre=""; [[ $version == *-* ]] && pre=" --prerelease"
+  echo "  gh release create v$version$pre --title \"ZunoOS $version\" --notes \"…\" \\"
   echo "    \"$name\" \"$name.sha256\""
 }
 
