@@ -21,6 +21,7 @@
 #include <QNetworkReply>
 #include <QPainter>
 #include <QResizeEvent>
+#include <QMultiHash>
 #include <QPointer>
 #include <QPushButton>
 #include <QScrollArea>
@@ -107,6 +108,7 @@ protected:
 class Window : public QWidget {
 public:
     Store store;
+    QMultiHash<QString, QPointer<QPushButton>> progressPills;   // percentage buttons on the page now
     QLineEdit *searchBox = new QLineEdit;
     QListWidget *nav = new QListWidget;
     QStackedWidget *stack = new QStackedWidget;
@@ -181,6 +183,10 @@ public:
             show("search");
         });
         connect(&store, &Store::changed, this, [this] { refresh(); });
+        connect(&store, &Store::progressChanged, this, [this](const QString &id, int pct) {
+            for (const QPointer<QPushButton> &b : progressPills.values(id))
+                if (b) b->setText(pct >= 100 ? tr("Unpacking…") : QString("%1%").arg(pct));
+        });
         connect(&store, &Store::failed, this, [this](const QString &what, const QString &why) {
             QMessageBox::warning(this, what, why);
         });
@@ -219,6 +225,7 @@ public:
     }
 
     void refresh() {
+        progressPills.clear();
         updateBadge();
         if (view.startsWith("app:")) buildDetail(view.mid(4));
         else buildBrowse();
@@ -250,8 +257,11 @@ public:
 
     // The action for an app: Get, Open, or what is happening now.
     QPushButton *actionFor(const QString &id) {
-        if (const int pct = store.progress(id); pct >= 0)
-            return pill(pct >= 100 ? tr("Unpacking…") : QString("%1%").arg(pct), false, false);
+        if (const int pct = store.progress(id); pct >= 0) {
+            auto *b = pill(pct >= 100 ? tr("Unpacking…") : QString("%1%").arg(pct), false, false);
+            progressPills.insert(id, b);   // updated in place as the download goes on
+            return b;
+        }
         if (const AppInfo *a = store.find(id); a && !a->unavailable.isEmpty() && !store.isInstalled(id)) {
             auto *b = pill(tr("Get"), true, false);
             b->setToolTip(a->unavailable);

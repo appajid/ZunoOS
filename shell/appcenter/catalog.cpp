@@ -426,6 +426,15 @@ void Store::addFlathub() {
     run("flathub", {"remote-add", "--if-not-exists", "flathub", kFlathubRepo}, tr("Set up Flathub"));
 }
 
+// A new percentage: the first one redraws the page (the button changes from
+// "Installing…"); later ones only change the number, so nothing flickers.
+void Store::setProgress(const QString &id, int pct) {
+    const bool first = !downloads.contains(id);
+    downloads[id] = pct;
+    if (first) emit changed();
+    else emit progressChanged(id, pct);
+}
+
 void Store::run(const QString &id, const QStringList &args, const QString &what) {
     if (busy.contains(id)) return;
     busy << id;
@@ -453,8 +462,7 @@ void Store::run(const QString &id, const QStringList &args, const QString &what)
                 pct = qBound(0, ((k - 1) * 100 + p100) / n, 99);
             }
             if (pct >= 0 && pct != downloads.value(id, -1)) {
-                downloads[id] = pct;
-                emit changed();
+                setProgress(id, pct);
             }
         });
     connect(p, &QProcess::finished, this, [this, p, id, what, buf](int code, QProcess::ExitStatus st) {
@@ -738,8 +746,7 @@ void Store::installExtra(const QString &id) {
             if (total > 0) {
                 const int pct = int(got * 100 / total);
                 if (pct != downloads.value(id)) {
-                    downloads[id] = pct;
-                    emit changed();
+                    setProgress(id, pct);
                 }
             }
         });
@@ -902,8 +909,7 @@ void Store::download(const QString &id, const QString &name, const QString &url,
     connect(d, &QNetworkReply::readyRead, this, [d, file] { file->write(d->readAll()); });
     connect(d, &QNetworkReply::downloadProgress, this, [this, id](qint64 got, qint64 total) {
         if (total > 0 && int(got * 100 / total) != downloads.value(id)) {
-            downloads[id] = int(got * 100 / total);
-            emit changed();
+            setProgress(id, int(got * 100 / total));
         }
     });
     connect(d, &QNetworkReply::finished, this, [this, d, file, id, name, sha256, path, then] {

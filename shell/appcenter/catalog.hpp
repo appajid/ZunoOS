@@ -74,6 +74,7 @@ public:
 
 signals:
     void changed();                                    // anything shown may have changed
+    void progressChanged(const QString &id, int pct);  // only a download's percentage
     void failed(const QString &what, const QString &why);
 
 private:
@@ -82,6 +83,7 @@ private:
     void readInstalled();
     void readUpdates();
     void run(const QString &id, const QStringList &args, const QString &what);
+    void setProgress(const QString &id, int pct);
     void loadExtras();
     void loadWindows();
     void loadAndroid();
