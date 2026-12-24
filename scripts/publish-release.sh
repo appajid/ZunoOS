@@ -23,6 +23,10 @@ arch=$(sed -E 's/^.*-(amd64|arm64)-[0-9]{8}-[0-9]{6}$/\1/' <<<"$name")
 [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+(-(dev|beta|rc)\.[0-9]+)?$ ]] && [[ $arch =~ ^(amd64|arm64)$ ]] ||
   die "cannot read the version and architecture from the folder name $name"
 command -v gh >/dev/null || die "the GitHub command gh is needed (brew install gh, then gh auth login)"
+# The release is tagged on GitHub's compact branch, so publish the code first.
+git -C "$repo" fetch -q origin compact 2>/dev/null || true
+[ "$(git -C "$repo" rev-parse HEAD)" = "$(git -C "$repo" rev-parse origin/compact 2>/dev/null)" ] ||
+  die "this copy has changes that are not on GitHub yet. Run: git push origin compact"
 remote=$(git -C "$repo" remote get-url origin 2>/dev/null | sed -E 's#(https://github.com/|git@github.com:)##; s#\.git$##')
 want=$(. "$repo/config/build.env"; echo "${ZUNO_UPDATE_REPO:-}")
 [ -n "$want" ] && [ "$remote" = "$want" ] || die "origin ($remote) is not the update repository in config/build.env ($want)"
@@ -43,8 +47,9 @@ for f in "zunoos-$version-$arch.raucb" "zunoos-$version-$arch.raucb.sha256"; do
 done
 
 notes=$out/notes.md
-[ -s "$notes" ] || cat > "$notes" <<N
-ZunoOS $version for $(case $arch in amd64) echo "x86-64 PCs";; arm64) echo "ARM64";; esac).
+kind="x86-64 PCs"; [ "$arch" = arm64 ] && kind="ARM64 computers"   # (no case inside $(...): macOS bash 3.2)
+grep -qs "^ZunoOS $version for $kind" "$notes" || cat > "$notes" <<N
+ZunoOS $version for $kind.
 
 **New here?** Follow the [tester guide](https://github.com/$want/blob/compact/docs/Beta-Tester-Guide.md):
 download \`$usb\` and write it to a USB stick with balenaEtcher or Rufus.
@@ -60,6 +65,6 @@ ls -lh "$out" | sed 1d
 echo "Notes: $notes (edit it now if you like)"
 read -r -p "Publish? Type yes: " ok
 [ "$ok" = yes ] || { echo "Not published. The files stay in $out."; exit 0; }
-gh release create "v$version" $pre --repo "$want" --target "$(git -C "$repo" rev-parse HEAD)" --title "ZunoOS $version" --notes-file "$notes" \
+gh release create "v$version" $pre --repo "$want" --title "ZunoOS $version" --notes-file "$notes" \
   "$out/$usb" "$out/$usb.sha256" "$out/zunoos-$version-$arch.raucb" "$out/zunoos-$version-$arch.raucb.sha256"
 echo "Published: https://github.com/$want/releases/tag/v$version"
