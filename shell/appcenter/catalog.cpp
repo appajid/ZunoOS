@@ -14,6 +14,8 @@
 #include <QNetworkReply>
 #include <QRegularExpression>
 #include <QStandardPaths>
+
+#include <memory>
 #include <QSysInfo>
 #include <QFile>
 #include <QFileInfo>
@@ -430,10 +432,38 @@ void Store::run(const QString &id, const QStringList &args, const QString &what)
     emit changed();
     auto *p = new QProcess(this);
     p->setProcessChannelMode(QProcess::MergedChannels);
-    connect(p, &QProcess::finished, this, [this, p, id, what](int code, QProcess::ExitStatus st) {
+    // Installs and updates can download a lot the first time (an app's runtime
+    // is often a few hundred MB). flatpak shows its progress only to a terminal,
+    // so it runs under script(1), which gives it one; the percentages are read
+    // from that and shown on the app's button.
+    auto buf = std::make_shared<QString>();
+    const bool withProgress = (args.value(0) == "install" || args.value(0) == "update") &&
+                              !QStandardPaths::findExecutable("script").isEmpty();
+    if (withProgress)
+        connect(p, &QProcess::readyRead, this, [this, p, id, buf] {
+            const QString chunk = QString::fromUtf8(p->readAll());
+            *buf += chunk;
+            // "Installing 2/3… ████▌     45%  1.2 MB/s  00:20"
+            static const QRegularExpression step(R"((\d+)/(\d+)…[^\r\n%]*?(\d{1,3})%)");
+            int pct = -1;
+            auto it = step.globalMatch(chunk);
+            while (it.hasNext()) {
+                const auto m = it.next();
+                const int k = m.captured(1).toInt(), n = qMax(1, m.captured(2).toInt()), p100 = qMin(100, m.captured(3).toInt());
+                pct = qBound(0, ((k - 1) * 100 + p100) / n, 99);
+            }
+            if (pct >= 0 && pct != downloads.value(id, -1)) {
+                downloads[id] = pct;
+                emit changed();
+            }
+        });
+    connect(p, &QProcess::finished, this, [this, p, id, what, buf](int code, QProcess::ExitStatus st) {
         p->deleteLater();
         busy.remove(id);
-        const QString out = QString::fromUtf8(p->readAll());
+        downloads.remove(id);
+        QString text = *buf + QString::fromUtf8(p->readAll());
+        text.remove(QRegularExpression("\\x1b\\[[0-9;?]*[A-Za-z]"));   // terminal colours and cursor moves
+        const QString out = text;
         if (st != QProcess::NormalExit || code != 0) {
             // flatpak ends its complaint with the reason; show that line.
             QString why;
@@ -457,7 +487,14 @@ void Store::run(const QString &id, const QStringList &args, const QString &what)
         emit failed(what, tr("Flatpak is not installed."));
         emit changed();
     });
-    p->start("flatpak", args);
+    if (withProgress) {
+        QStringList quoted;
+        for (const QString &a : args) quoted << "'" + QString(a).replace("'", "'\\''") + "'";
+        // -q: no "Script started" lines; -e: flatpak's exit code; output to the terminal only.
+        p->start("script", {"-qefc", "flatpak " + quoted.join(' '), "/dev/null"});
+    } else {
+        p->start("flatpak", args);
+    }
 }
 
 void Store::install(const QString &id) {
