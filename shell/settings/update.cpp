@@ -200,7 +200,11 @@ void checkForUpdate(std::shared_ptr<UpdateState> s, const QString &repo, const Q
             s->sha = sha;
             s->version = version;
             s->status->setText(tr("ZunoOS %1 is available.").arg(version));
-            const QString body = rel["body"].toString().trimmed();
+            // Release notes are written in Markdown on GitHub; show them as plain text.
+            QString body = rel["body"].toString().trimmed();
+            body.replace(QRegularExpression("\\[([^\\]]+)\\]\\([^)]*\\)"), "\\1");   // [text](link) -> text
+            body.remove(QRegularExpression("\\*\\*|__|`"));
+            body.replace(QRegularExpression("^#+\\s*", QRegularExpression::MultilineOption), "");
             s->notes->setText(body.left(600));
             s->notes->setVisible(!body.isEmpty());
             s->install->show();

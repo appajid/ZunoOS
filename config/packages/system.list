@@ -17,6 +17,8 @@ plymouth-themes
 e2fsprogs
 dosfstools
 rauc
+# rauc-service: the update service itself (D-Bus); "rauc install" needs it.
+rauc-service
 grub-common
 @GRUB_EFI@
 gdisk

@@ -89,6 +89,9 @@ def main():
         fail("the download was damaged")
 
     try:
+        # The update service must be there (Debian's rauc-service package).
+        if subprocess.run(["systemctl", "cat", "rauc.service"], capture_output=True).returncode != 0:
+            fail("this ZunoOS has no update service; install a newer ZunoOS from USB once")
         say("STEP install")   # RAUC checks the signature, then writes the other slot
         r = subprocess.run(["rauc", "install", path], capture_output=True, text=True)
         if r.returncode != 0:
