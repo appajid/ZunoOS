@@ -34,7 +34,7 @@ tmp=$(mktemp -d /tmp/zuno-vm.XXXXXX); qmp=$tmp/qmp.sock; pid=
 trap '[ -z "$pid" ] || kill "$pid" 2>/dev/null || true; rm -rf "$tmp"' EXIT
 "${qemu[@]}" -accel "$accel" -cpu "$cpu" -m 3072 -smp 2 -nodefaults -no-user-config -display "$show" \
   -kernel "$build/vmlinuz" -initrd "$build/initrd.img" \
-  -append "boot=live components quiet console=$console systemd.journald.forward_to_console=1" \
+  -append "boot=live components fstab=no quiet console=$console systemd.journald.forward_to_console=1" \
   -drive file="$build/live.img",if=virtio,format=raw,snapshot=on \
   ${target_args[@]+"${target_args[@]}"} \
   -device virtio-gpu-pci -device virtio-keyboard-pci -device virtio-tablet-pci \

@@ -59,6 +59,12 @@ sys=$(stat -c %s "$source")
 # Never erase the disk we are running from, or one that is in use.
 live=$(findmnt -no SOURCE /run/live/medium 2>/dev/null || true)
 [ -z "$live" ] || [ "$(lsblk -no PKNAME "$live" 2>/dev/null)" != "$(basename "$disk")" ] || fail "that is the ZunoOS USB"
+# Partitions of an earlier installation that this session opened (for example
+# its boot partitions) are closed first; the ZunoOS USB never is.
+lsblk -lno MOUNTPOINTS "$disk" | grep . | grep -v '^/run/live' | sort -r | while IFS= read -r m; do
+  umount "$m" 2>/dev/null || umount -l "$m" 2>/dev/null || true
+done
+for m in $(lsblk -lno NAME,TYPE "$disk" | awk '$2 == "crypt" { print $1 }'); do cryptsetup close "$m" 2>/dev/null || true; done
 ! lsblk -no MOUNTPOINTS "$disk" | grep -q . || fail "the disk is in use; unmount it first"
 
 IFS= read -r password || true

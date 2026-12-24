@@ -279,7 +279,7 @@ QWidget *Installer::failedPage() {
     failReason->setTextFormat(Qt::RichText);
     failReason->setAlignment(Qt::AlignLeft | Qt::AlignTop);
     return page(tr("Installation did not finish"),
-                tr("The chosen disk may be partly erased; other disks were not changed. You can go back and try again."),
+                tr("Other disks were not changed. If it stopped while copying, the chosen disk may be partly erased. You can go back and try again."),
                 failReason);
 }
 
