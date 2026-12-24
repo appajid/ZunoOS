@@ -14,6 +14,11 @@ if [ -r "$conf" ]; then set -a; . "$conf"; set +a; fi
 # Apps the App Center puts in the home folder (GenOffice, Windows and Android
 # apps) need this to exist before Launchpad starts watching it.
 mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}/applications"
+# Typing Indian scripts (Settings > Keyboard > Input Sources) goes through Fcitx.
+# Apps find it through these; it runs only when a language is added.
+if command -v fcitx5 >/dev/null; then
+  export QT_IM_MODULE=fcitx GTK_IM_MODULE=fcitx XMODIFIERS=@im=fcitx SDL_IM_MODULE=fcitx
+fi
 # Apps from the App Center (Flatpak) appear in Launchpad, Spotlight and the Dock.
 if [ -r /etc/profile.d/flatpak.sh ]; then . /etc/profile.d/flatpak.sh; fi
 if command -v systemd-cat >/dev/null; then exec systemd-cat --identifier=labwc labwc; fi

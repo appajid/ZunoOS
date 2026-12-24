@@ -40,6 +40,9 @@ Page *printersPage();
 // In privacy.cpp.
 Page *privacyPage();
 
+// In input.cpp: the Input Sources group of the Keyboard page.
+void addInputSources(Page *page, const QString &layout);
+
 // In setup.cpp: the first-login Setup Assistant.
 int runSetup(QApplication &app, int startStep);
 

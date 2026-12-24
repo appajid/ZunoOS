@@ -322,11 +322,14 @@ Page *keyboardPage() {
         layout->addItem(name, code);
         if (code == cur) layout->setCurrentIndex(layout->count() - 1);
     }
-    if (!layout->count()) return page;   // no layout list: only the repeat settings
+    if (!layout->count()) {   // no layout list: only the repeat settings
+        addInputSources(page, cur);
+        return page;
+    }
     layout->setMaxVisibleItems(16);
     QObject::connect(layout, &QComboBox::activated, layout, [layout] { prefs::setInput("layout", layout->currentData()); });
     lg->row(QObject::tr("Keyboard layout"), layout);
-    page->note(QObject::tr("Indian scripts, such as Telugu and Hindi, are typed with an input method; it arrives in a later version."));
+    addInputSources(page, cur);
     return page;
 }
 

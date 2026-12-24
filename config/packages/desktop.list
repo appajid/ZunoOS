@@ -22,3 +22,9 @@ fonts-dejavu-core
 # Screen lock (zuno-lock) and locking when idle or before sleep (zuno-idle).
 swaylock
 swayidle
+# Typing Indian scripts: Fcitx 5 with the m17n keyboards (phonetic and InScript).
+fcitx5
+fcitx5-m17n
+fcitx5-frontend-qt6
+fcitx5-frontend-gtk3
+fcitx5-frontend-gtk4
