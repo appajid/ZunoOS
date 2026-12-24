@@ -185,7 +185,7 @@ public:
         connect(&store, &Store::changed, this, [this] { refresh(); });
         connect(&store, &Store::progressChanged, this, [this](const QString &id, int pct) {
             for (const QPointer<QPushButton> &b : progressPills.values(id))
-                if (b) b->setText(pct >= 100 ? tr("Unpacking…") : QString("%1%").arg(pct));
+                if (b) b->setText(progressText(id, pct));
         });
         connect(&store, &Store::failed, this, [this](const QString &what, const QString &why) {
             QMessageBox::warning(this, what, why);
@@ -255,10 +255,17 @@ public:
         return c;
     }
 
+    // "45% of 650 MB" while installing; "45%" when the size is not known.
+    QString progressText(const QString &id, int pct) const {
+        if (pct >= 100) return tr("Unpacking…");
+        const QString size = store.downloadSize(id);
+        return size.isEmpty() ? QString("%1%").arg(pct) : tr("%1% of %2").arg(pct).arg(size);
+    }
+
     // The action for an app: Get, Open, or what is happening now.
     QPushButton *actionFor(const QString &id) {
         if (const int pct = store.progress(id); pct >= 0) {
-            auto *b = pill(pct >= 100 ? tr("Unpacking…") : QString("%1%").arg(pct), false, false);
+            auto *b = pill(progressText(id, pct), false, false);
             progressPills.insert(id, b);   // updated in place as the download goes on
             return b;
         }

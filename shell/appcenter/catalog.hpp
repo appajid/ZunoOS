@@ -70,6 +70,7 @@ public:
     void update(const QString &id = {});   // empty: update everything
     void open(const QString &id);
     int progress(const QString &id) const { return downloads.value(id, -1); }   // percent, or -1
+    QString downloadSize(const QString &id) const { return sizes.value(id); }   // "650 MB", when known
     int flathubCount() const { return catalog.size() - extras.size(); }
 
 signals:
@@ -107,6 +108,7 @@ private:
     QList<Update> updateList, flatpakUpdates;
     void rebuildUpdates();
     QSet<QString> busy;
+    QHash<QString, QString> sizes;   // total download of an install in progress
     QList<AppInfo> extras, windowsApps, androidApps;
     QHash<QString, QString> wingetSlug;   // winget id -> the app's folder name under zunoos/windows
     QSet<QString> pendingIcons;

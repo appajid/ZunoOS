@@ -452,6 +452,23 @@ void Store::run(const QString &id, const QStringList &args, const QString &what)
         connect(p, &QProcess::readyRead, this, [this, p, id, buf] {
             const QString chunk = QString::fromUtf8(p->readAll());
             *buf += chunk;
+            // Before it starts, flatpak lists what it will download:
+            //  2. [ ] org.gnome.Platform   47   i   flathub   < 380.5 MB
+            if (!sizes.contains(id) && buf->contains("flathub")) {
+                static const QRegularExpression row(R"(^\s*\d+\.\s.*<\s*([\d.,]+)\s*(bytes|kB|MB|GB))",
+                                                    QRegularExpression::MultilineOption);
+                double total = 0;
+                auto rows = row.globalMatch(QString(*buf).remove('\r'));
+                while (rows.hasNext()) {
+                    const auto m = rows.next();
+                    const double v = QString(m.captured(1)).remove(',').toDouble();
+                    const QString u = m.captured(2);
+                    total += v * (u == "GB" ? 1e9 : u == "MB" ? 1e6 : u == "kB" ? 1e3 : 1);
+                }
+                if (total > 0)
+                    sizes[id] = total >= 1e9 ? QString::number(total / 1e9, 'f', 1) + " GB"
+                                             : QString::number(qMax(1.0, total / 1e6), 'f', 0) + " MB";
+            }
             // "Installing 2/3… ████▌     45%  1.2 MB/s  00:20"
             static const QRegularExpression step(R"((\d+)/(\d+)…[^\r\n%]*?(\d{1,3})%)");
             int pct = -1;
@@ -469,6 +486,7 @@ void Store::run(const QString &id, const QStringList &args, const QString &what)
         p->deleteLater();
         busy.remove(id);
         downloads.remove(id);
+        sizes.remove(id);
         QString text = *buf + QString::fromUtf8(p->readAll());
         text.remove(QRegularExpression("\\x1b\\[[0-9;?]*[A-Za-z]"));   // terminal colours and cursor moves
         const QString out = text;
