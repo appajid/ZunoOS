@@ -51,7 +51,8 @@ def main():
     repo = conf().get("repo", "")
     if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+", repo):
         fail("updates are not set up")
-    if not url.startswith(f"https://github.com/{repo}/releases/download/") or not url.endswith(".raucb"):
+    # GitHub names are not case-sensitive: appajid/ZunoOS and appajid/zunoos are one repository.
+    if not url.lower().startswith(f"https://github.com/{repo.lower()}/releases/download/") or not url.endswith(".raucb"):
         fail("not a ZunoOS update address")
     if not re.fullmatch(r"[0-9a-f]{64}", want):
         fail("bad checksum")

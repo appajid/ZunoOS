@@ -18,7 +18,7 @@ You need:
 ## 1. Write the USB stick
 
 Download `zunoos-1.4.0-beta.1-amd64-usb.img.xz` from the
-[release page](https://github.com/appajid/zunoos/releases). You do not need to unpack it.
+[release page](https://github.com/appajid/ZunoOS/releases). You do not need to unpack it.
 
 The easiest way, on Windows, macOS or Linux, is **balenaEtcher** (etcher.balena.io):
 *Flash from file* → choose the downloaded file → *Select target* → your USB stick → *Flash*.
@@ -78,7 +78,7 @@ Please try as many as you can and note what does not work:
 
 ## 6. Report what you find
 
-Open an issue at **https://github.com/appajid/zunoos/issues/new/choose** and pick
+Open an issue at **https://github.com/appajid/ZunoOS/issues/new/choose** and pick
 **Beta report**. Please include:
 
 - the computer's maker and model,

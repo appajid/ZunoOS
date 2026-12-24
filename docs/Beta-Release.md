@@ -5,16 +5,20 @@ Commands run from the project folder.
 
 ## 1. Put the project on GitHub (once)
 
-1. On github.com, create the repository **appajid/zunoos**, public, with nothing in it
-   (no README, licence or .gitignore; the project has its own).
-2. Push the work and the history (already cleaned of the stock wallpapers):
+The repository **appajid/ZunoOS** already exists (private), with the 1.3.16 work on `main`
+and an older copy of `compact` from 22 December. That older `compact` still contains the
+seven stock wallpapers, so it is replaced with the cleaned history **before** the repository
+is made public.
+
+1. Replace `compact` on GitHub with this project's (cleaned) `compact`:
    ```
-   git push -u origin compact
-   git push origin main --tags
+   git push --force origin compact
+   git push origin before-compact
    ```
-3. On GitHub: Settings → General → Default branch → **compact**.
-4. Settings → General → Features → make sure **Issues** is on. The beta report form
-   (`.github/ISSUE_TEMPLATE/`) appears by itself.
+   Leave `main` alone: it holds the 1.3.16 release work, which is not in this copy.
+2. On GitHub: Settings → General → Default branch → **compact**.
+3. Settings → General → Features → make sure **Issues** is on.
+4. Only then: Settings → General → Danger Zone → **Change visibility → Public**.
 5. Install GitHub's command-line tool and sign in, for publishing releases:
    `brew install gh`, then `gh auth login`.
 
@@ -63,9 +67,9 @@ If this fails, do not invite testers yet: they would have to reinstall for every
 
 Send each tester:
 
-- the release page: https://github.com/appajid/zunoos/releases
-- the tester guide: https://github.com/appajid/zunoos/blob/compact/docs/Beta-Tester-Guide.md
-- where to report: https://github.com/appajid/zunoos/issues/new/choose
+- the release page: https://github.com/appajid/ZunoOS/releases
+- the tester guide: https://github.com/appajid/ZunoOS/blob/compact/docs/Beta-Tester-Guide.md
+- where to report: https://github.com/appajid/ZunoOS/issues/new/choose
 - how long the beta runs (two weeks) and that installing erases the computer's disk.
 
 During the beta, publish fixes as 1.4.0-beta.3, beta.4, … with steps 2 and 4;
