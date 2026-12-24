@@ -1,0 +1,72 @@
+# Releasing the ZunoOS 1.4 beta (owner's steps)
+
+For the owner, on the Mac. Testers follow [the tester guide](Beta-Tester-Guide.md).
+Commands run from the project folder.
+
+## 1. Put the project on GitHub (once)
+
+1. On github.com, create the repository **appajid/zunoos**, public, with nothing in it
+   (no README, licence or .gitignore; the project has its own).
+2. Push the work and the history (already cleaned of the stock wallpapers):
+   ```
+   git push -u origin compact
+   git push origin main --tags
+   ```
+3. On GitHub: Settings → General → Default branch → **compact**.
+4. Settings → General → Features → make sure **Issues** is on. The beta report form
+   (`.github/ISSUE_TEMPLATE/`) appears by itself.
+5. Install GitHub's command-line tool and sign in, for publishing releases:
+   `brew install gh`, then `gh auth login`.
+
+## 2. Build the beta
+
+```
+scripts/build-in-docker.sh amd64 1.4.0-beta.1
+```
+
+About 25 minutes on an Apple Silicon Mac. It must end with `BUILD_OK` and the `OK` lines,
+and the test VM should reach the Install ZunoOS window.
+
+## 3. Check it on the ThinkPad
+
+Write `build/1.4.0-beta.1-amd64-…/usb.img` to the stick (see the tester guide, or `dd`
+as before), install, and check:
+
+- [ ] start screen, password, desktop; restart twice
+- [ ] Wi-Fi joins on the first try
+- [ ] sound and volume keys; brightness keys
+- [ ] close the lid, open it, unlock
+- [ ] App Center: one Linux, one Windows (Get Windows Support works by itself), one Android app
+- [ ] Settings → Keyboard: add Telugu, Ctrl+Space, type
+- [ ] Settings → Appearance → Dark: Files, Terminal, Firefox follow
+
+## 4. Publish the beta
+
+```
+scripts/publish-release.sh build/1.4.0-beta.1-amd64-<date>-<time>
+```
+
+It compresses the USB image, signs the update with your signing passphrase, shows what it
+will publish, and asks before publishing a GitHub pre-release **v1.4.0-beta.1**.
+
+## 5. Prove updates work before inviting testers
+
+1. Build a second version: `scripts/build-in-docker.sh amd64 1.4.0-beta.2`
+2. Publish it the same way: `scripts/publish-release.sh build/1.4.0-beta.2-amd64-…`
+3. On the ThinkPad (running beta.1): Settings → Software Update shows **1.4.0-beta.2**.
+   Update Now, Restart Now. Settings → About shows 1.4.0-beta.2.
+4. Restart once more to be sure it stays.
+
+If this fails, do not invite testers yet: they would have to reinstall for every fix.
+
+## 6. Invite the testers
+
+Send each tester:
+
+- the release page: https://github.com/appajid/zunoos/releases
+- the tester guide: https://github.com/appajid/zunoos/blob/compact/docs/Beta-Tester-Guide.md
+- where to report: https://github.com/appajid/zunoos/issues/new/choose
+- how long the beta runs (two weeks) and that installing erases the computer's disk.
+
+During the beta, publish fixes as 1.4.0-beta.3, beta.4, … with steps 2 and 4;
+testers get them in Settings → Software Update.

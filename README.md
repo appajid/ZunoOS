@@ -11,6 +11,7 @@ A compact desktop operating system on minimal Debian, for x86-64 and ARM64, that
 
 ## Read next
 
+- [Beta tester guide](docs/Beta-Tester-Guide.md) and the [owner's release steps](docs/Beta-Release.md)
 - [Roadmap](docs/Roadmap.md)
 - [Working guide](AGENTS.md)
 - [Builder setup](docs/builder.md) and [storage](docs/storage.md)

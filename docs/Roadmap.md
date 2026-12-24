@@ -71,7 +71,7 @@ A compact desktop operating system for x86-64 and ARM64 with a modern, macOS-lik
 
 ## Phase 4 · Closed Beta (x86-64)
 
-- [ ] One signed candidate from the build script.
+- [ ] One signed candidate from the build script: `scripts/build-in-docker.sh amd64 1.4.0-beta.1`, then `scripts/publish-release.sh` (see [Beta release](Beta-Release.md)).
 - [ ] Lenovo ThinkPad 3259T2Q: install, update, rollback, Wi-Fi, audio, suspend.
 - [ ] Five to ten testers for two weeks. Fix blockers, then release.
 - [ ] Owner decisions: licence, independent reviewer.

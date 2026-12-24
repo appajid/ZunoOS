@@ -1,0 +1,48 @@
+name: Beta report
+description: Something in the ZunoOS beta did not work, or could work better.
+labels: ["beta"]
+body:
+  - type: input
+    id: computer
+    attributes:
+      label: Computer
+      description: Maker and model, for example "Lenovo ThinkPad E430".
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ZunoOS version
+      description: Settings → About, for example "1.4.0-beta.1".
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Installing or starting up
+        - Wi-Fi, Bluetooth or network
+        - Sound, screen, keyboard or touchpad
+        - Sleep, battery or power
+        - Linux apps (App Center)
+        - Windows apps
+        - Android apps
+        - Settings
+        - Updates
+        - Typing Indian languages
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead. Photos of the screen help.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log (for hardware problems)
+      description: In Terminal run `journalctl -b > ~/zunoos-log.txt` and attach the file here. It can contain Wi-Fi network names.
